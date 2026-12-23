@@ -11,6 +11,8 @@ from triz_ai.knowledge.parameters import load_parameters
 from triz_ai.knowledge.principles import load_principles
 from triz_ai.llm.client import LLMClient
 from triz_ai.patents.repository import PatentRepository
+from triz_ai.patents.store import PatentStore
+from triz_ai.tools import as_text, search_query
 
 logger = logging.getLogger(__name__)
 
@@ -148,6 +150,14 @@ def analyze_contradiction(
     )
 
 
+def _relevance_cutoff(store: PatentRepository) -> float | None:
+    """Return the largest distance at which a patent counts as relevant, if known."""
+    configured = load_config().embeddings.max_distance
+    if configured is not None:
+        return configured
+    return store.default_max_distance if isinstance(store, PatentStore) else None
+
+
 def search_patents(
     problem_text: str,
     llm_client: LLMClient,
@@ -164,15 +174,14 @@ def search_patents(
     and worsening_param when available. Results are deduplicated by title.
     """
     patent_examples: list[dict] = []
+    query = search_query(problem_text)
 
     # 1. Local DB search (existing logic)
     if store is not None:
         try:
-            query_embedding = llm_client.get_embedding(problem_text)
-            cutoff = load_config().embeddings.relevance_cutoff
+            query_embedding = llm_client.get_embedding(query)
+            cutoff = _relevance_cutoff(store)
             if principle_ids and improving_param and worsening_param:
-                # Matching principles can outrank closeness, so apply the cutoff to
-                # the nearest patents, then keep the hybrid order among those left.
                 results = store.search_patents_hybrid(
                     query_embedding,
                     principle_ids=principle_ids,
@@ -181,9 +190,16 @@ def search_patents(
                     limit=_MAX_PATENTS if cutoff is None else _HYBRID_POOL,
                 )
                 if cutoff is not None:
+                    # Matching principles can rank far patents above close ones, even
+                    # enough of them to fill the results. So keep the close patents in
+                    # hybrid order, then add any that the ranking left out.
                     nearest = store.search_patents(query_embedding, limit=_HYBRID_POOL)
-                    close = {patent.id for patent, distance in nearest if distance <= cutoff}
-                    results = [r for r in results if r[0].id in close][:_MAX_PATENTS]
+                    close = [r for r in nearest if r[1] <= cutoff]
+                    close_ids = {patent.id for patent, _ in close}
+                    ranked = [r for r in results if r[0].id in close_ids]
+                    ranked_ids = {patent.id for patent, _ in ranked}
+                    left_out = [r for r in close if r[0].id not in ranked_ids]
+                    results = (ranked + left_out)[:_MAX_PATENTS]
             else:
                 results = store.search_patents(query_embedding, limit=_MAX_PATENTS)
                 if cutoff is not None:
@@ -232,18 +248,19 @@ def search_patents(
             if "search" not in tool.stages:
                 continue
             try:
-                tool_results = tool.fn(problem_text, search_context)
+                tool_results = tool.fn(query, search_context)
                 for item in tool_results:
-                    title = item.get("title", "")
+                    title = as_text(item.get("title"))
                     if not title or title.lower() in seen_titles:
                         continue
                     seen_titles.add(title.lower())
+                    # Tools shared with other stages return "content" instead.
+                    abstract = as_text(item.get("abstract")) or as_text(item.get("content"))
                     patent_examples.append(
                         {
                             "id": item.get("id", ""),
                             "title": title,
-                            # Tools shared with other stages return "content" instead.
-                            "abstract": item.get("abstract") or item.get("content") or "",
+                            "abstract": abstract,
                             "assignee": item.get("assignee"),
                             "filing_date": item.get("filing_date"),
                             "url": item.get("url"),
@@ -270,7 +287,7 @@ def run_enrichment_tools(
     return run_stage_tools(
         research_tools,
         "enrichment",
-        problem_text,
+        search_query(problem_text),
         extra_context={"solution_directions": solution_directions},
     )
 

@@ -404,6 +404,12 @@ _MAX_EVIDENCE_ITEMS = 6
 _MAX_EVIDENCE_CHARS = 1000
 
 
+def _one_line(value: object, limit: int) -> str:
+    """Shorten text from outside and keep it from starting a new prompt section."""
+    text = " ".join(str(value or "").split())
+    return text[:limit] + "…" if len(text) > limit else text
+
+
 def _format_evidence(examples: list[dict]) -> str:
     """Format patents and research results for the solution prompt.
 
@@ -418,14 +424,13 @@ def _format_evidence(examples: list[dict]) -> str:
 
     lines = []
     for example in chosen[:_MAX_EVIDENCE_ITEMS]:
-        # One line per item, so its text cannot pass for another prompt section.
-        line = " ".join(f"{example.get('source') or 'Patent'}: {example['title']}".split())
-        if example.get("assignee"):
-            line += f" ({example['assignee']})"
-        text = " ".join((example.get("abstract") or "").split())
-        if len(text) > _MAX_EVIDENCE_CHARS:
-            text = text[:_MAX_EVIDENCE_CHARS] + "…"
-        lines.append(f"- {line} — {text}" if text else f"- {line}")
+        source = _one_line(example.get("source") or "Patent", 50)
+        line = f"- {source}: {_one_line(example['title'], 200)}"
+        if assignee := _one_line(example.get("assignee"), 100):
+            line += f" ({assignee})"
+        if text := _one_line(example.get("abstract"), _MAX_EVIDENCE_CHARS):
+            line += f" — {text}"
+        lines.append(line)
     return "\n".join(lines)
 
 

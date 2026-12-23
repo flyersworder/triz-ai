@@ -227,16 +227,10 @@ def orchestrate_deep(
     """
     # Run context tools before Pass 1
     if research_tools:
-        from triz_ai.tools import run_stage_tools
+        from triz_ai.tools import add_context, run_stage_tools
 
         context_results = run_stage_tools(research_tools, "context", problem_text)
-        if context_results:
-            context_parts = [r.get("content", "") for r in context_results if r.get("content")]
-            if context_parts:
-                additional_context = "\n\n".join(context_parts)
-                problem_text = (
-                    f"Additional context:\n{additional_context}\n\nProblem: {problem_text}"
-                )
+        problem_text = add_context(problem_text, context_results)
 
     # Build research tool descriptions for the prompt
     research_tool_descriptions = None

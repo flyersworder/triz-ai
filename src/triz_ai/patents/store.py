@@ -229,6 +229,22 @@ class PatentStore:
         self._embedding_model = embedding_model
         self._warned_unembedded = False
 
+    @property
+    def default_max_distance(self) -> float | None:
+        """Relevance cutoff for `analyze`, where one has been measured.
+
+        With qwen3-embedding-8b at 768 dimensions in sqlite-vec (L2 distance),
+        battery patents were 0.75-1.0 from battery problems and almost always above
+        1.0 from unrelated ones. Other models, dimensions and vector stores have
+        their own scale, so nothing is assumed for them.
+        """
+        measured = (
+            isinstance(self._vector_store, SqliteVecStore)
+            and self._dimensions == 768
+            and (self._embedding_model or "").endswith("qwen3-embedding-8b")
+        )
+        return 1.0 if measured else None
+
     def _get_conn(self) -> sqlite3.Connection:
         conn = getattr(self._tls, "conn", None)
         if conn is None:

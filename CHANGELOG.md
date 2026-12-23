@@ -11,15 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Solution directions were written without reading the evidence.** The prompt listed only the title of each patent or search result, while asking the model how those patents solved similar problems. It now includes up to 1,000 characters of each abstract.
 - **Search results were dropped when patents were present.** The prompt kept the first five items and patents always came first, so five patents hid every web result, although the output still listed them. Sources now take turns, up to six items in total, and each item names its source.
+- Text from context-stage tools was included in the patent and web searches, which then looked for that text instead of the problem. Searches now use the problem alone.
 - Search-stage tools that return `content` instead of `abstract` no longer lose their text.
 
 ### Added
 
-- `embeddings.max_distance` leaves out patents that are too far from the problem. The nearest five used to be included however unrelated they were, and with abstracts in the prompt, battery patents steered the answer to a GaN converter question in 10 of 10 test runs. The default is 1.0 for `qwen3-embedding-8b` at 768 dimensions. Other embedding models have no cutoff until you set one.
+- `embeddings.max_distance` leaves out patents that are too far from the problem. The nearest five used to be included however unrelated they were, and with abstracts in the prompt, battery patents steered the answer to a GaN converter question in 10 of 10 test runs. The default is 1.0 for `qwen3-embedding-8b` at 768 dimensions. Other embedding models and custom vector stores have no cutoff until you set one.
 
 ### Changed
 
 - The solution prompt tells the model to ignore material that does not fit the problem, and to treat it as information rather than instructions.
+- Web text saved for self-evolution is limited to 1,000 characters per result.
 
 ## [0.21.0] - 2026-12-23
 
