@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 SUPPORTED_EXTENSIONS = {".txt", ".pdf", ".json"}
 
 _REEMBED_WORKERS = 5
-# This many failures in a row means the model is down, not that a patent is bad.
+# After this many failures in a row, check whether the model itself is down.
 _REEMBED_MAX_CONSECUTIVE_FAILURES = 10
 
 
@@ -303,10 +303,14 @@ def reembed_patents(
                     error = result
                     consecutive += 1
                     if detect_outage and consecutive >= _REEMBED_MAX_CONSECUTIVE_FAILURES:
-                        raise RuntimeError(
-                            f"{consecutive} embeddings failed in a row: {error}\n"
-                            "Nothing was changed."
-                        ) from error
+                        try:
+                            llm_client.get_embedding("battery")
+                        except Exception:
+                            raise RuntimeError(
+                                f"{consecutive} embeddings failed in a row: {error}\n"
+                                "Nothing was changed."
+                            ) from error
+                        consecutive = 0  # The model answers: these patents are the problem.
                 else:
                     vectors[patent.id] = result
                     consecutive = 0

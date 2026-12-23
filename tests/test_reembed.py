@@ -19,6 +19,7 @@ from triz_ai.patents.store import (
     _REEMBED_INCOMPLETE,
     Classification,
     EmbeddingModelMismatchError,
+    MissingEmbeddingsError,
     Patent,
     PatentStore,
 )
@@ -280,6 +281,46 @@ def test_openai_routing_prefix_is_not_a_different_model(db):
     """One gateway model is 'openai/x' with the litellm extra and 'x' without it."""
     reembed_patents(_open(db, "openai/embedder"), _llm(), show_progress=False)
     assert len(_open(db, "embedder").search_patents([0.0, 0.0, 0.0, 1.0])) == 2
+
+
+def test_reembed_skip_failed_handles_a_block_of_rejections(tmp_path):
+    """Ten bad patents in a row are not an outage if the model still answers."""
+    store = _open(tmp_path / "block.db")
+    for i in range(30):
+        store.insert_patent(Patent(id=f"P{i:02}", title=f"P{i:02}"))
+    bad = [f"P{i:02}" for i in range(12)]
+    result = reembed_patents(store, _llm_rejecting(*bad), show_progress=False, skip_failed=True)
+    assert result == (18, bad)
+
+
+@pytest.fixture
+def unembedded(tmp_path):
+    """Patents ingested while the embedding model was down: stored without vectors."""
+    store = _open(tmp_path / "unembedded.db")
+    for pid in ("P1", "P2"):
+        store.insert_patent(Patent(id=pid, title=pid))
+    return store
+
+
+@pytest.mark.parametrize("method", ["search_patents", "search_patents_hybrid"])
+def test_search_refuses_when_no_patent_has_an_embedding(unembedded, method):
+    with pytest.raises(MissingEmbeddingsError, match="triz-ai reembed"):
+        getattr(unembedded, method)([0.0, 0.0, 0.0, 1.0])
+
+
+def test_evaluate_does_not_call_unembedded_patents_novel(unembedded):
+    with pytest.raises(MissingEmbeddingsError):
+        evaluate("idea", "domain", llm_client=_llm(), store=unembedded)
+
+
+def test_search_warns_once_about_partly_embedded_database(unembedded, caplog):
+    vector = [0.0, 0.0, 0.0, 1.0]
+    unembedded.insert_patent(Patent(id="P3", title="P3"), embedding=vector)
+    with caplog.at_level("WARNING", logger="triz_ai.patents.store"):
+        for _ in range(2):
+            assert [p.id for p, _ in unembedded.search_patents(vector)] == ["P3"]
+    (record,) = caplog.records
+    assert "2 of 3" in record.getMessage() and "triz-ai reembed" in record.getMessage()
 
 
 def test_cli_reembed(db, monkeypatch):

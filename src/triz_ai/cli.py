@@ -822,7 +822,10 @@ def reembed(
         help="Continue without patents that cannot be embedded (they drop out of searches)",
     ),
 ) -> None:
-    """Rebuild patent embeddings after changing the embedding model (keeps all other data)."""
+    """Rebuild patent embeddings after changing the embedding model (keeps all other data).
+
+    Do not ingest patents into the same database while this runs.
+    """
     from triz_ai.patents.ingest import reembed_patents
     from triz_ai.patents.store import PatentStore
 

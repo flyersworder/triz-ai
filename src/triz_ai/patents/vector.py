@@ -126,6 +126,10 @@ class SqliteVecStore:
         ).fetchall()
         return [(row["patent_id"], row["distance"]) for row in rows]
 
+    def count(self) -> int:
+        """Number of stored embeddings."""
+        return self._get_conn().execute("SELECT COUNT(*) FROM patent_embeddings").fetchone()[0]
+
     def close(self) -> None:
         """Close this thread's connection if we own it.
 

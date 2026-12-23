@@ -175,6 +175,16 @@ class EmbeddingModelMismatchError(ValueError):
         )
 
 
+class MissingEmbeddingsError(ValueError):
+    """Patents are stored, but none has an embedding, so no search can find them."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            "None of the stored patents has an embedding, so they cannot be searched. "
+            "Run 'triz-ai reembed' to create the embeddings."
+        )
+
+
 def _same_model(a: str | None, b: str | None) -> bool:
     """Compare model names, ignoring litellm's `openai/` routing prefix.
 
@@ -217,6 +227,7 @@ class PatentStore:
             embedding_model = embedding_model or embeddings.model
         self._dimensions = dimensions
         self._embedding_model = embedding_model
+        self._warned_unembedded = False
 
     def _get_conn(self) -> sqlite3.Connection:
         conn = getattr(self._tls, "conn", None)
@@ -384,6 +395,32 @@ class PatentStore:
             return
         raise EmbeddingModelMismatchError(recorded, self._embedding_model)
 
+    def _check_coverage(self, hits: list[tuple[str, float]]) -> None:
+        """Report stored patents that search cannot see for lack of an embedding.
+
+        Ingestion keeps a patent whose embedding failed. Without this check, a
+        database filled during an outage looks like one with no prior art.
+        """
+        if self._embedding_model is None:
+            return
+        conn = self._get_conn()
+        if not hits:
+            if conn.execute("SELECT 1 FROM patents LIMIT 1").fetchone():
+                raise MissingEmbeddingsError
+            return
+        if self._warned_unembedded or not isinstance(self._vector_store, SqliteVecStore):
+            return
+        self._warned_unembedded = True
+        total = conn.execute("SELECT COUNT(*) FROM patents").fetchone()[0]
+        missing = total - self._vector_store.count()
+        if missing > 0:
+            logger.warning(
+                "%d of %d stored patents have no embedding and are missing from searches. "
+                "Run 'triz-ai reembed' to add them.",
+                missing,
+                total,
+            )
+
     def replace_all_embeddings(
         self, vectors: Mapping[str, Sequence[float]], skipped: Collection[str] = ()
     ) -> None:
@@ -439,6 +476,7 @@ class PatentStore:
             return []
         self._check_embedding_model(query_embedding)
         id_distances = self._vector_store.search(query_embedding, limit=limit)
+        self._check_coverage(id_distances)
         results = []
         for patent_id, distance in id_distances:
             patent = self.get_patent(patent_id)
@@ -470,6 +508,7 @@ class PatentStore:
         # Fetch more candidates than needed for re-ranking
         candidate_count = max(limit * 4, 20)
         id_distances = self._vector_store.search(query_embedding, limit=candidate_count)
+        self._check_coverage(id_distances)
 
         if not id_distances:
             return []
