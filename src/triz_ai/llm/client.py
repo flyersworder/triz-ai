@@ -48,7 +48,8 @@ T = TypeVar("T", bound=BaseModel)
 
 logger = logging.getLogger(__name__)
 
-logging.getLogger("httpx").setLevel(logging.WARNING)
+for _name in ("httpx", "httpx2"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 
 class TrizAIError(Exception):
@@ -261,6 +262,9 @@ def _friendly_error(e: Exception) -> TrizAIError:
     error_str = str(e)
     error_type = type(e).__name__
 
+    # Before the "NotFoundError" match below, which ModuleNotFoundError contains.
+    if isinstance(e, ImportError):
+        return TrizAIError(f"A required package is missing: {e}")
     if "AuthenticationError" in error_type or "401" in error_str:
         return TrizAIError(
             "Authentication failed. Check your API key:\n"
@@ -437,9 +441,8 @@ class LLMClient:
         if api_key:
             client_kwargs["api_key"] = api_key
         if not self.ssl_verify:
-            import httpx
-
-            client_kwargs["http_client"] = httpx.Client(verify=False)
+            # The SDK's own wrapper: httpx in openai 1.x/2.x, httpx2 in 3.x.
+            client_kwargs["http_client"] = openai.DefaultHttpxClient(verify=False)
         return openai.OpenAI(**client_kwargs)
 
     def _get_openai_client(self) -> openai.OpenAI:

@@ -17,7 +17,8 @@ try:
     logging.getLogger("litellm").setLevel(logging.WARNING)
 except ImportError:
     pass
-logging.getLogger("httpx").setLevel(logging.WARNING)
+for _name in ("httpx", "httpx2"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 app = typer.Typer(
     name="triz-ai",

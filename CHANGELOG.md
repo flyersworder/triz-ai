@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.21.0] - 2026-12-23
 
 ### Fixed
 
@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **Existing databases need one run of `triz-ai reembed`.** Vectors from different models cannot be compared. Until you run it, `analyze` warns and continues without patent examples. This also applies if you set your own `embeddings.model`, because older databases do not record which model they used.
 - Re-ingesting a patent that already had an embedding failed with `UNIQUE constraint failed`, because sqlite-vec ignores `INSERT OR REPLACE`. The old vector is now replaced.
 - `evaluate()` reported "Highly novel — no close prior art found" when the patent search itself had failed. It now raises the error.
+- `llm.ssl_verify: false` crashed on installs without the litellm extra when openai 3.x was present, because openai 3.x no longer installs `httpx`. Both SDK generations now work.
+- A missing Python package was reported as "Model not found".
+- Patent PDFs were stored under their page header, such as `US011476481B2`, instead of their title. The title now comes from field (54) on the front page. Other PDFs use the top line of the first page. Patents already ingested keep their old title.
 
 ### Added
 
@@ -24,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A failed patent search prints one line with the reason instead of a long traceback, and embedding errors name the model and the `embeddings.model` config key. Ingest warnings now say why a patent could not be embedded.
+- Dependencies upgraded (`uv lock --upgrade`), including litellm 1.106.6 → 1.115.0, openai 2.54.0 → 3.76.1 and huggingface-hub 1.33.0 → 2.8.0. Without the litellm extra, openai 3.x trusts the operating system's certificates instead of the `certifi` bundle, so install a corporate CA there or set `SSL_CERT_FILE`.
+- PDF ingestion uses `pypdfium2` instead of `pdfplumber`. This removes six packages, including pillow and its unfixed advisory GHSA-rr9w-vmjp-9cg9. Text now comes out in the order it was drawn in the file, not top to bottom, so columns are no longer interleaved but headers and footers can move.
+- The filelock override floor is now `>=4.3.0`, below which filelock has known advisories.
+- Pre-commit hooks updated: ruff v0.17.0 → v0.17.8 and validate-pyproject 0.26 → 0.27.
 
 ## [0.20.3] - 2026-10-29
 

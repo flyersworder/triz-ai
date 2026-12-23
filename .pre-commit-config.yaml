@@ -1,7 +1,7 @@
 repos:
   # Linting + formatting (Astral)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.0
+    rev: v0.17.8
     hooks:
       # Python only: since 0.17 the hooks also format code blocks in Markdown,
       # which would rewrite historical specs and plans under docs/.
@@ -28,7 +28,7 @@ repos:
 
   # Validate pyproject.toml against PEP 621
   - repo: https://github.com/abravalheri/validate-pyproject
-    rev: '0.26'
+    rev: 'v0.27'
     hooks:
       - id: validate-pyproject
 

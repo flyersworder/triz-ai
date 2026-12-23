@@ -2,10 +2,12 @@
 
 import json
 import logging
+import re
 import uuid
 from array import array
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from rich.progress import Progress, SpinnerColumn, TextColumn, track
 
@@ -13,6 +15,9 @@ from triz_ai.engine.classifier import classify
 from triz_ai.llm.client import LLMClient
 from triz_ai.patents.repository import PatentRepository
 from triz_ai.patents.store import Patent, PatentStore
+
+if TYPE_CHECKING:
+    from pypdfium2 import PdfTextPage
 
 logger = logging.getLogger(__name__)
 
@@ -46,25 +51,107 @@ def _ingest_txt(path: Path) -> list[Patent]:
     ]
 
 
-def _ingest_pdf(path: Path) -> list[Patent]:
-    """Ingest a PDF file using pdfplumber."""
-    import pdfplumber
+# INID codes such as "(54)" label the fields on a patent's front page.
+_INID_CODE = re.compile(r"\(\s*(\d)\s*(\d)\s*\)")
+_FRONT_PAGE_CODES = {"11", "12", "19", "21", "22", "43", "45", "51", "71", "72", "73"}
+_TITLE_LABEL = re.compile(r"^(?:Title\s*:|Bezeichnung\s*:|发明名称|实用新型名称)\s*")
+_MAX_TITLE_CHARS = 500
 
-    with pdfplumber.open(path) as pdf:
-        pages_text = []
-        for page in pdf.pages:
-            text = page.extract_text()
-            if text:
-                pages_text.append(text)
+
+def _clean_pdf_text(text: str) -> str:
+    # PDFium ends lines with CRLF and writes U+0002 for a line-end hyphen.
+    return text.replace("\r\n", "\n").replace("\x02", "-").strip()
+
+
+def _patent_front_page_title(textpage: "PdfTextPage") -> str | None:
+    """Return the title from field (54), or None if this is not a patent front page."""
+    import pypdfium2.raw as pdfium_c
+
+    # One entry per character index, so that positions match get_charbox().
+    text = "".join(
+        chr(pdfium_c.FPDFText_GetUnicode(textpage, i)) for i in range(textpage.count_chars())
+    )
+    codes = [(m[1] + m[2], m.end()) for m in _INID_CODE.finditer(text)]
+    start = next((end for code, end in codes if code == "54"), None)
+    if start is None or len(_FRONT_PAGE_CODES & {code for code, _ in codes}) < 3:
+        return None
+
+    # US front pages have two columns, and a line can run on into the second one.
+    # A wide gap marks where that column starts; skip everything to its right.
+    kept: list[str] = []
+    column_end = float("inf")
+    previous: tuple[float, float, float, float] | None = None
+    height = 0.0
+    for i in range(start, min(len(text), start + 4 * _MAX_TITLE_CHARS)):
+        if text[i].isspace():
+            kept.append(text[i])
+            continue
+        box = textpage.get_charbox(i)
+        left, bottom, _, top = box
+        if left >= column_end:
+            continue
+        height = max(height, top - bottom)
+        if previous is not None:
+            same_line = bottom < previous[3] and top > previous[1]
+            if same_line and left - previous[2] > 2 * height:
+                column_end = left
+                continue
+        kept.append(text[i])
+        previous = box
+
+    title = _INID_CODE.split("".join(kept), maxsplit=1)[0]
+    title = _clean_pdf_text(title)
+    if "EUROPEAN PATENT SPECIFICATION" in text:
+        # Granted EP patents repeat the title in three languages. Within one
+        # language, a wrapped line ends with a space.
+        title = re.split(r"(?<! )\n", title, maxsplit=1)[0]
+    title = _TITLE_LABEL.sub("", " ".join(title.split()))
+    return title if 0 < len(title) <= _MAX_TITLE_CHARS else None
+
+
+def _top_line(textpage: "PdfTextPage") -> str:
+    """Return the highest line on the page, wherever it was drawn in the file."""
+    rects = [textpage.get_rect(i) for i in range(textpage.count_rects())]
+    rects = [r for r in rects if textpage.get_text_bounded(*r).strip()]
+    if not rects:
+        return ""
+    _, bottom, _, top = max(rects, key=lambda r: r[1] + r[3])
+    middle = (bottom + top) / 2
+    # Include raised or lowered characters, such as the 2 in CO2.
+    line = [r for r in rects if r[1] <= middle <= r[3]]
+    text = textpage.get_text_bounded(bottom=min(r[1] for r in line), top=max(r[3] for r in line))
+    return " ".join(_clean_pdf_text(text).split())
+
+
+def _ingest_pdf(path: Path) -> list[Patent]:
+    """Ingest a PDF file using pypdfium2."""
+    import pypdfium2
+
+    title = ""
+    pages_text = []
+    with pypdfium2.PdfDocument(path) as pdf:
+        for page in pdf:
+            textpage = page.get_textpage()
+            text = _clean_pdf_text(textpage.get_text_bounded())
+            if not text:
+                continue
+            if not pages_text:
+                title = _patent_front_page_title(textpage) or _top_line(textpage)
+            pages_text.append(text)
 
     if not pages_text:
         logger.warning("No text extracted from PDF: %s", path)
         return []
 
-    full_text = "\n".join(pages_text)
-    lines = full_text.split("\n", 1)
-    title = lines[0].strip()
-    abstract = lines[1].strip() if len(lines) > 1 else ""
+    lines = "\n".join(pages_text).split("\n")
+    if not title:
+        title = lines[0].strip()
+    # The title is stored separately, so drop it from the body if it is one line.
+    for n, line in enumerate(lines):
+        if " ".join(line.split()) == title:
+            del lines[n]
+            break
+    abstract = "\n".join(lines).strip()
 
     return [
         Patent(
