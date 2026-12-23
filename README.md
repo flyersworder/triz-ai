@@ -237,7 +237,7 @@ llm:
   max_retries: 1                 # retries per completion
 
 embeddings:
-  model: openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free
+  model: openrouter/qwen/qwen3-embedding-8b
   dimensions: 768
   request_timeout: 30            # seconds; kept low, litellm triples it internally
 

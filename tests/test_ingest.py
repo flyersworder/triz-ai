@@ -110,3 +110,17 @@ def test_ingest_classify_failure_does_not_block(store):
     assert classified == 0
     # Patent was still ingested despite classification failure
     assert store.get_patent(patents[0].id) is not None
+
+
+def test_ingest_embedding_failure_reports_reason(store, caplog):
+    """The patent is kept, but the warning must say why it is not searchable."""
+    mock_llm = MagicMock()
+    mock_llm.get_embedding.side_effect = RuntimeError("embedding model withdrawn")
+
+    with caplog.at_level("WARNING", logger="triz_ai.patents.ingest"):
+        patents, _ = ingest_file(
+            FIXTURES / "battery_thermal.txt", store, llm_client=mock_llm, auto_classify=False
+        )
+
+    assert store.get_patent(patents[0].id) is not None
+    assert "embedding model withdrawn" in caplog.text

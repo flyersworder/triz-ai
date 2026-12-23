@@ -424,8 +424,8 @@ def _render_patents(result) -> None:
         console.print(patent_table)
     else:
         console.print(
-            "\n[dim]Tip: run [cyan]triz-ai ingest <file>[/cyan] "
-            "to get patent-backed examples.[/dim]"
+            "\n[dim]No patent examples. If a patent search warning appears above, fix that "
+            "first; otherwise run [cyan]triz-ai ingest <file>[/cyan] to add patents.[/dim]"
         )
 
 

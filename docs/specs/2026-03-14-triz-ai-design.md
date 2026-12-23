@@ -394,7 +394,7 @@ Embeddings:
 
 - Default LLM: `openrouter/nvidia/nemotron-3-super-120b-a12b:free` (capable, free via OpenRouter)
 - Default classify model: `openrouter/nvidia/nemotron-3-nano-30b-a3b:free` (smaller, for patent classification during ingest)
-- Default embeddings: `openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free` (768-dim)
+- Default embeddings: `openrouter/qwen/qwen3-embedding-8b` (768-dim)
 - Configurable via config file, `--model` flag, or `--classify-model` flag
 - Any litellm-supported model string works without code changes (e.g., `anthropic/claude-sonnet-4-6`, `ollama/llama3`, `openai/gpt-4o`)
 - Deep mode: `--deep-model` for Passes 1 & 3 (reasoning model), `--reasoning-effort` (low/medium/high) translated across providers by litellm
@@ -419,7 +419,7 @@ llm:
   ssl_verify: true         # set to false for corporate proxies with internal CA certs
 
 embeddings:
-  model: openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free
+  model: openrouter/qwen/qwen3-embedding-8b
   dimensions: 768
 
 database:

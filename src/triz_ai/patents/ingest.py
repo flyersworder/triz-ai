@@ -256,8 +256,13 @@ def _get_embedding(
     text = f"{patent.title}\n{patent.abstract or ''}"
     try:
         return llm_client.get_embedding(text)
-    except Exception:
-        logger.warning("Failed to embed patent %s, storing without embedding", patent.id)
+    except Exception as e:
+        logger.warning(
+            "Failed to embed patent %s, storing it without an embedding "
+            "(it will not appear in searches): %s",
+            patent.id,
+            e,
+        )
         return None
 
 

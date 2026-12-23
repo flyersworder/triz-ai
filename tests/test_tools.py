@@ -135,6 +135,17 @@ class TestSearchPatentsWithTools:
         results = search_patents("test", _mock_llm(), store=None)
         assert results == []
 
+    def test_db_search_failure_warns_with_reason_and_no_traceback(self, caplog):
+        llm = MagicMock()
+        llm.get_embedding.side_effect = RuntimeError("embedding model withdrawn")
+        with caplog.at_level("WARNING", logger="triz_ai.engine.analyzer"):
+            results = search_patents("test", llm, store=MagicMock())
+
+        assert results == []
+        (record,) = caplog.records
+        assert "embedding model withdrawn" in record.getMessage()
+        assert record.exc_info is None
+
     def test_deduplicates_by_title(self):
         tool = ResearchTool(
             name="dup",

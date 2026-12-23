@@ -1,6 +1,5 @@
 """Idea evaluation against prior art."""
 
-import logging
 from typing import Any
 
 from pydantic import BaseModel
@@ -8,8 +7,6 @@ from pydantic import BaseModel
 from triz_ai.llm.client import LLMClient
 from triz_ai.patents.repository import PatentRepository
 from triz_ai.patents.store import PatentStore
-
-logger = logging.getLogger(__name__)
 
 
 class EvaluationResult(BaseModel):
@@ -41,17 +38,15 @@ def evaluate(
 
     # Search for similar patents
     similar_patents: list[dict[str, Any]] = []
-    try:
-        query_embedding = llm_client.get_embedding(idea)
-        results = store.search_patents(query_embedding, limit=5)
-        for patent, distance in results:
-            # Convert distance to similarity (lower distance = higher similarity)
-            similarity = max(0.0, 1.0 - distance)
-            similar_patents.append(
-                {"id": patent.id, "title": patent.title, "similarity": round(similarity, 3)}
-            )
-    except Exception:
-        logger.warning("Patent search failed during evaluation", exc_info=True)
+    # Let failures propagate: an empty result means "fully novel" below, so
+    # swallowing an error here would report a failed search as a novel idea.
+    query_embedding = llm_client.get_embedding(idea)
+    for patent, distance in store.search_patents(query_embedding, limit=5):
+        # Convert distance to similarity (lower distance = higher similarity)
+        similarity = max(0.0, 1.0 - distance)
+        similar_patents.append(
+            {"id": patent.id, "title": patent.title, "similarity": round(similarity, 3)}
+        )
 
     # Calculate novelty score based on most similar patent
     if similar_patents:

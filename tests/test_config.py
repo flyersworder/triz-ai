@@ -6,7 +6,7 @@ def test_default_config():
 
     s = Settings()
     assert s.llm.default_model == "openrouter/deepseek/deepseek-v4.1-flash"
-    assert s.embeddings.model == "openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free"
+    assert s.embeddings.model == "openrouter/qwen/qwen3-embedding-8b"
     assert s.embeddings.dimensions == 768
     assert s.evolution.review_threshold == 0.7
 

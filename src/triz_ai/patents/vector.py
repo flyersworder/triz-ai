@@ -102,11 +102,14 @@ class SqliteVecStore:
         """Insert or replace a patent embedding."""
         conn = self._get_conn()
         embedding_bytes = struct.pack(f"{len(embedding)}f", *embedding)
-        conn.execute(
-            "INSERT OR REPLACE INTO patent_embeddings (patent_id, embedding) VALUES (?, ?)",
-            (id, embedding_bytes),
-        )
-        conn.commit()
+        # vec0 tables ignore OR REPLACE and raise a UNIQUE error instead, so
+        # replace by hand. `with conn` keeps the old vector if the insert fails.
+        with conn:
+            conn.execute("DELETE FROM patent_embeddings WHERE patent_id = ?", (id,))
+            conn.execute(
+                "INSERT INTO patent_embeddings (patent_id, embedding) VALUES (?, ?)",
+                (id, embedding_bytes),
+            )
 
     def search(self, query: list[float], limit: int = 5) -> list[tuple[str, float]]:
         """Search by vector similarity. Returns (patent_id, distance) tuples."""

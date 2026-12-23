@@ -191,6 +191,12 @@ class TestCLICommands:
 
 
 class TestEvaluator:
+    def test_evaluate_raises_when_search_fails(self, mock_llm, store):
+        """A failed search must not be reported as 'no close prior art found'."""
+        mock_llm.get_embedding.side_effect = RuntimeError("embedding model withdrawn")
+        with pytest.raises(RuntimeError, match="embedding model withdrawn"):
+            evaluate("A new battery design", "battery", llm_client=mock_llm, store=store)
+
     def test_evaluate_with_no_store(self, mock_llm, store):
         result = evaluate("A new battery design", "battery", llm_client=mock_llm, store=store)
         assert result.novelty_score >= 0
