@@ -423,6 +423,17 @@ class TestGetEmbedding:
             assert result == [0.1, 0.2, 0.3, 0.4, 0.5]
             assert all(isinstance(x, float) for x in result)
 
+    def test_failure_names_the_model_and_its_config_key(self, client):
+        """The chat model is configured separately, so 'check your model' is ambiguous."""
+        client.embedding_model = "openrouter/some/withdrawn-embedder"
+        with (
+            patch("litellm.embedding", side_effect=RuntimeError("404 No endpoints found")),
+            pytest.raises(TrizAIError) as exc,
+        ):
+            client.get_embedding("test text")
+        assert "openrouter/some/withdrawn-embedder" in str(exc.value)
+        assert "embeddings.model" in str(exc.value)
+
 
 class TestOpenAIFallback:
     """Tests for the openai SDK fallback when litellm is not installed."""

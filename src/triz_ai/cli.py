@@ -424,8 +424,8 @@ def _render_patents(result) -> None:
         console.print(patent_table)
     else:
         console.print(
-            "\n[dim]Tip: run [cyan]triz-ai ingest <file>[/cyan] "
-            "to get patent-backed examples.[/dim]"
+            "\n[dim]No patent examples. If a patent search warning appears above, fix that "
+            "first; otherwise run [cyan]triz-ai ingest <file>[/cyan] to add patents.[/dim]"
         )
 
 
@@ -812,6 +812,39 @@ def ingest(
         )
     for p in patents:
         console.print(f"  • [cyan]{p.id}[/cyan] — {p.title}")
+
+
+@app.command()
+def reembed(
+    skip_failed: bool = typer.Option(
+        False,
+        "--skip-failed",
+        help="Continue without patents that cannot be embedded (they drop out of searches)",
+    ),
+) -> None:
+    """Rebuild patent embeddings after changing the embedding model (keeps all other data).
+
+    Do not ingest patents into the same database while this runs.
+    """
+    from triz_ai.patents.ingest import reembed_patents
+    from triz_ai.patents.store import PatentStore
+
+    llm_client = _get_llm_client()
+    store = PatentStore()
+    try:
+        store.init_db(rebuild_embeddings=True)
+        count, skipped = reembed_patents(store, llm_client, skip_failed=skip_failed)
+    except Exception as e:
+        console.print(f"[red]Re-embedding failed: {e}[/red]")
+        raise typer.Exit(1) from None
+    finally:
+        store.close()
+    console.print(f"[green]Re-embedded {count} patent(s). All other data was kept.[/green]")
+    if skipped:
+        console.print(
+            f"[yellow]{len(skipped)} patent(s) could not be embedded and will not appear "
+            f"in searches: {', '.join(skipped)}[/yellow]"
+        )
 
 
 @app.command()

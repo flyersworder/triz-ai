@@ -3,18 +3,24 @@
 import json
 import logging
 import uuid
+from array import array
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from rich.progress import Progress, SpinnerColumn, TextColumn
+from rich.progress import Progress, SpinnerColumn, TextColumn, track
 
 from triz_ai.engine.classifier import classify
 from triz_ai.llm.client import LLMClient
 from triz_ai.patents.repository import PatentRepository
-from triz_ai.patents.store import Patent
+from triz_ai.patents.store import Patent, PatentStore
 
 logger = logging.getLogger(__name__)
 
 SUPPORTED_EXTENSIONS = {".txt", ".pdf", ".json"}
+
+_REEMBED_WORKERS = 5
+# After this many failures in a row, check whether the model itself is down.
+_REEMBED_MAX_CONSECUTIVE_FAILURES = 10
 
 
 def _generate_id() -> str:
@@ -247,17 +253,102 @@ def _store_patents(
     return classified_count
 
 
+def _embedding_text(patent: Patent) -> str:
+    return f"{patent.title}\n{patent.abstract or ''}"
+
+
+def reembed_patents(
+    store: PatentStore,
+    llm_client: LLMClient,
+    show_progress: bool = True,
+    skip_failed: bool = False,
+) -> tuple[int, list[str]]:
+    """Rebuild every patent's embedding with the configured model.
+
+    Only vectors change: classifications, observations and candidates are kept.
+    Every vector is computed before any is replaced, so a failure here leaves the
+    database as it was. Patents that fail twice abort the run, because a patent
+    without a vector disappears from searches; skip_failed=True accepts that.
+
+    Returns:
+        Tuple of (number re-embedded, IDs skipped).
+    """
+    patents = store.get_all_patents()
+    # float32 arrays: about 3 KB per patent at 768 dimensions, against 25 KB as lists.
+    vectors: dict[str, array[float]] = {}
+
+    def embed(patent: Patent) -> tuple[Patent, array[float] | Exception]:
+        try:
+            return patent, array("f", llm_client.get_embedding(_embedding_text(patent)))
+        except Exception as e:
+            return patent, e
+
+    def embed_all(
+        batch: list[Patent], description: str, detect_outage: bool
+    ) -> tuple[list[Patent], Exception | None]:
+        failed: list[Patent] = []
+        error: Exception | None = None
+        consecutive = 0
+        pool = ThreadPoolExecutor(max_workers=_REEMBED_WORKERS)
+        try:
+            for patent, result in track(
+                pool.map(embed, batch),
+                total=len(batch),
+                description=description,
+                transient=True,
+                disable=not show_progress,
+            ):
+                if isinstance(result, Exception):
+                    failed.append(patent)
+                    error = result
+                    consecutive += 1
+                    if detect_outage and consecutive >= _REEMBED_MAX_CONSECUTIVE_FAILURES:
+                        try:
+                            llm_client.get_embedding("battery")
+                        except Exception:
+                            raise RuntimeError(
+                                f"{consecutive} embeddings failed in a row: {error}\n"
+                                "Nothing was changed."
+                            ) from error
+                        consecutive = 0  # The model answers: these patents are the problem.
+                else:
+                    vectors[patent.id] = result
+                    consecutive = 0
+        finally:
+            pool.shutdown(cancel_futures=True)
+        return failed, error
+
+    failed, error = embed_all(patents, "Re-embedding patents...", detect_outage=True)
+    if failed:
+        # Every patent here has failed before, so a run of failures is expected.
+        failed, error = embed_all(failed, "Retrying failed patents...", detect_outage=False)
+    skipped = [patent.id for patent in failed]
+    if skipped and not (skip_failed and vectors):
+        shown = ", ".join(skipped[:5]) + (", ..." if len(skipped) > 5 else "")
+        raise RuntimeError(
+            f"{len(skipped)} patent(s) could not be embedded ({shown}): {error}\n"
+            "Nothing was changed. Run it again, or pass --skip-failed to leave these "
+            "patents out of searches."
+        ) from error
+    store.replace_all_embeddings(vectors, skipped=skipped)
+    return len(vectors), skipped
+
+
 def _get_embedding(
     patent: Patent, llm_client: LLMClient | None, embed: bool
 ) -> list[float] | None:
     """Get embedding for a patent, returning None on failure."""
     if not embed or llm_client is None:
         return None
-    text = f"{patent.title}\n{patent.abstract or ''}"
     try:
-        return llm_client.get_embedding(text)
-    except Exception:
-        logger.warning("Failed to embed patent %s, storing without embedding", patent.id)
+        return llm_client.get_embedding(_embedding_text(patent))
+    except Exception as e:
+        logger.warning(
+            "Failed to embed patent %s, storing it without an embedding "
+            "(it will not appear in searches): %s",
+            patent.id,
+            e,
+        )
         return None
 
 

@@ -47,6 +47,18 @@ def test_insert_and_search(vec_store):
     assert ids[0] == "P1"  # closest
 
 
+def test_insert_replaces_existing_embedding(vec_store):
+    """Re-embedding a stored patent must overwrite it, not hit the primary key."""
+    dim = vec_store._dimensions
+    old, new = [1.0] + [0.0] * (dim - 1), [0.0] * (dim - 1) + [1.0]
+    vec_store.insert("P1", old)
+    vec_store.insert("P1", new)
+
+    results = vec_store.search(new, limit=5)
+    assert [pid for pid, _ in results] == ["P1"]
+    assert results[0][1] == pytest.approx(0.0, abs=1e-6)
+
+
 def test_search_empty(vec_store):
     """Search on empty store returns empty list."""
     results = vec_store.search([0.5] * 768, limit=5)

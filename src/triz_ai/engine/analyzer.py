@@ -198,8 +198,9 @@ def search_patents(
                         "matched_principles": matched_principles,
                     }
                 )
-        except Exception:
-            logger.warning("Patent search failed, continuing without examples", exc_info=True)
+        except Exception as e:
+            logger.warning("Patent search failed, continuing without patent examples: %s", e)
+            logger.debug("Patent search traceback", exc_info=True)
 
     # 2. Research tools (search stage)
     if research_tools:

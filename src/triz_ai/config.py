@@ -148,7 +148,7 @@ class LLMConfig(BaseModel):
 
 
 class EmbeddingsConfig(BaseModel):
-    model: str = "openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free"
+    model: str = "openrouter/qwen/qwen3-embedding-8b"
     dimensions: int = 768
     # Separate from llm.request_timeout, and deliberately much smaller: embedding
     # calls return in well under a second in practice, and litellm.embedding retries

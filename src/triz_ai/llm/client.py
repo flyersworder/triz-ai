@@ -1001,7 +1001,10 @@ class LLMClient:
                 )
                 return response.data[0].embedding
         except Exception as e:
-            raise _friendly_error(e) from e
+            raise TrizAIError(
+                f"Embedding model '{self.embedding_model}' failed "
+                f"(set by embeddings.model in config). {_friendly_error(e)}"
+            ) from e
 
     def cluster_patents(self, patent_abstracts: list[str]) -> list[list[int]]:
         """Use LLM to semantically cluster patent abstracts.

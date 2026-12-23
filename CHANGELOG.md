@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Patent search returned nothing on the default config.** OpenRouter withdrew the default embedding model `openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free`, so every embedding call returned 404 and `analyze` carried on without patent examples. The default is now `openrouter/qwen/qwen3-embedding-8b` ($0.01 per M tokens), still at 768 dimensions.
+
+  **Existing databases need one run of `triz-ai reembed`.** Vectors from different models cannot be compared. Until you run it, `analyze` warns and continues without patent examples. This also applies if you set your own `embeddings.model`, because older databases do not record which model they used.
+- Re-ingesting a patent that already had an embedding failed with `UNIQUE constraint failed`, because sqlite-vec ignores `INSERT OR REPLACE`. The old vector is now replaced.
+- `evaluate()` reported "Highly novel — no close prior art found" when the patent search itself had failed. It now raises the error.
+
+### Added
+
+- `triz-ai reembed` rebuilds patent embeddings with the configured model, including at a different dimension. Classifications, matrix observations, candidates and search observations are kept. Nothing is replaced until every new vector has been computed; `--skip-failed` continues without patents the model rejects.
+- The database now records which embedding model made its vectors. Searching or ingesting with a different model raises `EmbeddingModelMismatchError` instead of returning meaningless matches. The check is off for `PatentStore` callers that pass their own `dimensions` or `vector_store`, unless they also pass `embedding_model`.
+- Patents stored without an embedding, for example because they were ingested while the old default model was unavailable, are now reported. Search raises `MissingEmbeddingsError` if no patent has one, and warns if some do not.
+
+### Changed
+
+- A failed patent search prints one line with the reason instead of a long traceback, and embedding errors name the model and the `embeddings.model` config key. Ingest warnings now say why a patent could not be embedded.
+
 ## [0.20.3] - 2026-10-29
 
 ### Fixed
