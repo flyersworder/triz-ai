@@ -249,6 +249,12 @@ def _render_contradiction_details(result, details: dict) -> None:
                 "as 'improve X without worsening Y'.[/yellow]"
             )
 
+    if details.get("principles_source") == "common":
+        console.print(
+            "[yellow]The matrix has no entry for this contradiction. These principles are "
+            "the ones it uses most for the two parameters.[/yellow]"
+        )
+
     if result.recommended_principles:
         table = Table(title="Recommended TRIZ Principles")
         table.add_column("ID", style="cyan")
