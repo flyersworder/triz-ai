@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Some problems got no solution directions at all.** The contradiction matrix has no principles for 105 combinations that involve a modern parameter (40-50), such as safety. `analyze` now uses the principles that the matrix recommends most for the two parameters, and says which ones. Principles learned for such a combination come first. In a test with 30 battery problems, this affected 10 of 90 runs.
 - **A contradiction of a parameter with itself is rejected.** The model is asked once more, and then the error suggests `--method physical_contradiction`.
 
+### Documentation
+
+- The README explains why `analyze` needs no patent database, and shows how to connect a web search. The evidence is in `docs/patents-vs-web-search.md`.
+
 ## [0.22.0] - 2026-12-23
 
 **After upgrading:**

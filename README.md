@@ -9,10 +9,10 @@ AI-powered TRIZ innovation engine — analyze technical problems, classify paten
 
 ## What is this?
 
-`triz-ai` combines [TRIZ](https://en.wikipedia.org/wiki/TRIZ) (Theory of Inventive Problem Solving) with AI and real patent data. It goes beyond static TRIZ tools by using AI to discover candidate new principles from modern patents, continuing Altshuller's original work.
+`triz-ai` combines [TRIZ](https://en.wikipedia.org/wiki/TRIZ) (Theory of Inventive Problem Solving) with AI, web search and optional patent data. It goes beyond static TRIZ tools by using AI to discover candidate new principles from modern patents, continuing Altshuller's original work.
 
-- **Patent-grounded** — every suggestion is backed by real patent evidence, with assignee and filing date
-- **Hybrid search** — finds relevant patents using both vector similarity and TRIZ principle/contradiction matching
+- **No patent database needed** — in a [blind test](#do-i-need-a-patent-database), web search made suggestions more useful, and a patent database did not
+- **Optional patent search** — if you ingest patents, it finds relevant ones using both vector similarity and TRIZ principle/contradiction matching
 - **Solution directions** — generates concrete, actionable solution approaches, not just abstract principles
 - **50 engineering parameters** — extends Altshuller's 39 with modern domains (security, sustainability, scalability, etc.)
 - **Self-evolving** — learns from web search results during analysis; discovers candidate new principles from usage patterns and patents
@@ -85,7 +85,7 @@ triz-ai analyze "problem" --deep \
 # Force a specific method
 triz-ai analyze "How to detect delamination" --method su-field
 
-# For patent-backed examples, ingest patent data
+# Optional: add your own patent data
 triz-ai ingest data/patents/battery_patents.json
 
 # After changing the embedding model: rebuild vectors, keep all other data
@@ -104,6 +104,60 @@ triz-ai consolidate
 # View matrix statistics
 triz-ai matrix stats
 ```
+
+## Do I need a patent database?
+
+**No, not for `analyze`. Connect a web search instead.** We compared both on 30 battery problems, with 2,000 patents in the database. A judge model picked the more useful answer without being told the source:
+
+| Comparison | First won | Second won | Tie |
+|---|---|---|---|
+| Patents vs web search | 4 | **18** | 8 |
+| Both vs web search | 9 | 13 | 8 |
+| No evidence vs patents | 10 | 9 | 11 |
+| No evidence vs web search | 3 | **19** | 8 |
+
+The test covers one field and one analysis method, and AI models did the judging. A second judge also leaned towards web search, but less clearly. See the [method, all results and limits](https://github.com/flyersworder/triz-ai/blob/main/docs/patents-vs-web-search.md).
+
+The command line has no built-in web search. In Python, pass one as a [research tool](#research-tools-programmatic-api). This example uses OpenRouter with your existing key, at about half a cent per search:
+
+```python
+import os
+
+from openai import OpenAI
+from triz_ai import ResearchTool
+from triz_ai.engine.router import route
+from triz_ai.llm.client import LLMClient
+
+openrouter = OpenAI(
+    base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"]
+)
+
+
+def search_web(query, context):
+    response = openrouter.chat.completions.create(
+        model="deepseek/deepseek-v4.1-flash-1214",
+        messages=[{"role": "user", "content": f"Search the web for: {query}\nThen reply with OK."}],
+        tools=[
+            {
+                "type": "openrouter:web_search",
+                "parameters": {"engine": "parallel", "max_results": 5},
+            }
+        ],
+    )
+    pages = [a.url_citation for a in response.choices[0].message.annotations or []]
+    return [{"title": p.title, "abstract": p.content, "url": p.url} for p in pages]
+
+
+web = ResearchTool(name="web", description="General web search", fn=search_web)
+result = route("How to increase SiC MOSFET switching speed without increasing EMI",
+               LLMClient(), research_tools=[web])
+for direction in result.solution_directions:
+    print(direction["title"], "-", direction["description"])
+```
+
+Web search sends your problem to an outside provider, so use one that is approved for confidential work.
+
+A patent database is still useful for `discover`, `evolve` and novelty checks (`evaluate()` in Python), and it refines the contradiction matrix. The test did not cover these.
 
 ## Commands
 
