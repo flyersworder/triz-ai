@@ -6,6 +6,7 @@ import hashlib
 import logging
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 
@@ -17,6 +18,8 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _MAX_SNIPPET_CHARS = 1000
+# Small enough that one failed call loses little and the answer fits its budget
+_VALIDATION_BATCH_SIZE = 10
 
 
 class SearchObservation(BaseModel):
@@ -42,6 +45,7 @@ class ConsolidationResult(BaseModel):
     """Summary of a consolidation run."""
 
     observations_processed: int = 0
+    observations_failed: int = 0  # kept for the next run
     matrix_observations_added: int = 0
     candidate_principles_proposed: int = 0
     observations_pruned: int = 0
@@ -52,6 +56,85 @@ def _make_observation_id(title: str, snippet: str | None) -> str:
     content = f"{title}|{snippet or ''}"
     hash_hex = hashlib.sha256(content.encode()).hexdigest()[:16]
     return f"ws:{hash_hex}"
+
+
+def _page_id(obs: SearchObservation) -> str:
+    """Identify the web page behind an observation.
+
+    The same page comes back with a different snippet for each query, and so with a
+    different observation ID, but it is still one piece of evidence.
+    """
+    page = obs.title
+    if obs.url:
+        try:
+            parts = urlsplit(obs.url)
+            host = parts.netloc.lower().removeprefix("www.")
+            page = f"{host}{parts.path.rstrip('/')}?{parts.query}"
+        except ValueError:  # malformed URL
+            page = obs.url
+    return _make_observation_id(" ".join(page.split()), None)
+
+
+def _validate_group(
+    llm_client: LLMClient,
+    improving: int,
+    worsening: int,
+    group: list[SearchObservation],
+    principle_ids: set[int],
+    review_threshold: float,
+) -> tuple[dict[str, dict[int, float]], list[SearchObservation]]:
+    """Ask the LLM which principles each observation supports.
+
+    Returns the confident answers as {observation ID: {principle ID: confidence}},
+    and the observations whose validation failed.
+    """
+    from triz_ai.knowledge.parameters import get_parameter
+
+    improving_param = get_parameter(improving)
+    worsening_param = get_parameter(worsening)
+    supported: dict[str, dict[int, float]] = {}
+    failed: list[SearchObservation] = []
+
+    for start in range(0, len(group), _VALIDATION_BATCH_SIZE):
+        batch = group[start : start + _VALIDATION_BATCH_SIZE]
+        try:
+            result = llm_client.validate_observations(
+                observations=[{"id": o.id, "title": o.title, "snippet": o.snippet} for o in batch],
+                improving_param=improving,
+                improving_name=(
+                    improving_param.name if improving_param else f"Parameter {improving}"
+                ),
+                worsening_param=worsening,
+                worsening_name=(
+                    worsening_param.name if worsening_param else f"Parameter {worsening}"
+                ),
+                principle_ids=sorted(principle_ids),
+            )
+        except Exception as e:
+            logger.warning(
+                "Validation of %d web results failed for (%d, %d), keeping them for the "
+                "next run: %s",
+                len(batch),
+                improving,
+                worsening,
+                e,
+            )
+            failed.extend(batch)
+            continue
+
+        # Accept only what was asked about: the LLM can invent IDs and principles,
+        # and text in a snippet can prompt it to. Omitted observations do not count.
+        batch_ids = {o.id for o in batch}
+        for validation in result.validations:
+            if validation.observation_id not in batch_ids:
+                continue
+            for vp in validation.validated_principles:
+                if vp.principle_id in principle_ids and vp.confidence >= review_threshold:
+                    scores = supported.setdefault(validation.observation_id, {})
+                    confidence = min(vp.confidence, 1.0)
+                    scores[vp.principle_id] = max(scores.get(vp.principle_id, 0.0), confidence)
+
+    return supported, failed
 
 
 def collect_search_observations(
@@ -144,7 +227,6 @@ def consolidate(
     6. Mark consolidated and prune
     """
     from triz_ai.config import load_config
-    from triz_ai.knowledge.parameters import get_parameter
 
     config = load_config()
     if retention_days is None:
@@ -166,6 +248,7 @@ def consolidate(
 
     matrix_obs_added = 0
     all_low_confidence: list[SearchObservation] = []
+    all_failed: list[SearchObservation] = []
 
     for (improving, worsening), group_obs in groups.items():
         # Skip non-contradiction groups for matrix recording
@@ -182,69 +265,42 @@ def consolidate(
             all_low_confidence.extend(group_obs)
             continue
 
-        # Get parameter names for the LLM prompt
-        imp_param = get_parameter(improving)
-        wor_param = get_parameter(worsening)
-        imp_name = imp_param.name if imp_param else f"Parameter {improving}"
-        wor_name = wor_param.name if wor_param else f"Parameter {worsening}"
+        supported, failed = _validate_group(
+            llm_client,
+            improving,
+            worsening,
+            group_obs,
+            principle_set,
+            config.evolution.review_threshold,
+        )
+        all_failed.extend(failed)
 
-        # LLM validates principle assignments
-        try:
-            validation = llm_client.validate_observations(
-                observations=[
-                    {"id": o.id, "title": o.title, "snippet": o.snippet} for o in group_obs
-                ],
-                improving_param=improving,
-                improving_name=imp_name,
-                worsening_param=worsening,
-                worsening_name=wor_name,
-                principle_ids=sorted(principle_set),
-            )
-        except Exception:
-            logger.warning(
-                "Observation validation failed for (%d, %d), skipping",
-                improving,
-                worsening,
-            )
-            continue
+        # Count pages, not observations: {principle ID: {page ID: confidence}}
+        evidence: dict[int, dict[str, float]] = {}
+        for obs in group_obs:
+            for principle_id, confidence in supported.get(obs.id, {}).items():
+                pages = evidence.setdefault(principle_id, {})
+                page = _page_id(obs)
+                pages[page] = max(pages.get(page, 0.0), confidence)
 
-        # Aggregate validated confidence per (observation, principle) pair.
-        # Use an allow-list: only observations the LLM explicitly validated
-        # with high confidence are included. Observations the LLM omits
-        # from its response are treated as unvalidated (not promoted).
-        principle_scores: dict[int, list[float]] = {}
-        high_conf_obs_ids: set[str] = set()
-        valid_obs_ids = {o.id for o in group_obs}
-
-        for v in validation.validations:
-            if v.observation_id not in valid_obs_ids:
-                continue  # LLM hallucinated an ID — skip
-            for vp in v.validated_principles:
-                if vp.confidence >= config.evolution.review_threshold:
-                    high_conf_obs_ids.add(v.observation_id)
-                    if vp.principle_id not in principle_scores:
-                        principle_scores[vp.principle_id] = []
-                    principle_scores[vp.principle_id].append(vp.confidence)
-
-        # Record matrix observations for principles with enough evidence
-        for principle_id, scores in principle_scores.items():
-            if len(scores) >= min_observations:
-                avg_conf = sum(scores) / len(scores)
-                weighted_conf = avg_conf * source_confidence_weight
-                for obs in group_obs:
-                    if obs.id in high_conf_obs_ids:
-                        store.insert_matrix_observation(
-                            improving=improving,
-                            worsening=worsening,
-                            principle_id=principle_id,
-                            patent_id=obs.id,
-                            confidence=weighted_conf,
-                        )
-                        matrix_obs_added += 1
+        # Record principles with enough evidence, for the pages that support them
+        for principle_id, pages in evidence.items():
+            if len(pages) < min_observations:
+                continue
+            for page, confidence in pages.items():
+                store.insert_matrix_observation(
+                    improving=improving,
+                    worsening=worsening,
+                    principle_id=principle_id,
+                    patent_id=page,
+                    confidence=confidence * source_confidence_weight,
+                )
+                matrix_obs_added += 1
 
         # Collect non-validated observations for candidate discovery
+        failed_ids = {o.id for o in failed}
         for obs in group_obs:
-            if obs.id not in high_conf_obs_ids:
+            if obs.id not in supported and obs.id not in failed_ids:
                 all_low_confidence.append(obs)
 
     # Candidate principle discovery from low-confidence observations
@@ -254,11 +310,16 @@ def consolidate(
             snippets = [f"{o.title}\n{o.snippet or ''}" for o in all_low_confidence]
             clusters = llm_client.cluster_patents(snippets)
             for cluster_indices in clusters:
-                if len(cluster_indices) < min_observations:
+                # One observation per page, so that a page cannot form a cluster alone
+                by_page = {
+                    _page_id(all_low_confidence[i]): i
+                    for i in reversed(cluster_indices)
+                    if 0 <= i < len(all_low_confidence)
+                }
+                members = sorted(by_page.values())
+                if len(members) < min_observations:
                     continue
-                cluster_texts = [snippets[i] for i in cluster_indices if i < len(snippets)]
-                if len(cluster_texts) < min_observations:
-                    continue
+                cluster_texts = [snippets[i] for i in members]
                 try:
                     proposal = llm_client.propose_candidate_principle(cluster_texts)
                     from triz_ai.patents.store import CandidatePrinciple
@@ -268,11 +329,7 @@ def consolidate(
                         id=f"C{next_id}",
                         name=proposal.name,
                         description=proposal.description,
-                        evidence_patent_ids=[
-                            all_low_confidence[i].id
-                            for i in cluster_indices
-                            if i < len(all_low_confidence)
-                        ],
+                        evidence_patent_ids=[all_low_confidence[i].id for i in members],
                         confidence=proposal.confidence,
                     )
                     store.insert_candidate_principle(candidate)
@@ -287,12 +344,15 @@ def consolidate(
         except Exception:
             logger.warning("Clustering low-confidence observations failed, skipping")
 
-    # Mark all as consolidated and prune
-    store.mark_observations_consolidated([o.id for o in observations])
+    # Mark as consolidated and prune, except those that were never validated
+    failed_ids = {o.id for o in all_failed}
+    processed = [o.id for o in observations if o.id not in failed_ids]
+    store.mark_observations_consolidated(processed)
     pruned = store.prune_observations(retention_days=retention_days)
 
     result = ConsolidationResult(
-        observations_processed=len(observations),
+        observations_processed=len(processed),
+        observations_failed=len(all_failed),
         matrix_observations_added=matrix_obs_added,
         candidate_principles_proposed=candidates_proposed,
         observations_pruned=pruned,

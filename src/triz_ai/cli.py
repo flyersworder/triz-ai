@@ -759,7 +759,12 @@ def consolidate(
         _output(result.model_dump(), format)
         return
 
-    if result.observations_processed == 0:
+    if result.observations_failed:
+        console.print(
+            f"[yellow]{result.observations_failed} observations could not be validated and "
+            "were kept for the next run. See the warnings above.[/yellow]"
+        )
+    elif result.observations_processed == 0:
         console.print("[yellow]No unconsolidated observations to process.[/yellow]")
         return
 

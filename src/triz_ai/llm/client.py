@@ -391,17 +391,24 @@ def _raise_if_truncated(response, model: str, max_tokens: int | None) -> None:
         + (f", used {used}" if used else "")
         + ") before completing the JSON response.\n"
         "Raise the output budget for this call, or use a less verbose model.\n"
-        "  - ARIZ deep mode pass 3: llm.deep_max_output_tokens in ~/.triz-ai/config.yaml\n"
-        "  - Classification and validation calls have a fixed 1024-token budget; use a\n"
+        "  - ARIZ deep mode passes 1 and 3: llm.deep_max_output_tokens in ~/.triz-ai/config.yaml\n"
+        "  - Classification and validation calls have a fixed budget of "
+        f"{_SHORT_ANSWER_TOKENS} tokens; use a\n"
         "    model that reasons less (or a lower reasoning effort) for those roles.\n"
         "Models that emit reasoning into the response body spend the budget before\n"
         "any JSON appears, which is why this can look like a JSON parse failure."
     )
 
 
+# Output budget for classification and validation. The answers are short, but the
+# default models reason first and that counts too: at 1024 tokens, 7 of 10 patents
+# and every validation failed. Only tokens actually used are billed.
+_SHORT_ANSWER_TOKENS = 8192
+
 # Limits on the evidence in the solution prompt: about 1,500 tokens in total.
 _MAX_EVIDENCE_ITEMS = 6
 _MAX_EVIDENCE_CHARS = 1000
+_MAX_CLUSTER_CHARS = 2000
 
 
 def _one_line(value: object, limit: int) -> str:
@@ -694,14 +701,14 @@ class LLMClient:
         """Classify a patent by TRIZ principles.
 
         Uses the classify_model (smaller/cheaper) instead of the default model.
-        max_tokens=1024 avoids reserving large output windows on pay-per-token models.
+        The token limit avoids reserving the whole output window on pay-per-token models.
         """
         return self._complete(
             classify_patent_prompt(),
             patent_text,
             PatentClassification,
             model=self.classify_model,
-            max_tokens=1024,
+            max_tokens=_SHORT_ANSWER_TOKENS,
         )
 
     def validate_observations(
@@ -720,7 +727,9 @@ class LLMClient:
         principle_names = [f"{pid}: {all_principles.get(pid, 'Unknown')}" for pid in principle_ids]
 
         obs_text = "\n---\n".join(
-            f"ID: {o['id']}\nTitle: {o['title']}\nSnippet: {o.get('snippet', 'N/A')}"
+            f"ID: {o['id']}\n"
+            f"Title: {_one_line(o['title'], 200)}\n"
+            f"Snippet: {_one_line(o.get('snippet'), _MAX_EVIDENCE_CHARS) or 'N/A'}"
             for o in observations
         )
 
@@ -735,7 +744,7 @@ class LLMClient:
             validate_observations_prompt(),
             user_prompt,
             ObservationValidationBatch,
-            max_tokens=1024,
+            max_tokens=_SHORT_ANSWER_TOKENS,
         )
 
     def generate_solution_directions(
@@ -783,7 +792,7 @@ class LLMClient:
 
     def propose_candidate_parameter(self, patent_cluster: list[str]) -> CandidateParameterProposal:
         """Propose a candidate new engineering parameter from a cluster of patents."""
-        patents_text = "\n---\n".join(patent_cluster)
+        patents_text = "\n---\n".join(_one_line(p, _MAX_CLUSTER_CHARS) for p in patent_cluster)
         return self._complete(
             propose_candidate_parameter_prompt(),
             patents_text,
@@ -792,7 +801,7 @@ class LLMClient:
 
     def propose_candidate_principle(self, patent_cluster: list[str]) -> CandidatePrincipleProposal:
         """Propose a candidate new TRIZ principle from a cluster of patents."""
-        patents_text = "\n---\n".join(patent_cluster)
+        patents_text = "\n---\n".join(_one_line(p, _MAX_CLUSTER_CHARS) for p in patent_cluster)
         return self._complete(
             propose_candidate_principle_prompt(),
             patents_text,
@@ -836,7 +845,7 @@ class LLMClient:
             problem_text,
             ProblemClassification,
             model=use_model,
-            max_tokens=1024,
+            max_tokens=_SHORT_ANSWER_TOKENS,
         )
 
     def formulate_ifr(self, problem_text: str) -> "IdealFinalResult":
@@ -918,7 +927,7 @@ class LLMClient:
             problem_text,
             StructuredProblemModel,
             model=model,
-            max_tokens=4096,
+            max_tokens=self.deep_max_output_tokens,
             reasoning_effort=reasoning_effort,
             # Deep passes are far heavier than a normal completion, so they get
             # their own bound; the ordinary request_timeout would cut them off.
@@ -1051,8 +1060,11 @@ class LLMClient:
             cluster_descriptions: list[str]
 
         abstracts_text = "\n".join(
-            f"[{i}] {abstract}" for i, abstract in enumerate(patent_abstracts)
+            f"[{i}] {_one_line(abstract, _MAX_CLUSTER_CHARS)}"
+            for i, abstract in enumerate(patent_abstracts)
         )
 
         result = self._complete(cluster_patents_prompt(), abstracts_text, ClusterResult)
-        return result.clusters
+        # The model may repeat an index or invent one, which would inflate a cluster.
+        valid = range(len(patent_abstracts))
+        return [[i for i in dict.fromkeys(c) if i in valid] for c in result.clusters]

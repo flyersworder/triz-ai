@@ -5,7 +5,7 @@ def test_default_config():
     from triz_ai.config import Settings
 
     s = Settings()
-    assert s.llm.default_model == "openrouter/deepseek/deepseek-v4.1-flash"
+    assert s.llm.default_model == "openrouter/deepseek/deepseek-v4.1-flash-1214"
     assert s.embeddings.model == "openrouter/qwen/qwen3-embedding-8b"
     assert s.embeddings.dimensions == 768
     assert s.evolution.review_threshold == 0.7
