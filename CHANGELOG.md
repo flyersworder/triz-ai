@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Some problems got no solution directions at all.** The contradiction matrix has no principles for 105 combinations that involve a modern parameter (40-50), such as safety. `analyze` now uses the principles that the matrix recommends most for the two parameters, and says which ones. Principles learned for such a combination come first. In a test with 30 battery problems, this affected 10 of 90 runs.
+- **A contradiction of a parameter with itself is rejected.** The model is asked once more, and then the error suggests `--method physical_contradiction`.
+
 ## [0.22.0] - 2026-12-23
 
 **After upgrading:**

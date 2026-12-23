@@ -1,12 +1,14 @@
 """TRIZ contradiction matrix — asymmetric matrix loaded from triz_ai/data/matrix.json.
 
 The original 39x39 Altshuller matrix covers parameters 1-39. Parameters 40-50
-(modern extensions) have no historical matrix data; lookups return empty lists.
+(modern extensions) have no historical matrix data. Their cells were seeded by an
+LLM, and 105 of them are empty; `common_principles` covers those.
 """
 
 from __future__ import annotations
 
 import json
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -49,6 +51,25 @@ def lookup(improving: int, worsening: int) -> list[int]:
     """
     matrix = load_matrix()
     return matrix.get((improving, worsening), [])
+
+
+def common_principles(improving: int, worsening: int) -> list[int]:
+    """Principles for a contradiction that the matrix has no entry for.
+
+    Counts how often each principle is recommended for improving the one parameter
+    (its row) and for protecting the other (its column). Use of the principle in the
+    whole matrix settles ties.
+
+    Returns:
+        List of principle IDs (up to 4).
+    """
+    either: Counter[int] = Counter()
+    overall: Counter[int] = Counter()
+    for (row, column), principles in load_matrix().items():
+        overall.update(principles)
+        if row == improving or column == worsening:
+            either.update(principles)
+    return sorted(either, key=lambda pid: (-either[pid], -overall[pid], pid))[:4]
 
 
 def lookup_with_observations(

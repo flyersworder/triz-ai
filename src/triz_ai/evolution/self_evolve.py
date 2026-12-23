@@ -161,6 +161,11 @@ def collect_search_observations(
 
     Returns number of observations stored.
     """
+    # Principles that only fill up an empty matrix cell are guesses. If pages were checked
+    # against them, the cell could learn nothing else.
+    guesses = result.details.get("common_principles") or []
+    principle_ids = [p["id"] for p in result.recommended_principles if p["id"] not in guesses]
+
     count = 0
     for example in result.patent_examples:
         source = example.get("source")
@@ -183,7 +188,7 @@ def collect_search_observations(
             analysis_method=result.method,
             improving_param=(result.improving_param["id"] if result.improving_param else None),
             worsening_param=(result.worsening_param["id"] if result.worsening_param else None),
-            principle_ids=[p["id"] for p in result.recommended_principles],
+            principle_ids=principle_ids,
             analysis_confidence=result.contradiction_confidence,
             observed_at=datetime.now(UTC).isoformat(),
         )
