@@ -114,8 +114,8 @@ def _interpolate_env(data: Any, field_path: str = "") -> Any:
 
 
 class LLMConfig(BaseModel):
-    default_model: str = "openrouter/deepseek/deepseek-v4.1-flash"
-    classify_model: str = "openrouter/deepseek/deepseek-v4-flash"
+    default_model: str = "openrouter/deepseek/deepseek-v4.1-flash-1214"
+    classify_model: str = "openrouter/deepseek/deepseek-v4.1-flash-1214"
     router_model: str | None = None  # Defaults to classify_model
     deep_model: str | None = None  # Model for ARIZ deep passes 1 & 3 (defaults to default_model)
     reasoning_effort: str | None = None  # low/medium/high for reasoning models in deep mode
@@ -139,7 +139,8 @@ class LLMConfig(BaseModel):
     # hard-coded 6144 truncated it -- and a model that reasons in the content field
     # spends the whole budget before emitting any JSON, so truncation surfaced as a
     # parse error at character 0 rather than as anything mentioning a limit.
-    deep_max_output_tokens: int = 16384
+    # deepseek-v4.1-flash used 2.8k-7.4k tokens in pass 1 and 6k-17k in pass 3.
+    deep_max_output_tokens: int = 32768
     # Provider-level retries. Applies to completions AND to the openai-fallback
     # embedding path, so raising it widens the embedding bound too. The timeout is
     # PER ATTEMPT, so the worst case for one call is

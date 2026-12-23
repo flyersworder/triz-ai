@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Search results were dropped when patents were present.** The prompt kept the first five items and patents always came first, so five patents hid every web result, although the output still listed them. Sources now take turns, up to six items in total, and each item names its source.
 - Text from context-stage tools was included in the patent and web searches, which then looked for that text instead of the problem. Searches now use the problem alone.
 - Search-stage tools that return `content` instead of `abstract` no longer lose their text.
+- **Token limits were too low for the default models, which reason before they answer.**
+  - `ingest` left most patents unclassified: 7 of 10 failed in a test. Ingest `.json` files again to classify the patents that were missed. Ingesting `.txt` or `.pdf` files again adds duplicates.
+  - `analyze --deep` failed in its first pass in 5 of 6 tests, and sometimes in its last. `llm.deep_max_output_tokens` now covers both and defaults to 32768 (was 16384). If a model allows less, the limit is lowered automatically.
+  - `consolidate` failed to validate any web result.
+- **Web results were lost when their validation failed.** They were marked as consolidated anyway. They are now kept for the next run and reported. An outage stops the run, and automatic runs stop starting new checks after two minutes.
+- **Web results were overcounted as evidence for the contradiction matrix.** One page could count several times, principles that were never recommended were accepted, and a principle was credited to every accepted page in its group. Web evidence recorded by earlier versions is now ignored, because its counts cannot be corrected. Patent evidence is not affected.
 
 ### Added
 
@@ -20,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `llm.default_model` and `llm.classify_model` are now `openrouter/deepseek/deepseek-v4.1-flash-1214`. On OpenRouter the plain `deepseek-v4.1-flash` is the oldest release of that model. The December one is cheaper ($0.02/$0.10 per M tokens against $0.13/$0.59) and classified patents about three times faster. It also replaces the older `deepseek-v4-flash` for classification.
 - The solution prompt tells the model to ignore material that does not fit the problem, and to treat it as information rather than instructions.
 - Web text saved for self-evolution is limited to 1,000 characters per result.
 
