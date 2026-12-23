@@ -44,14 +44,21 @@ def test_ingest_json(store):
         assert store.get_patent(p.id) is not None
 
 
-def _write_pdf(path: Path, pages: list[list[str]]) -> Path:
-    """Write a minimal PDF with one text line per string."""
+def _write_pdf(path: Path, pages: list[list[str | tuple[int, int, str]]]) -> Path:
+    """Write a minimal PDF, drawing each string on its own line down the page.
+
+    Pass `(x, y, text)` to place a string, since files need not draw top to bottom.
+    """
     objects = ["<< /Type /Catalog /Pages 2 0 R >>", ""]
     objects.append("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
     page_ids = []
     for lines in pages:
-        shown = " ".join(f"({line}) Tj 0 -20 Td" for line in lines)
-        stream = f"BT /F1 12 Tf 72 700 Td {shown} ET"
+        shown = []
+        for n, line in enumerate(lines):
+            x, y, text = (72, 700 - 20 * n, line) if isinstance(line, str) else line
+            text = text.replace("(", r"\(").replace(")", r"\)")
+            shown.append(f"1 0 0 1 {x} {y} Tm ({text}) Tj")
+        stream = f"BT /F1 12 Tf {' '.join(shown)} ET"
         objects.append(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
         objects.append(
             f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {len(objects)} 0 R "
@@ -90,6 +97,89 @@ def test_ingest_pdf_keeps_line_end_hyphens(store, tmp_path):
     pdf = _write_pdf(tmp_path / "patent.pdf", [["Title", "a high-", "voltage switch"]])
     (patent,), _ = ingest_file(pdf, store, embed=False, auto_classify=False)
     assert patent.abstract == "a high-voltage switch"
+
+
+def _pdf_patent(store, tmp_path, lines):
+    pdf = _write_pdf(tmp_path / "patent.pdf", [lines])
+    (patent,), _ = ingest_file(pdf, store, embed=False, auto_classify=False)
+    return patent
+
+
+def test_ingest_pdf_title_is_the_top_line_not_the_first_drawn(store, tmp_path):
+    patent = _pdf_patent(
+        store,
+        tmp_path,
+        [(72, 40, "Page 1 of 5"), (72, 700, "Cooling plate"), (72, 680, "It has channels.")],
+    )
+    assert patent.title == "Cooling plate"
+    assert patent.abstract == "Page 1 of 5\nIt has channels."
+
+
+def test_ingest_pdf_title_keeps_a_lowered_character(store, tmp_path):
+    patent = _pdf_patent(
+        store,
+        tmp_path,
+        [(72, 700, "Method for CO"), (152, 696, "2"), (162, 700, "capture"), (72, 660, "Body.")],
+    )
+    assert patent.title.replace(" ", "") == "MethodforCO2capture"
+
+
+FRONT_PAGE = [
+    (72, 740, "US011476481B2"),
+    (72, 720, "(12) United States Patent"),
+    (72, 700, "(21) Appl. No.: 1"),
+    (72, 680, "(22) Filed: Jan. 1, 2020"),
+]
+
+
+def test_ingest_pdf_patent_title_comes_from_field_54(store, tmp_path):
+    lines = [(72, 640, "(54) FUEL CELL SYSTEM AND CONTROL "), (72, 620, "METHOD OF THE SAME")]
+    patent = _pdf_patent(
+        store, tmp_path, [*FRONT_PAGE, *lines, (72, 600, "(71) Applicant: Someone")]
+    )
+    assert patent.title == "FUEL CELL SYSTEM AND CONTROL METHOD OF THE SAME"
+    assert "Applicant: Someone" in patent.abstract
+
+
+def test_ingest_pdf_patent_title_ignores_the_next_column(store, tmp_path):
+    lines = [
+        (72, 640, "(54) ELECTRODE WITH "),
+        (330, 640, "Publication Classification"),
+        (72, 620, "CARBON FILM"),
+        (330, 620, "4,837,049 A 6/1989 Byers"),
+    ]
+    patent = _pdf_patent(
+        store, tmp_path, [*FRONT_PAGE, *lines, (72, 600, "(71) Applicant: Someone")]
+    )
+    assert patent.title == "ELECTRODE WITH CARBON FILM"
+
+
+def test_ingest_pdf_european_patent_title_is_one_language(store, tmp_path):
+    lines = [
+        (72, 660, "EUROPEAN PATENT SPECIFICATION"),
+        (72, 640, "(54) ANODE FOR A BATTERY "),
+        (72, 620, "INCLUDING SAME"),
+        (72, 600, "ANODE FUER EINE BATTERIE"),
+        (72, 580, "ANODE DESTINEE A UNE BATTERIE"),
+        (72, 560, "(84) Designated Contracting States"),
+    ]
+    patent = _pdf_patent(store, tmp_path, [*FRONT_PAGE, *lines])
+    assert patent.title == "ANODE FOR A BATTERY INCLUDING SAME"
+
+
+def test_ingest_pdf_german_title_drops_its_label(store, tmp_path):
+    lines = [
+        (72, 640, "(54) Bezeichnung: Kamera mit Platine,"),
+        (72, 620, "Kamerasystem"),
+        (72, 600, "(57) Zusammenfassung: Eine Kamera"),
+    ]
+    patent = _pdf_patent(store, tmp_path, [*FRONT_PAGE, *lines])
+    assert patent.title == "Kamera mit Platine, Kamerasystem"
+
+
+def test_ingest_pdf_field_54_needs_a_patent_front_page(store, tmp_path):
+    patent = _pdf_patent(store, tmp_path, ["A survey of batteries", "(54) Smith et al., 2019"])
+    assert patent.title == "A survey of batteries"
 
 
 def test_ingest_pdf_without_text_is_skipped(store, tmp_path, caplog):
