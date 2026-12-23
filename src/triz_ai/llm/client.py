@@ -5,10 +5,10 @@ import json
 import logging
 import re
 from itertools import zip_longest
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 import openai
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from triz_ai.config import load_config
 from triz_ai.llm.prompts import (
@@ -64,6 +64,15 @@ class ExtractedContradiction(BaseModel):
     worsening_param: int
     reasoning: str
     confidence: float = 1.0
+
+    @model_validator(mode="after")
+    def _two_parameters(self) -> Self:
+        if self.improving_param == self.worsening_param:
+            raise ValueError(
+                "the improving and the worsening parameter are the same, which is a "
+                "physical contradiction (--method physical_contradiction)"
+            )
+        return self
 
 
 class ContradictionPair(BaseModel):

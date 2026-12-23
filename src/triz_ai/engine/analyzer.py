@@ -6,7 +6,11 @@ from typing import Any
 from pydantic import BaseModel
 
 from triz_ai.config import load_config
-from triz_ai.knowledge.contradictions import common_principles, lookup_with_observations
+from triz_ai.knowledge.contradictions import (
+    common_principles,
+    lookup,
+    lookup_with_observations,
+)
 from triz_ai.knowledge.parameters import load_parameters
 from triz_ai.knowledge.principles import load_principles
 from triz_ai.llm.client import LLMClient
@@ -83,12 +87,12 @@ def analyze_contradiction(
     principle_ids = lookup_with_observations(
         contradiction.improving_param, contradiction.worsening_param, store=store
     )
-    principles_source = "matrix"
-    if not principle_ids:
-        principle_ids = common_principles(
-            contradiction.improving_param, contradiction.worsening_param
-        )
-        principles_source = "common"
+    # An empty cell: fill up with general principles, after any observed ones
+    filled_up: list[int] = []
+    if not lookup(contradiction.improving_param, contradiction.worsening_param):
+        general = common_principles(contradiction.improving_param, contradiction.worsening_param)
+        filled_up = [p for p in general if p not in principle_ids][: 4 - len(principle_ids)]
+        principle_ids = principle_ids + filled_up
 
     # Map to principle details
     all_principles = {p.id: p for p in load_principles()}
@@ -152,7 +156,7 @@ def analyze_contradiction(
             "reasoning": contradiction.reasoning,
             "contradiction_confidence": contradiction.confidence,
             "recommended_principles": recommended_principles,
-            "principles_source": principles_source,
+            "common_principles": filled_up,
         },
     )
 

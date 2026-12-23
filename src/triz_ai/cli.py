@@ -249,10 +249,11 @@ def _render_contradiction_details(result, details: dict) -> None:
                 "as 'improve X without worsening Y'.[/yellow]"
             )
 
-    if details.get("principles_source") == "common":
+    if general := details.get("common_principles"):
         console.print(
-            "[yellow]The matrix has no entry for this contradiction. These principles are "
-            "the ones it uses most for the two parameters.[/yellow]"
+            "[yellow]The matrix has no entry for this contradiction. General principles "
+            f"are used instead ({', '.join(map(str, general))}): the ones it recommends "
+            "most for the two parameters.[/yellow]"
         )
 
     if result.recommended_principles:
