@@ -16,6 +16,8 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+_MAX_SNIPPET_CHARS = 1000
+
 
 class SearchObservation(BaseModel):
     """A web search result captured during analysis, with its analysis context."""
@@ -70,14 +72,15 @@ def collect_search_observations(
             continue
 
         title = example.get("title", "")
-        snippet = example.get("abstract", "")
+        snippet = example.get("abstract") or ""
         if not title:
             continue
 
         obs = SearchObservation(
             id=_make_observation_id(title, snippet),
             title=title,
-            snippet=snippet,
+            # Tools may return whole pages, and consolidation sends many at once.
+            snippet=snippet[:_MAX_SNIPPET_CHARS],
             url=example.get("url"),
             source_tool=source,
             problem_text=result.problem,

@@ -426,7 +426,8 @@ def _render_patents(result) -> None:
     else:
         console.print(
             "\n[dim]No patent examples. If a patent search warning appears above, fix that "
-            "first; otherwise run [cyan]triz-ai ingest <file>[/cyan] to add patents.[/dim]"
+            "first. Otherwise none were close enough to this problem: run "
+            "[cyan]triz-ai ingest <file>[/cyan] to add patents from its field.[/dim]"
         )
 
 

@@ -3,6 +3,7 @@
 import copy
 import json
 import logging
+from itertools import zip_longest
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 import openai
@@ -398,6 +399,41 @@ def _raise_if_truncated(response, model: str, max_tokens: int | None) -> None:
     )
 
 
+# Limits on the evidence in the solution prompt: about 1,500 tokens in total.
+_MAX_EVIDENCE_ITEMS = 6
+_MAX_EVIDENCE_CHARS = 1000
+
+
+def _one_line(value: object, limit: int) -> str:
+    """Shorten text from outside and keep it from starting a new prompt section."""
+    text = " ".join(str(value or "").split())
+    return text[:limit] + "…" if len(text) > limit else text
+
+
+def _format_evidence(examples: list[dict]) -> str:
+    """Format patents and research results for the solution prompt.
+
+    Sources take turns, so a full patent search cannot push out web results. A
+    source with few results leaves its remaining turns to the others.
+    """
+    by_source: dict[str, list[dict]] = {}
+    for example in examples:
+        by_source.setdefault(example.get("source") or "Patent", []).append(example)
+    turns = zip_longest(*by_source.values())
+    chosen = [example for turn in turns for example in turn if example is not None]
+
+    lines = []
+    for example in chosen[:_MAX_EVIDENCE_ITEMS]:
+        source = _one_line(example.get("source") or "Patent", 50)
+        line = f"- {source}: {_one_line(example['title'], 200)}"
+        if assignee := _one_line(example.get("assignee"), 100):
+            line += f" ({assignee})"
+        if text := _one_line(example.get("abstract"), _MAX_EVIDENCE_CHARS):
+            line += f" — {text}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 class LLMClient:
     def __init__(self, model: str | None = None, classify_model: str | None = None):
         config = load_config()
@@ -712,19 +748,14 @@ class LLMClient:
     ) -> SolutionDirectionBatch:
         """Generate concrete solution directions from TRIZ analysis."""
         principles_text = "\n".join(f"- {p['name']}: {p['description']}" for p in principles)
-        patents_text = ""
-        if patent_examples:
-            patent_lines = []
-            for pe in patent_examples[:5]:
-                assignee = pe.get("assignee") or "Unknown"
-                patent_lines.append(f"- {pe['title']} ({assignee})")
-            patents_text = "\n\nRelated patents:\n" + "\n".join(patent_lines)
+        evidence = _format_evidence(patent_examples)
+        evidence_text = f"\n\nRelated patents and search results:\n{evidence}" if evidence else ""
 
         user_prompt = (
             f"Problem: {problem_text}\n\n"
             f"Contradiction: Improving '{improving_param}' worsens '{worsening_param}'\n\n"
             f"Recommended TRIZ principles:\n{principles_text}"
-            f"{patents_text}\n\n"
+            f"{evidence_text}\n\n"
             "Generate 2-3 concrete solution directions."
         )
         return self._complete(solution_directions_prompt(), user_prompt, SolutionDirectionBatch)

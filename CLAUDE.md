@@ -57,7 +57,8 @@ IFR is always formulated first. If classifier confidence < 0.4, RCA reformulates
 
 - **Three stages**: `"context"` (before LLM extraction), `"search"` (during patent search), `"enrichment"` (after solution generation). Default: `["search"]`.
 - **Context stage**: Runs once in `route()` / `orchestrate_deep()` before dispatch. Returns `[{"content": "..."}]`, prepended to `problem_text`.
-- **Search stage**: Runs in `search_patents()`, filtered by `"search"` stage. Results deduplicated by title, tagged with `source`. Returns `[{"title": "...", "abstract": "..."}]`.
+- **Search stage**: Runs in `search_patents()`, filtered by `"search"` stage. Results deduplicated by title, tagged with `source`. Returns `[{"title": "...", "abstract": "..."}]` (`content` is accepted for `abstract`).
+- **Evidence in the solution prompt**: `_format_evidence()` in `llm/client.py` lets sources take turns (max 6 items, 1,000 characters each). Every method builds its prompt there. Text from tools is untrusted, so every field is shortened and kept on one line.
 - **Enrichment stage**: Runs after `generate_solution_directions()` in each pipeline. Stored in `AnalysisResult.enrichment`. Returns `[{"title": "...", "content": "..."}]`.
 - **`run_stage_tools()`**: Filters tools by stage, passes context dict; exported from `triz_ai` package.
 - **Deep mode**: LLM selects which research tools to use via `recommended_research_tools`; tool descriptions include stages.
@@ -83,7 +84,7 @@ The system learns from web search results encountered during `analyze` calls. Wh
 - **Embedding dimension is 768** — after changing the embedding model or dimension, run `triz-ai reembed`. It rebuilds only the vectors; `init --force` would also delete classifications, observations and candidates
 - **LLM responses validated via pydantic** — malformed → 1 retry with stricter prompt, then fail
 - **Auto-init** — `analyze` and other commands work without running `init` first; `init` is only needed with `--force` to reset the database
-- **Hybrid patent search** — `analyze` (technical contradiction) uses `search_patents_hybrid()` which combines vector similarity with principle overlap bonus (0.3/principle, cap 0.6) and contradiction match bonus (0.4 exact, 0.2 partial). Other methods use vector-only search.
+- **Hybrid patent search** — `analyze` (technical contradiction) uses `search_patents_hybrid()` which combines vector similarity with principle overlap bonus (0.3/principle, cap 0.6) and contradiction match bonus (0.4 exact, 0.2 partial). Other methods use vector-only search. Both drop patents beyond `embeddings.max_distance`; if unset, `PatentStore.default_max_distance` applies (1.0, measured for the default model with sqlite-vec; none for other models or vector stores). `evaluate()` ignores the cutoff, because it needs the distance of far patents.
 - **No DB migrations** — schema changes require `triz-ai init --force`
 - **Token budget** — only inject relevant matrix rows/principles into prompts, not full dataset. Parameters include descriptions for disambiguation.
 - **TRIZ knowledge data** — `separation_principles.json` (4 categories), `standard_solutions.json` (76 solutions, 5 classes), `evolution_trends.json` (8 trends with stages)

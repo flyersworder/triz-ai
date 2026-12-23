@@ -158,6 +158,10 @@ class EmbeddingsConfig(BaseModel):
     request_timeout: float = 30.0
     api_base: str | None = None  # Custom API base URL for embeddings
     api_key: str | None = None  # Custom API key for embeddings
+    # Patents farther than this from the problem are left out of `analyze`. Unset
+    # means PatentStore.default_max_distance, which only the default model has.
+    # With sqlite-vec, distances run from 0 (same) to 2 (opposite), so 2 keeps all.
+    max_distance: float | None = None
 
 
 class DatabaseConfig(BaseModel):

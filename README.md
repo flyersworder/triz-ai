@@ -243,6 +243,8 @@ embeddings:
   model: openrouter/qwen/qwen3-embedding-8b  # run `triz-ai reembed` after changing
   dimensions: 768
   request_timeout: 30            # seconds; kept low, litellm triples it internally
+  max_distance: 1.0              # leave out patents farther than this (0-2, 2 keeps all);
+                                 # set it yourself for other models, which have no default
 
 database:
   path: ~/.triz-ai/patents.db
