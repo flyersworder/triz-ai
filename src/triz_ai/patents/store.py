@@ -799,12 +799,15 @@ class PatentStore:
 
         Returns dict mapping (improving_param, worsening_param) to list of
         (principle_id, count, avg_confidence) tuples, sorted by count descending.
+
+        Rows with a "ws:" ID are ignored: up to 0.21.0, web evidence was recorded
+        under them, with one page counted several times.
         """
         conn = self._get_conn()
         rows = conn.execute(
             "SELECT improving_param, worsening_param, principle_id, "
             "COUNT(*) as cnt, AVG(confidence) as avg_conf "
-            "FROM matrix_observations "
+            "FROM matrix_observations WHERE patent_id NOT LIKE 'ws:%' "
             "GROUP BY improving_param, worsening_param, principle_id "
             "HAVING cnt >= ? "
             "ORDER BY improving_param, worsening_param, cnt DESC",

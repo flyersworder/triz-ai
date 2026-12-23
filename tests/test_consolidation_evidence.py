@@ -4,12 +4,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from triz_ai.evolution import self_evolve
 from triz_ai.evolution.self_evolve import SearchObservation, consolidate
 from triz_ai.llm import prompts
 from triz_ai.llm.client import (
     LLMClient,
     ObservationValidation,
     ObservationValidationBatch,
+    ProviderUnavailableError,
     ValidatedPrinciple,
 )
 from triz_ai.patents.store import PatentStore
@@ -134,7 +136,7 @@ def test_failed_validation_keeps_the_evidence_for_next_time(store):
     llm = _llm([])
     llm.validate_observations.side_effect = RuntimeError("model down")
     result = consolidate(llm, store)
-    assert (result.observations_processed, result.observations_failed) == (0, 3)
+    assert (result.observations_processed, result.observations_kept) == (0, 3)
     llm.cluster_patents.assert_not_called()
 
     consolidate(_llm([(n, [(35, 0.9)]) for n in "abc"]), store)
@@ -156,9 +158,89 @@ def test_large_groups_are_validated_in_batches(store):
 
     llm.validate_observations.side_effect = validate
     result = consolidate(llm, store)
-    assert result.observations_failed == len(failed)
+    assert result.observations_kept == len(failed)
     # One bad batch does not cost the others, and answers count only for their own batch
     assert _matrix(store)[35][0] == 25 - len(failed)
+
+
+def _fail_batches(llm, *failing, error=RuntimeError):
+    """Make the numbered validation calls fail, and return the size of every call."""
+    answer, calls = llm.validate_observations.return_value, []
+
+    def validate(observations, **_):
+        calls.append(len(observations))
+        if len(calls) in failing:
+            raise error("model down")
+        return answer
+
+    llm.validate_observations.side_effect = validate
+    return calls
+
+
+def test_an_outage_stops_the_run_and_keeps_everything_unrecorded(store):
+    names = [f"n{i}" for i in range(35)]
+    _save(store, *names)
+    llm = _llm([])
+    calls = _fail_batches(llm, 2, 3, 4, error=ProviderUnavailableError)
+    result = consolidate(llm, store)
+    assert calls == [10, 10]
+    llm.cluster_patents.assert_not_called()
+    assert (result.observations_processed, result.observations_kept) == (0, 35)
+    assert len(store.get_unconsolidated_observations()) == 35
+
+
+def test_other_failures_do_not_stop_the_run(store):
+    _save(store, *[f"n{i}" for i in range(35)])
+    llm = _llm([])
+    calls = _fail_batches(llm, 1)
+    assert consolidate(llm, store).observations_kept == 10
+    assert calls == [10, 10, 10, 5]
+
+
+def test_support_split_across_a_failed_batch_is_not_lost(store):
+    names = [f"n{i}" for i in range(12)]
+    _save(store, *names)
+    # Four pages support 35: two in each batch
+    saved = [o.id.removeprefix("ws:") for o in store.get_unconsolidated_observations()]
+    answers = [(n, [(35, 0.9)]) for n in (saved[0], saved[1], saved[10], saved[11])]
+    llm = _llm(answers)
+    _fail_batches(llm, 2)
+    assert consolidate(llm, store).observations_kept == 4
+    assert _matrix(store) == {}
+
+    consolidate(_llm(answers), store, source_confidence_weight=1.0)
+    assert _matrix(store) == {35: (4, 0.9)}
+
+
+def test_time_limit_defers_the_rest(store, monkeypatch):
+    _save(store, *[f"n{i}" for i in range(25)])
+    clock = iter(range(0, 10_000, 60))
+    monkeypatch.setattr(self_evolve.time, "monotonic", lambda: next(clock))
+    llm = _llm([])
+    calls = _fail_batches(llm)
+    result = consolidate(llm, store, time_limit=100)
+    assert 0 < len(calls) < 3
+    assert result.observations_processed == sum(calls)
+    assert result.observations_kept == 25 - sum(calls)
+
+
+def test_automatic_runs_have_a_time_limit(store, monkeypatch):
+    run = MagicMock()
+    monkeypatch.setattr(self_evolve, "consolidate", run)
+    self_evolve.maybe_auto_consolidate(MagicMock(), store, consolidation_interval=0)
+    assert run.call_args.kwargs["time_limit"] > 0
+
+
+def test_rows_recorded_by_older_versions_are_ignored(store):
+    """They counted one page several times, so they cannot be combined with new rows."""
+    for old in ("ws:1", "ws:2", "ws:3"):
+        store.insert_matrix_observation(17, 14, 35, old, 0.5)
+    assert _matrix(store) == {}
+
+    _save(store, "a", "b", "c")
+    consolidate(_llm([(n, [(35, 0.9)]) for n in "abc"]), store, source_confidence_weight=1.0)
+    store.insert_matrix_observation(17, 14, 35, "US1", 0.9)
+    assert _matrix(store) == {35: (4, 0.9)}
 
 
 def test_candidate_needs_several_pages(store):

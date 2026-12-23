@@ -15,10 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Search-stage tools that return `content` instead of `abstract` no longer lose their text.
 - **Token limits were too low for the default models, which reason before they answer.**
   - `ingest` left most patents unclassified: 7 of 10 failed in a test. Ingest `.json` files again to classify the patents that were missed. Ingesting `.txt` or `.pdf` files again adds duplicates.
-  - `analyze --deep` failed in its first pass in 5 of 6 tests, and sometimes in its last. `llm.deep_max_output_tokens` now covers both and defaults to 32768 (was 16384).
+  - `analyze --deep` failed in its first pass in 5 of 6 tests, and sometimes in its last. `llm.deep_max_output_tokens` now covers both and defaults to 32768 (was 16384). If a model allows less, the limit is lowered automatically.
   - `consolidate` failed to validate any web result.
-- **Web results were lost when their validation failed.** They were marked as consolidated anyway. They are now kept for the next run and reported.
-- **Web results were overcounted as evidence for the contradiction matrix.** One page could count several times, principles that were never recommended were accepted, and a principle was credited to every accepted page in its group.
+- **Web results were lost when their validation failed.** They were marked as consolidated anyway. They are now kept for the next run and reported. An outage stops the run, and automatic runs stop starting new checks after two minutes.
+- **Web results were overcounted as evidence for the contradiction matrix.** One page could count several times, principles that were never recommended were accepted, and a principle was credited to every accepted page in its group. Web evidence recorded by earlier versions is now ignored, because its counts cannot be corrected. Patent evidence is not affected.
 
 ### Added
 

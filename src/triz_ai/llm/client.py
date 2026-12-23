@@ -3,6 +3,7 @@
 import copy
 import json
 import logging
+import re
 from itertools import zip_longest
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -258,6 +259,30 @@ class TrendsResult(BaseModel):
     predictions: list[str]
 
 
+# Exception types that would hit every other call as well
+_UNAVAILABLE_ERRORS = (
+    "AuthenticationError",
+    "PermissionDeniedError",
+    "RateLimitError",
+    "BudgetExceededError",
+    "Timeout",
+    "APIConnectionError",
+    "ServiceUnavailableError",
+    "NotFoundError",
+)
+
+
+def _is_budget_rejected(e: Exception) -> bool:
+    """Whether the provider refused the request because the output budget is too large.
+
+    Every provider words this differently, but all name the parameter or the tokens.
+    402 is a balance that cannot cover the reserved budget.
+    """
+    if getattr(e, "status_code", None) not in (400, 402):
+        return False
+    return bool(re.search(r"max\w*[ _]?tokens|(completion|output) tokens", str(e), re.IGNORECASE))
+
+
 def _friendly_error(e: Exception) -> TrizAIError:
     """Convert LLM provider exceptions to user-friendly error messages."""
     error_str = str(e)
@@ -266,34 +291,37 @@ def _friendly_error(e: Exception) -> TrizAIError:
     # Before the "NotFoundError" match below, which ModuleNotFoundError contains.
     if isinstance(e, ImportError):
         return TrizAIError(f"A required package is missing: {e}")
+    # By type only: the status codes matched below can also occur in other messages.
+    unavailable = any(name in error_type for name in _UNAVAILABLE_ERRORS)
+    error_class = ProviderUnavailableError if unavailable else TrizAIError
     if "AuthenticationError" in error_type or "401" in error_str:
-        return TrizAIError(
+        return error_class(
             "Authentication failed. Check your API key:\n"
             "  1. Add OPENROUTER_API_KEY=your-key to .env file\n"
             "  2. Or set api_key in ~/.triz-ai/config.yaml\n"
             "  3. Or export OPENROUTER_API_KEY=your-key"
         )
     if "RateLimitError" in error_type or "429" in error_str:
-        return TrizAIError(
+        return error_class(
             "Rate limit exceeded. Wait a moment and try again, "
             "or switch to a different model with --model."
         )
     if "Timeout" in error_type:
-        return TrizAIError(
+        return error_class(
             "Request timed out. The LLM provider may be slow or unreachable. "
             "Check your network or try a different model with --model."
         )
     if "APIConnectionError" in error_type or "Connection" in error_str:
-        return TrizAIError(
+        return error_class(
             "Cannot connect to LLM provider. Check your network connection.\n"
             "If using Ollama, make sure it's running: ollama serve"
         )
     if "NotFoundError" in error_type or "404" in error_str:
-        return TrizAIError(
+        return error_class(
             "Model not found. Check your model name in config.\n"
             "  Current model may not be available on your provider."
         )
-    return TrizAIError(f"LLM request failed: {e}")
+    return error_class(f"LLM request failed: {e}")
 
 
 def _strictify_schema(schema: dict[str, Any]) -> dict[str, Any]:
@@ -359,6 +387,10 @@ def _is_retryable(e: Exception) -> bool:
     return not any(name in error_type for name in non_retryable)
 
 
+class ProviderUnavailableError(TrizAIError):
+    """The provider cannot be used right now, so other calls would fail too."""
+
+
 class TruncatedResponseError(TrizAIError):
     """The model hit its output budget before finishing the JSON object.
 
@@ -404,6 +436,8 @@ def _raise_if_truncated(response, model: str, max_tokens: int | None) -> None:
 # default models reason first and that counts too: at 1024 tokens, 7 of 10 patents
 # and every validation failed. Only tokens actually used are billed.
 _SHORT_ANSWER_TOKENS = 8192
+# Below this, lowering a rejected budget further cannot produce a usable answer
+_MIN_OUTPUT_TOKENS = 1024
 
 # Limits on the evidence in the solution prompt: about 1,500 tokens in total.
 _MAX_EVIDENCE_ITEMS = 6
@@ -664,6 +698,19 @@ class LLMClient:
             data = json.loads(raw)
             return response_model.model_validate(data)
         except Exception as e:
+            if max_tokens and max_tokens // 2 >= _MIN_OUTPUT_TOKENS and _is_budget_rejected(e):
+                # Budgets are sized for reasoning models; some models allow less.
+                logger.info("%s rejected a budget of %d tokens, halving it", use_model, max_tokens)
+                return self._complete(
+                    system_prompt,
+                    user_prompt,
+                    response_model,
+                    retry=retry,
+                    model=use_model,
+                    max_tokens=max_tokens // 2,
+                    reasoning_effort=reasoning_effort,
+                    timeout=timeout,
+                )
             if retry and _is_retryable(e):
                 logger.debug("First attempt failed (%s), retrying with stricter prompt", e)
                 # Use the same strictified schema as the wire contract — otherwise
