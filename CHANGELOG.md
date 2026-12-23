@@ -5,7 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.22.0] - 2026-12-23
+
+**After upgrading:**
+
+- If you ingested patents with 0.20.3 or 0.21.0 and the default models, some are probably unclassified. Ingest `.json` files again to fix this.
+- If you use patents with an embedding model other than the default, set `embeddings.max_distance`. Without it, unrelated patents can steer the answers.
 
 ### Fixed
 
