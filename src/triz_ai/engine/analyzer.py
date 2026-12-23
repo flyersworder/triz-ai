@@ -5,6 +5,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from triz_ai.config import load_config
 from triz_ai.knowledge.contradictions import lookup_with_observations
 from triz_ai.knowledge.parameters import load_parameters
 from triz_ai.knowledge.principles import load_principles
@@ -12,6 +13,9 @@ from triz_ai.llm.client import LLMClient
 from triz_ai.patents.repository import PatentRepository
 
 logger = logging.getLogger(__name__)
+
+_MAX_PATENTS = 5
+_HYBRID_POOL = 20
 
 
 class AnalysisResult(BaseModel):
@@ -165,16 +169,27 @@ def search_patents(
     if store is not None:
         try:
             query_embedding = llm_client.get_embedding(problem_text)
+            cutoff = load_config().embeddings.relevance_cutoff
             if principle_ids and improving_param and worsening_param:
+                # Matching principles can outrank closeness, so apply the cutoff to
+                # the nearest patents, then keep the hybrid order among those left.
                 results = store.search_patents_hybrid(
                     query_embedding,
                     principle_ids=principle_ids,
                     improving_param=improving_param,
                     worsening_param=worsening_param,
-                    limit=5,
+                    limit=_MAX_PATENTS if cutoff is None else _HYBRID_POOL,
                 )
+                if cutoff is not None:
+                    nearest = store.search_patents(query_embedding, limit=_HYBRID_POOL)
+                    close = {patent.id for patent, distance in nearest if distance <= cutoff}
+                    results = [r for r in results if r[0].id in close][:_MAX_PATENTS]
             else:
-                results = store.search_patents(query_embedding, limit=5)
+                results = store.search_patents(query_embedding, limit=_MAX_PATENTS)
+                if cutoff is not None:
+                    results = [r for r in results if r[1] <= cutoff]
+            if not results:
+                logger.info("No stored patent is close enough to this problem")
 
             all_principles_map = {p.id: p for p in load_principles()}
             for patent, _score in results:
@@ -227,7 +242,8 @@ def search_patents(
                         {
                             "id": item.get("id", ""),
                             "title": title,
-                            "abstract": item.get("abstract", ""),
+                            # Tools shared with other stages return "content" instead.
+                            "abstract": item.get("abstract") or item.get("content") or "",
                             "assignee": item.get("assignee"),
                             "filing_date": item.get("filing_date"),
                             "url": item.get("url"),

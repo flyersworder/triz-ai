@@ -26,6 +26,7 @@ class ResearchTool:
         stages: Which pipeline stages this tool runs at.
             "context" — before LLM extraction; return [{"content": "..."}]
             "search" — during patent search; return [{"title": "...", "abstract": "..."}]
+                ("content" is accepted in place of "abstract")
             "enrichment" — after solution generation; return [{"title": "...", "content": "..."}]
             Defaults to ["search"] for backward compatibility.
     """

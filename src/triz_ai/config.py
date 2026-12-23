@@ -158,6 +158,22 @@ class EmbeddingsConfig(BaseModel):
     request_timeout: float = 30.0
     api_base: str | None = None  # Custom API base URL for embeddings
     api_key: str | None = None  # Custom API key for embeddings
+    # Patents farther than this from the problem are left out of `analyze`.
+    # Distances run from 0 (same) to 2 (opposite), so 2 keeps everything.
+    max_distance: float | None = None
+
+    @property
+    def relevance_cutoff(self) -> float | None:
+        """`max_distance`, or a measured value for the default embedding model.
+
+        With qwen3-embedding-8b at 768 dimensions, battery patents were 0.75-1.0
+        from battery problems and almost always above 1.0 from unrelated ones.
+        Other models have their own scale, so nothing is assumed for them.
+        """
+        if self.max_distance is not None:
+            return self.max_distance
+        calibrated = self.model.endswith("qwen3-embedding-8b") and self.dimensions == 768
+        return 1.0 if calibrated else None
 
 
 class DatabaseConfig(BaseModel):
