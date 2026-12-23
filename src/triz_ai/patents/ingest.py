@@ -3,18 +3,24 @@
 import json
 import logging
 import uuid
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from itertools import batched
 from pathlib import Path
 
-from rich.progress import Progress, SpinnerColumn, TextColumn
+from rich.progress import Progress, SpinnerColumn, TextColumn, track
 
 from triz_ai.engine.classifier import classify
 from triz_ai.llm.client import LLMClient
 from triz_ai.patents.repository import PatentRepository
-from triz_ai.patents.store import Patent
+from triz_ai.patents.store import Patent, PatentStore
 
 logger = logging.getLogger(__name__)
 
 SUPPORTED_EXTENSIONS = {".txt", ".pdf", ".json"}
+
+_REEMBED_WORKERS = 5
+_REEMBED_BATCH = 50
 
 
 def _generate_id() -> str:
@@ -247,15 +253,47 @@ def _store_patents(
     return classified_count
 
 
+def _embedding_text(patent: Patent) -> str:
+    return f"{patent.title}\n{patent.abstract or ''}"
+
+
+def reembed_patents(store: PatentStore, llm_client: LLMClient, show_progress: bool = True) -> int:
+    """Rebuild every patent's embedding with the configured model.
+
+    Only vectors change: classifications, observations and candidates are kept.
+    Unlike ingestion, any embedding failure aborts, because a patent without a
+    vector silently disappears from searches. Returns the number re-embedded.
+    """
+    patents = store.get_all_patents()
+
+    def embeddings() -> Iterator[tuple[str, list[float]]]:
+        # Batches bound memory: Executor.map would otherwise queue every patent.
+        with ThreadPoolExecutor(max_workers=_REEMBED_WORKERS) as pool:
+            for batch in batched(patents, _REEMBED_BATCH):
+                vectors = pool.map(
+                    lambda patent: llm_client.get_embedding(_embedding_text(patent)), batch
+                )
+                yield from zip((patent.id for patent in batch), vectors, strict=True)
+
+    return store.replace_all_embeddings(
+        track(
+            embeddings(),
+            total=len(patents),
+            description="Re-embedding patents...",
+            transient=True,
+            disable=not show_progress,
+        )
+    )
+
+
 def _get_embedding(
     patent: Patent, llm_client: LLMClient | None, embed: bool
 ) -> list[float] | None:
     """Get embedding for a patent, returning None on failure."""
     if not embed or llm_client is None:
         return None
-    text = f"{patent.title}\n{patent.abstract or ''}"
     try:
-        return llm_client.get_embedding(text)
+        return llm_client.get_embedding(_embedding_text(patent))
     except Exception as e:
         logger.warning(
             "Failed to embed patent %s, storing it without an embedding "

@@ -88,6 +88,9 @@ triz-ai analyze "How to detect delamination" --method su-field
 # For patent-backed examples, ingest patent data
 triz-ai ingest data/patents/battery_patents.json
 
+# After changing the embedding model: rebuild vectors, keep all other data
+triz-ai reembed
+
 # Discover underused principles in a domain
 triz-ai discover --domain "battery technology"
 
@@ -237,7 +240,7 @@ llm:
   max_retries: 1                 # retries per completion
 
 embeddings:
-  model: openrouter/qwen/qwen3-embedding-8b
+  model: openrouter/qwen/qwen3-embedding-8b  # run `triz-ai reembed` after changing
   dimensions: 768
   request_timeout: 30            # seconds; kept low, litellm triples it internally
 

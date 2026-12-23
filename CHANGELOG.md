@@ -11,9 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Patent search returned nothing on the default config.** OpenRouter withdrew the default embedding model `openrouter/nvidia/llama-nemotron-embed-vl-1b-v2:free`, so every embedding call returned 404 and `analyze` carried on without patent examples. The default is now `openrouter/qwen/qwen3-embedding-8b` ($0.01 per M tokens), still at 768 dimensions.
 
-  **Existing databases must be rebuilt:** vectors from the old model cannot be compared with the new one, and because the dimension is unchanged nothing will warn you. Run `triz-ai init --force` (this deletes the database) and ingest your patents again.
+  **Existing databases need one run of `triz-ai reembed`.** Vectors from different models cannot be compared. Until you run it, `analyze` warns and continues without patent examples. This also applies if you set your own `embeddings.model`, because older databases do not record which model they used.
 - Re-ingesting a patent that already had an embedding failed with `UNIQUE constraint failed`, because sqlite-vec ignores `INSERT OR REPLACE`. The old vector is now replaced.
 - `evaluate()` reported "Highly novel — no close prior art found" when the patent search itself had failed. It now raises the error.
+
+### Added
+
+- `triz-ai reembed` rebuilds patent embeddings with the configured model, including at a different dimension. Classifications, matrix observations, candidates and search observations are kept.
+- The database now records which embedding model made its vectors. Searching or ingesting with a different model raises `EmbeddingModelMismatchError` instead of returning meaningless matches.
 
 ### Changed
 

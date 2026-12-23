@@ -815,6 +815,25 @@ def ingest(
 
 
 @app.command()
+def reembed() -> None:
+    """Rebuild patent embeddings after changing the embedding model (keeps all other data)."""
+    from triz_ai.patents.ingest import reembed_patents
+    from triz_ai.patents.store import PatentStore
+
+    llm_client = _get_llm_client()
+    store = PatentStore()
+    try:
+        store.init_db(rebuild_embeddings=True)
+        count = reembed_patents(store, llm_client)
+    except Exception as e:
+        console.print(f"[red]Re-embedding failed: {e}[/red]")
+        raise typer.Exit(1) from None
+    finally:
+        store.close()
+    console.print(f"[green]Re-embedded {count} patent(s). All other data was kept.[/green]")
+
+
+@app.command()
 def init(
     force: bool = typer.Option(False, help="Recreate database (destroys existing data)"),
 ) -> None:

@@ -7,7 +7,9 @@ import logging
 import re
 import sqlite3
 import threading
+from collections.abc import Iterable
 from datetime import UTC, datetime
+from itertools import chain, islice
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -140,7 +142,38 @@ CREATE TABLE IF NOT EXISTS self_evolution_meta (
     analyses_since_consolidation INTEGER DEFAULT 0,
     last_consolidated_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS embedding_meta (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    model TEXT NOT NULL
+);
 """
+
+# Recorded in place of a model name while embeddings are being rebuilt, so an
+# interrupted rebuild matches no configured model and is refused.
+_REEMBED_INCOMPLETE = "<reembed-incomplete>"
+
+
+class EmbeddingModelMismatchError(ValueError):
+    """Stored embeddings were not made by the configured embedding model.
+
+    Vectors from different models are not comparable even at the same dimension,
+    so searching across them returns plausible-looking but meaningless matches.
+    """
+
+    def __init__(self, recorded: str | None, configured: str):
+        if recorded == _REEMBED_INCOMPLETE:
+            problem = "The last 'triz-ai reembed' did not finish."
+        else:
+            origin = f"'{recorded}'" if recorded else "an unrecorded model"
+            problem = (
+                f"Stored patent embeddings were made by {origin}, but '{configured}' is "
+                "configured. Vectors from different models are not comparable."
+            )
+        super().__init__(
+            f"{problem} Run 'triz-ai reembed' to rebuild the embeddings; "
+            "all other data in the database is kept."
+        )
 
 
 class PatentStore:
@@ -151,6 +184,7 @@ class PatentStore:
         db_path: str | Path | None = None,
         vector_store: VectorStore | None = None,
         dimensions: int | None = None,
+        embedding_model: str | None = None,
     ):
         if db_path is None:
             from triz_ai.config import get_db_path
@@ -160,15 +194,19 @@ class PatentStore:
         # Per-thread connections: sqlite3.Connection is not shareable across threads.
         self._tls = threading.local()
         self._vector_store: VectorStore | None = vector_store
-        # Source the embedding dim from config so the vec0 table matches whatever
+        # Source the embedding dim and model from config so they match whatever
         # the analyzer will produce at query time. Resolved lazily (only if no
         # vector_store was injected) to avoid surprise config reads in callers
-        # that supply their own store.
-        if dimensions is None and vector_store is None:
+        # that supply their own store. Those callers can pass embedding_model to
+        # opt in to the model check; without it, the check is off.
+        if vector_store is None and (dimensions is None or embedding_model is None):
             from triz_ai.config import load_config
 
-            dimensions = load_config().embeddings.dimensions
+            embeddings = load_config().embeddings
+            dimensions = embeddings.dimensions if dimensions is None else dimensions
+            embedding_model = embeddings.model if embedding_model is None else embedding_model
         self._dimensions = dimensions
+        self._embedding_model = embedding_model
 
     def _get_conn(self) -> sqlite3.Connection:
         conn = getattr(self._tls, "conn", None)
@@ -184,8 +222,11 @@ class PatentStore:
             self._tls.conn = conn
         return conn
 
-    def init_db(self, force: bool = False) -> None:
+    def init_db(self, force: bool = False, *, rebuild_embeddings: bool = False) -> None:
         """Create database tables. If force=True, drop and recreate.
+
+        rebuild_embeddings=True accepts a database whose vectors have a different
+        dimension, for callers about to call replace_all_embeddings().
 
         Note: with thread-local connections, force-reset only closes this
         thread's connection before unlinking. Call init_db(force=True) from a
@@ -212,7 +253,7 @@ class PatentStore:
         # old schema in place and every subsequent search raises
         # `sqlite3.OperationalError: Dimension mismatch` — which the analyzer
         # swallows as "no patent examples". See issue #17.
-        if not force and self._dimensions is not None:
+        if not force and not rebuild_embeddings and self._dimensions is not None:
             row = conn.execute(
                 "SELECT sql FROM sqlite_master WHERE name='patent_embeddings'"
             ).fetchone()
@@ -224,8 +265,8 @@ class PatentStore:
                     raise ValueError(
                         f"Existing patents.db at {self.db_path} was built at "
                         f"embedding dim {m.group(1)}; current config expects "
-                        f"{self._dimensions}. Pass init_db(force=True) to "
-                        f"rebuild (DESTRUCTIVE)."
+                        f"{self._dimensions}. Run 'triz-ai reembed' to rebuild the "
+                        f"embeddings; all other data in the database is kept."
                     )
 
         # Initialize vector store — create default SqliteVecStore if none provided.
@@ -260,6 +301,9 @@ class PatentStore:
 
     def insert_patent(self, patent: Patent, embedding: list[float] | None = None) -> None:
         """Insert a patent and optionally its embedding."""
+        if embedding is not None:
+            self._check_embedding_model(embedding)
+            self._record_embedding_model(self._embedding_model)
         conn = self._get_conn()
         conn.execute(
             "INSERT OR REPLACE INTO patents "
@@ -291,6 +335,49 @@ class PatentStore:
         if self._vector_store is not None:
             self._vector_store.insert(patent_id, embedding)
 
+    # --- Embedding model tracking ---
+
+    def _record_embedding_model(self, model: str | None) -> None:
+        if model is None:
+            return
+        conn = self._get_conn()
+        conn.execute("INSERT OR REPLACE INTO embedding_meta (id, model) VALUES (1, ?)", (model,))
+        conn.commit()
+
+    def _check_embedding_model(self, embedding: list[float]) -> None:
+        """Raise unless the stored vectors came from the configured model."""
+        if self._embedding_model is None or self._vector_store is None:
+            return
+        row = self._get_conn().execute("SELECT model FROM embedding_meta").fetchone()
+        recorded = row["model"] if row else None
+        if recorded == self._embedding_model:
+            return
+        # Nothing recorded: either no vectors yet, or a database that predates
+        # this table. Search is the only way VectorStore can tell us which.
+        if recorded is None and not self._vector_store.search(embedding, limit=1):
+            return
+        raise EmbeddingModelMismatchError(recorded, self._embedding_model)
+
+    def replace_all_embeddings(self, embeddings: Iterable[tuple[str, list[float]]]) -> int:
+        """Replace every stored vector, leaving all other data alone.
+
+        `embeddings` may be lazy: the old vectors are dropped only once the first
+        new one exists, so an unreachable model leaves the database usable.
+        Returns the number of vectors written.
+        """
+        if self._vector_store is None:
+            raise RuntimeError("Call init_db() before replace_all_embeddings()")
+        remaining = iter(embeddings)
+        first = list(islice(remaining, 1))
+        self._record_embedding_model(_REEMBED_INCOMPLETE)
+        self._vector_store.init(force=True)
+        count = 0
+        for patent_id, embedding in chain(first, remaining):
+            self._insert_embedding(patent_id, embedding)
+            count += 1
+        self._record_embedding_model(self._embedding_model)
+        return count
+
     def get_patent(self, patent_id: str) -> Patent | None:
         """Get a patent by ID."""
         conn = self._get_conn()
@@ -305,6 +392,7 @@ class PatentStore:
         """Search patents by vector similarity. Returns (patent, distance) tuples."""
         if self._vector_store is None:
             return []
+        self._check_embedding_model(query_embedding)
         id_distances = self._vector_store.search(query_embedding, limit=limit)
         results = []
         for patent_id, distance in id_distances:
@@ -333,6 +421,7 @@ class PatentStore:
         if self._vector_store is None:
             return []
 
+        self._check_embedding_model(query_embedding)
         # Fetch more candidates than needed for re-ranking
         candidate_count = max(limit * 4, 20)
         id_distances = self._vector_store.search(query_embedding, limit=candidate_count)
