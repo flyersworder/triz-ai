@@ -7,9 +7,8 @@ import logging
 import re
 import sqlite3
 import threading
-from collections.abc import Iterable
+from collections.abc import Collection, Mapping, Sequence
 from datetime import UTC, datetime
-from itertools import chain, islice
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -176,6 +175,17 @@ class EmbeddingModelMismatchError(ValueError):
         )
 
 
+def _same_model(a: str | None, b: str | None) -> bool:
+    """Compare model names, ignoring litellm's `openai/` routing prefix.
+
+    The same gateway model is configured as `openai/<name>` with the litellm
+    extra and as bare `<name>` without it.
+    """
+    if a is None or b is None:
+        return False
+    return a.removeprefix("openai/") == b.removeprefix("openai/")
+
+
 class PatentStore:
     """SQLite-backed patent storage with vector search."""
 
@@ -195,16 +205,16 @@ class PatentStore:
         self._tls = threading.local()
         self._vector_store: VectorStore | None = vector_store
         # Source the embedding dim and model from config so they match whatever
-        # the analyzer will produce at query time. Resolved lazily (only if no
-        # vector_store was injected) to avoid surprise config reads in callers
-        # that supply their own store. Those callers can pass embedding_model to
-        # opt in to the model check; without it, the check is off.
-        if vector_store is None and (dimensions is None or embedding_model is None):
+        # the analyzer will produce at query time. Callers that pass their own
+        # vector_store or dimensions may also embed with their own model, so the
+        # config is not read for them and the model check stays off unless they
+        # pass embedding_model.
+        if dimensions is None and vector_store is None:
             from triz_ai.config import load_config
 
             embeddings = load_config().embeddings
-            dimensions = embeddings.dimensions if dimensions is None else dimensions
-            embedding_model = embeddings.model if embedding_model is None else embedding_model
+            dimensions = embeddings.dimensions
+            embedding_model = embedding_model or embeddings.model
         self._dimensions = dimensions
         self._embedding_model = embedding_model
 
@@ -303,8 +313,18 @@ class PatentStore:
         """Insert a patent and optionally its embedding."""
         if embedding is not None:
             self._check_embedding_model(embedding)
-            self._record_embedding_model(self._embedding_model)
         conn = self._get_conn()
+        if embedding is not None and self._embedding_model is not None:
+            # Same transaction as the patent row: the write takes SQLite's write
+            # lock, so a rebuild cannot start between this check and the commit.
+            conn.execute(
+                "INSERT OR IGNORE INTO embedding_meta (id, model) VALUES (1, ?)",
+                (self._embedding_model,),
+            )
+            recorded = self._get_recorded_model()
+            if not _same_model(recorded, self._embedding_model):
+                conn.rollback()
+                raise EmbeddingModelMismatchError(recorded, self._embedding_model)
         conn.execute(
             "INSERT OR REPLACE INTO patents "
             "(id, title, abstract, claims, domain, filing_date, assignee, source) "
@@ -337,20 +357,26 @@ class PatentStore:
 
     # --- Embedding model tracking ---
 
-    def _record_embedding_model(self, model: str | None) -> None:
-        if model is None:
-            return
+    def _get_recorded_model(self) -> str | None:
+        row = self._get_conn().execute("SELECT model FROM embedding_meta").fetchone()
+        return row["model"] if row else None
+
+    def _set_recorded_model(self, model: str | None) -> None:
         conn = self._get_conn()
-        conn.execute("INSERT OR REPLACE INTO embedding_meta (id, model) VALUES (1, ?)", (model,))
+        if model is None:
+            conn.execute("DELETE FROM embedding_meta")
+        else:
+            conn.execute(
+                "INSERT OR REPLACE INTO embedding_meta (id, model) VALUES (1, ?)", (model,)
+            )
         conn.commit()
 
     def _check_embedding_model(self, embedding: list[float]) -> None:
         """Raise unless the stored vectors came from the configured model."""
         if self._embedding_model is None or self._vector_store is None:
             return
-        row = self._get_conn().execute("SELECT model FROM embedding_meta").fetchone()
-        recorded = row["model"] if row else None
-        if recorded == self._embedding_model:
+        recorded = self._get_recorded_model()
+        if _same_model(recorded, self._embedding_model):
             return
         # Nothing recorded: either no vectors yet, or a database that predates
         # this table. Search is the only way VectorStore can tell us which.
@@ -358,25 +384,44 @@ class PatentStore:
             return
         raise EmbeddingModelMismatchError(recorded, self._embedding_model)
 
-    def replace_all_embeddings(self, embeddings: Iterable[tuple[str, list[float]]]) -> int:
+    def replace_all_embeddings(
+        self, vectors: Mapping[str, Sequence[float]], skipped: Collection[str] = ()
+    ) -> None:
         """Replace every stored vector, leaving all other data alone.
 
-        `embeddings` may be lazy: the old vectors are dropped only once the first
-        new one exists, so an unreachable model leaves the database usable.
-        Returns the number of vectors written.
+        `vectors` must cover every stored patent except those in `skipped`. All
+        checks run before the old vectors are dropped, so a failed check leaves
+        the database as it was.
         """
         if self._vector_store is None:
             raise RuntimeError("Call init_db() before replace_all_embeddings()")
-        remaining = iter(embeddings)
-        first = list(islice(remaining, 1))
-        self._record_embedding_model(_REEMBED_INCOMPLETE)
+        expected = (
+            self._vector_store._dimensions
+            if isinstance(self._vector_store, SqliteVecStore)
+            else self._dimensions
+        )
+        wrong = {len(v) for v in vectors.values()} - {expected}
+        if expected is not None and wrong:
+            raise ValueError(
+                f"The embedding model returned {min(wrong)} dimensions, but {expected} are "
+                "configured (embeddings.dimensions). Nothing was changed."
+            )
+
+        # From here insert_patent() refuses vectors, so the patent list is final.
+        previous = self._get_recorded_model()
+        self._set_recorded_model(_REEMBED_INCOMPLETE)
+        rows = self._get_conn().execute("SELECT id FROM patents").fetchall()
+        added = {row["id"] for row in rows} - vectors.keys() - set(skipped)
+        if added:
+            self._set_recorded_model(previous)
+            raise RuntimeError(
+                f"{len(added)} patent(s) were added during re-embedding. Nothing was "
+                "changed. Run 'triz-ai reembed' again."
+            )
         self._vector_store.init(force=True)
-        count = 0
-        for patent_id, embedding in chain(first, remaining):
-            self._insert_embedding(patent_id, embedding)
-            count += 1
-        self._record_embedding_model(self._embedding_model)
-        return count
+        for patent_id, vector in vectors.items():
+            self._insert_embedding(patent_id, list(vector))
+        self._set_recorded_model(self._embedding_model)
 
     def get_patent(self, patent_id: str) -> Patent | None:
         """Get a patent by ID."""

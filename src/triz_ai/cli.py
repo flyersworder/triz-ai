@@ -815,7 +815,13 @@ def ingest(
 
 
 @app.command()
-def reembed() -> None:
+def reembed(
+    skip_failed: bool = typer.Option(
+        False,
+        "--skip-failed",
+        help="Continue without patents that cannot be embedded (they drop out of searches)",
+    ),
+) -> None:
     """Rebuild patent embeddings after changing the embedding model (keeps all other data)."""
     from triz_ai.patents.ingest import reembed_patents
     from triz_ai.patents.store import PatentStore
@@ -824,13 +830,18 @@ def reembed() -> None:
     store = PatentStore()
     try:
         store.init_db(rebuild_embeddings=True)
-        count = reembed_patents(store, llm_client)
+        count, skipped = reembed_patents(store, llm_client, skip_failed=skip_failed)
     except Exception as e:
         console.print(f"[red]Re-embedding failed: {e}[/red]")
         raise typer.Exit(1) from None
     finally:
         store.close()
     console.print(f"[green]Re-embedded {count} patent(s). All other data was kept.[/green]")
+    if skipped:
+        console.print(
+            f"[yellow]{len(skipped)} patent(s) could not be embedded and will not appear "
+            f"in searches: {', '.join(skipped)}[/yellow]"
+        )
 
 
 @app.command()

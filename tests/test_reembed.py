@@ -7,7 +7,8 @@ the store records which model made them and refuses to mix or search across mode
 from __future__ import annotations
 
 import sqlite3
-from unittest.mock import MagicMock
+import time
+from unittest.mock import MagicMock, patch
 
 import pytest
 from typer.testing import CliRunner
@@ -15,11 +16,13 @@ from typer.testing import CliRunner
 from triz_ai.engine.evaluator import evaluate
 from triz_ai.patents.ingest import reembed_patents
 from triz_ai.patents.store import (
+    _REEMBED_INCOMPLETE,
     Classification,
     EmbeddingModelMismatchError,
     Patent,
     PatentStore,
 )
+from triz_ai.patents.vector import SqliteVecStore
 
 OLD, NEW = "old-model", "new-model"
 
@@ -101,7 +104,7 @@ def test_reembed_replaces_vectors_and_keeps_learned_data(db, recorded):
     if not recorded:
         _forget_model(db)
     store = _open(db)
-    assert reembed_patents(store, _llm(), show_progress=False) == 2
+    assert reembed_patents(store, _llm(), show_progress=False) == (2, [])
 
     results = store.search_patents([0.0, 0.0, 0.0, 1.0])
     assert {p.id for p, _ in results} == {"P1", "P2"}
@@ -113,7 +116,7 @@ def test_reembed_replaces_vectors_and_keeps_learned_data(db, recorded):
 def test_reembed_can_change_dimension(db):
     store = _open(db, dimensions=6, rebuild_embeddings=True)
     vector = [0.0] * 5 + [1.0]
-    assert reembed_patents(store, _llm(vector), show_progress=False) == 2
+    assert reembed_patents(store, _llm(vector), show_progress=False) == (2, [])
     assert len(store.search_patents(vector)) == 2
 
 
@@ -125,20 +128,158 @@ def test_reembed_leaves_database_alone_when_model_is_down(db):
     assert len(_open(db, OLD).search_patents([1.0, 0.0, 0.0, 0.0])) == 2
 
 
-def test_interrupted_reembed_is_refused_until_rerun(db):
+def _llm_rejecting(*bad_ids) -> MagicMock:
+    """Embeds every patent except the given ones (patent text starts with its ID)."""
+
+    def embed(text):
+        if text.split("\n")[0] in bad_ids:
+            raise RuntimeError("input rejected")
+        return [0.0, 0.0, 0.0, 1.0]
+
+    llm = MagicMock()
+    llm.get_embedding.side_effect = embed
+    return llm
+
+
+def _assert_old_vectors_usable(path) -> None:
+    assert len(_open(path, OLD).search_patents([1.0, 0.0, 0.0, 0.0])) == 2
+
+
+def test_reembed_changes_nothing_when_one_patent_fails(db):
+    with pytest.raises(RuntimeError, match=r"(?s)P2.*input rejected.*--skip-failed"):
+        reembed_patents(_open(db), _llm_rejecting("P2"), show_progress=False)
+    _assert_old_vectors_usable(db)
+
+
+def test_reembed_skip_failed_leaves_rejected_patents_out(db):
     store = _open(db)
+    result = reembed_patents(store, _llm_rejecting("P2"), show_progress=False, skip_failed=True)
+    assert result == (1, ["P2"])
+    assert [p.id for p, _ in store.search_patents([0.0, 0.0, 0.0, 1.0])] == ["P1"]
+    assert store.get_patent("P2") is not None
 
-    def dies_midway():
-        yield "P1", [0.0, 0.0, 0.0, 1.0]
-        raise RuntimeError("connection lost")
 
-    with pytest.raises(RuntimeError, match="connection lost"):
-        store.replace_all_embeddings(dies_midway())
+def test_reembed_retries_a_transient_failure(db):
+    calls: dict[str, int] = {}
+
+    def flaky(text):
+        calls[text] = calls.get(text, 0) + 1
+        if text.startswith("P2") and calls[text] == 1:
+            raise RuntimeError("429")
+        return [0.0, 0.0, 0.0, 1.0]
+
+    llm = MagicMock()
+    llm.get_embedding.side_effect = flaky
+    assert reembed_patents(_open(db), llm, show_progress=False) == (2, [])
+
+
+def test_reembed_skip_failed_still_aborts_when_nothing_embeds(db):
+    with pytest.raises(RuntimeError, match="input rejected"):
+        reembed_patents(
+            _open(db), _llm_rejecting("P1", "P2"), show_progress=False, skip_failed=True
+        )
+    _assert_old_vectors_usable(db)
+
+
+def test_reembed_gives_up_early_when_the_model_is_down(tmp_path):
+    store = _open(tmp_path / "many.db")
+    for i in range(200):
+        store.insert_patent(Patent(id=f"P{i}", title=f"P{i}"))
+
+    def down(_text):
+        time.sleep(0.005)  # a real call takes time; an instant one would drain the queue
+        raise RuntimeError("model down")
+
+    llm = MagicMock()
+    llm.get_embedding.side_effect = down
+    with pytest.raises(RuntimeError, match="model down"):
+        reembed_patents(store, llm, show_progress=False)
+    assert llm.get_embedding.call_count < 100
+
+
+def test_reembed_skip_failed_handles_many_scattered_rejections(tmp_path):
+    """On the retry pass every patent has already failed; that is not an outage."""
+    store = _open(tmp_path / "many.db")
+    for i in range(30):
+        store.insert_patent(Patent(id=f"P{i:02}", title=f"P{i:02}"))
+    bad = [f"P{i:02}" for i in range(0, 30, 2)]
+    result = reembed_patents(store, _llm_rejecting(*bad), show_progress=False, skip_failed=True)
+    assert result == (15, bad)
+
+
+def test_reembed_rejects_wrong_dimension_before_dropping_vectors(db):
+    with pytest.raises(ValueError, match=r"6 dimensions.*4"):
+        reembed_patents(_open(db), _llm([0.1] * 6), show_progress=False)
+    _assert_old_vectors_usable(db)
+
+
+def test_reembed_aborts_if_patents_were_added_meanwhile(db):
+    other = _open(db, OLD)
+
+    def embed(_text):
+        if other.get_patent("P3") is None:
+            other.insert_patent(Patent(id="P3", title="P3"), embedding=[1.0, 0.0, 0.0, 0.0])
+        return [0.0, 0.0, 0.0, 1.0]
+
+    llm = MagicMock()
+    llm.get_embedding.side_effect = embed
+    # One worker: `other` is shared between embedding calls in this test only.
+    with (
+        patch("triz_ai.patents.ingest._REEMBED_WORKERS", 1),
+        pytest.raises(RuntimeError, match="added.*Run 'triz-ai reembed' again"),
+    ):
+        reembed_patents(_open(db), llm, show_progress=False)
+    assert len(_open(db, OLD).search_patents([1.0, 0.0, 0.0, 0.0])) == 3
+
+
+def test_insert_never_overwrites_the_incomplete_marker(db):
+    """An ingest that passed its check just before a rebuild began must not hide it."""
+    store = _open(db, OLD)
+    with (
+        patch.object(store, "_check_embedding_model"),
+        sqlite3.connect(db) as conn,
+    ):
+        conn.execute("UPDATE embedding_meta SET model = ?", (_REEMBED_INCOMPLETE,))
+        conn.commit()
+        with pytest.raises(EmbeddingModelMismatchError, match="did not finish"):
+            store.insert_patent(Patent(id="P3", title="P3"), embedding=[1.0, 0.0, 0.0, 0.0])
+    assert store.get_patent("P3") is None
+
+
+def test_interrupted_swap_is_refused_until_rerun(db):
+    store = _open(db)
+    with (
+        patch.object(store, "_insert_embedding", side_effect=RuntimeError("disk full")),
+        pytest.raises(RuntimeError, match="disk full"),
+    ):
+        reembed_patents(store, _llm(), show_progress=False)
     with pytest.raises(EmbeddingModelMismatchError, match="did not finish"):
         store.search_patents([0.0, 0.0, 0.0, 1.0])
 
     reembed_patents(store, _llm(), show_progress=False)
     assert len(store.search_patents([0.0, 0.0, 0.0, 1.0])) == 2
+
+
+def test_reembed_without_a_known_model_does_not_look_unfinished(db):
+    injected = PatentStore(db_path=db, vector_store=SqliteVecStore(db_path=db, dimensions=4))
+    injected.init_db()
+    reembed_patents(injected, _llm(), show_progress=False)
+    with pytest.raises(EmbeddingModelMismatchError, match="unrecorded model"):
+        _open(db).search_patents([0.0, 0.0, 0.0, 1.0])
+
+
+def test_explicit_dimensions_without_a_model_disables_the_check(db):
+    """The caller supplies its own vectors, so the configured model is irrelevant."""
+    _forget_model(db)
+    store = PatentStore(db_path=db, dimensions=4)
+    store.init_db()
+    assert len(store.search_patents([1.0, 0.0, 0.0, 0.0])) == 2
+
+
+def test_openai_routing_prefix_is_not_a_different_model(db):
+    """One gateway model is 'openai/x' with the litellm extra and 'x' without it."""
+    reembed_patents(_open(db, "openai/embedder"), _llm(), show_progress=False)
+    assert len(_open(db, "embedder").search_patents([0.0, 0.0, 0.0, 1.0])) == 2
 
 
 def test_cli_reembed(db, monkeypatch):

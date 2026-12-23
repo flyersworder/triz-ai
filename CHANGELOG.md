@@ -17,8 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `triz-ai reembed` rebuilds patent embeddings with the configured model, including at a different dimension. Classifications, matrix observations, candidates and search observations are kept.
-- The database now records which embedding model made its vectors. Searching or ingesting with a different model raises `EmbeddingModelMismatchError` instead of returning meaningless matches.
+- `triz-ai reembed` rebuilds patent embeddings with the configured model, including at a different dimension. Classifications, matrix observations, candidates and search observations are kept. Nothing is replaced until every new vector has been computed; `--skip-failed` continues without patents the model rejects.
+- The database now records which embedding model made its vectors. Searching or ingesting with a different model raises `EmbeddingModelMismatchError` instead of returning meaningless matches. The check is off for `PatentStore` callers that pass their own `dimensions` or `vector_store`, unless they also pass `embedding_model`.
 
 ### Changed
 
