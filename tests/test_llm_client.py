@@ -1,9 +1,11 @@
 """Tests for LLM client with mocked litellm and openai fallback calls."""
 
 import json
+import sys
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+import openai
 import pytest
 
 from triz_ai.llm.client import (
@@ -11,6 +13,7 @@ from triz_ai.llm.client import (
     LLMClient,
     PatentClassification,
     TrizAIError,
+    _friendly_error,
     _strictify_schema,
 )
 
@@ -640,6 +643,23 @@ class TestOpenAIFallback:
             client = LLMClient()
             with pytest.raises(TrizAIError, match="embeddings.api_base"):
                 client.get_embedding("test text")
+
+
+def test_ssl_verify_false_does_not_need_the_httpx_package(client, monkeypatch):
+    """openai 3.x depends on httpx2 and no longer installs httpx."""
+    monkeypatch.setitem(sys.modules, "httpx", None)  # makes `import httpx` fail
+    client.ssl_verify = False
+    built = client._build_openai_client(
+        "https://gateway.internal/v1", "key", timeout=5.0, max_retries=0
+    )
+    assert isinstance(built._client, openai.DefaultHttpxClient)
+
+
+def test_missing_package_is_not_reported_as_a_missing_model():
+    """'ModuleNotFoundError' contains 'NotFoundError', the provider's 404 error."""
+    message = str(_friendly_error(ModuleNotFoundError("No module named 'httpx'")))
+    assert "No module named 'httpx'" in message
+    assert "Model not found" not in message
 
 
 class TestCompleteResponseFormat:
