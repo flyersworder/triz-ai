@@ -84,7 +84,7 @@ triz-ai/
 | Storage | SQLite + pluggable vector | Relational data via `PatentRepository` protocol (default: SQLite-backed `PatentStore`); vector search via `VectorStore` protocol (default: sqlite-vec). Both layers pluggable for Postgres, DynamoDB, etc. |
 | Data models | pydantic | JSON schema validation, structured LLM output |
 | Terminal UI | rich | Tables, progress bars, formatted output |
-| PDF parsing | pdfplumber | Lightweight PDF text extraction for patent documents |
+| PDF parsing | pypdfium2 | Lightweight PDF text extraction for patent documents |
 
 ## Error Handling
 

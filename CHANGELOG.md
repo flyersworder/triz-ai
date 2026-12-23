@@ -26,7 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A failed patent search prints one line with the reason instead of a long traceback, and embedding errors name the model and the `embeddings.model` config key. Ingest warnings now say why a patent could not be embedded.
-- Dependencies upgraded (`uv lock --upgrade`), including litellm 1.106.6 → 1.115.0, openai 2.54.0 → 3.76.1, huggingface-hub 1.33.0 → 2.8.0 and cryptography 50 → 51. Without the litellm extra, openai 3.x trusts the operating system's certificates instead of the `certifi` bundle, so install a corporate CA there or set `SSL_CERT_FILE`.
+- Dependencies upgraded (`uv lock --upgrade`), including litellm 1.106.6 → 1.115.0, openai 2.54.0 → 3.76.1 and huggingface-hub 1.33.0 → 2.8.0. Without the litellm extra, openai 3.x trusts the operating system's certificates instead of the `certifi` bundle, so install a corporate CA there or set `SSL_CERT_FILE`.
+- PDF ingestion uses `pypdfium2` instead of `pdfplumber`. This removes six packages, including pillow and its unfixed advisory GHSA-rr9w-vmjp-9cg9. Extracted text can differ slightly in line order.
 - The filelock override floor is now `>=4.3.0`, below which filelock has known advisories.
 - Pre-commit hooks updated: ruff v0.17.0 → v0.17.8 and validate-pyproject 0.26 → 0.27.
 

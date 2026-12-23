@@ -47,13 +47,15 @@ def _ingest_txt(path: Path) -> list[Patent]:
 
 
 def _ingest_pdf(path: Path) -> list[Patent]:
-    """Ingest a PDF file using pdfplumber."""
-    import pdfplumber
+    """Ingest a PDF file using pypdfium2."""
+    import pypdfium2
 
-    with pdfplumber.open(path) as pdf:
+    with pypdfium2.PdfDocument(path) as pdf:
         pages_text = []
-        for page in pdf.pages:
-            text = page.extract_text()
+        for page in pdf:
+            text = page.get_textpage().get_text_bounded()
+            # PDFium ends lines with CRLF and writes U+0002 for a line-end hyphen.
+            text = text.replace("\r\n", "\n").replace("\x02", "-").strip()
             if text:
                 pages_text.append(text)
 
