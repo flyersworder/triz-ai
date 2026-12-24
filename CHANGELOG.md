@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **The standard solutions of the Su-Field method are now the published 76.** Up to 0.23.0 there were only 55, and 32 of them had a number that means something else in TRIZ books, or were no standard solutions at all. The numbers now match Altshuller's list. The descriptions are in our own words.
-- A recommended standard solution always gets the name that belongs to its number, because the name no longer comes from the model. Unknown numbers are left out.
+- A recommended standard solution always gets the name that belongs to its number, because both now come from our list. If the model gives the exact name with a wrong number, the name counts. Unknown ones are left out.
 - If the Su-Field method finds no standard solution, the output now says so instead of only leaving out the inventive ideas.
 
 ### Removed

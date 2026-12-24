@@ -106,6 +106,16 @@ def test_the_name_comes_from_our_list(written):
     ]
 
 
+@pytest.mark.parametrize("wrong_number", ["1.2.6", "1.2.1", ""])
+@pytest.mark.parametrize("change", [str, str.upper, lambda name: f" {name}. "])
+def test_an_exact_name_wins_over_a_wrong_number(wrong_number, change, caplog):
+    _, result = _analyze((wrong_number, change(_name("1.2.4")), "why"))
+    assert result.details["standard_solutions"] == [
+        {"id": "1.2.4", "name": _name("1.2.4"), "applicability": "why"}
+    ]
+    assert "1.2.4" in caplog.text
+
+
 def test_unknown_and_repeated_numbers_are_dropped():
     _, result = _analyze(
         ("1.2.1", "x", "first"), ("9.9.9", "x", "y"), ("2.4.13", "x", "y"), ("1.2.1", "x", "again")

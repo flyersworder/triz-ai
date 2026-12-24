@@ -14,16 +14,22 @@ logger = logging.getLogger(__name__)
 def _from_our_list(recommended: list[StandardSolution]) -> list[tuple[StandardSolution, str]]:
     """The recommended standards with the name and description from our list.
 
-    The model writes number and name itself, so they may not belong together.
+    The model writes number and name itself, so they may not belong together. An exact name wins,
+    because the reason that the model gives was written for it. Otherwise the number counts.
     """
     known = {s.id: s for s in load_standard_solutions()}
+    by_name = {s.name.lower(): s for s in known.values()}
     found = {}
     for solution in recommended:
         number = re.search(r"\d\.\d\.\d+", solution.id)
-        standard = known.get(number.group()) if number else None
+        numbered = known.get(number.group()) if number else None
+        standard = by_name.get(solution.name.strip(" .").lower(), numbered)
         if standard is None:
             logger.warning("Dropped the unknown standard solution %r", solution.id)
-        elif standard.id not in found:
+            continue
+        if standard is not numbered:
+            logger.warning("Standard solution %r is %s by name", solution.id, standard.id)
+        if standard.id not in found:
             named = solution.model_copy(update={"id": standard.id, "name": standard.name})
             found[standard.id] = (named, standard.description)
     return list(found.values())
