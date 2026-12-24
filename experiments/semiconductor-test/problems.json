@@ -1,0 +1,122 @@
+[
+ {
+  "id": "semi-1",
+  "method": "su_field",
+  "field": "wafer processing",
+  "problem": "After copper CMP on our 300 mm wafers we get residual metal films only a few nanometres thick between dense lines, and they cause leakage that shows up weeks later at electrical test. Optical inspection cannot tell them apart from the underlying pattern, and e-beam review is far too slow to cover a whole wafer."
+ },
+ {
+  "id": "semi-2",
+  "method": "su_field",
+  "field": "packaging",
+  "problem": "In our hybrid-bonded die stacks, some copper pads touch but never fuse, so they pass electrical test and then open after thermal cycling. Acoustic microscopy cannot resolve pads of a few microns through the silicon, and cross-sectioning destroys the part."
+ },
+ {
+  "id": "semi-3",
+  "method": "su_field",
+  "field": "power electronics",
+  "problem": "We need the junction temperature of each SiC MOSFET die inside a paralleled half-bridge module while it switches at 100 kHz under load. The case thermistor lags by seconds and sees only an average, and we cannot open the molded module to view the dies."
+ },
+ {
+  "id": "semi-4",
+  "method": "su_field",
+  "field": "device design",
+  "problem": "Our GaN HEMTs show current collapse, and we want to know where along the gate-drain region the charge gets trapped during the first microsecond after high-voltage switching. Terminal measurements only give a lumped on-resistance, and the field plates cover the area we care about."
+ },
+ {
+  "id": "semi-5",
+  "method": "su_field",
+  "field": "wafer handling",
+  "problem": "Some wafers arrive at lithography with tiny edge chips or cracks picked up somewhere among dozens of robot transfers, and a few later shatter in furnaces. We only inspect edges at a couple of steps, so by the time we find damage we cannot tell which end effector or cassette caused it, and adding inspection stops costs too much throughput."
+ },
+ {
+  "id": "semi-6",
+  "method": "su_field",
+  "field": "test and inspection",
+  "problem": "Our RF front-end dies have to be screened at 110 GHz on wafer, but probe contact resistance and pad wear shift the readings by more than the pass/fail margin. Recalibrating after every few touchdowns would make test time unaffordable."
+ },
+ {
+  "id": "semi-7",
+  "method": "su_field",
+  "field": "device design",
+  "problem": "In our backside-illuminated image sensors, a handful of pixels develop random telegraph noise that we trace to single traps, but we cannot determine whether a given trap sits at the source follower interface or in the nearby isolation oxide. The pixel circuit only gives us the output voltage, and failure analysis physically removes the thing we want to measure."
+ },
+ {
+  "id": "semi-8",
+  "method": "su_field",
+  "field": "wafer processing",
+  "problem": "We need to know the etch depth at the bottom of 100:1 memory channel holes while the plasma etch is running, so we can stop before punching through. The optical emission signal is swamped because the exposed area at the hole bottoms is tiny and the byproducts take a long time to get out."
+ },
+ {
+  "id": "semi-9",
+  "method": "su_field",
+  "field": "packaging",
+  "problem": "Moisture gets into the underfill and mold compound of our large flip-chip packages during storage, and some then delaminate at reflow. Weighing sample parts gives only a bulk average and says nothing about how much water sits at the die interface of the actual part going into the oven."
+ },
+ {
+  "id": "semi-10",
+  "method": "su_field",
+  "field": "test and inspection",
+  "problem": "Our 3D-stacked processor has an intermittent short that appears only under certain test vectors and sits somewhere among eight thinned dies. Lock-in thermography gives a smeared hotspot with poor depth resolution, and grinding down layer by layer often makes the fault disappear."
+ },
+ {
+  "id": "semi-11",
+  "method": "su_field",
+  "field": "Wafer processing",
+  "problem": "After copper CMP, the brush scrub in our post-clean leaves ceria and organic residue particles stuck on the low-k dielectric between lines. Raising brush pressure or using a stronger chemistry removes more of them but scratches the copper and pushes up the k value."
+ },
+ {
+  "id": "semi-12",
+  "method": "su_field",
+  "field": "Wafer handling",
+  "problem": "Our vacuum end effector cannot hold 50 µm thinned wafers with 3 mm of bow, because air leaks in around the edge and the wafer slips during fast moves. Increasing the vacuum flow dimples the die over the suction ports and has cracked several wafers."
+ },
+ {
+  "id": "semi-13",
+  "method": "su_field",
+  "field": "Packaging",
+  "problem": "Epoxy mold compound delaminates from the nickel-palladium-gold finish on our QFN leadframes after moisture soak and reflow. Roughening the surface enough to hold the compound causes resin bleed and poor wire bonding on the same leadframe."
+ },
+ {
+  "id": "semi-14",
+  "method": "su_field",
+  "field": "Power electronics",
+  "problem": "In our SiC traction inverter module, the thermal grease between the baseplate and the cold plate pumps out over power cycling, and junction temperature climbs steadily. Stiffer grease stays put longer but gives a thicker bond line that runs too hot from the start."
+ },
+ {
+  "id": "semi-15",
+  "method": "su_field",
+  "field": "Device design",
+  "problem": "The gate on our p-GaN HEMT loses control of the channel as we shorten it for higher frequency, and off-state leakage rises sharply. Thinning the AlGaN barrier to bring the gate closer costs too much 2DEG density and raises on-resistance."
+ },
+ {
+  "id": "semi-16",
+  "method": "su_field",
+  "field": "Test",
+  "problem": "During wafer sort, our probe tips pick up aluminum oxide from the pads and contact resistance drifts until good dies fail. More overdrive or more frequent abrasive cleaning helps for a while, but it damages the circuitry under the pads or wears out the probe card early."
+ },
+ {
+  "id": "semi-17",
+  "method": "su_field",
+  "field": "Lithography",
+  "problem": "Our EUV resist absorbs so few photons at the target dose that 16 nm lines come out with rough edges and random bridging. Raising the dose fixes much of it but drops scanner throughput below what the fab can accept."
+ },
+ {
+  "id": "semi-18",
+  "method": "su_field",
+  "field": "Plasma etching",
+  "problem": "In high aspect ratio oxide etch for 3D NAND channel holes, charge building up on the hole walls deflects incoming ions, so holes twist and stop short near the bottom. Higher bias power straightens them somewhat but consumes the carbon mask before the etch is finished."
+ },
+ {
+  "id": "semi-19",
+  "method": "su_field",
+  "field": "Die attach",
+  "problem": "Our pick-and-place tool often fails to lift 40 µm memory dies off the dicing tape because the tape holds them more strongly than the die can bend without breaking. A lower-tack tape solves pickup but lets dies fly off during blade dicing."
+ },
+ {
+  "id": "semi-20",
+  "method": "su_field",
+  "field": "Inspection",
+  "problem": "We need to find voids a few hundred nanometers across at the buried copper-to-copper interface of hybrid-bonded wafers before further processing. Acoustic microscopy cannot resolve them, and X-ray at the needed resolution takes hours per small area."
+ }
+]
