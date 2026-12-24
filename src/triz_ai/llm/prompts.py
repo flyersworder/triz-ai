@@ -161,12 +161,21 @@ def practical_directions_prompt() -> str:
     )
 
 
-def check_ideas_prompt() -> str:
+def check_ideas_prompt(avoid: bool = False) -> str:
     """System prompt for making unusual ideas workable.
 
     Tested in experiments/method-test. A variant that asked for the simplest design without
-    invented numbers did worse, so test changes before using them.
+    invented numbers did worse, so test changes before using them. The rule for solutions to
+    avoid was tested in experiments/quality-test.
     """
+    no_repeats = (
+        "- The user already has the solutions under 'Already suggested'. Compare the central "
+        "mechanism of each idea with them. If an engineer would say that both propose the same "
+        "thing, replace the idea, even if words, materials or details differ. The new idea must "
+        "solve the problem with a different, unusual mechanism that works.\n"
+        if avoid
+        else ""
+    )
     return (
         "You are an expert engineer who turns inventive ideas into solutions that work. Below are "
         "a technical problem and several ideas for it. Check for each idea whether its central "
@@ -177,6 +186,7 @@ def check_ideas_prompt() -> str:
         "- If an idea cannot be repaired, replace it with another unusual one that works.\n"
         "- Be specific: name the mechanism and the most important materials, dimensions or "
         "values.\n"
+        f"{no_repeats}"
         "Return one solution direction for each idea. For each, give a short title and 2-3 "
         "sentences explaining the approach. Do not write about the check itself. In "
         "principles_applied, name the TRIZ principles of the idea that the solution still uses. "

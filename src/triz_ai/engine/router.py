@@ -13,7 +13,7 @@ from triz_ai.engine.physical import analyze_physical
 from triz_ai.engine.su_field import analyze_su_field
 from triz_ai.engine.trends import analyze_trends
 from triz_ai.engine.trimming import analyze_trimming
-from triz_ai.llm.client import LLMClient
+from triz_ai.llm.client import LLMClient, SolutionDirection
 from triz_ai.patents.repository import PatentRepository
 
 logger = logging.getLogger(__name__)
@@ -115,7 +115,8 @@ def route(
     """Suggest solutions for a problem.
 
     `ideas` decides which kinds, and each solution direction has its "kind":
-    - "inventive": unusual ideas from the TRIZ pipeline that fits the problem
+    - "inventive": unusual ideas from the TRIZ pipeline that fits the problem. A second step
+      repairs or replaces ideas that would not work or that repeat a practical one.
     - "practical": what an experienced engineer would suggest, from a plain prompt without
       TRIZ. The result has the method "plain_prompt" and no analysis.
     - "both": the two at the same time, inventive ones first. If one of them fails, the
@@ -133,20 +134,15 @@ def route(
         context_results = run_stage_tools(research_tools, "context", problem_text)
         problem_text = add_context(problem_text, context_results)
 
-    if ideas == "inventive":
-        result = _run_triz(problem_text, llm_client, store, method, router_model, research_tools)
-        for direction in result.solution_directions:
-            direction["kind"] = "inventive"
-        return result
-
     if ideas == "practical":
         batch = llm_client.practical_directions(problem_text)
         result = AnalysisResult(problem=problem_text, method=PLAIN_PROMPT)
     else:
+        # Inventive ideas need them too, because the check compares the two kinds
         practical = _in_background(llm_client.practical_directions, problem_text)
         triz_error: Exception | None = None
         try:
-            # Enrichment has to wait for all ideas
+            # Enrichment has to wait for the final ideas
             result = _run_triz(
                 problem_text,
                 llm_client,
@@ -156,20 +152,26 @@ def route(
                 _without_stage(research_tools, "enrichment"),
             )
         except Exception as error:
+            if ideas == "inventive":
+                raise
             logger.warning("The TRIZ analysis failed: %s", error)
             triz_error = error
             result = AnalysisResult(
                 problem=problem_text, method=PLAIN_PROMPT, suggestions_error=str(error)
             )
+        batch = None
         try:
             batch = practical.result()
         except Exception as error:
             if triz_error:
                 raise triz_error from None
-            if not result.solution_directions:
-                raise
-            logger.warning("Practical ideas could not be written: %s", error)
-            result.practical_error = str(error)
+            if ideas == "both":
+                if not result.solution_directions:
+                    raise
+                logger.warning("Practical ideas could not be written: %s", error)
+                result.practical_error = str(error)
+        _check_ideas(result, llm_client, batch.directions if batch else [])
+        if ideas == "inventive":
             batch = None
 
     for direction in result.solution_directions:
@@ -182,6 +184,27 @@ def route(
         problem_text, result.solution_directions, research_tools
     )
     return result
+
+
+def _check_ideas(
+    result: AnalysisResult, llm_client: LLMClient, avoid: list[SolutionDirection]
+) -> None:
+    """Make the ideas of a TRIZ pipeline workable, and different from the practical ones.
+
+    TRIZ leads to unusual ideas, but many would not work as they are, and some are what an
+    engineer would suggest anyway. If the check fails, the ideas stay as they are.
+    """
+    if not result.solution_directions:
+        return
+    result.details["ideas_checked"] = False
+    try:
+        ideas = [SolutionDirection.model_validate(d) for d in result.solution_directions]
+        checked = llm_client.check_ideas(result.problem, ideas, avoid=avoid).directions
+        if checked:
+            result.solution_directions = [d.model_dump() for d in checked]
+            result.details["ideas_checked"] = True
+    except Exception as error:
+        logger.warning("The ideas could not be checked, keeping them as they are: %s", error)
 
 
 def _run_triz(

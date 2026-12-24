@@ -38,6 +38,7 @@ def llm():
     llm.practical_directions.return_value = SolutionDirectionBatch(
         directions=[_direction("bolt"), _direction("glue")]
     )
+    llm.check_ideas.side_effect = lambda _, ideas, avoid: SolutionDirectionBatch(directions=ideas)
     return llm
 
 
@@ -71,9 +72,9 @@ def test_both_kinds_are_the_default(llm, triz):
     assert _ideas(route("p", llm)) == INVENTIVE + PRACTICAL
 
 
-def test_inventive_makes_no_extra_call(llm, triz):
+def test_inventive_shows_no_practical_ideas(llm, triz):
+    """They are still written, because the check replaces inventive ideas that repeat them."""
     assert _ideas(route("p", llm, ideas="inventive")) == INVENTIVE
-    llm.practical_directions.assert_not_called()
 
 
 def test_practical_runs_no_triz(llm, triz):
@@ -171,7 +172,11 @@ def test_an_interrupt_does_not_wait_for_the_practical_ideas(llm, triz):
 
 @pytest.mark.parametrize(
     ("ideas", "expected"),
-    [("both", ["bellows", "bolt", "glue"]), ("practical", ["bolt", "glue"])],
+    [
+        ("both", ["bellows", "bolt", "glue"]),
+        ("practical", ["bolt", "glue"]),
+        ("inventive", ["bellows"]),
+    ],
 )
 def test_enrichment_tools_run_once_and_see_all_ideas(llm, triz, ideas, expected):
     seen = []
@@ -184,7 +189,7 @@ def test_enrichment_tools_run_once_and_see_all_ideas(llm, triz, ideas, expected)
     result = route("p", llm, research_tools=[tool], ideas=ideas)
     assert seen == [expected]
     assert len(result.enrichment) == 1
-    if ideas == "both":  # the pipeline gets the tool without the stage that runs later
+    if ideas != "practical":  # the pipeline gets the tool without the stage that runs later
         assert [t.stages for t in triz.call_args.kwargs["research_tools"]] == [["search"]]
     assert tool.stages == ["search", "enrichment"]
 

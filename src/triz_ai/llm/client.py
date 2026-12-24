@@ -895,18 +895,28 @@ class LLMClient:
         )
 
     def check_ideas(
-        self, problem_text: str, ideas: list[SolutionDirection]
+        self,
+        problem_text: str,
+        ideas: list[SolutionDirection],
+        avoid: list[SolutionDirection] | None = None,
     ) -> SolutionDirectionBatch:
-        """Check whether ideas can work, and repair or replace those that cannot."""
+        """Check whether ideas can work, and repair or replace those that cannot.
+
+        Ideas that repeat a solution in `avoid` are replaced too.
+        """
         known = list(dict.fromkeys(name for idea in ideas for name in idea.principles_applied))
         listed = "\n\n".join(
             f"{i}. {idea.title}: {idea.description}\n"
             f"TRIZ principles: {', '.join(idea.principles_applied) or 'none'}"
             for i, idea in enumerate(ideas, 1)
         )
+        if avoid:
+            listed += "\n\nAlready suggested:\n" + "\n".join(
+                f"- {other.title}: {other.description}" for other in avoid
+            )
         for _ in range(2):
             batch = self._complete(
-                check_ideas_prompt(),
+                check_ideas_prompt(avoid=bool(avoid)),
                 f"Problem: {problem_text}\n\nIdeas:\n{listed}",
                 SolutionDirectionBatch,
             )

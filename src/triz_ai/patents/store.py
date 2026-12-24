@@ -234,8 +234,8 @@ class PatentStore:
         """Relevance cutoff for `analyze`, where one has been measured.
 
         With qwen3-embedding-8b at 768 dimensions in sqlite-vec (L2 distance),
-        battery patents were 0.75-1.0 from battery problems and almost always above
-        1.0 from unrelated ones. Other models, dimensions and vector stores have
+        0.96 kept patents for 29 of 30 battery problems, and let battery patents into 1 of
+        60 other problems (1.0: into 9). Other models, dimensions and vector stores have
         their own scale, so nothing is assumed for them.
         """
         measured = (
@@ -243,7 +243,7 @@ class PatentStore:
             and self._dimensions == 768
             and (self._embedding_model or "").endswith("qwen3-embedding-8b")
         )
-        return 1.0 if measured else None
+        return 0.96 if measured else None
 
     def _get_conn(self) -> sqlite3.Connection:
         conn = getattr(self._tls, "conn", None)

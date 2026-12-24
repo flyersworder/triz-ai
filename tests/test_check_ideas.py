@@ -13,8 +13,9 @@ import pytest
 from rich.console import Console
 
 from triz_ai import cli
-from triz_ai.engine import analyzer, ariz
-from triz_ai.engine.analyzer import analyze_contradiction
+from triz_ai.engine import ariz, router
+from triz_ai.engine.analyzer import AnalysisResult
+from triz_ai.engine.router import route
 from triz_ai.llm.client import (
     ExtractedContradiction,
     LLMClient,
@@ -36,17 +37,35 @@ CHECKED = SolutionDirection(
 )
 
 
+PLAIN = SolutionDirection(
+    title="Vent duct", description="A duct takes the gas out of the pack.", principles_applied=[]
+)
+
+
 def _llm(check):
     llm = MagicMock()
-    llm.extract_contradiction.return_value = ExtractedContradiction(
-        improving_param=27, worsening_param=36, reasoning="r", confidence=0.9
-    )
-    llm.generate_solution_directions.return_value = SolutionDirectionBatch(directions=[IDEA])
+    llm.practical_directions.return_value = SolutionDirectionBatch(directions=[PLAIN])
     if isinstance(check, Exception):
         llm.check_ideas.side_effect = check
     else:
         llm.check_ideas.return_value = SolutionDirectionBatch(directions=check)
     return llm
+
+
+@pytest.fixture(autouse=True)
+def pipeline(monkeypatch):
+    """A stand-in for all TRIZ pipelines, with one idea."""
+    fake = MagicMock(
+        side_effect=lambda problem, *_, **__: AnalysisResult(
+            problem=problem, solution_directions=[IDEA.model_dump()]
+        )
+    )
+    monkeypatch.setattr(router, "_get_pipeline", lambda method: fake)
+    return fake
+
+
+def _titles(result, kind="inventive"):
+    return [d["title"] for d in result.solution_directions if d["kind"] == kind]
 
 
 def _shown(result):
@@ -57,34 +76,60 @@ def _shown(result):
     return out.getvalue()
 
 
-def test_the_checked_ideas_are_the_suggestions():
+@pytest.mark.parametrize("method", sorted(router.VALID_METHODS))
+def test_the_ideas_of_every_method_are_checked_against_the_practical_ones(method):
+    """Without the check, a third of them repeated a practical idea."""
     llm = _llm([CHECKED])
-    result = analyze_contradiction("problem", None, llm)
-    llm.check_ideas.assert_called_once_with("problem", [IDEA])
-    assert [d["title"] for d in result.solution_directions] == [CHECKED.title]
+    result = route("problem", llm, method=method)
+    llm.check_ideas.assert_called_once_with("problem", [IDEA], avoid=[PLAIN])
+    assert _titles(result) == [CHECKED.title]
+    assert _titles(result, "practical") == [PLAIN.title]
     assert result.details["ideas_checked"] is True
     assert "not checked" not in _shown(result)
 
 
+def test_inventive_ideas_alone_also_avoid_the_obvious_ones():
+    llm = _llm([CHECKED])
+    result = route("problem", llm, method="trimming", ideas="inventive")
+    llm.check_ideas.assert_called_once_with("problem", [IDEA], avoid=[PLAIN])
+    assert [d["title"] for d in result.solution_directions] == [CHECKED.title]
+
+
+@pytest.mark.parametrize("ideas", ["both", "inventive"])
+def test_the_check_runs_without_practical_ideas(ideas):
+    llm = _llm([CHECKED])
+    llm.practical_directions.side_effect = ProviderUnavailableError("down")
+    result = route("problem", llm, method="trends", ideas=ideas)
+    llm.check_ideas.assert_called_once_with("problem", [IDEA], avoid=[])
+    assert [d["title"] for d in result.solution_directions] == [CHECKED.title]
+
+
+def test_no_check_without_inventive_ideas(pipeline):
+    pipeline.side_effect = lambda problem, *_, **__: AnalysisResult(problem=problem)
+    llm = _llm([CHECKED])
+    route("problem", llm, method="trends")
+    llm.check_ideas.assert_not_called()
+
+
 @pytest.mark.parametrize("check", [TrizAIError("no answer"), ProviderUnavailableError("down"), []])
 def test_a_failed_check_keeps_the_ideas_and_says_so(check):
-    result = analyze_contradiction("problem", None, _llm(check))
-    assert [d["title"] for d in result.solution_directions] == [IDEA.title]
+    result = route("problem", _llm(check), method="su_field")
+    assert _titles(result) == [IDEA.title]
     assert result.suggestions_error is None
     assert result.details["ideas_checked"] is False
     assert "not checked" in _shown(result)
 
 
-def test_deep_mode_leaves_the_check_to_its_own_verification(monkeypatch):
-    seen = {}
-
-    def fake(*args, **kwargs):
-        seen.update(kwargs)
-        return MagicMock()
-
-    monkeypatch.setattr(analyzer, "analyze_contradiction", fake)
-    ariz._get_pipeline_fn("technical_contradiction")("problem", None, MagicMock())
-    assert seen["check"] is False
+def test_the_pipelines_leave_the_check_to_the_router():
+    """Deep mode runs them too, and verifies all ideas in its last pass."""
+    llm = MagicMock()
+    llm.extract_contradiction.return_value = ExtractedContradiction(
+        improving_param=27, worsening_param=36, reasoning="r", confidence=0.9
+    )
+    llm.generate_solution_directions.return_value = SolutionDirectionBatch(directions=[IDEA])
+    result = ariz._get_pipeline_fn("technical_contradiction")("problem", None, llm)
+    assert [d["title"] for d in result.solution_directions] == [IDEA.title]
+    llm.check_ideas.assert_not_called()
 
 
 # --- The call to the model ---
@@ -165,3 +210,12 @@ def test_checked_ideas_without_a_description_are_an_error(replies):
     replies.queue = [{"directions": [empty]}] * 2
     with pytest.raises(TrizAIError):
         LLMClient().check_ideas("p", [IDEA])
+
+
+def test_the_prompt_lists_what_to_avoid(replies):
+    replies.queue = [{"directions": [CHECKED.model_dump()]}] * 2
+    LLMClient().check_ideas("p", [IDEA], avoid=[PLAIN])
+    LLMClient().check_ideas("p", [IDEA])
+    assert PLAIN.description in replies.prompts[0]
+    assert "already suggested" in replies.prompts[0].lower()
+    assert "already suggested" not in replies.prompts[1].lower()
