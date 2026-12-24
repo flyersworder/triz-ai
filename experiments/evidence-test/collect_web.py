@@ -72,11 +72,13 @@ def one(q):
         principles=ids,
         web=w,
         cost=cost,
+        of=run.digest(q["question"]),
     )
 
 
 # web-all.json has every result, web.json only those that do not show the source
-out = run.fill("web-all.json", {q["n"]: q for q in qs}, lambda o: o["n"], one, 10)
+jobs = {(q["n"], run.digest(q["question"])): q for q in qs}
+out = run.fill("web-all.json", jobs, lambda o: (o["n"], o["of"]), one, 10)
 print(
     "web results per question",
     [len(o["web"]) for o in out],

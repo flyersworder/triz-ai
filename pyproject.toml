@@ -68,7 +68,8 @@ build-backend = "hatchling.build"
 packages = ["src/triz_ai"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/experiments"]
+# .claude has private settings, which a local build would include
+exclude = ["/experiments", "/.claude"]
 
 [dependency-groups]
 dev = [

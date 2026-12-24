@@ -33,7 +33,7 @@ In its output, "left" is the first version of a pair and "right" the second. A =
 
 ## Run it again
 
-Results will differ, because models and web search change, and the embedding service does not return exactly the same numbers twice. It needs `OPENROUTER_API_KEY` in `.env` and costs about $15. The steps only add what is missing, so if one stops, run it again. To start from zero, first delete the field's `answers*.json`, `panel*.json`, `match.json` and `web-all.json`. Set the field first, for example `export EVIDENCE_FOLDER=power EVIDENCE_FIELD="power electronics"`; the default is batteries.
+Results will differ, because models and web search change, and the embedding service does not return exactly the same numbers twice. It needs `OPENROUTER_API_KEY` in `.env` and costs about $15. If a step stops, run it again: it only adds what is missing. Each saved result has a checksum (`of`) of the texts it is about, and is made again if they change. Set the field first, for example `export EVIDENCE_FOLDER=power EVIDENCE_FIELD="power electronics"`; the default is batteries.
 
 1. Run `sources.sql` in BigQuery (about 255 GB scanned) and save the database patents as `patents.json`. Then run `load_patents.py`.
 2. Save the patent pages linked in `questions.json` as `pages/US<number>A1.html`. Then run `collect_web.py`.

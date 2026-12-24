@@ -9,7 +9,6 @@ whose patent numbers were removed were wrongly rejected. panel.py has the correc
 import collections
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 import run
 from panel import SOURCE
@@ -34,7 +33,7 @@ keys = [k for k in answers if k[1] in "BC" and k[2] < 2]
 
 
 def clean(key):
-    text = answers[key]
+    text = answers[key[:3]]
     for _ in range(4):
         try:
             out = client._complete(CLEAN, text, Cleaned, max_tokens=8192).answer.strip()
@@ -44,22 +43,25 @@ def clean(key):
         numbers = lambda t: set(re.findall(r"\d+(?:\.\d+)?", t))  # noqa: E731
         kept = len(numbers(out) & numbers(text)) / max(len(numbers(text)), 1)
         if 0.75 < len(out) / len(text) < 1.05 and kept > 0.7 and not SOURCE.search(out):
-            return out
-    return None
+            break
+    else:
+        out = None
+    return {"n": key[0], "version": key[1], "run": key[2], "answer": out, "of": key[3]}
 
 
-with ThreadPoolExecutor(30) as pool:
-    cleaned = dict(zip(keys, pool.map(clean, keys), strict=True))
-failed = [k for k, t in cleaned.items() if t is None]
-print("could not be cleaned:", failed)
+jobs = {(*k, run.digest(answers[k])): (*k, run.digest(answers[k])) for k in keys}
+rows = run.fill(
+    "recheck-answers.json", jobs, lambda a: (a["n"], a["version"], a["run"], a["of"]), clean, 30
+)
+cleaned = {(a["n"], a["version"], a["run"]): a["answer"] for a in rows}
+rows = [a for a in rows if a["answer"]]
+print("could not be cleaned:", [k for k, t in cleaned.items() if t is None])
 ratio = {
     v: sum(len(cleaned[k]) for k in keys if k[1] == v and cleaned[k])
     / sum(len(answers[k]) for k in keys if k[1] == v and cleaned[k])
     for v in "BC"
 }
 print("length kept:", {k: round(r, 3) for k, r in ratio.items()})
-rows = [{"n": n, "version": v, "run": r, "answer": t} for (n, v, r), t in cleaned.items() if t]
-run.save("recheck-answers.json", rows)
 run.PAIRS = [("B", "C")]
 real_ask = run.ask
 result = {}

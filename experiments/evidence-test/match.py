@@ -17,16 +17,20 @@ def one(a):
         "run": a["run"],
         "match": m.match,
         "reason": m.reason,
+        "of": run.match_digest(q, a["answer"]),
     }
 
 
 def key(row):
-    return row["n"], row["version"], row["run"]
+    return row["n"], row["version"], row["run"], row.get("of")
 
 
-out = run.fill(
-    "match.json", {key(a): a for a in run.load("answers.json") if a["run"] < 2}, key, one, 25
-)
+jobs = {
+    (a["n"], a["version"], a["run"], run.match_digest(questions[a["n"]], a["answer"])): a
+    for a in run.load("answers.json")
+    if a["run"] < 2
+}
+out = run.fill("match.json", jobs, key, one, 25)
 print("cost $%.2f" % run.cost["usd"])
 for v in "ABCD":
     c = collections.Counter(m["match"] for m in out if m["version"] == v)

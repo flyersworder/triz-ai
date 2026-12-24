@@ -1,13 +1,9 @@
-"""Judge the answers without source mentions, with a panel of three judges. Judges only what is missing in panel.json."""
+"""Judge the answers without source mentions, with a panel of three judges. Judges only what is missing in panel.json, or whose texts have changed."""
 
 import collections
 import json
-import random
 import re
-import sys
-import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 import probe
 import run
@@ -43,10 +39,6 @@ class Cleaned(BaseModel):
 
 def load(name):
     return json.loads((folder / name).read_text())
-
-
-def save(name, data):
-    (folder / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 
 
 def numbers(text):
@@ -92,42 +84,26 @@ def clean(client, text):
 
 
 def clean_all(answers):
-    """Clean what is not in answers-clean.json yet. Returns the texts and the answers that changed."""
-    path = folder / "answers-clean.json"
-    rows = {
-        (a["n"], a["version"], a["run"]): a for a in (load(path.name) if path.exists() else [])
-    }
+    """Clean every answer that is not in answers-clean.json yet, or whose text has changed."""
     client = LLMClient()
-    todo = [k for k in answers if not rows.get(k, {}).get("checked")]
-    changed = set()
-    failed = []
 
     def one(key):
-        try:
-            return clean(client, rows[key]["answer"] if key in rows else answers[key])
-        except Exception as error:
-            failed.append(f"{key}: {str(error)[:100]}")
-            return False
+        n, version, number, of = key
+        # null: could not be cleaned, so it is left out and not tried again
+        text = clean(client, answers[n, version, number])
+        return {"n": n, "version": version, "run": number, "answer": text, "of": of}
 
-    with ThreadPoolExecutor(14) as pool:
-        for key, text in zip(todo, pool.map(one, todo), strict=True):
-            if text is False:
-                continue
-            if text != rows.get(key, {}).get("answer"):
-                changed.add(key)
-            n, version, number = key
-            # null: could not be cleaned, so it is left out and not tried again
-            rows[key] = {
-                "n": n,
-                "version": version,
-                "run": number,
-                "answer": text,
-                "checked": True,
-            }
-    save("answers-clean.json", [rows[k] for k in sorted(rows)])
-    dropped = sorted(k for k, r in rows.items() if r["answer"] is None)
-    print("cleaned", len(rows) - len(dropped), "| changed", len(changed), "| left out", dropped)
-    return {k: r["answer"] for k, r in rows.items() if r["answer"]}, changed, failed
+    jobs = {(*k, run.digest(t)): (*k, run.digest(t)) for k, t in sorted(answers.items())}
+    rows = run.fill(
+        "answers-clean.json",
+        jobs,
+        lambda a: (a["n"], a["version"], a["run"], a.get("of")),
+        one,
+        14,
+    )
+    dropped = [(a["n"], a["version"], a["run"]) for a in rows if a["answer"] is None]
+    print("cleaned", len(rows) - len(dropped), "| left out", dropped, flush=True)
+    return {(a["n"], a["version"], a["run"]): a["answer"] for a in rows if a["answer"]}
 
 
 def sides(name, number):
@@ -138,74 +114,37 @@ def sides(name, number):
     return (left, number), (right, number)
 
 
-def judge(model, jobs, text, questions, keep):
-    """Judge the jobs. Calls keep(verdict) for each one, so that a failed call loses nothing else."""
-
-    def one(job):
-        n, name, left, right, swapped = job
-        first, second = (right, left) if swapped else (left, right)
-        for attempt in range(3):
-            try:
-                choice, p = probe.compare(model, questions[n], text[n, *first], text[n, *second])
-                break
-            except Exception:
-                if attempt == 2:
-                    return None
-                time.sleep(5)
-        won = "equal" if choice == "equal" else ("left" if (choice == "1") != swapped else "right")
-        verdict = {"model": model, "n": n, "pair": name, "run": left[1], "swapped": swapped}
-        keep({**verdict, "won": won, "p1": p})
-        return True
-
-    start = time.time()
-    with ThreadPoolExecutor(60 if "qwen" in model else 30) as pool:
-        out = list(pool.map(one, jobs))
-    cost = run.cost[model] or run.cost["openrouter/" + model]
-    print(
-        f"{model}: {out.count(True)} judgements, {out.count(None)} failed, ${cost:.2f},"
-        f" {time.time() - start:.0f}s",
-        flush=True,
-    )
-    return out.count(None)
-
-
 def main():
     questions = {q["n"]: q["question"] for q in load("questions.json")}
-    answers = {(a["n"], a["version"], a["run"]): a["answer"] for a in load("answers.json")}
-    text, changed, failed = clean_all(answers)
-    out = load("panel.json") if (folder / "panel.json").exists() else []
-    # A verdict counts only for the texts that were judged
-    out = [v for v in out if not {(v["n"], *s) for s in sides(v["pair"], v["run"])} & changed]
-    save("panel.json", out)
-    if failed:
-        sys.exit(f"{len(failed)} answers could not be checked. Run this again. {failed[0]}")
-    done = {(v["model"], v["n"], v["pair"], v["run"], v["swapped"]) for v in out}
-    jobs = []
-    for n in questions:
-        for name in [f"{x}-{y}" for x, y in PAIRS] + ["noise"]:
-            for number in (0, 1):
-                left, right = sides(name, number)
-                if (n, *left) in text and (n, *right) in text:
-                    jobs += [(n, name, left, right, s) for s in (False, True)]
-    random.Random(7).shuffle(jobs)
-    lock = threading.Lock()
+    text = clean_all({(a["n"], a["version"], a["run"]): a["answer"] for a in load("answers.json")})
+    jobs = {}
+    for model in PANEL:
+        for n in questions:
+            for name in [f"{x}-{y}" for x, y in PAIRS] + ["noise"]:
+                for number in (0, 1):
+                    left, right = sides(name, number)
+                    if (n, *left) in text and (n, *right) in text:
+                        of = run.digest(questions[n], text[n, *left], text[n, *right])
+                        for swapped in (False, True):
+                            key = (model, n, name, number, swapped, of)
+                            jobs[key] = key
 
-    def keep(verdict):
-        with lock:
-            out.append(verdict)
-            save("panel.json", out)
+    def one(key):
+        model, n, name, number, swapped, of = key
+        left, right = sides(name, number)
+        first, second = (right, left) if swapped else (left, right)
+        choice, p = probe.compare(model, questions[n], text[n, *first], text[n, *second])
+        won = "equal" if choice == "equal" else ("left" if (choice == "1") != swapped else "right")
+        verdict = {"model": model, "n": n, "pair": name, "run": number, "swapped": swapped}
+        return {**verdict, "won": won, "p1": p, "of": of}
 
-    def missing(m):
-        todo = [j for j in jobs if (m, j[0], j[1], j[2][1], j[4]) not in done]
-        return judge(m, todo, text, questions, keep)
+    def key(v):
+        return v["model"], v["n"], v["pair"], v["run"], v["swapped"], v.get("of")
 
-    with ThreadPoolExecutor(3) as pool:
-        failed = sum(pool.map(missing, PANEL))
-    order = {m: i for i, m in enumerate(PANEL)}
-    out.sort(key=lambda v: (order[v["model"]], v["n"], v["pair"], v["run"], v["swapped"]))
-    save("panel.json", out)
-    if failed:
-        sys.exit(f"{failed} judgements failed. Run this again to add them.")
+    start = time.time()
+    out = run.fill("panel.json", jobs, key, one, 60)
+    print(f"cost ${sum(run.cost[m] + run.cost['openrouter/' + m] for m in PANEL):.2f},", end=" ")
+    print(f"{time.time() - start:.0f}s")
     report(out)
 
 
