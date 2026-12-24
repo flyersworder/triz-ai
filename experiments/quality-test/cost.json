@@ -1,0 +1,7 @@
+{
+ "openrouter/anthropic/claude-sonnet-5.6": 0.37340622,
+ "openrouter/deepseek/deepseek-v4.1-flash-1214": 0.2688066355589999,
+ "openrouter/openai/gpt-6-luna": 0.141394869,
+ "openrouter/google/gemini-3.8-flash": 0.8839863450000008,
+ "google/gemini-decision-2": 0.06002639999999999
+}

@@ -97,8 +97,8 @@ def analyze(
     deep: bool = typer.Option(
         False,
         help="Deep ARIZ-85C analysis: 3-pass reformulation, multi-tool research, "
-        "and IFR verification. Takes minutes, and gave no better ideas than the normal mode in "
-        "our test",
+        "and IFR verification. Experimental: takes minutes, and gave less useful ideas than the "
+        "normal mode in our test",
     ),
     deep_model: str = typer.Option(
         None,

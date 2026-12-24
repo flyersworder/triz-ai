@@ -1,0 +1,2752 @@
+[
+ {
+  "id": "technical_contradiction-1",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Optimize silica particle-size packing and surface treatment to increase filler loading with limited viscosity growth.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a lower-viscosity epoxy matrix and shear-thinning rheology to improve filling.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "It does not explicitly increase silica loading, so the CTE and warpage target is not assured.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use vacuum venting and a staged molding profile to improve filling and reduce wire sweep.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a lower-viscosity epoxy matrix and shear-thinning rheology to improve filling.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "It does not explicitly increase silica loading, so the CTE and warpage target is not assured.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Characterize the compound and simulate molding to map defects and warpage.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a lower-viscosity epoxy matrix and pseudoplastic additive to improve filling.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "It does not explicitly increase silica loading, so the CTE and warpage target is not assured.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-1",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Optimize multimodal silica particle size distribution and silane surface treatment",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reformulate matrix with low-viscosity epoxy, reactive diluent, and shear-thinning modifiers",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Vacuum-assisted molding with staged transfer injection and thermal profile optimization",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Add 15 wt% fumed silica as a shear-thinning rheology modifier",
+    "same_core_as": 2,
+    "fit": "no",
+    "error": "15 wt% fumed silica drastically increases resin viscosity to an unprocessable paste.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Characterize compound rheology and simulate mold filling and warpage",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Reformulate resin with low-viscosity epoxies, diluent, and pseudoplastic additive",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-2",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Adaptively shape gate current per switching event to limit overshoot and EMI.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce commutation-loop parasitics and absorb residual overshoot with a snubber.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Increase thermal capacity so slower, compliant switching stays within junction-temperature limits.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Increase thermal capacity so slower, compliant switching stays within junction-temperature limits.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "Epoxy dielectric at about 150 W/mK is not a realistic IMS material property.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Characterize and map thermal, overshoot, and EMI limits across operating conditions.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Increase thermal capacity so slower, compliant switching stays within junction-temperature limits.",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-2",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Adaptive multi-level gate driver shaping di/dt per operating point dynamically",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Minimizing power loop parasitic inductance and adding snubbers",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Advanced package and system thermal design to tolerate slower switching losses",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Thermal path optimization using IMS epoxy dielectric to allow slower switching",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "Epoxy dielectrics have thermal conductivities around 1-10 W/mK, nowhere near 150 W/mK.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Electro-thermal and EMI characterization and mission profile mapping",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only characterises, models, and maps operating boundaries without implementing physical mitigations to fix the trade-off.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Double-sided cooling and advanced packaging to improve thermal headroom",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-3",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Grade polymer durometer and reinforcement density along the shaft.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Transition from distal coil to proximal braid through an overlap zone.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a variable-cut nitinol hypotube for graded shaft stiffness.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Grade polymer durometer and reinforcement density along the shaft.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "A 1–2 mm transition is too short to implement the stated smooth 10–20 cm stiffness gradient.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure shaft stiffness and buckling behavior in tests.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Blend polymer joints and progressively taper reinforcement density.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-3",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Continuous polymer durometer gradient with matched progressive braid/coil transition",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Distal coil and proximal braid reinforcement joined via controlled overlapping transition",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Laser-cut nitinol hypotube with variable cut pitch and pattern gradient",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Polymer and braid transition compressed into a 1-2 mm length",
+    "same_core_as": 1,
+    "fit": "no",
+    "error": "A 1-2 mm transition acts as an abrupt stiffness discontinuity, creating a buckling hinge point.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Benchtop 3-point bend testing and phantom tracking characterization",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures and maps failure modes without designing or altering the catheter shaft.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Reflowed polymer overlap gradient paired with progressive braid PPI/coil density",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-4",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a tuned-mass-damped boring bar to suppress the dominant chatter mode.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Select stable cutting conditions and increase feed using wiper or round-insert geometry.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Increase bar stiffness by shortening its unsupported overhang or adding near-tool support.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Select stable cutting conditions and use a large-radius round insert to raise feed.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "A shallow cut relative to nose radius does not reliably direct forces axially; it can increase radial force and rubbing.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Map and monitor chatter conditions, then document stability and takt performance.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Tune speed to a stable region and increase feed with wiper or round-insert geometry.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-4",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Install a tuned-mass-damped boring bar matched to the chatter frequency.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Operate in stable lobe pocket and use high-feed wiper insert geometry.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Increase bar stiffness by shortening overhang, tapering, or adding external support.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Operate in stable lobe pocket and use large-radius round insert axially.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Map stability lobes and monitor chatter without changing cutting parameters.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Operate in stable lobe pocket with wiper insert and increased feed.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-5",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Thin low-stress panels while retaining and geometrically reinforcing corner material.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce corner stress concentrations and add energy-absorbing corner protection.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a tougher resin and optimized molding to preserve cold-impact performance at lower mass.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use lower-molecular-weight resin and optimized molding to preserve cold-impact performance.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "Lower molecular weight generally reduces polycarbonate toughness; it does not inherently improve low-temperature ductility.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure and model corner failures and correlate them with molding conditions.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a tougher resin and optimized molding to preserve cold-impact performance at lower mass.",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-5",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Varying wall thickness: thicken impact corners and thin low-stress flat panels",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Increasing corner radii and adding lightweight protective elastomeric corner bumpers",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Switching to higher-molecular-weight or toughened PC and optimizing molding parameters",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Switching to lower-molecular-weight PC and optimizing molding parameters",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Lower molecular weight polycarbonate reduces impact toughness and ductility, increasing cold-drop cracking.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Instrumenting drop tests and logging molding parameters into a correlated database",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Using cold-tough impact-modified or high-molecular-weight PC while optimizing molding parameters",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-1",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use multimodal silica packing to raise filler loading while limiting viscosity.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a low-viscosity, latent-curing resin that gains stiffness after filling.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Improve filling with vacuum, heat, surface treatment, or alternative materials.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use an unfilled, low-viscosity resin that develops low CTE after cure.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "Unfilled epoxy networks are not plausibly brought below 25 ppm/K by crosslink density alone.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure flow and cure behavior to build a predictive process map.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a low-viscosity, latent-curing resin that gains stiffness after filling.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-1",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Multimodal spherical silica with silane sizing to lower viscosity at high loading",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Low-MW resin with reactive diluents and latent curing to build stiffness chemically",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Vacuum-assisted flow, surface plasma cleaning, and negative-CTE filler substitution",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Unfilled epoxy matrix achieving CTE below 25 ppm/K purely via crosslink density",
+    "same_core_as": 2,
+    "fit": "no",
+    "error": "Unfilled epoxies cannot achieve CTE < 25 ppm/K; polymer matrices generally have CTE > 40-60 ppm/K.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Rheological and flow-front characterization with predictive capillary flow simulation",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures, models, and documents the process rather than proposing a physical solution.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Low-viscosity resin with reactive diluent and latent curative for post-cure stiffness",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-2",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use thin Si3N4 AMB with edge field grading.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The stated material properties do not guarantee that a 0.25–0.32 mm substrate will pass 6 kV PD and thermal cycling.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Suppress triple-junction partial discharge through encapsulation and edge-field control.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "It targets partial discharge but does not address cracking during thermal cycling.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Laminate thin AlN over Si3N4 and reduce thermal stress.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The added 0.5 mm Si3N4 layer prevents thermal resistance from approaching that of a thin ceramic.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Laminate porous Si3N4 under thin AlN and reduce thermal stress.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "Gas-filled pores can intensify internal partial discharge and reduce thermal conductivity and strength.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Characterize candidate stacks with simulation and testing.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "It measures and documents performance but does not propose a design change to solve the problem.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Laminate thin AlN over Si3N4 and reduce thermal stress.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "The added 0.5 mm Si3N4 layer prevents thermal resistance from approaching that of a thin ceramic.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-2",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Thin Si3N4 AMB ceramic combined with field-graded edge termination",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "High-k void-free encapsulation and edge profiling to eliminate triple-point PD",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not address mechanical cracking of the thin ceramic during thermal cycling.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Dual AlN/Si3N4 laminated ceramic with low-CTE baseplate and crack-deflecting slots",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Graded AlN on porous Si3N4 layer with low-CTE baseplate",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "30% gas-filled porosity in high voltage layer guarantees severe partial discharge and low dielectric breakdown.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Simulation modeling, digital twin, and characterization coupon testing",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only characterization and modeling; proposes no physical design solution to resolve the problem.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Dual AlN/Si3N4 laminate with expansion-matched base and crack-steering grooves",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-3",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use overlapping multi-durometer jacket segments to grade stiffness along the shaft.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Create the stiffness gradient through progressively changing shaft reinforcement beneath a soft jacket.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a continuous stiffness gradient and reinforce the access-site region locally.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use overlapping multi-durometer jacket segments to grade stiffness along the shaft.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Map shaft performance in a phantom and model its failure locations.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use overlapping multi-durometer jacket segments to grade stiffness along the shaft.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-3",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Segmented multi-durometer polymer jacket with continuous braid reinforcement across stepped transitions",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Uniform soft jacket over proximal hypotube transitioning to distal variable-pitch coil/braid",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Continuously graded polymer/reinforcement stiffness ramp with discrete proximal access-site stiffening sleeve",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Segmented multi-durometer Shore A jacket with continuous braid reinforcement across transitions",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "Shore A scale (35A-72A) is far too soft for proximal catheter pushability.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Benchtop sensor mapping and FEA modeling of the existing middle-durometer catheter",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Segmented multi-durometer polymer jacket with continuous braid reinforcement across stepped transitions",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-4",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Tune an internal mass-spring absorber to the bar’s bending mode.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Damp bending through shear in a viscoelastic layer between core and jacket.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use impact damping or a PZT resonant shunt to dissipate vibration.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The PZT option does add mass and can alter stiffness; it cannot guarantee neither effect.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Damp bending with a high-Tg epoxy layer between core and jacket.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "A glassy epoxy far below its Tg generally has lower loss than near its loss peak.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure vibration and map chatter conditions without changing the bar.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Damp bending through shear in a lossy layer between spine and sleeve.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-4",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Internal tuned mass damper slug on elastomeric spring at bar tip",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Constrained viscoelastic damping layer between carbide core and outer jacket",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Internal particle impact damper or resonant piezo-shunt circuit damping",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Carbide core with high-Tg rigid epoxy constrained damping layer",
+    "same_core_as": 2,
+    "fit": "no",
+    "error": "Loss factor of polymers is minimal in their glassy state, peaking instead in the glass-transition region.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Instrumenting the bar with sensors to map and monitor chatter",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only monitors and maps chatter without increasing damping or stiffness at required cut depths.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Carbide spine with viscoelastic layer and stiff outer sleeve",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-5",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Co-mold soft heel and firm forefoot foam with a graded transition.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Combine a compliant heel pod with a forefoot stiffening plate or rocker.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use an architected, rate-sensitive lattice or foam to vary stiffness with loading rate.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Heel strike is not necessarily lower-rate than push-off, so rate response alone may not separate the phases.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a high-loss, rate-sensitive lattice or memory foam to vary stiffness with loading rate.",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "High hysteresis dissipates energy; it does not return most stored energy at push-off.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure gait loading and map current midsole stiffness and energy loss.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Combine direction-dependent lattice geometry with rate-sensitive elastomer for phase-dependent stiffness.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "Heel strike is not necessarily slower than push-off, so rate response alone may not separate the phases.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-5",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Co-molded dual-density midsole with soft heel and firm forefoot foams",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Soft heel pod combined with stiff forefoot plate",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Rate-dependent architected lattice stiffening at higher push-off strain rates",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Heel strike typically exhibits higher strain rates than push-off, counter to the proposed rate response.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "High-loss viscoelastic lattice returning energy via high hysteresis",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "High tan delta (0.8) and large hysteresis dissipate energy as heat rather than returning it at push-off.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sensor instrumentation, testing, and FEA modeling of midsole deformation",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures and models foam deformation rather than proposing a midsole solution.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Rate-sensitive structured lattice stiffening during faster push-off",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "Heel impact involves higher strain rates than the slower push-off phase.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-1",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace copper above the die with a lower-CTE, thermally conductive insert.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Anchor the lid at the perimeter and use a compliant die-to-lid thermal interface.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Bond a low-CTE cap to the die and couple it compliantly to the copper spreader.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Anchor the lid at the perimeter and use a compliant die-to-lid thermal interface.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "Au-Sn eutectic solder is stiff and brittle, not a very-low-modulus, readily creeping interface that permits sliding.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure lid-induced stress and damage during cycling, correlating results with a model.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Anchor the spreader at the perimeter and connect it to the die through a compliant interface.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-1",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Low-CTE, high-conductivity insert over die shadow in copper lid",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Floating lid with flexible perimeter mount and compliant thin TIM1",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Two-piece lid with low-CTE die cap decoupled from copper spreader",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Perimeter-decoupled lid bonded to die with Au-Sn eutectic solder",
+    "same_core_as": 2,
+    "fit": "no",
+    "error": "Au-Sn 80/20 solder has high elastic modulus and minimal creep, causing severe die stress.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Stress characterization using piezoresistive test die, modeling, and acoustic microscopy",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures, models, and characterizes stress without providing a design solution to prevent cracking.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Periphery-anchored compliant lid with thin compliant high-conductivity TIM1",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-2",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Actively blank and filter DESAT during commutation dv/dt.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Redirect baseplate common-mode current with shielding and a defined return.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use staged gate resistance to slow the Miller-plateau voltage slew.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use staged gate resistance, but lower it during the Miller plateau.",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "Low gate resistance during the Miller plateau speeds the drain-voltage slew, contrary to the claimed dv/dt reduction.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure and model the coupling path and false-trip conditions.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use strong drive outside the voltage slew and weak drive during it.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-2",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Actively clamp DESAT pin and filter displacement currents during dv/dt switching.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Divert baseplate displacement currents via Faraday shielding and low-inductance reference capacitors.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Active gate driving with increased Rg during Miller plateau to curb dv/dt.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Active gate driving with lower Rg across Miller plateau.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Using low Rg during the Miller plateau maximizes dv/dt, aggravating false trips rather than lowering dv/dt.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Instrumenting inverter and running SPICE models to map dv/dt coupling paths.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only characterises, measures, and models the coupling path without implementing a solution to prevent trips.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Two-stage gate drive lowering drive strength specifically during drain voltage slewing.",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-3",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Measure flow ultrasonically and reduce roller occlusion using feedback.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Servo-adjust raceway to the minimum occlusion that passes leak checks.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Redesign pump geometry and tubing to reduce pinch strain and frequency.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "More rollers increase pinch events per revolution, not decrease them.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Measure flow using a clamp-on Hall-effect sensor detecting red-cell iron.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Red-cell hemoglobin iron does not provide a detectable ferromagnetic flow signal for a Hall sensor.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Log ultrasonic flow and optical free-hemoglobin measurements during runs.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use ultrasonic flow feedback to reduce roller occlusion and control pump speed.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-3",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Inline ultrasonic flow measurement to allow minimum occlusion without losing accuracy",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Calibrate raceway gap to minimum non-leaking occlusion dynamically and periodically",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Larger tubing and rollers at lower RPM with creep-resistant silicone",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Hall-effect flow sensor tracking iron in red blood cells",
+    "same_core_as": 1,
+    "fit": "no",
+    "error": "Hemoglobin iron is weakly paramagnetic or diamagnetic, not ferromagnetic; Hall sensors cannot detect blood flow.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Inline sensors to log flow and free hemoglobin over time",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only monitors and logs data without mitigating hemolysis or certified flow backflow issues.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Ultrasonic flow feedback control allowing relaxed roller occlusion",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-4",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use temperature- and load-based CNC Z compensation for spindle thermal drift.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Improve stator and bearing heat transfer into cooling and reduce preload.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use temperature-targeted warm-up and standby control to stabilize spindle temperature.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Improve stator and bearing heat transfer into cooling and reduce preload.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "PTFE has low thermal conductivity, so a PTFE sleeve impedes heat transfer rather than improving it.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure thermal behavior and model the spindle heat path and drift.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Improve stator and bearing heat transfer into cooling and reduce preload.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-4",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Dynamic CNC/PLC Z-offset thermal error compensation using temperature sensors and model",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce heat-path thermal resistance via TIM, targeted cooling, and reduced preload",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Active rapid warm-up cycle and standby thermal stabilization routines",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Fit PTFE sleeve and optimize thermal paths to reduce thermal resistance",
+    "same_core_as": 2,
+    "fit": "no",
+    "error": "PTFE is a thermal insulator with very low thermal conductivity (~0.25 W/m-K).",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Instrument, model, and document baseline thermal path resistances and drift",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Improve cooling contact, flow, bearing lubrication, and lower bearing preload",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-5",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use compliant coil leads and local anchoring to reduce solder-joint strain.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Replace fatigue-prone solder terminations with crimped or welded terminals.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Isolate the coil on a soft carrier and strain-relieve its leads.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Tune a soft-mounted coil carrier to resonate at the motor frequency.",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "Tuning the carrier to the drive frequency creates resonance, amplifying rather than suppressing motion.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure vibration and model joint fatigue to predict failures.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Isolate the coil on a soft tray and strain-relieve its leads.",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-5",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Flexible leads with service loop and adhesive anchor for coil",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Crimped or spot-welded terminals instead of primary solder joints",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Elastomer-isolated coil carrier with strain-relieved lead loop",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Resonance-tuned elastomer coil carrier matching motor drive frequency",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "Matching natural frequency to motor drive frequency causes resonance, maximizing rather than reducing vibration amplitude",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Vibration mapping, strain measurement, and FEA fatigue modeling",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures, models, and documents failure without providing a physical design solution",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Silicone pad isolated coil tray with slack lead loop",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-1",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace the baseplate and grease interface with an integrated pin-fin cold plate.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Reducing copper thickness does not reduce copper’s CTE mismatch with the ceramic.",
+    "has_clear_error": true
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use sintered joints and thinner Si3N4 AMB to reduce stack resistance and ceramic stress.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a low-CTE composite baseplate with a local copper heat coin.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a low-CTE baseplate with a local copper heat coin.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "6061 aluminium has a CTE near 23 ppm/K, not 7–10 ppm/K.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Model and measure the existing stack to report thermal and mechanical design margins.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a low-CTE composite baseplate with embedded copper heat slugs.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-1",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Attach substrate directly to pin-fin cold plate, deleting baseplate and grease",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use sintered joints and high-strength Si3N4 AMB to enable thinner layers",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use CTE-matched composite baseplate with embedded copper coin under die",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use 6061 aluminium alloy baseplate with embedded copper coin",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "6061 aluminium has a CTE of ~23 ppm/K, not 7-10 ppm/K, worsening thermal mismatch.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Thermo-mechanical modeling and characterization of current stack for customer review",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use low-expansion composite baseplate with embedded copper slug under die",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-2",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use active feedback to cancel common-mode and differential-mode noise.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce conducted noise at its source through transformer and layout changes.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Re-synthesize a damped filter using measured modal impedances.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use active feedback to cancel common-mode and differential-mode noise.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "Opposite physical threading of line and neutral can make common-mode currents cancel in the sensing core.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure noise and model component contributions to guide filter decisions.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use active feedback to cancel common-mode and differential-mode noise.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-2",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Active EMI cancellation circuit using CT sensing and capacitive injection",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce noise source via transformer shielding, layout, and optimal heatsink grounding",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Replace chokes with single integrated CM/DM choke plus RC damping network",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Active EMI cancellation circuit using CT sensing and capacitive injection",
+    "same_core_as": 1,
+    "fit": "no",
+    "error": "Threading line and neutral in opposite directions through CT cancels CM current and measures DM instead.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Characterize noise and simulate filter model to document component contributions",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Active EMI cancellation circuit using CT sensing and capacitive injection",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-3",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a metal spring seat while consolidating housing parts.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce stored spring preload with an activation-released transport lock.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "It does not explain how activation restores working preload after storage at reduced preload.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a lower-creep reinforced seat and consolidate non-load-bearing parts.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Lock the plunger during shipping while retaining full spring compression.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Immobilising the plunger does not reduce spring load or seat strain while the spring remains fully compressed.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure and model shelf-life creep and injection-time drift.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Reduce stored spring preload with an activation-released retainer.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "It does not explain how activation restores working preload after storage at reduced preload.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-3",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "React spring preload on a metal insert within the merged housing",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Moulded shipping feature holds spring at reduced preload until activation",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use creep-resistant polymer and ribs on seat, consolidating only unloaded parts",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Block plunger motion while maintaining full spring compression during storage",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Holding full spring compression does not reduce creep-driving stress or strain on the seat.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Test and model creep deformation over time without design changes",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures and models creep without offering a design solution to prevent it.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Moulded sacrificial retainer stores spring at reduced preload until activation",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-4",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace hydraulic clamping with a spring-loaded central drawbar, hydraulically released.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use one actuator to drive mechanically self-locking wedge or toggle clamp modules.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Replace pallet hydraulics with a mechanically locking electric or stationary drawbar actuator.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Replace pallet hydraulics with a mechanically locking electric or stationary drawbar actuator.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "Low-friction recirculating ball screws are generally backdrivable; low friction does not make them self-locking.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Instrument and model the existing hydraulic clamp to monitor failures and performance.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Replace pallet hydraulics with a mechanically locking electric or stationary drawbar actuator.",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-4",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Spring-applied, hydraulically released central drawbar with disc-spring stack",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Single cylinder driving self-locking wedge or toggle mechanisms mechanically",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Stationary off-pallet actuator or onboard self-locking electromechanical drive",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Electromechanical clamp using a high-lead ball-screw actuator",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "High-lead ball screws have very low friction and back-drive easily; they do not mechanically self-lock.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sensors, data logging, and simulation on the existing hydraulic system",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only monitors, instruments, and models failures without simplifying the subassembly or eliminating components.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Electromechanical self-locking drive or stationary actuator compressing spring pack",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-5",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace the multi-part enclosure with a serviceable, gasketed two-shell housing and internal sled.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Consolidate electrical connections into a serviceable cartridge with fewer sealed interfaces.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Vent the motor compartment while routing condensation away from the motor.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a serviceable two-shell housing and rely on water-swelling gasket material to seal without compression.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "Silicone swelling on water contact is not a reliable substitute for designed gasket compression.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure leakage, condensation, corrosion, and sealing labor in production units.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a serviceable two-piece clamshell, one compressed seal, and a drop-in component carrier.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-5",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Two-shell housing with single silicone gasket and internal sled assembly",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Integrated sealed electrical cartridge consolidating switch, wiring, and single gasketed connector",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "ePTFE breather vent, desiccant capsule, and drain path for condensation relief",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Two-shell housing using water-swelling silicone gasket installed with zero compression",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "Standard silicone does not swell significantly in water; zero initial compression causes dishwater leaks.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Test and document failure modes and assembly times of current housing",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only tests and documents existing design failures instead of proposing a redesign solution.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Reopenable clamshell with single perimeter silicone seal and component carrier",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-1",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use independently floating, hard-stopped per-die pedestals with thin metallic interfaces.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a pressure-deflected, microfluidic membrane to conform to die heights and warpage.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Pre-compensate die heights with a shaped shim and use a thin compliant conductive interface.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use independently floating, hard-stopped per-die pedestals with thin metallic interfaces.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "Gallium-based liquid metal attacks bare aluminum, risking rapid degradation of the pedestal and interface.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Map interface health and warpage with sensors, imaging, and a predictive digital twin.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use independently floating, hard-stopped per-die cold fingers with thin metallic interfaces.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-1",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Spring-loaded per-die pedestals with hard-stops and liquid metal or indium interface",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Thin pressurized microfluidic membrane conforming directly to individual die backsides",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Custom-profiled rigid shim leveling dies paired with thin low-modulus high-k TIM",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Compliant bare aluminum pedestals wetted directly with gallium liquid metal",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "Gallium liquid metal rapidly embrittles and corrodes bare aluminum.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sensor instrumentation and digital twin model tracking package warpage and health",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only monitors and models thermal/mechanical health without providing a physical interface solution.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Independently floating spring-loaded pistons per die over thin metallic interface",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-2",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a three-level leg to reduce switching voltage steps and EMI burden.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Minimize commutation inductance and adapt gate drive to limit overshoot.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Coordinate switching strategy, magnetics, and cooling to enable higher effective frequency.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Minimize commutation inductance and adapt gate drive to limit overshoot.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "A 200 nH loop is far too inductive to limit overshoot at high di/dt.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Model and measure parasitics, overshoot, and EMI across operating conditions.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Minimize commutation inductance and adapt gate drive to limit overshoot.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-2",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Adopt three-level topology to halve switching voltage steps and reduce EMI",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Ultra-low loop inductance packaging combined with active gate driver di/dt control",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Discontinuous PWM with coupled thermal-electromagnetic integration and integrated cooling",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "200 nH commutation loop with active gate driver di/dt control",
+    "same_core_as": 2,
+    "fit": "no",
+    "error": "200 nH loop inductance is extremely high for SiC and causes massive voltage overshoots.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "3D parasitic extraction modeling and double-pulse testing characterization",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only models, tests, and maps parasitics without providing an inverter design or solution.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Sub-5 nH integrated module/cap packaging paired with active edge-shaping gate driver",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-3",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Locally release anti-inflammatory agents from the cannula interface.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Rotate delivery among multiple cannula sites beneath one patch.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Decouple cannula motion from skin and monitor absorption decline.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Decouple cannula motion from skin and monitor absorption decline.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "A GPa-stiff PEEK cannula is far stiffer than adipose, undermining the proposed tissue-modulus match.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Measure site mechanics and absorption changes to characterize failure.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a soft, motion-decoupled cannula with absorption monitoring.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-3",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 2,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Sustained local release of anti-inflammatory drugs from cannula interface",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Micro-valve sequencer rotating delivery among multiple micro-cannulas within one patch",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Low-modulus cannula with floating mechanical decoupling anchor plus absorption monitoring",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Modulus-matched cannula using GPa materials like PEEK with floating anchor",
+    "same_core_as": 3,
+    "fit": "no",
+    "error": "Subcutaneous adipose modulus is in the kPa range, not gigapascals like PEEK.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Strain gauges and sensors on cannula to monitor and log degradation",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only monitors and models wear parameters without providing a mechanism to extend wear life.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Tissue-matched soft cannula on suspended hub with sensor-based site monitoring",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-4",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Move force-controlled, damped supports alongside the cut to locally stiffen the wall.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Adapt cutting conditions and tool orientation using real-time stability and deflection feedback.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Damp the tool interface and compensate toolpaths using measured wall deflection.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Move force-controlled electromagnetic pads alongside the cut to support the wall.",
+    "same_core_as": 1,
+    "fit": "no",
+    "error": "Titanium is not ferromagnetic, so electromagnets cannot pull directly on it as proposed.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sense, model, and log wall vibration and stability along the toolpath.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Move adjustable supports alongside the cutter to stiffen and damp the wall locally.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-4",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 0,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Coordinated active conformal supports and damping pads tracking opposite the cut",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Adaptive process control modulating speed/feed and steering cutting forces along stiff directions",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Damped tooling interface combined with in-process deflection measurement and CAM toolpath compensation",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Electromagnets pulling directly on titanium wall to provide active non-contact support",
+    "same_core_as": 1,
+    "fit": "no",
+    "error": "Titanium is non-ferromagnetic (paramagnetic); electromagnets cannot exert significant holding forces on it.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sensor array and digital twin logging vibration and deflection along toolpaths",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only monitors, maps, and logs vibration/deflection without actuating or modifying the cutting process.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Travelling movable supports tracking the cutter to locally stiffen and damp walls",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-5",
+  "model": "openrouter/openai/gpt-6-luna",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Sense nozzle pressure and regulate bleed, skirt, or brush speed to prevent carpet lock.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Reduce whole-airpath pressure losses to improve airflow at lower motor speed.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use independently driven, load-limited rollers for agitation with a floating, pressure-relieved head.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Reduce whole-airpath pressure losses to improve airflow at lower motor speed.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "A narrower duct raises velocity but can increase pressure losses; it does not inherently reduce friction.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Instrument and model air-path losses to identify where airflow is lost.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Reduce whole-airpath pressure losses to improve airflow at lower motor speed.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-5",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "n": 1,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Closed-loop pressure sensing and bleed valve to prevent head lockdown",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Aerodynamic optimization of ducts, cyclone, and impeller to reduce internal losses",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Independent counter-rotating brush rollers on floating suspension with torque limiting",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Constricting ducting to increase air velocity to cut friction losses",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Narrowing passages increases air velocity, which drastically increases aerodynamic friction losses rather than cutting them.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sensors and CFD modeling to map air-path pressure losses",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures, models, and benchmarks losses without implementing a mechanism to improve cleaning performance.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Enlarging ducts and optimizing aerodynamic components to reduce internal flow losses",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ }
+]

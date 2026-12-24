@@ -1,0 +1,3302 @@
+[
+ {
+  "id": "technical_contradiction-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use an SCM-rich low-heat binder with a CSA early-strength kicker.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Cool the core with embedded tubes while insulating the forms.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Warm the faces of a low-heat mix to accelerate surface strength gain.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Reduce core concrete volume with void ducts to shorten heat escape paths.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Combine a low-heat core with a high-early-strength perimeter shell.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use face-mounted PCM panels to buffer heat and reduce thermal gradients.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Ternary binder with CSA kicker for rapid early strength and low heat",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Embedded cooling tubes and insulated forms on high-early mix",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Circulating cold water when core reaches 140°F risks severe localized thermal shock and cracking.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "External heating on low-heat mix forms to accelerate surface maturity",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "In mass concrete, the core is already hotter than the heated surface, so heating surface does not aid core.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Internal void formers to reduce effective mass thickness and peak heat",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Two-mix monolithic pour: low-heat core with high-early perimeter shell",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "PCM panels on forms to absorb heat and reduce thermal differential",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Holding the surface at 32°C while the core overheats maximizes, rather than collapses, the core-to-surface gradient.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a hotter, shorter retort cycle to preserve cold-spot lethality with less quality loss.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Agitate pouches to improve heat transfer and shorten cold-spot heating lag.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Pouch agitation does not mix solid vegetable pieces, so it cannot eliminate internal conduction delays.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use volumetric heating to reduce temperature gradients while achieving sterilization lethality.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "PATS is not volumetric heating, and microwave heating does not inherently eliminate temperature gradients.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Stop the retort when cold-spot indicators register the target lethality.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Insulate pouch faces and direct heat through a gate toward the cold spot.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Make uniform small pieces to reduce conduction distance and heating lag.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Raise retort temperature and shorten hold time using HTST kinetics",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "In conductive conduction-heated foods, higher retort temperature worsens thermal gradients between surface and cold spot.",
+    "has_clear_error": true
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Agitation and rotation to induce convection and product mixing",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Volumetric microwave or pressure-assisted thermal sterilization",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Optical endpoint monitoring using cold-spot TTI sensors",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Only measures endpoint; does not resolve inherent thermal conduction gradient causing outer overcooking.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Insulating pouch shields with conductive spreader targeting the cold spot",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Insulating pouch faces drastically increases total process time, potentially worsening overall degradation.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Single-layer packing of small uniform spherical pieces",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use folded, coupled resonant cavities to lower the liner’s effective frequency at fixed depth.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Increase and optimize axial treatment, including treatment on internal duct surfaces.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce fan noise at its source and recover liner volume within existing nacelle contours.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Damp skin flexural waves concentrated in tapered acoustic-black-hole pits.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use shunted piezoelectric membranes as shallow, electrically tuned resonant absorbers.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A negative-capacitance shunt is not passive; it requires active circuitry and can require power.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use near-buckling flexures to create low-stiffness, tuned piston resonators.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Folded-cavity and extended-neck honeycomb liners to lower resonance frequency compactly",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Lengthen lined area axially and place treatment on inner duct walls",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce fan source noise and integrate liner into load-bearing inner structure",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Shallow acoustic black hole indentations with viscoelastic damping in thin skin",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Piezoelectric membrane with synthetic negative-capacitance shunt circuits for shallow resonance",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Piston plate on pre-buckled quasi-zero-stiffness flexures in shallow cavities",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a bossed or corrugated thin diaphragm to improve linearity and reduce stress.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Limit diaphragm travel with a coated mechanical stop during overpressure.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A stop protects against overload but does not correct the diaphragm’s normal-range nonlinearity.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a thick diaphragm with a stress-concentrating flexure and piezoresistive bridge.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use Fabry–Pérot optical readout with a thick diaphragm.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Optical readout improves signal resolution but does not itself correct diaphragm nonlinearity.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Combine a bossed diaphragm, overload stop window, and Fabry–Pérot readout.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Read strain in a thick diaphragm using a mechanochromic photonic film.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Bossed or corrugated diaphragm geometry to linearize deflection and reduce peak stress",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Mechanical overpressure travel stop to limit thin diaphragm deflection",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not address large-deflection nonlinearity at normal operating low pressures.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Thick diaphragm with localized stress-concentrating flexure hinges",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Thick diaphragm with highly sensitive optical Fabry-Pérot cavity readout",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Bossed diaphragm with optical stop window acting as overpressure limiter and cavity",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Mechanochromic photonic film on thick diaphragm read by RGB photodiode",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Mechanochromic films require massive strains, far exceeding the microstrains present on a thick diaphragm.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use staged reaction with interstage cooling to limit peak temperature while achieving conversion.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Grade catalyst activity and dilute the inlet zone to reduce localized heat release.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Distribute oxygen feed to limit local oxygen concentration and heat release.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use cyclic lattice oxygen from redox beds instead of feeding oxygen during reaction.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Couple oxidation to an endothermic reaction to absorb excess heat.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use N2O as a surface oxygen source instead of distributed molecular oxygen.",
+    "same_core_as": 3,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Multi-stage adiabatic beds with interstage cooling and staged coolant profile",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Axially graded catalyst activity, inert dilution, and shaped particles",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Distributed oxygen dosing along reactor length to control local concentration",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Chemical looping using cyclic lattice-oxygen carrier beds without gas-phase oxygen",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Microchannel reactor thermally integrated with an adjacent endothermic reaction",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Using N2O instead of O2 for controlled surface oxygen release",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use PCE plus VMA and higher paste volume to create thixotropic, stable SCC.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Accelerate the placed concrete and control lifts and pumping rate to reduce form pressure.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce coarse aggregate content and validate placement pressure in an instrumented mock-up.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use PCE with biopolymer or nanoclay to create rapidly rebuilding thixotropic SCC.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Release a latent gelling agent in low-shear zones to stiffen concrete near the form.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Shear-degradable capsules release under high shear, not selectively in low-shear zones; PCE is not consumed to trigger release.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Limit rise rate using measured thixotropy and pressure-triggered formwork relief.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Formulate thixotropic SCC using PCE, VMA, and high filler paste.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Dose accelerator at discharge and pour in controlled, timed lifts.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce aggregate size/fraction to prevent segregation and design forms accordingly.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Athix-targeted thixotropic SCC formulation using biopolymers or nanoclays.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Shear-degradable microcapsules releasing coagulant in low-shear placement zones.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Shear is highest in pumps and congested rebar, not lowest; capsules would rupture prematurely.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Control rise rate by Athix and use pressure-relief formwork valves.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Bleed valves or liners cannot safely relieve bulk concrete hydrostatic pressure without causing severe paste loss.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a keyed blade cassette with an integrated retracting edge shield.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Interlock a smooth, removable guard to cover the blade when stopped or opened.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce blade changes using coated blades, condition monitoring, and in-place cleaning.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Retract the blade behind a scraper plate except during its cutting stroke.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Swap a sealed magazine that indexes fresh blade edges without exposing them.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use an energized ultrasonic blade that retracts behind a wiper plate between batches.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A radiused, unpowered blade is not thereby blunt or safe to handle.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Blade in spring-loaded protective cassette retracting only when fully latched inside machine",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Interlocked, crevice-free blade guard that covers blade when stopped or opened",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "DLC-coated blade with CIP cleaning and load monitoring to reduce changeovers",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Cam-driven blade retracting behind wiper plate except during active cutting stroke",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Sealed reel-to-reel magazine indexing sharp blade strip without exposed handling",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Ultrasonic blade with blunt radiused edge that slices only when energized",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Localize tight bending to thin flexure zones; reinforce the boom elsewhere.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A continuous boom still must bend around the bus; reinforced regions do not eliminate fiber strain at the required wrap radius.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Fold rigid boom segments at compliant joints, then lock the joints.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Locking and joint repeatability may not achieve 1 mm antenna accuracy; the proposed geometry and alignment are unspecified.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use a compliant layer or flattening cross-section to reduce stowage strain.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A soft inner layer or S-section does not by itself ensure low strain in the stiff carbon skins at the required bend radius.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a bistable slit-tube boom with cable stays for added deployed stiffness.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Cable stays mainly improve stiffness in their tensioned directions and do not establish 1 mm accuracy or adequate stiffness in all directions.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Inflate and cure a fabric-resin boom after deployment.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Curing a B-stage resin in orbit requires a validated cure schedule and thermal control; not a physical impossibility.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Fold rigid links at heated shape-memory-polymer hinges, then lock at hard stops.",
+    "same_core_as": 2,
+    "fit": "partly",
+    "error": "Hard stops need reliable preload and alignment; otherwise hinge clearance and joint compliance can defeat 1 mm accuracy.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Thin tape-spring flexure zones with thick rigid segments elsewhere",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Rolling around bus requires continuous curvature; stiffened zones cannot roll tightly onto bus.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Rigid segments connected by locking discrete hinges folding against bus",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Folds flat against bus instead of rolling around it as required.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Sandwich laminate with soft core to shift neutral axis and strain",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Outer carbon skin furthest from neutral axis still experiences high bending strain when rolled.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Thin bistable slit tube stiffened by deployed cable-stayed outrigger truss",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Inflatable boom with B-stage resin cured thermally in orbit",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Rigid tube links connected by heated shape-memory polymer sleeves",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Folds rather than rolling tightly around bus; complex thermal management in orbit.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Hydraulically couple a robust process diaphragm to a protected thin sensing die.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a boss and stop wafer to limit thin-diaphragm travel.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Strengthen diaphragm geometry and sense strain near its rim.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use slack reinforcing fibers that engage under large diaphragm strain.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use a rolling convolution that unfolds into a tensile load-bearing diaphragm.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Trap gas behind the sensing diaphragm to pneumatically cushion overpressure.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Oil-coupled isolation diaphragm bottoming out on seat before overload reaches sensor",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Rigid center boss landing on micromachined overpressure stop wafer",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Corrugated profile with rim strain sensing to lower peak bending stress",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A 50,000x overpressure ratio (10 Pa to 5 bar) far exceeds geometric strain-relief capacity without stops.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Slack nanofiber reinforcement that straightens and stiffens at high strain",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Tensile stress in a 10-20 µm membrane at 5 bar exceeds fiber/matrix rupture limits without backing.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Rolling convolution unrolling into tension to carry overpressure geometrically",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Foil thin enough for 10 Pa will exceed tensile yield/burst under 5 bar uniform pressure.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Normally-open microvalve closing under overpressure to trap gas cushion",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Gas compresses inversely with pressure; 5 bar spike requires 5x compression, causing excessive deflection and rupture.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Rapidly divert jacket flow from cold coolant to a small, preheated hot loop.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Independently control jacket zones so crystallization-prone areas can stay warm.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Change finishing-stage jacket heat transfer and insulate the jacket exterior.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Draining and blanketing does not actively warm the wall; insulation only slows its heat loss.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Switch heat transfer through a sealed gas gap by changing its pressure.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use temperature-triggered contacts to switch a conductive bridge on and off.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use wall-integrated phase-change material to absorb peak heat and release it during finishing.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Dual-temperature loops with nitrogen purge and close-coupled fast diverter valve.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Zoned jacket allowing warm trace on fouling areas while cooling elsewhere.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Draining jacket to gas blanket or using phase-change heat transfer control.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Variable-conductance gas gap switching between helium fill and vacuum insulation.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Passive bimetal snap discs engaging copper contact leaves across gas gap.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Wall-integrated phase-change material buffering peak heat and releasing it later.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Add detectable markers to contact plastics and verify detection under line conditions.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Spread meat thinly and use UV fluorescence imaging to reject marked fragments.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The plastics must contain a fluorescent tracer, but the idea does not specify adding one.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Replace loose plastics in exposed product zones and hold product after damage alarms.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use phase-contrast X-ray imaging to detect plastic fragment edges.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use pulsed thermography to identify fragments in a thin meat layer.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Monitor conductive sensing layers for tears and stop the line when resistance changes.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A detached fragment can escape detection if it separates without interrupting the monitored conductive path.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use liners/gloves embedded with radiopaque, metal-detectable, and UV-fluorescent additives.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Spread meat thin and inspect using UV fluorescence line-scan cameras.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "UV light cannot penetrate 5-10 mm of opaque meat to detect embedded subsurface fragments.",
+    "has_clear_error": true
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Replace disposable liners/gloves with rigid stainless containers and tethered gear.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Detect plastic fragments using inline X-ray phase-contrast imaging.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Microfocus phase-contrast setups have far too low flux to image moving meat belts at line speeds.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Detect fragments via pulsed infrared thermography on a leveled meat layer.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Thermal diffusion and high meat moisture damp sub-surface plastic thermal contrast on a moving line.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Embed conductive continuity sensing circuits into liners and gloves to detect tears.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Continuous physical wiring to active gloves in a meat packing environment severely impairs basic manual dexterity.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use compliant, segmented high-dielectric electrodes to improve contact with MLI crinkles.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "A high-permittivity layer does not by itself permit a higher field at lower applied voltage.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Combine electroadhesion with nonpenetrating fibrillar dry adhesive and controlled preload.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce required grip loads while using feedback-controlled excitation to limit arcing.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "AC or pulsed drive cannot provide a stronger field at the same peak voltage without changing breakdown risk.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Roll a conformable energized film onto the blanket progressively to increase contact area.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Progressive contact does not inherently avoid high voltage or reduce the voltage needed for a given electrostatic force.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Conform a soft face, then mechanically lock its layers to carry shear loads.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a capillary-fed dielectric liquid film to fill crinkle valleys and improve coupling.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Conformable silicone pad with segmented electrodes to adapt to MLI crinkles.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Hybrid electroadhesion combined with fibrillar dry adhesive for high shear resistance.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Pulsed bipolar excitation with compliant tether and distributed load mitigation.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Rolling film applicator unrolling an electroadhesive film progressively over crinkles.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "MLI blankets in space are in vacuum; there is no air to squeeze out.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Tendon-tensioned layer-jamming foam face conforming to crinkles then stiffening structurally.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Dispensing dielectric liquid film into gaps to bridge contact and raise capacitance.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Fluid won't spontaneously reabsorb cleanly against vacuum and surface wetting forces.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "su_field-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use many small suction cups and a compliant perimeter skirt to seal texture.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Small cups may still fail to seal on dashboard grain; the design does not establish reliable hot-soak retention.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Replace vacuum sealing with a washable, repositionable tacky silicone-gel interface.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use heat-resistant silicone, spring preload, and a check-valve vacuum system.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a lever-pumped vacuum chamber to press a flexible membrane into dashboard texture.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Electrostatically attach a smooth adapter pad so the suction cup can seal.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use vacuum-loaded silicone filaments as a tortuous perimeter seal.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A tortuous leakage path can slow vacuum loss but does not ensure an airtight seal on textured surfaces.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Micro-suction cup array with compliant perimeter gel skirt",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Washable tacky silicone gel or gecko-inspired dry adhesive pad",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Spring-loaded preload mechanism using high-temperature, low-compression-set silicone",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not prevent initial air leakage through textured dashboard valleys under the perimeter lip.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Vacuum-evacuated thin silicone membrane conforming into surface grain",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A membrane spanning over texture cannot maintain internal vacuum without an already airtight perimeter seal.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "High-voltage electroadhesive pad providing a smooth PET suction surface",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Multi-row staggered silicone filaments forming a labyrinth perimeter seal",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Filaments cannot provide an airtight static seal; ambient air will freely leak between fibers.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "su_field-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use external gamma attenuation measurements to infer a vertical density profile.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Track guided-wave radar echoes from a probe through an existing nozzle.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A thick emulsion may obscure or smear the interface echo despite dual-echo tracking.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Profile electrical properties with a retractable electrode lance through an existing nozzle.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Scan externally with clamp-on ultrasound to infer liquid zones from wall loading.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Fuse differential external acoustic and thermal measurements to infer phase zones.",
+    "same_core_as": 4,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use acoustic threshold crossings to track only vertical interface movement.",
+    "same_core_as": 4,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "External radiometric gamma density profiling to scan density vs elevation non-invasively",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Guided-wave radar with dual-echo tracking retrofitted into an existing top nozzle",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Thick emulsion layers strongly disperse and attenuate radar signals, obscuring the true phase interface echoes.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Multi-electrode conductivity/capacitance profiling lance inserted through existing top nozzle",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "External clamp-on acoustic/ultrasonic transducer array profiling acoustic impedance through the wall",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "A dry-wall reference path cannot exist at the same elevation on an active settler.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "External fusion of clamp-on acoustic pitch-catch and active thermal pulse sensing",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Emulsion thickness is vessel-internal and spatially variable; subtracting target from reference cannot cancel it as common-mode.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Tracking direction of acoustic threshold crossings to infer relative interface movement",
+    "same_core_as": 4,
+    "fit": "partly",
+    "error": "Tracking only relative directional trends fails to provide the required interface level measurement.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "su_field-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Buzz the flower through a compliant tine contacting its pedicel or truss.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Clamp to the crop structure and vibrate it to release pollen.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Detect receptive flowers, then grip and piezo-buzz each anther cone.",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Electrostatically charge and propel pollen toward the stigma.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use timed vortex rings to release and carry pollen locally.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use an air curtain and electrostatic funnel to guide pollen.",
+    "same_core_as": 4,
+    "fit": "partly",
+    "error": "A static quadrupole cannot confine charged pollen in all three dimensions.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "su_field-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Tactile vibrating tine directly sonicating the anther cone or pedicel",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Drone perches and clamps onto truss wire to shake entire truss",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Vision-guided soft gripper pinches and piezo-vibrates individual receptive anther cones",
+    "same_core_as": 1,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Dispensing external tribocharged pollen guided by electrostatic repeller field",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Targeted micro-vortex air rings shake cone and direct released pollen",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Micro-vortex air rings lack sufficient acoustic or mechanical energy to dehisce poricidal anthers",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Gimbaled air curtain lifts pollen, directed by quadrupole electrostatic funnel",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Gentle air curtains fail to vibrate poricidal tomato anthers required to release pollen",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Bond CFRP strips beside welds to stiffen the deck and suppress crack opening.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Add a bonded lightweight UHPC overlay to spread wheel loads across the deck.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Repair cracks and improve weld-toe fatigue resistance using LTT filler and toe treatments.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Grind and dress critical weld toes, then HFMI-peen them to improve fatigue resistance.",
+    "same_core_as": 3,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Add local doubler plates and spread wheel loads to reduce peak weld-toe stress.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Replace or redesign rib-to-deck connections to reduce local stress ranges.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Bonding CFRP strips along stiffener weld toes to reduce local stress",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "CFRP bonding under severe dynamic bending and peel stress prone to debonding fatigue",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Applying thin bonded UHPC overlay to distribute wheel loads across deck",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Gouging, LTT re-welding, and HFMI/TIG dressing with stop-holes",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Grinding, TIG dressing, and HFMI peening of critical weld toes",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Installing localized high-strength steel doubler plates and crack-arrest holes",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Welding or bonding doubler edges introduces new severe fatigue-prone stress concentrations",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Replacing weld detail with new rib geometry or hybrid adhesive/bolted connections",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace metal contact tips with low-force polymer scraper tips.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use feedback control to maintain the minimum effective blade load.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Reduce wear with a hard barrel coating and capture residual debris.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Assist low-force wiping with a high-shear product jet.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use a continuously renewed polymer cord as the wiping contact.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "A 100–200 µm filter will not reliably capture fine polymer wear particles.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a phase-change annulus to stabilize barrel temperature.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Clamping the annulus temperature does not ensure the product-facing wall stays below its burn-on temperature.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace metal blade tips with food-grade polymer (PEEK/UHMWPE) tips.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Actively regulate blade pressure and speed via closed-loop feedback.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Metal-on-metal scraping at pressures sufficient to prevent burning still causes metal wear and shedding.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Apply hard barrel coating, radius blade edges, and trap downstream debris.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "High-pressure product fluid jets soften film ahead of low-force blades.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Continuously advance a sacrificial polymer cord over the blade tip.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use an intermediate phase-change thermosyphon wall to eliminate wall hot spots.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "At 0.08 MPa absolute, water boils at roughly 93.5°C, but saturated water vapor cannot transfer heat without temperature gradient.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a cushioned, low-friction clamp to permit axial thermal movement.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The specified clearance may allow tube impacts rather than reliably damping lateral vibration.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Re-route supports and add tube geometry to accommodate thermal growth.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Increasing clamp spacing can increase unsupported-span vibration; the proposed survey and analysis do not guarantee adequate support.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Protect the tube with a sacrificial sleeve and inspect for wear.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A sleeve can itself fret at the clamp interface; inspection limits do not prevent the wear mechanism.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Move the tube-gripping clamp axially on a spar-mounted carriage.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use rollers to support the tube while permitting axial thermal movement.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Roller axes parallel to the tube cannot roll with axial tube motion; the tube would slide across them.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a damped flexure mount to move the clamp with the tube.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Low-friction cushioned clamp with radial clearance allowing axial thermal slip",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Relocating clamps to vibration nodes and adding expansion loops/standoffs",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Sacrificial wear sleeve at clamp contact zone with inspection limits",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Tightly clamped tube carriage riding a linear rail for thermal expansion",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "PEEK roller cage supporting tube axially while constraining radial motion",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Rollers with axes parallel to tube slide rather than roll during axial expansion",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Axially compliant parallelogram leaf-spring flexure mount for the clamp",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Add a low-conductivity neck to reduce axial heat conduction while retaining structural support.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a venturi shroud to increase gas velocity and convective heat transfer at the tip.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Heat a rear guard to reduce the axial temperature gradient and stem conduction.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Suspend the RTD inside a protective cage using fine, low-conduction wires.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use acoustic streaming to increase gas-side heat transfer at the probe tip.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use two RTDs and an extrapolation formula to compensate for stem conduction.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The stated formula extrapolates linearly to zero resistance, not to zero conduction at infinite resistance.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Thermal break neck with structural bypass collar or bellows",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "A stiff bypass collar carrying structural loads creates a parallel conductive heat path.",
+    "has_clear_error": true
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Venturi shroud to accelerate local gas flow over probe tip",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Passive venturi inside open pipe cannot increase flow velocity without significant pressure drop.",
+    "has_clear_error": true
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Active guard heater eliminating axial temperature gradient along stem",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Suspended RTD inside slotted open protective cage",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Slotted cage breaches pressure boundary if process gas cannot enter sensor housing.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Piezo-driven acoustic streaming to boost gas convective heat transfer",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Acoustic streaming dissipation heats low-flow gas, creating significant measurement bias.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Dual RTDs with differential thermal resistance for conduction extrapolation",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Extrapolation formula requires known gas-to-sensor thermal resistance which varies with flow.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use an axial hydrofoil and draft tube to suspend crystals with lower attrition.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Classify fines from a slipstream, dissolve them, and return the solution.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "It removes fines but does not prevent their generation or address jacket fouling directly.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Move cooling to an external, high-velocity forced-circulation heat exchanger.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "It addresses jacket fouling but does not directly prevent impeller-driven crystal breakage.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Replace the impeller with gas-lift circulation through a draft tube.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Gas-lift circulation may not maintain adequate off-bottom suspension and jacket sweep at the proposed low velocities.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use eductors and a wall wiper to sweep the jacket while cooling in segments.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A quiescent central zone and wall sweep do not ensure bulk crystal suspension or prevent fines generation.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Pulse mixing and acoustically agglomerate fines in a slipstream.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Acoustic agglomeration may not reliably make slurry fines filterable at the stated low intensity.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Install axial hydrofoil impeller with draft tube for low-shear suspension",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Classify fines via slipstream hydrocyclone and redissolve them with heat",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Transfer cooling duty to an external high-velocity circulation loop exchanger",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Replace impeller with a gas-lift sparged draft tube loop",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use eductor jet-curtain and PTFE wall wiper for wall cooling",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Ultrasonic standing waves to agglomerate fines alongside pulsed agitation",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Shop-weld stiffeners and an end plate into a factory-made connection cassette.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Preassemble bolt packs and tension multiple bolts hydraulically in parallel.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Match-drill plates and use guide pins and a shimless seat for alignment.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a thickened column flange as the mating face instead of a separate plate.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use switchable magnets to hold the beam in position during bolting.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Heat the bolt group together, seat the nuts, then cool to develop preload.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Shop-weld stiffeners and end plate to column as a modular cassette",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Pre-aligned bolt template packs and parallel multi-stud hydraulic tensioning",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Matched CNC drilling, guide pins, and machined shimless landing seat",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Thicken column flange directly to eliminate column-side end plate and fit-up",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Switchable magnetic clamps in column face to secure beam for crane release",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "8 kN total magnetic hold is insufficient to safely support and hold a modular parking structure beam.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Induction heating of 24 bolts for simultaneous thermal contraction preloading",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Replace each piston stack with a servo-driven rotary-displacement stuffer nozzle.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A displacement meter can improve dosing, but no explicit positive shutoff addresses post-dose dripping or rim smearing.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Consolidate each head’s components into a sanitary quick-release valve block.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Add tip shutoff, product recirculation, and bowl-weight feedback to gravity nozzles.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Bowl-weight feedback cannot correct individual-head dose errors from fruit variability.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use one pump and indexed distributor to meter shots sequentially to passive heads.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Sequentially filling 16 heads may constrain rotary-filler throughput, but no stated speed makes this a clear error.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Replace individual stacks with one indexed, pocketed metering drum.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a shared pump, moving bottom-up nozzle rail, and common snift-back cylinder.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A common pump and flow meter do not ensure equal individual-head doses across parallel branches.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Individual servo-driven positive-displacement stuffer nozzle on each head",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Retains 16 individual motors, nozzles, and drives, failing to substantially eliminate complex per-head parts.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Consolidated single-piece sanitary valve block with diaphragm actuator enabling CIP",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Gravity nozzle with spring shut-off tip and recirculation loop",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Gravity feed cannot accurately dose heterogeneous fruit pieces or maintain reliable fill weight despite bowl trim.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Central progressive-cavity pump sequentially feeding passive spring-loaded nozzles via distributor",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Sequential filling through one nozzle at a time severely limits filling throughput on a rotary machine.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Single rotating drum with metering pockets directly transferring product to cups",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Shared common pump, nozzle lift rail, and snift cylinder across heads",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "Splitting a single pump output simultaneously across 16 nozzles causes severe flow and fruit distribution imbalances.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "trimming-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use hinge-mounted eddy-current damping and a compliant end-stop.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a constant-torque spring and adjustment-free hinge to reduce unit variation.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Actively control panel deployment speed with a motor or SMA actuator.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Shape tape-spring torque and use an elastomer-bumpered detent stop.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use dispenser restraint, a hinge detent, and photovoltaic output for confirmation.",
+    "same_core_as": null,
+    "fit": "no",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use keyed spring seats and fixed geometry to eliminate manual adjustment.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Eddy-current brake disc with magnet array and compliant end-stop",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Constant-torque spring and flexure-pivot hinge with wide-overtravel switch",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Lacks a damping mechanism to prevent end-of-travel slamming and cell cracking.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Motorized or SMA actuator for profile-controlled slow deployment",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Tape-spring hinge with elastomeric bumper for self-deceleration",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Dispenser-rail restraint, barrel detent latch, and PV voltage telemetry confirmation",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not address deployment rate damping or prevent cells from cracking on impact.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Keyed, fixed-tolerance spring seats and hard stop eliminating adjustment",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Omits damping solution, leaving panel prone to slamming and cracking cells.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use two dual-element wedge assemblies for multiplexed reciprocal V-path measurements.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Infer water temperature from reciprocal transit-time sum and calibrated acoustic delays.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Measure pipe-wall thickness by pulse-echo and standardize clamp and couplant geometry.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "One pulse-echo thickness time cannot independently determine both wall thickness and wall sound speed.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Combine a V-path water measurement with guided-wave wall self-calibration on one rail.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "A low-frequency Lamb arrival does not by itself uniquely determine wall thickness and wall delay.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Integrate angled delay faces into two rail-mounted transducers and characterize the acoustic path.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use sing-around loop frequencies to estimate flow and sound speed without high-speed timing electronics.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The sum of reciprocal loop frequencies does not directly yield water sound speed.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "trimming-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Dual-element single-side wedges on a V-path with time-multiplexed single-board electronics",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not address measurement drift caused by water temperature and pipe wall variations.",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Calculate fluid temperature from acoustic transit times using wedge-mounted NTC correction",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not measure or compensate for variations in pipe wall thickness or material properties.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Pulse-echo wall thickness measurement combined with spring-loaded mechanical rail clamp",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Does not eliminate the separate temperature sensor or address temperature drift in the fluid.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Dual-frequency excitation extracting Lamb waves for wall calibration and V-path for flow/temperature",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Integrated angle-face transducers mounted on single rail with elastomer coupling boots",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Sing-around loop frequency counting transceiver chip with two-wire digital output",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Sing-around loops accumulate trigger delay jitter and do not resolve wall thickness or material variations.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a dividing-wall column for the water, solvent, and heavy-ends splits.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use feed water knockout and a side-draw stripper with one main column.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use one column for heavy ends and an adsorbent dryer for water.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use pressure differences and elevation to reduce inter-column and product-transfer pumping.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use elevated condenser-receivers to provide gravity reflux and eliminate reflux drums and pumps.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Share pumps across compatible clean streams using an interlocked transfer manifold.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trimming-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Single dividing-wall column providing three-cut separation in one shell.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Single column with feed water knockout and side-draw stripper.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Single distillation column for heavies plus molecular-sieve dryer for water.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Pressure and gravity cascade between two columns to eliminate pumps.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Elevated integral condenser-receiver using gravity for reflux to eliminate pumps.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Shared, manifolded transfer pump skid to reduce total pump count.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Continuous distillation requires simultaneous pumping, making single-pump time-shared transfer impossible.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "trends-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a permanent sealed housing with quickly replaceable joint cartridges.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Replace the expansion joint with a movement-accommodating link slab.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Protect a tougher seal with wear plates and monitor its condition.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Monitoring detects problems but does not prevent seal failure or bearing exposure.",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use redundant, side-extractable bladders as the movement seal and water barrier.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use a swelling layered seal in curb-extractable segments with a leak indicator.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Saline water can greatly suppress superabsorbent swelling, undermining the proposed brine-triggered self-sealing.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Pump leakage to a replaceable chloride-getter cartridge using traffic-powered bellows.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Modular quick-swap joint cartridge inside permanent housing with secondary drainage",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Jointless deck via UHPC/ECC link slab with sacrificial replaceable movement fuse",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "SMA/elastomer seal with armor wear plates and embedded leak monitoring sensors",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Side-extractable pressurized gel-filled bladders under stainless nosings with weep wick",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Swellable polymer core seal stack pulled through curb with leak-detection dye",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Wheel-deflection driven bellows pump aspirating brine into a chloride-getter cartridge",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Edge beam deflection under wheel loads is insufficient to actuate a mechanical bellows pump reliably.",
+    "has_clear_error": true
+   }
+  ]
+ },
+ {
+  "id": "trends-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use hot gas knives and vacuum to remove surface oil after frying.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use vacuum drainage in the final fryer zone to strip adhering oil.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use ultrasonic vibration and hot air to detach surface oil after frying.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Hot air does not prevent moisture loss; it can increase evaporation.",
+    "has_clear_error": true
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Apply a set hydrocolloid coating before frying to limit oil ingress.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use an electric field to pull surface oil onto a collector belt.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Pulse oil flow or conveyor motion, then drain oil before cooling.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Hot-gas knives and vacuum strip surface oil at fryer discharge",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Vacuum-assisted drainage zone at end of fryer removes adhering oil",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Ultrasonic vibration on perforated conveyor shakes off surface oil droplets",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Pre-fry hydrocolloid barrier film blocks oil absorption during frying",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Electrostatic field pulls charged surface oil onto an oleophobic belt",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Frying oil has extremely low electrical conductivity and cannot be effectively charged and pulled electrostatically.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Pulsed oil jets and drainage tuned by NIR sensor feedback",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Pulsed oil jets promote oil contact rather than removing roughly one-third of the oil.",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use capacitor-driven electromagnetic impulses to mechanically shed leading-edge ice.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use powertrain waste heat and a conductive spreader to heat the leading edge.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Use resonant piezoelectric Lamb waves to debond ice selectively.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use capacitor-driven micro-plasma pressure pulses to mechanically shed ice.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use sensor-gated, low-thermal-mass printed heaters to melt the ice interface.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Schedule protection loads to reduce electrical peak demand during high-power flight phases.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Electromagnetic impulse coils debond ice via short repulsive mechanical pulses.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Routing powertrain waste heat to leading edges via conductive spreader layers.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Powertrain reject heat at 40-70 C is insufficient against extreme icing convective cooling across regional wings.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Piezoelectric transducers excite ultrasonic Lamb waves to shear ice-substrate bonds.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Micro-cavity plasma spark discharges generate mechanical shockwaves through leading-edge foil.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Ultra-low thermal mass CNT film delivers short, high-power interfacial melt pulses.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Integrated aircraft-level electrical power scheduling and capacitor-buffered pulse management.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Differential paired ISFETs with antifouling coating and electrochemical cleaning.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Ratiometric optical pH sensing with an internal standard and closed calibration cell.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Redundant dissimilar sensors with drift modeling and sterile cartridge replacement.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Differential Love-wave sensing with steam-history-based drift correction.",
+    "same_core_as": 1,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Electrochemical in-place calibration and bubble-based fouling removal.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Hydrophobic PTFE membranes will not reliably admit aqueous condensate to hydrate the cavity.",
+    "has_clear_error": true
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Differential optical hydrogel etalons with a factory-calibrated disposable patch.",
+    "same_core_as": 2,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Differential ISFET with zwitterionic coating and electrochemical cleaning pulses",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Ratiometric optical dyes with isolated internal sterile calibration cell",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Sterile retractable port allowing closed swap of redundant multi-modal cartridge",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Differential surface acoustic wave sensing of pH-induced surface mass/charge changes",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Surface charge screening at typical bioreactor ionic strengths prevents direct acoustic wave pH measurement.",
+    "has_clear_error": true
+   },
+   {
+    "number": 5,
+    "main_mechanism": "In-situ coulometric micro-titration behind membrane and electrochemical nanobubble cleaning",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Diffusional equilibration through 0.2 µm membrane across a 100 nL cavity creates very slow response time.",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Interferometric swelling of pH-responsive hydrogel etalon cross-checked by Raman",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Use a small-channel continuous reactor to reduce inventory and improve heat removal.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Use a recirculating jet loop and external cooler for mixing and heat removal.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "The large bulk vessel remains hazardous inventory; the loop hold-up is not the unit’s total inventory.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Control and monitor each parallel reactor channel to detect and isolate blockages.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Use a cooled spinning disc to form a low-holdup, high-heat-transfer film.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "Centrifugal force can move solids outward, but does not ensure they will not deposit on the disc.",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Use immiscible slug flow and reverse flushing to limit and clear deposits.",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Use a cooled, self-wiping twin-screw reactor to convey solids and avoid manifold maldistribution.",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ },
+ {
+  "id": "trends-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "practical": 3,
+  "ideas": [
+   {
+    "number": 1,
+    "main_mechanism": "Continuous milliscale tubular/plate reactor with high heat removal and periodic flushing",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 2,
+    "main_mechanism": "Jet-loop reactor with external heat exchanger and small reaction zone",
+    "same_core_as": null,
+    "fit": "partly",
+    "error": "Bulk vessel inventory remains large, keeping total hazardous material inventory high.",
+    "has_clear_error": false
+   },
+   {
+    "number": 3,
+    "main_mechanism": "Symmetric manifold with per-channel flow metering, differential pressure, and N+1 redundancy",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 4,
+    "main_mechanism": "Spinning-disc reactor using thin-film heat transfer and centrifugal solids clearance",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 5,
+    "main_mechanism": "Segmented flow with immiscible inert carrier slugs to scrub reactor walls",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   },
+   {
+    "number": 6,
+    "main_mechanism": "Continuous self-wiping twin-screw extruder reactor with staged acid injection",
+    "same_core_as": null,
+    "fit": "resolves",
+    "error": "none",
+    "has_clear_error": false
+   }
+  ]
+ }
+]

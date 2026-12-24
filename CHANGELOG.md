@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`analyze` now gives practical and inventive ideas**, in two labelled groups. The inventive ones come from TRIZ. The practical ones come from a plain prompt without TRIZ, which was better at useful answers in our test. Both run at the same time. `--ideas practical` or `--ideas inventive` gives only one kind. If one of them fails, you still get the other.
   - **For Python users:** `route()` has the new option `ideas`, and its default `"both"` makes `solution_directions` longer, usually 6 entries instead of 3. Each entry has a `kind`, and the inventive ones come first. Use `ideas="inventive"` for the old list. Results without a TRIZ analysis have the method `"plain_prompt"`. `practical_error` says why practical ideas are missing.
-- **`analyze` now checks its ideas.** For technical contradictions, a second step tests whether each idea can work, keeps its inventive core, and repairs or replaces what would not work. In a test, the suggestions were more useful than without this step for 30 of 30 problems. It takes one more model call, about 15 seconds with the default model. If the check fails, you get the unchecked ideas and a note. `details["ideas_checked"]` has the outcome. `--deep` verifies its candidates itself and skips this step.
-- The test behind these changes is in `experiments/method-test`, with all data and scripts.
+- **`analyze` now checks its inventive ideas**, for all six methods. A second step keeps the inventive core of each idea, repairs what would not work, and replaces ideas that repeat a practical one. In tests, checked ideas were more useful than unchecked ones for 30 of 30 technical contradictions, and the share of repeated ideas fell from 37% to 1-4%. It takes one more model call. If the check fails, you get the unchecked ideas and a note. `details["ideas_checked"]` has the outcome.
+- The tests behind these changes are in `experiments/method-test` and `experiments/quality-test`, with all data and scripts.
 
 ### Fixed
 
@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`--deep` is now marked as experimental.** With the default model, its ideas were less useful than those of the normal mode (4 to 14 of 20 problems) and not more novel (9 to 9), and it takes about 3 minutes.
+- Patents count as relevant up to a distance of 0.96 instead of 1.0 with the default embedding model. Before, battery patents reached 9 of 60 problems from other fields, now 1.
 - Text in square brackets, such as `[0/90]`, is no longer lost in the printed ideas.
 - The output says when a matrix entry was written by an AI model. This is the case for the modern parameters (40-50), which have no published data.
 - `matrix stats` shows the classic matrix and the modern parameters separately.

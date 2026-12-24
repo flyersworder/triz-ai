@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "technical_contradiction-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "technical_contradiction-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "physical_contradiction-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "practical"
+ },
+ {
+  "id": "su_field-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "su_field-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "practical"
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "practical"
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "practical"
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "practical"
+ },
+ {
+  "id": "function_analysis-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "practical"
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "function_analysis-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trimming-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-6",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-6",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-6",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-7",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-7",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-7",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-8",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-8",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-8",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-9",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-9",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-9",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-10",
+  "model": "openrouter/openai/gpt-6-luna",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-10",
+  "model": "openrouter/google/gemini-3.8-flash",
+  "swapped": 1,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 0,
+  "won": "inventive"
+ },
+ {
+  "id": "trends-10",
+  "model": "google/gemini-decision-2",
+  "swapped": 1,
+  "won": "inventive"
+ }
+]

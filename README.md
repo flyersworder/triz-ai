@@ -73,7 +73,7 @@ triz-ai analyze "Reduce the BOM cost of this gate driver circuit"
 triz-ai analyze "What is the next generation of SiC packaging technology?"
 # → Routes to: trends analysis
 
-# Deep ARIZ-85C analysis — reformulates, runs multiple tools, verifies against IFR
+# Deep ARIZ-85C analysis (experimental, see below) — reformulates, runs multiple tools, verifies against IFR
 triz-ai analyze "How to increase SiC MOSFET switching speed without increasing EMI" --deep
 
 # Deep with a reasoning model for reformulation/synthesis, cheaper model for pipelines
@@ -112,8 +112,8 @@ triz-ai matrix stats
 | `--ideas` | What you get | Time with the default model |
 |---|---|---|
 | `practical` | What an experienced engineer would suggest. It comes from a plain prompt, **without TRIZ**. | about 10 s |
-| `inventive` | Unusual ideas from TRIZ. For technical contradictions, a second step checks whether they can work, and repairs or replaces those that cannot. | 20-60 s |
-| `both` (default) | Both groups, made at the same time | 20-60 s |
+| `inventive` | Unusual ideas from TRIZ. A second step replaces ideas that would not work or that repeat a practical one. | 20-110 s |
+| `both` (default) | Both groups, made at the same time | 20-110 s |
 
 **Why two groups?** We compared the two kinds on problems about batteries and power electronics. Each one is better at something else:
 
@@ -122,9 +122,17 @@ triz-ai matrix stats
 | More novel | 24 | 2 | 4 |
 | More useful | 3 | 17 | 10 |
 
-The check makes a difference: with it, the inventive ideas were more useful than without it for all 30 problems. One prompt that asks for both kinds did worse than separate ones.
+That test covered technical contradictions. We then checked the ideas of all six methods on 30 new problems from many fields:
 
-A stronger model also helps a lot: with `--model openrouter/anthropic/claude-sonnet-5.6`, inventive ideas were better for 59 of 60 problems, at about 1 cent per answer (tested before the check was added). `--deep` uses only TRIZ, takes minutes and showed no benefit. The judges were not tested on novelty, and the inventive ideas of the other five methods were not compared. See the [data, scripts and limits](https://github.com/flyersworder/triz-ai/tree/main/experiments/method-test).
+| Two AI judges agree that an inventive idea... | Result |
+|---|---|
+| repeats a practical one | 1 of 90 |
+| does not address the problem | 0 of 90 |
+| has a clear technical error | 4 of 90 |
+
+The inventive group was more novel for 28 of the 30 problems. So the ideas are worth exploring, but check them before you build on them.
+
+A stronger model also helps a lot: with `--model openrouter/anthropic/claude-sonnet-5.6`, inventive ideas were better for 59 of 60 problems, at about 1 cent per answer (tested before the check was added). All judges are AI models, and no engineer has reviewed the ideas. The data, scripts and limits are in [method-test](https://github.com/flyersworder/triz-ai/tree/main/experiments/method-test) and [quality-test](https://github.com/flyersworder/triz-ai/tree/main/experiments/quality-test).
 
 In Python, use `route(problem, client, ideas="both")`. Each entry of `solution_directions` has a `kind`: `"inventive"` or `"practical"`, inventive ones first. Results of [search-stage tools](#research-tools-programmatic-api) and patents reach only the inventive ideas. Text from context-stage tools reaches both.
 
@@ -215,7 +223,9 @@ A patent database is still useful for `discover`, `evolve` and novelty checks (`
 
 All commands support `--format text|json|markdown` and `--model` to override the LLM model.
 
-### Deep ARIZ-85C Analysis
+### Deep ARIZ-85C Analysis (experimental)
+
+> With the default model, `--deep` gave less useful ideas than the normal mode in our test (it won 4 of 20 problems and lost 14) and no more novel ones (9 to 9). It takes about 3 minutes. We did not test it with a stronger `--deep-model`.
 
 Use `--deep` for a full 3-pass analysis that reformulates the problem, runs multiple TRIZ tools in parallel, and verifies solutions against the Ideal Final Result:
 
@@ -329,7 +339,7 @@ embeddings:
   model: openrouter/qwen/qwen3-embedding-8b  # run `triz-ai reembed` after changing
   dimensions: 768
   request_timeout: 30            # seconds; kept low, litellm triples it internally
-  max_distance: 1.0              # leave out patents farther than this (0-2, 2 keeps all);
+  max_distance: 0.96             # leave out patents farther than this (0-2, 2 keeps all);
                                  # set it yourself for other models, which have no default
 
 database:
