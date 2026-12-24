@@ -6,8 +6,11 @@ from pathlib import Path
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
+
+from triz_ai.knowledge.contradictions import CLASSIC_PARAMS
 
 # Suppress noisy loggers before any imports trigger them
 try:
@@ -255,6 +258,11 @@ def _render_contradiction_details(result, details: dict) -> None:
             f"are used instead ({', '.join(map(str, general))}): the ones it recommends "
             "most for the two parameters.[/yellow]"
         )
+    if details.get("ai_written_entry"):
+        console.print(
+            "[dim]The matrix entry for this contradiction was written by an AI model, because "
+            f"the classic matrix ends at parameter {CLASSIC_PARAMS}.[/dim]"
+        )
 
     if result.recommended_principles:
         table = Table(title="Recommended TRIZ Principles")
@@ -463,6 +471,9 @@ def _render_solution_directions(result) -> None:
             console.print(f"     {d['description']}")
             if principles_str:
                 console.print(f"     [dim]Applies: {principles_str}[/dim]")
+    elif result.suggestions_error:
+        reason = escape(result.suggestions_error)
+        console.print(f"\n[red]Writing solution directions failed: {reason}[/red]")
 
 
 def _render_deep_analysis(problem: str, result) -> None:
@@ -891,12 +902,22 @@ matrix_app = typer.Typer(
 app.add_typer(matrix_app, name="matrix")
 
 
+def _matrix_fill() -> tuple[int, int, int, int]:
+    """Filled and possible cells: classic matrix, then modern parameters."""
+    from triz_ai.knowledge.contradictions import load_matrix
+
+    filled = [pair for pair, principles in load_matrix().items() if principles]
+    classic = sum(max(pair) <= CLASSIC_PARAMS for pair in filled)
+    classic_total = CLASSIC_PARAMS * (CLASSIC_PARAMS - 1)
+    return classic, classic_total, len(filled) - classic, 50 * 49 - classic_total
+
+
 @matrix_app.command()
 def seed(
     force: bool = typer.Option(False, help="Re-seed all cells involving params 40-50"),
     model: str = typer.Option(None, help="LLM model string (overrides config)"),
 ) -> None:
-    """LLM-seed missing contradiction matrix cells."""
+    """LLM-seed missing matrix cells of the modern parameters (40-50)."""
     from triz_ai.knowledge.matrix_builder import seed_matrix
 
     llm_client = _get_llm_client(model)
@@ -908,11 +929,8 @@ def seed(
         raise typer.Exit(1) from None
 
     if cells_added == 0:
-        from triz_ai.knowledge.contradictions import load_matrix
-
-        matrix = load_matrix()
-        total_possible = 50 * 49
-        if len(matrix) >= total_possible:
+        _, _, modern, modern_total = _matrix_fill()
+        if modern >= modern_total:
             console.print("[yellow]No missing cells to seed.[/yellow]")
         else:
             console.print(
@@ -926,18 +944,13 @@ def seed(
 @matrix_app.command()
 def stats() -> None:
     """Show contradiction matrix fill rate and observation stats."""
-    from triz_ai.knowledge.contradictions import load_matrix
-
-    matrix = load_matrix()
-    total_possible = 50 * 49  # 50 params, excluding diagonal
-    filled = len(matrix)
-    fill_pct = filled / total_possible * 100
-
+    classic, classic_total, modern, modern_total = _matrix_fill()
     console.print(
         Panel(
-            f"Total possible cells: {total_possible}\n"
-            f"Filled cells (static): {filled}\n"
-            f"Fill rate: {fill_pct:.1f}%",
+            f"Classic matrix (parameters 1-39): {classic} of {classic_total} cells, "
+            "the others are blank in the original\n"
+            f"Modern parameters (40-50): {modern} of {modern_total} cells, "
+            "written by an AI model",
             title="[bold]Contradiction Matrix Stats[/bold]",
             border_style="blue",
         )

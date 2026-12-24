@@ -800,18 +800,23 @@ class PatentStore:
         Returns dict mapping (improving_param, worsening_param) to list of
         (principle_id, count, avg_confidence) tuples, sorted by count descending.
 
-        Rows with a "ws:" ID are ignored: up to 0.21.0, web evidence was recorded
-        under them, with one page counted several times.
+        Web evidence of older versions is ignored where it is wrong:
+        - "ws:" rows (up to 0.21.0) counted one page several times.
+        - "web:" rows of the classic matrix (up to 0.22.2) could only support the
+          principles of a wrong matrix. New rows have the ID "page:".
         """
+        from triz_ai.knowledge.contradictions import CLASSIC_PARAMS
+
         conn = self._get_conn()
         rows = conn.execute(
             "SELECT improving_param, worsening_param, principle_id, "
             "COUNT(*) as cnt, AVG(confidence) as avg_conf "
             "FROM matrix_observations WHERE patent_id NOT LIKE 'ws:%' "
+            "AND NOT (patent_id LIKE 'web:%' AND improving_param <= ? AND worsening_param <= ?) "
             "GROUP BY improving_param, worsening_param, principle_id "
             "HAVING cnt >= ? "
             "ORDER BY improving_param, worsening_param, cnt DESC",
-            (min_count,),
+            (CLASSIC_PARAMS, CLASSIC_PARAMS, min_count),
         ).fetchall()
         result: dict[tuple[int, int], list[tuple[int, int, float]]] = {}
         for row in rows:

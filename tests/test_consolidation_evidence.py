@@ -35,8 +35,8 @@ def _save(store, *names, url="https://example.com/{}", principles=(35, 2), **fie
                 url=url.format(name) if url else None,
                 source_tool="web",
                 analysis_method="technical_contradiction",
-                improving_param=17,
-                worsening_param=14,
+                improving_param=5,
+                worsening_param=10,
                 principle_ids=list(principles),
                 observed_at="2026-04-13T10:00:00+00:00",
             )
@@ -62,7 +62,7 @@ def _llm(answers):
 
 
 def _matrix(store):
-    rows = store.get_matrix_observations(min_count=1).get((17, 14), [])
+    rows = store.get_matrix_observations(min_count=1).get((5, 10), [])
     return {principle: (count, round(confidence, 2)) for principle, count, confidence in rows}
 
 
@@ -234,12 +234,12 @@ def test_automatic_runs_have_a_time_limit(store, monkeypatch):
 def test_rows_recorded_by_older_versions_are_ignored(store):
     """They counted one page several times, so they cannot be combined with new rows."""
     for old in ("ws:1", "ws:2", "ws:3"):
-        store.insert_matrix_observation(17, 14, 35, old, 0.5)
+        store.insert_matrix_observation(5, 10, 35, old, 0.5)
     assert _matrix(store) == {}
 
     _save(store, "a", "b", "c")
     consolidate(_llm([(n, [(35, 0.9)]) for n in "abc"]), store, source_confidence_weight=1.0)
-    store.insert_matrix_observation(17, 14, 35, "US1", 0.9)
+    store.insert_matrix_observation(5, 10, 35, "US1", 0.9)
     assert _matrix(store) == {35: (4, 0.9)}
 
 

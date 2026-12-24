@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 
+from triz_ai.knowledge.contradictions import is_classic, lookup_with_observations
+
 if TYPE_CHECKING:
     from triz_ai.engine.analyzer import AnalysisResult
     from triz_ai.llm.client import LLMClient
@@ -76,9 +78,12 @@ def _page_id(obs: SearchObservation) -> str:
             page = f"{host}{parts.path.rstrip('/')}?{parts.query}"
         except ValueError:  # malformed URL
             page = obs.url
-    # Not "ws:", which older versions used for matrix rows that counted a page several
-    # times. PatentStore ignores those.
-    return "web:" + hashlib.sha256(" ".join(page.split()).encode()).hexdigest()[:16]
+    # Older versions recorded wrong evidence under "ws:", and under "web:" for the classic
+    # matrix. PatentStore ignores those rows, so new ones need another prefix there.
+    classic = is_classic(obs.improving_param or 0, obs.worsening_param or 0)
+    return ("page:" if classic else "web:") + hashlib.sha256(
+        " ".join(page.split()).encode()
+    ).hexdigest()[:16]
 
 
 def _validate_group(
@@ -286,6 +291,9 @@ def consolidate(
         principle_set: set[int] = set()
         for obs in group_obs:
             principle_set.update(obs.principle_ids)
+        if is_classic(improving, worsening):
+            # Pages saved up to 0.22.2 carry the principles of a wrong matrix
+            principle_set = set(lookup_with_observations(improving, worsening, store))
 
         if not principle_set:
             all_low_confidence.extend(group_obs)

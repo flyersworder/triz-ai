@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from triz_ai.config import load_config
 from triz_ai.knowledge.contradictions import (
     common_principles,
+    is_ai_written,
     lookup,
     lookup_with_observations,
 )
@@ -48,6 +49,7 @@ class AnalysisResult(BaseModel):
     # Common across all methods
     patent_examples: list[dict] = []
     solution_directions: list[dict] = []
+    suggestions_error: str | None = None  # Why there are no solution directions
     enrichment: list[dict] = []  # Data from enrichment-stage research tools
     details: dict = {}  # Tool-specific data
 
@@ -117,6 +119,7 @@ def analyze_contradiction(
 
     # Step 5: Generate solution directions
     solution_directions = []
+    suggestions_error = None
     if recommended_principles:
         try:
             directions = llm_client.generate_solution_directions(
@@ -127,7 +130,8 @@ def analyze_contradiction(
                 patent_examples=patent_examples,
             )
             solution_directions = [d.model_dump() for d in directions.directions]
-        except Exception:
+        except Exception as error:
+            suggestions_error = str(error)
             logger.warning(
                 "Solution direction generation failed, continuing without", exc_info=True
             )
@@ -149,6 +153,7 @@ def analyze_contradiction(
         recommended_principles=recommended_principles,
         patent_examples=patent_examples,
         solution_directions=solution_directions,
+        suggestions_error=suggestions_error,
         enrichment=enrichment,
         details={
             "improving_param": improving_dict,
@@ -157,6 +162,9 @@ def analyze_contradiction(
             "contradiction_confidence": contradiction.confidence,
             "recommended_principles": recommended_principles,
             "common_principles": filled_up,
+            "ai_written_entry": is_ai_written(
+                contradiction.improving_param, contradiction.worsening_param
+            ),
         },
     )
 

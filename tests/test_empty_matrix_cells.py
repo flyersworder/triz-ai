@@ -1,7 +1,7 @@
 """Contradictions that the matrix has no principles for.
 
-The 105 empty cells all involve a modern parameter (40-50). They used to end the
-analysis without any solution directions.
+105 empty cells involve a modern parameter (40-50), and 234 cells of the classic matrix are blank.
+They used to end the analysis without any solution directions.
 """
 
 import json
