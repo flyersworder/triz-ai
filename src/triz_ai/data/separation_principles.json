@@ -44,7 +44,8 @@
       "Use many small elements that individually have one property but collectively exhibit the opposite",
       "Introduce porosity or voids at micro-scale while maintaining macro-scale solidity",
       "Apply hierarchical structures where each level has different behavior",
-      "Use composite materials with different properties at different scales"
+      "Use composite materials with different properties at different scales",
+      "Combine the system with equal, different or opposite systems, so that the combination has a property that a single one lacks"
     ],
     "examples": [
       "Chain mail: each link is rigid, but the whole is flexible",
