@@ -1,0 +1,1855 @@
+[
+ {
+  "id": "su_field-1/1",
+  "method": "su_field",
+  "problem": "We need to find voids in the underfill beneath flip-chip dies on our production line before they cause solder joint failures. Acoustic microscopy finds them but takes minutes per part and requires water immersion, and our line needs every unit checked in under 5 seconds.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "4.4.3",
+    "Measure with magnetic additives in the substance"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Multiplexed bump-array capacitive/thermal transient screening",
+    "description": "Access the existing bump/substrate metallization through the package BGA with a fast multiplexing test socket, using adjacent bump pairs as guarded fringing-field electrodes at 1–10 MHz for fF-level capacitance measurements and as four-wire Kelvin thermometers after a 5–10 ms, 50–100 mA pulse through selected bump groups. A void lowers local permittivity and raises thermal resistance, so flag a site when capacitance falls by more than about 2% and the early cooling derivative is over 10% slower than a golden-unit baseline. Sixty-four-zone multiplexing completes in under 1 s, and combining the capacitive and thermal channels rejects bump and underfill-thickness variation.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Change to a field that is easier to control",
+     "Measure with a physical effect",
+     "Measure the derivative instead of the value",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Pulsed shearography under vacuum/thermal load",
+    "description": "Use full-field laser speckle-shearing interferometry instead of resonant guided waves: illuminate the die with a 532 nm pulsed diode laser and apply a 1–5 ms local vacuum pulse of −10 to −30 kPa or a 100 ms thermal pulse from the handler nest. A void locally reduces underfill stiffness, producing a strain-gradient concentration that appears as a phase anomaly in the sheared speckle interferogram; a 5 MP camera captures two frames in under 0.5 s and a phase-unwrapping/CNN classifier flags voids above about 100 µm. The method is non-contact, water-free, and measures the spatial derivative of surface displacement rather than forming an acoustic image.",
+    "principles_applied": [
+     "Change to a field that is easier to control",
+     "Measure with a physical effect",
+     "Measure the derivative instead of the value"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Microwave cavity-perturbation screening of package power/ground planes",
+    "description": "Use the existing die and substrate power/ground metallization as a parallel-plate microwave cavity, contacting the package power balls through a fast six-port/VNA test socket; sweep 1–8 GHz in about 50 ms and track the resonant frequency and Q of 8–16 cavity modes. Underfill voids lower local permittivity and add loss, shifting resonance and broadening Q relative to a golden-unit baseline, while mode-pattern comparison gives a pass/fail die map without tracer, X-ray, or water. The measurement fits the 5 s handler cycle and can be triggered directly from the test socket.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Contrast-enhanced inline X-ray laminography",
+    "description": "Add a qualified low-loading radiopaque tracer (e.g., 1–3 wt% iodinated or tungsten-functionalized nanoparticles) to the underfill so voids appear as sharp radiolucent regions against the filled matrix, then image with a high-speed oblique X-ray laminography source/detector mounted in the handler. Use 3–5 short projections totaling <2 s and a trained segmentation model to reconstruct a die-area void map and flag voids above a size threshold; qualify the tracer for adhesion, Tg, CTE, and reliability.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Non-contact laser-ultrasonic resonance imaging",
+    "description": "Use a pulsed pump laser to excite local ultrasonic waves in the die/package and a scanning laser Doppler vibrometer or multi-beam interferometer to measure the out-of-plane response across the underfill area. Voids change local stiffness and damping, producing a distinctive resonance/decay signature; acquire a coarse full-field map in <3 s with galvo scanning and classify against golden-unit signatures. This avoids water immersion and can be triggered directly from the handler cycle.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Flash/lock-in thermography with transient void signature",
+    "description": "Heat the die top with a millisecond flash or modulated LED/laser and capture the surface temperature transient with a high-speed IR camera for ~1 s; underfill voids increase local thermal resistance and alter the transient decay map. Use lock-in processing plus a PCA/CNN model trained on known void samples to flag anomalies per unit. Mount the camera above the test nest and trigger acquisition from the handler so every part is screened within the 5 s cycle.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 86
+ },
+ {
+  "id": "su_field-1/2",
+  "method": "su_field",
+  "problem": "We need to find voids in the underfill beneath flip-chip dies on our production line before they cause solder joint failures. Acoustic microscopy finds them but takes minutes per part and requires water immersion, and our line needs every unit checked in under 5 seconds.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Through-silicon SWIR optical coherence tomography of the underfill",
+    "description": "Use a 1.3–1.55 µm swept-source OCT system focused through the 500 µm silicon die backside to acquire a dense en-face C-scan of the die/underfill interface in a few seconds; the air/epoxy refractive-index step makes voids bright scatterers while silica-filled underfill gives a lower, uniform backscatter. Scan the 10×10 mm die with a 100–200 kHz swept source and galvo at ~10–15 µm lateral/axial resolution, then compare the C-scan and bump-proximity void map to a golden-part mask and threshold. Metal bumps shadow directly beneath them, so the inspection window is the between-bump underfill and die-edge fillet, where critical bridging voids occur.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Give the field a structure",
+     "Replace a measurement with successive detections"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dry multi-point resonance fingerprinting with local contact modes",
+    "description": "Press a small linear array of dry PZT pins, e.g. 4–8 pins with thin polyimide tips, against the die backside and chirp 20 kHz–2 MHz through the die/underfill/substrate stack, measuring local mechanical impedance and contact resonance at each pin and multiplexing the sweeps in one sub-5-second acquisition. A void softens and damps the local underfill, shifting the local contact-resonance frequency and Q at the nearest pins; compare the vector of frequency/Q shifts to a golden-part baseline with temperature compensation instead of relying on a single global mode. This keeps the dry resonant mechanism but avoids the low sensitivity and miss risk of one global flexural mode.",
+    "principles_applied": [
+     "Give the field a structure",
+     "Replace a measurement with successive detections",
+     "Measure with the resonance of the object",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Laser-line guided-wave phase-locked interferometric screening",
+    "description": "Launch a thermoelastic guided wave in the die/substrate using a 1064 nm Q-switched laser line on the substrate edge or die kerf at fluence below the damage threshold, and detect the surface wavefield on the die backside with a phase-locked scanning laser Doppler vibrometer or high-speed interferometric camera at fixed delay times. Underfill voids locally scatter, attenuate, or delay the guided wave, so a sparse grid of amplitude, arrival-time, and phase features is compared to a golden wavefield signature and thresholded. A 2–5 mJ, 10 ns line pulse and a few hundred to a few thousand scan points at 100 kHz–5 MHz acquisition keep the dry measurement under 5 s.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Give the field a structure",
+     "Replace a measurement with successive detections",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dry-coupled ultrasonic phased-array full-matrix capture",
+    "description": "Replace water-immersion raster SAM with a 50–100 MHz phased-array probe pressed against the die backside through a thin elastomer couplant, acquiring full-matrix capture and reconstructing the die/underfill interface in software in under 2 s. Detect voids from interface echo amplitude, phase, and time-of-flight anomalies windowed to the underfill layer, with thresholds calibrated against SAM on known void coupons. This gives electronic scanning with one probe placement per part and no water immersion.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Pulsed active thermography with thermal-resistance inversion",
+    "description": "Flash- or laser-heat the exposed die backside and record the transient surface temperature with a high-speed MWIR camera for about 1 s, then fit a die/substrate thermal model to extract local underfill thermal resistance. Underfill voids appear as localized delayed cooling or elevated thermal impedance; deconvolve silicon lateral spreading using the known die and bump layout. Calibrate the void-size threshold against acoustic microscopy ground truth and integrate the pass/fail output into the line PLC.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Inline X-ray dark-field/oblique laminography with AI segmentation",
+    "description": "Use a microfocus X-ray source with dark-field or limited-angle oblique laminography to enhance low-density air voids in silica-filled underfill, acquiring projections in under 3 s and reconstructing a thin slab at the die/underfill interface. Train a segmentation model on SAM-labeled production parts to output void area, location, and confidence for each die. Reject units exceeding a void-area or critical-bump-proximity threshold, with periodic SAM audit for calibration drift.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 69
+ },
+ {
+  "id": "su_field-2/1",
+  "method": "su_field",
+  "problem": "We want to know the junction temperature of SiC MOSFETs in a running traction inverter so we can derate before damage occurs. The NTC on the substrate lags by hundreds of milliseconds and misses the hot spikes during motor stall, and we can't open the module or disturb the gate loop much.",
+  "standards": [
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "4.1.1",
+    "Change the system so that no measurement is needed"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Body-diode reverse-recovery thermometry",
+    "description": "Measure the SiC body-diode reverse-recovery charge/peak at the end of dead time from the existing phase-current shunt with a fast (e.g., 10 MHz) amplifier or a small external Rogowski coil, sampling synchronously at opposite-device turn-on and converting Qrr to die temperature via a calibrated Qrr(T,I) curve; Qrr responds within microseconds and has a strong positive temperature coefficient. Use the slow substrate NTC only as a steady-state absolute anchor for drift correction rather than as the fast sensor.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Use fields that are already in the system",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Stall-triggered thermal-time envelope",
+    "description": "Detect motor stall from the existing rotor-speed/back-EMF observer or phase-current signature, then feed phase current into a fast I²t/RC thermal-time integrator whose 5–50 ms time constants are matched to the SiC die transient Zth; when the integrator reaches the adiabatic die limit, ramp current down in the motor controller. This eliminates the need for a calibrated fast Tj measurement while still catching stall heating before the slow NTC or a software observer responds.",
+    "principles_applied": [
+     "Change the system so that no measurement is needed"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Gate-runner resistance thermometry",
+    "description": "Use the gate driver's existing VGS sense and known turn-on gate-current pulse to sample the initial ohmic gate-voltage step in the first ~50–100 ns, before the Miller plateau, subtract the fixed external gate resistor and driver output resistance, and infer the temperature-dependent internal polysilicon gate resistance Rg,int; a 100 K rise typically changes Rg,int by roughly 10–20% and can be sampled every PWM cycle. Calibrate Rg,int versus Tj at production or startup and use the NTC only as a slow absolute anchor, adding no power-stage sensors or gate-loop elements.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Use fields that are already in the system",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "PWM-rate thermal observer with NTC correction",
+    "description": "Compute instantaneous conduction and switching loss per die from measured phase currents, DC-link voltage, duty cycle, and datasheet loss curves (R_ds(on)(T), E_on/E_off vs I, V, T), then drive a per-die Cauer/Foster thermal impedance network characterized by transient Z_th measurement to predict T_j at millisecond resolution and catch stall spikes the NTC misses. Anchor the model to the existing substrate NTC with a Luenberger/Kalman correction so steady-state drift is bounded while transient bandwidth comes from the loss model. Implement it in the motor controller at 10-50 kHz and use the predicted T_j to ramp down current before the hardware protection threshold.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "TSEP from gate-driver DESAT/VGS monitoring pins",
+    "description": "Use the smart gate driver's existing DESAT and V_GS monitoring pins (no gate-loop modification) to measure temperature-dependent switching timings, such as turn-on delay t_d(on) and Miller plateau voltage, which shift with V_th at roughly -5 to -10 mV/K and respond within microseconds to a stall current spike. Characterize the TSEP vs T_j per device on a heated plate with representative currents and bus voltages, then invert it online at every transition, compensating the residual current dependence with the phase-current measurement. Flag a derate when the estimated T_j exceeds the limit.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "In-situ R_ds(on) and body-diode V_SD sensing",
+    "description": "Infer the conducting die's on-state drop from the inverter's existing phase-voltage and shunt-current sensing during the PWM on-window (R_ds(on) method) or the body-diode forward drop during dead time at a known small current (V_SD method, about -2 mV/K), with no added series elements in the power or gate loop. Calibrate V_DS/I or V_SD vs T_j across current and temperature, and sample synchronously with the switching state to reconstruct per-device T_j every PWM period. This provides a direct physical die-temperature readout that can cross-check or correct the model-based observer.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 74
+ },
+ {
+  "id": "su_field-2/2",
+  "method": "su_field",
+  "problem": "We want to know the junction temperature of SiC MOSFETs in a running traction inverter so we can derate before damage occurs. The NTC on the substrate lags by hundreds of milliseconds and misses the hot spikes during motor stall, and we can't open the module or disturb the gate loop much.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Chopped sense-current body-diode Vf thermometry",
+    "description": "During the freewheeling off-interval, a small AC sense current (e.g., 200 mA at 50 kHz) is injected between the existing Kelvin source and the phase-node/drain through a high-voltage blocking switch in the gate driver. An AC-coupled synchronous detector on the existing Vds/DESAT sense path extracts the small-signal AC component of the body-diode forward voltage, so the large DC stall current does not mask the temperature signal; the calibrated small-signal diode resistance r_d(Tj, I_load) then gives Tj with microsecond electrical response. This keeps the gate loop untouched and confines the probe to existing power/Kelvin terminals.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Kelvin-to-power-source internal resistance thermometry",
+    "description": "At the end of a high-current on-pulse, after switching ringing has settled, a high-impedance differential amplifier referenced to the Kelvin source measures the small voltage between the Kelvin source and the power source terminals. Dividing by the already-measured phase current gives the internal source-metallization/bond-wire resistance, whose calibrated positive temperature coefficient (about 0.4%/°C for Al or Cu) tracks die heating much faster than the substrate NTC. This uses only existing module terminals and the phase-current sensor, and it measures a parasitic metal resistance rather than channel Rds(on), so it does not disturb the gate loop or duplicate the DESAT Rds(on) TSEP.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Off-state gate-resistance lock-in thermometry",
+    "description": "During a brief off-state probe window, the gate driver places its output in a current-source/high-impedance sense mode and superimposes a small high-frequency AC current (e.g., 0.5 mA at 1 MHz) on the existing negative gate bias through the existing gate resistor. A synchronous detector extracts the in-phase gate voltage and rejects the quadrature Ciss reactance, yielding the SiC die's internal gate resistance Rg,int(T), whose polysilicon gate has a calibrated positive temperature coefficient (~0.3%/°C). The off-state gate ripple is only tens of millivolts and no extra series gate impedance or module opening is needed; this gives a fast, non-Miller-plateau TSEP that is combined with the NTC baseline for stall derating.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Change to a field that is easier to control",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "RDS(on) TSEP from existing DESAT/OCP sensing",
+    "description": "Use the gate driver’s existing VDS sense/desaturation path plus the phase-current sensor to measure VDS(on) at the end of high-current on-pulses during stall, then compute RDS(on)=VDS/I and map it to junction temperature using a calibrated RDS(on)(Tj,I) table. Add a high-impedance sample-and-hold/ADC so the measurement is taken after switching ringing settles, leaving the gate loop unchanged. Feed the resulting Tj estimate directly into the derating threshold.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "High-Z gate-waveform TSEP monitoring",
+    "description": "Add a high-impedance buffer and ADC on the gate-driver VGS node to capture the Miller plateau or threshold-crossing voltage during normal PWM switching without adding gate impedance or changing gate charge. Calibrate plateau voltage against Tj and phase current, then use it as a fast TSEP during stall when switching is still present. Fall back to the thermal observer if no valid switching edge is available.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Reduced-order thermal observer with NTC correction",
+    "description": "Implement a real-time SiC loss model plus Foster thermal-impedance network in the inverter controller, driven by phase current, DC-link voltage, PWM duty, and switching frequency, to estimate die temperature during stall. Correct slow drift and boundary conditions with the substrate NTC, and calibrate the thermal network using double-pulse loss measurements and measured Zth curves. Use the observer output to derate current before the estimated junction temperature reaches the damage limit.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 120
+ },
+ {
+  "id": "su_field-3/1",
+  "method": "su_field",
+  "problem": "Our nasogastric feeding tube sometimes ends up in the airway instead of the stomach, and nurses need to know where the tip is during insertion at the bedside. X-ray confirmation is slow and exposes the patient, and aspirate pH readings are unreliable for patients on acid suppressants.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "2.4.1",
+    "Add a ferromagnetic substance and a magnetic field"
+   ],
+   [
+    "4.4.2",
+    "Measure with ferromagnetic particles"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Passive magnetoelastic damping tip",
+    "description": "Embed a small passive magnetoelastic strip (about 8 mm × 1 mm × 30 µm Metglas 2826MB) in a recessed side cavity at the distal tip, and excite/read it with an external coil array over the neck, chest, and epigastrium. In air-filled trachea the strip rings with high amplitude and long decay, while collapsed esophageal mucosa or gastric fluid damps it strongly; the sequence of damping along insertion flags an airway route without magnetic position tracking or pH.",
+    "principles_applied": [
+     "Add a ferromagnetic substance and a magnetic field",
+     "Change to a field that is easier to control",
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Atraumatic side-whisker contact signature",
+    "description": "Place a soft 0.5 mm silicone whisker or compliant membrane on the side of the distal tip, coupled to a fiber-optic strain gauge in the stylet, so it reports whether the tip is in a collapsed lumen or an open one. In the esophagus the mucosa deflects it continuously; in the air-filled trachea it stays free except for brief wall touches; after a sustained esophageal contact segment the stomach opens and contact drops, so the time sequence flags airway if low contact persists from the start.",
+    "principles_applied": [
+     "Change to a field that is easier to control",
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Replace a measurement with successive detections"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Multi-marker ultrasound tube mapping",
+    "description": "Seal a series of 1 mm air-filled cavities in a thin silicone sleeve along the distal 20 cm of the tube, plus a 1.5–2 mm stainless-steel ring at the tip, and image with a 5–10 MHz linear probe at the neck and epigastrium. In transverse neck ultrasound the trachea is anterior and the esophagus posterior, so the bright marker sequence shows which lumen the shaft occupies; the tip ring confirms gastric passage below the diaphragm, with no pH cross-check.",
+    "principles_applied": [
+     "Change to a field that is easier to control",
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "EM-tracked sensor stylet with airway-vs-esophageal trajectory alerts",
+    "description": "Place a disposable electromagnetic coil in a removable stylet whose tip sits flush with the NG tube tip, and use a bedside field generator plus display to show tip depth and 3D path relative to sternal notch/xiphoid landmarks. Add an algorithm that alarms when the path deviates into the tracheobronchial corridor or fails to cross the diaphragm, so nurses can stop advancement before airway injury.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Tip-side capnography during insertion",
+    "description": "Add a dedicated micro-sampling side port within 1–2 cm of the tube tip connected to a bedside sidestream CO2 sensor, with an alarm for an exhaled CO2 waveform or ETCO2 above a set threshold. Because airway placement produces immediate CO2 while esophageal/gastric placement does not, this works independently of acid suppressants and can be checked continuously as the tube advances.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Multisensor tip classifier using impedance and optical reflectance",
+    "description": "Build a sensor-tipped stylet with electrodes and a small optical reflectance window to measure tissue/fluid impedance spectra and reflectance at the tip, then classify tracheal mucosa, esophageal mucosa, and gastric contents with a pre-trained model. Display a simple stop/go indicator and log the signature at final depth, providing bedside confirmation without relying on aspirate pH.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 79
+ },
+ {
+  "id": "su_field-3/2",
+  "method": "su_field",
+  "problem": "Our nasogastric feeding tube sometimes ends up in the airway instead of the stomach, and nurses need to know where the tip is during insertion at the bedside. X-ray confirmation is slow and exposes the patient, and aspirate pH readings are unreliable for patients on acid suppressants.",
+  "standards": [
+   [
+    "1.1.1",
+    "Complete an incomplete Su-Field"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "2.4.1",
+    "Add a ferromagnetic substance and a magnetic field"
+   ],
+   [
+    "2.4.2",
+    "Use ferromagnetic particles"
+   ],
+   [
+    "2.4.5",
+    "Add magnetic additives to a non-magnetic substance"
+   ],
+   [
+    "4.4.3",
+    "Measure with magnetic additives in the substance"
+   ],
+   [
+    "4.4.1",
+    "Measure with a magnetic substance and field"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Pulsed magnetic tug test read by a hub strain gauge",
+    "description": "Instead of mapping the tip's field, use the field to pull: a 4 mm silicone band loaded with ~40 wt% NdFeB particles (bonded, ~0.6 T remanence, dipole moment ~0.01 A·m²) is moulded 2–3 cm behind the tip, and a gel-pad puck with two opposed 40 mm coils held at the suprasternal notch applies a 2 Hz pulsed 0.3–1 T/m craniocaudal gradient. The hub is clipped to a low-friction carriage on a 20 g strain-gauge beam whose output is lock-in detected at the pulse frequency, so the axial tug (roughly 5–20 mN when the tip is 1.5–2 cm deep in the anterior trachea, 10–30× weaker plus esophageal wall friction when it is 4–5 cm deep) drives a single green/red airway-vs-esophagus lamp checked at the 20 cm insertion pause. No sensor array, no trajectory reconstruction and no electronics in the tube are needed.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Add a ferromagnetic substance and a magnetic field",
+     "Use ferromagnetic particles",
+     "Add magnetic additives to a non-magnetic substance",
+     "Measure with a magnetic substance and field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Passive resonant marker used as a two-height depth gauge",
+    "description": "Keep the passive marker and interrogation coil but turn them into an absolute depth-from-skin ruler rather than a tracking channel: two crossed 15 mm FeCoSiB (Metglas 2826MB) magnetoelastic ribbons bonded around the tip are driven at their ~100 kHz Villari resonance by a 30 mm handheld coil and read by a gradiometric receive pair with lock-in detection (tissue eddy-current loss at 100 kHz is negligible, so only geometry matters). With a keyed wand seated on the suprasternal notch, readings at 0 and 20 mm standoff give A0/A20 = ((d+20)/d)³ and hence tissue depth to about ±3 mm: under 25 mm is the anterior trachea, over 30 mm the posterior esophagus. The second neck coil, the orientation inference and the continuous trajectory display are dropped.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Use ferromagnetic particles",
+     "Add magnetic additives to a non-magnetic substance",
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sealed micro-balloon squeeze test with a hub pop-up indicator",
+    "description": "Because a tip-coil and receiver array would only reproduce existing electromagnetic trajectory tracking, replace it with a lumen-compliance test: a 5 mm soft silicone balloon holding ~0.4 mL of sealed air at the last centimetre of the tube connects through a 0.6 mm lumen to a spring-disc indicator at the hub that trips at ~8–10 cmH2O. Paused at 20 cm, the collapsed esophageal wall (resting tone plus 30–60 mmHg peristaltic pulses on swallowing) squeezes the balloon and trips the indicator, while the patent tracheal air column leaves it slack and quiet; a 5 mm balloon cannot occlude an adult trachea. The result is one tactile/visual in-airway or in-gut answer with no external field generator, no tip electronics and no depth tracking.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Electromagnetic tip tracking with real-time trajectory display",
+    "description": "Embed a small permanent magnet or AC-excited coil in the distal 2 cm of the tube and use a handheld or torso-worn magnetometer array to reconstruct the tip's 3D path as it is inserted. The display flags airway placement when the path deflects laterally at the carina level (~25-30 cm depth) or fails to cross the diaphragm and curve into the left upper quadrant, giving the nurse an immediate, radiation-free stop/go signal before advancing past the bifurcation. Pair the tracker with depth markings so the system auto-alerts on 'no midline descent at 30 cm' rather than relying on the operator to interpret the trace.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Fiber-optic shape-sensing stylet or micro-camera at the tip",
+    "description": "Replace the standard stylet with a thin fiber-optic stylet containing FBG strain sensors (or a bare 1 mm camera/illumination fiber) integrated into the tube lumen, reconstructing the tube's curvature profile in real time. Tracheal placement appears as an anterior, straight descent with a single bifurcation, whereas correct placement shows a lateral sweep and a sharp bend at the gastroesophageal junction; the micro-camera option lets the nurse confirm visual landmarks (tracheal rings vs. gastric rugae). Pre-clinical work is to calibrate depth against curvature signatures from a manikin set and build a simple 'trachea vs. stomach' classifier so interpretation is a single indicator, not raw imagery.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Tube-integrated CO2 and bioimpedance sensor at the hub",
+    "description": "Add a low-cost sensing module at the tube connector that measures exhaled CO2 (capnography waveform or colorimetric detector) and tissue/environment impedance drawn from a distal electrode pair; air-filled trachea gives a strong CO2 signal and high, stable impedance, while esophagus/stomach gives no respiratory CO2 and lower, fluid-dominated impedance. Combine both signatures into one 'in airway / not in airway' output so a single false-negative from reflux CO2 or swallowed air is corrected by the impedance channel. Keep it disposable at the hub and compatible with existing suction/feeding connectors to avoid extra workflow steps.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 109
+ },
+ {
+  "id": "su_field-4/1",
+  "method": "su_field",
+  "problem": "We need to detect a chipped edge on a 0.3 mm end mill during micro-milling of steel molds before it ruins the cavity. Spindle current and our table dynamometer barely register any change at these cutting forces, and stopping for laser tool checks often enough kills cycle time.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "4.3.3",
+    "Measure with the resonance of a connected object"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Through-cut impedance carrier monitor",
+    "description": "Insulate the mold blank on a 1–2 mm ceramic-filled PEEK/alumina subplate and inject a low-voltage 50–200 kHz AC carrier through a 1 kΩ sense resistor between blank and grounded spindle/tool, using oil mist/air rather than conductive flood coolant. Lock-in demodulate the contact current at tooth-pass, measure per-flute pulse area, phase and first derivative against a new-tool baseline, and fuse with existing spindle-current/dynamometer channels so a chipped flute's changed contact dwell/area alarms before cavity damage.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Measure the derivative instead of the value",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Tuned nozzle-cavity acoustic resonator",
+    "description": "Replace the rotating piezo holder with a stationary 40–70 kHz quarter-wave/Helmholtz side-branch cavity (1–2 mm) machined into an air-blow nozzle aimed at the cut, with a piezo or MEMS ultrasonic receiver at its pressure antinode; an air curtain keeps coolant and chips out. The cavity rings on tooth impacts and rejects broadband machine noise; synchronous demodulation at spindle × flute count tracks per-flute ring-down decay and phase against a new-tool baseline, so a chipped edge changes the impact excitation and triggers an early alarm without interrupting the cycle.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Measure with the resonance of a connected object",
+     "Match the frequency of the field to the object or the tool"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Laser-excited tool-tip ring-down",
+    "description": "During existing retract/air-cut windows, focus a low-energy 405 nm pulsed diode laser (≈0.1–1 µs, µJ) on the tool shank to thermoelastically excite 150–400 kHz bending modes of the micro end mill, and read the ring-down with a non-contact fiber interferometer or laser vibrometer. A chipped edge shifts the tip-mode frequency/damping; combine those resonant features with derivative features from spindle current and table force in an edge classifier, avoiding embedded rotating piezo and dedicated inspection stops.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure the derivative instead of the value",
+     "Combine several measuring systems",
+     "Measure with the resonance of the object"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Fixture-mounted high-frequency vibration sensing",
+    "description": "Mount a miniature ICP accelerometer with ≥50 kHz resonance directly on the mold blank or vise jaw near the cut, sample at ≥1 MS/s, and bandpass 20–100 kHz around the tooth-pass harmonics. Compute rotation-synchronous envelope and crest-factor features per revolution and alarm on deviation from a new-tool baseline established with seeded-chip 0.3 mm tools. This captures edge-impact signatures that the table dynamometer and spindle current miss, without interrupting the cycle.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Spindle torque-ripple observer from encoder and drive data",
+    "description": "Use a high-resolution spindle encoder and high-rate current-loop data from the spindle drive to estimate torque disturbance at the tooth-pass frequency; a chipped flute changes the ripple amplitude and phase. Implement a disturbance observer or synchronous demodulation at spindle speed × flute count, with an adaptive baseline and alarm threshold. This adds no tooling or stopping time and detects small micro-milling force changes through the spindle rather than the table.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Opportunistic strobe imaging during existing retract moves",
+    "description": "Place a compact telecentric camera with pulsed LED illumination at a safe inspection point in the work envelope and trigger it during existing rapid-retract, tool-change, or air-cut windows so no dedicated spindle stop is added. Capture the tool silhouette at 1–5 µm/pixel and compare edge radius and chip geometry against a new-tool template to flag missing or chipped segments. This turns already-existing non-cutting motion into frequent tool inspection without killing cycle time.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 111
+ },
+ {
+  "id": "su_field-4/2",
+  "method": "su_field",
+  "problem": "We need to detect a chipped edge on a 0.3 mm end mill during micro-milling of steel molds before it ruins the cavity. Spindle current and our table dynamometer barely register any change at these cutting forces, and stopping for laser tool checks often enough kills cycle time.",
+  "standards": [
+   [
+    "1.1.1",
+    "Complete an incomplete Su-Field"
+   ],
+   [
+    "2.1.1",
+    "Build a chain Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "4.3.3",
+    "Measure with the resonance of a connected object"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Spindle–workpiece RF contact-impedance event detector",
+    "description": "Couple a 10–30 MHz, 0.5 V carrier to the rotating spindle nose through a tuned capacitive coupler (or carbon brush) with the steel mold/table as the return, so each tooth engagement modulates the tool–workpiece contact impedance and a chipped edge changes the engagement duration and contact area. A diode envelope detector with ~1 MHz bandwidth feeds an analog dV/dt comparator and first-event latch, alarming within one spindle revolution (1–2 ms) when the envelope edge rate exceeds the per-tool baseline, with no continuous high-rate sampling. Run with MQL/air mist so flood coolant does not shunt the electrical contact.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Build a Su-Field for the measurement",
+     "Measure the derivative instead of the value",
+     "Replace a measurement with successive detections"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Active chirp resonance interrogation through the spindle nose",
+    "description": "Bond a 5×5×2 mm PZT-5A stack and a miniature 100 kHz accelerometer to the stationary spindle nose; every few passes drive a 10 ms, 20–150 kHz logarithmic chirp through the spindle taper and collet and track the tool's first bending resonance (about 60–120 kHz for a 0.3 mm carbide tool with 1.5–2 mm overhang) plus its Q. A 5–15 µm chip shifts that resonance by roughly 0.5–1.5% (0.5–1.5 kHz) and increases damping, so alarm on a per-holder calibrated frequency or Q shift. The chirp is issued during an existing retract or between passes, adding no tool-check stop.",
+    "principles_applied": [
+     "Measure with the resonance of a connected object",
+     "Match the frequency of the field to the object or the tool",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Differential trailing-confocal inspection of the freshly cut floor",
+    "description": "Mount a 10 kHz chromatic-confocal displacement sensor (1–3 µm spot, 0.1 µm resolution, 3–5 mm standoff) on the Z head to trail the tool by 2–3 mm and view the newly milled floor through an air-purge window, paired with a second confocal probe on a reference flat of the pallet to subtract common-mode head vibration. A chipped flute leaves a 1–5 µm uncut ridge or overcut step at the tooth-pass frequency; high-pass the differential height signal, differentiate it, and latch the first slope crossing above ~1 µm per 0.2 ms to abort the pass before the cavity is damaged. Use MQL/air mist so the optical path stays clear, with no retract or tool-change move required.",
+    "principles_applied": [
+     "Measure the derivative instead of the value",
+     "Replace a measurement with successive detections",
+     "Measure with a physical effect",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Acoustic emission + spindle-nose vibration with tooth-pass order features",
+    "description": "Micro-chipping produces localized fracture bursts that are far stronger in the kHz–MHz band than in DC force, so mount a piezoelectric AE sensor (e.g. Kistler 8152C) on the workpiece clamp near the cavity and a miniature triaxial accelerometer (e.g. PCB 356A03) on the spindle housing, sampling at 200 kHz and 50 kHz respectively. Compute AE RMS, kurtosis, and ring-down counts plus the amplitude of tooth-passing harmonics and their sidebands in synchronized 10–20 ms windows aligned to the tooth-pass frequency, then alarm on a 3-sigma drift of the kurtosis or harmonic-ratio feature against the per-tool baseline. This gives sub-second detection of edge chipping with sensors costing a few thousand dollars and no change to the machining cycle.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Close-coupled force sensing and feed-axis servo-signal order tracking",
+    "description": "The table dynamometer fails because its large moving mass and low stiffness attenuate the 0.3 mm cutting forces, so replace it with a low-mass 3-component piezo cell (e.g. Kistler 9017C or 9256C2) integrated directly into the pallet/workpiece fixture right under the cavity and sample at 50 kHz to analyze the tooth-passing band rather than the mean. In parallel, tap the X/Y feed-drive torque command or motor current from the CNC drive at 2 kHz (Drive-CLiQ/EtherCAT) and order-track it against spindle rotation, since an asymmetric chipped edge shows up as a 1×/2× tooth-pass ripple in the stiff feed axis even when the spindle-current mean is unchanged. Combine both channels into a single per-revolution force-ripple index and abort the pass when it crosses a calibrated threshold.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Zero-cycle-time optical edge check piggybacked on existing retract and tool-change moves",
+    "description": "Instead of adding laser checks, mount a compact telecentric camera with strobed LED illumination (or a laser line triangulation sensor) inside the work envelope and trigger 3–5 high-shutter-speed frames of the cutting edge during the retract/rapid motion or tool-change move that already happens at the end of each cavity, so no cycle time is added. Run sub-pixel edge-profile comparison against a golden tool template to flag chips deeper than ~2 µm and only then escalate to a tool change. As a low-cost backup, cut a 50 µm witness slot in a soft brass shim every N cavities and measure it with the existing spindle probe in 2–3 s, since a chipped edge visibly widens the slot.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 87
+ },
+ {
+  "id": "su_field-5/1",
+  "method": "su_field",
+  "problem": "We have to find out whether the grout fully fills the post-tensioning ducts in an existing concrete bridge, where voids let the strands corrode. Ground penetrating radar can't see inside the metal ducts, and drilling inspection holes only checks a few points and risks nicking the strands.",
+  "standards": [
+   [
+    "1.1.1",
+    "Complete an incomplete Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "3.1.1",
+    "Combine systems into a bi-system or poly-system"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "4.3.3",
+    "Measure with the resonance of a connected object"
+   ],
+   [
+    "4.4.1",
+    "Measure with a magnetic substance and field"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Surface heat-pulse thermography of voided ducts (replacing guided waves)",
+    "description": "The guided-wave idea duplicates an already-suggested ultrasonic tendon interrogation, so replace the acoustic field with heat: play a 1–3 kW/m² step heat pulse from a blanket or halogen bank onto the concrete face along the GPR-mapped duct axis and record the surface with a long-wave IR camera (NETD ≤30 mK) through heating and a 30 min decay. Where grout and steel duct form a continuous thermal bridge the pulse drains inward, while an air void breaks that bridge, leaving the surface 0.3–1 K warmer with a slower decay; invert the time–temperature curve with a 1-D thermal-wave model (concrete diffusivity ≈0.7 mm²/s, so 150 mm depth corresponds to a ~100 s time constant) to get void depth and length, calibrated on slabs with cast voids and fused with GPR duct depth to separate geometry from fill defects.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Change to a field that is easier to control",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Coaxial strand–grout–duct impedance and dielectric-loss tomography",
+    "description": "Treat strand, grout annulus and steel duct as a lossy coaxial capacitor line: drive 1 Hz–10 kHz AC between an exposed strand end and the duct wall at the anchorage using a four-wire (Kelvin) connection so clip and contact resistance cancel, and measure series resistance, capacitance and dielectric loss. Wet grout (εr' ≈ 10–20, ρ ≈ 1 Ω·m) gives a low-impedance, high-capacitance bridge, while an air void (εr = 1) deletes both leakage conductance and capacitance, so fitting the multi-frequency data to a transmission-line model with GPR duct length/geometry yields void location and length rather than only a yes/no reading; calibrate the inversion against mock-up ducts cast with known void sizes and moisture states.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Measure with a physical effect",
+     "Measure with a magnetic substance and field",
+     "Combine systems into a bi-system or poly-system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Anchorage resonance and damping drift monitoring, temperature-normalised",
+    "description": "Drop the guided-wave attenuation part, which overlaps the suggested interrogation, and keep only the global modal fingerprint: strike the exposed strand/anchor head with an instrumented hammer and read the anchor head and free strand length with a piezo accelerometer (100 Hz–5 kHz), extracting the first longitudinal strand mode, anchor-head resonance, damping ratio and Q factor. A void removes grout mass and clamping damping from the strand, lowering damping and sharpening Q, but tension and temperature also shift frequency, so log damping/Q rather than frequency, normalise each campaign to a reference free-length mode and slab temperature, and report the time derivative as a void/corrosion progression indicator. Use the modal anomalies together with GPR duct depth and surface thermography as a risk map to select the few anchorages worth invasive verification, cutting drill-hole count and strand-nicking risk.",
+    "principles_applied": [
+     "Measure with the resonance of the object",
+     "Measure with the resonance of a connected object",
+     "Combine several measuring systems",
+     "Measure the derivative instead of the value"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ultrasonic guided-wave interrogation along the tendon",
+    "description": "Couple a piezoelectric or magnetostrictive transducer to an exposed strand/anchor head, launch low-frequency (10–100 kHz) guided waves down the duct, and record transmission/reflection plus attenuation: a void changes the strand–grout–duct acoustic coupling and produces characteristic echoes and leaky-wave attenuation. Sweep frequency and compare signals against a mock-up with deliberately cast voids and full-grout reference sections to build a classification rule per duct length. This probes the entire tendon from a single accessible point and requires no drilling.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Single-sided gamma/X-ray backscatter scanning of duct cross-sections",
+    "description": "Scan the concrete face over the duct with a collimated Ir-192 source or portable betatron paired with a Compton backscatter detector, since the density contrast (grout ~2.2 g/cm³ vs air void ~0 vs steel strand ~7.8 g/cm³) makes voids and strand eccentricity visible in backscatter profiles without access to the far side. Build depth-correction curves on laboratory slabs with the same web/flange geometry and use step-and-shoot spatial sampling at 20–50 mm pitch to map void length and height. Implement with a radiation work plan and perimeter exclusion zone, restricting the technique to ducts within the achievable ~100–300 mm depth window.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Probe access through existing anchorages and grout vent ports",
+    "description": "Rather than drilling new holes, remove anchor caps and use the existing grout vent/inlet tubes at duct ends to feed a small-diameter (≤8–12 mm) semi-rigid borescope or a capsule carrying an eddy-current/ultrasonic sensor along the duct sleeve, checking fill and strand exposure directly. Because reach from the ends is limited, pair it with a pushing rod or pull-wire and log position encoder data to register each observation to duct chainage. This converts the few legal entry points into a low-risk, spatially referenced inspection record that also calibrates the non-destructive scans.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 64
+ },
+ {
+  "id": "su_field-5/2",
+  "method": "su_field",
+  "problem": "We have to find out whether the grout fully fills the post-tensioning ducts in an existing concrete bridge, where voids let the strands corrode. Ground penetrating radar can't see inside the metal ducts, and drilling inspection holes only checks a few points and risks nicking the strands.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.1.1",
+    "Change the system so that no measurement is needed"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "4.2.3",
+    "Add an additive to the environment"
+   ],
+   [
+    "4.2.4",
+    "Create the additive in the environment"
+   ],
+   [
+    "2.2.2",
+    "Divide the tool into smaller parts"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "4.4.3",
+    "Measure with magnetic additives in the substance"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Coaxial TDR of strand-in-duct",
+    "description": "Treat the steel strand and surrounding metal duct as a lossy coaxial transmission line: connect a low-frequency time- or frequency-domain reflectometer between strand and duct at an anchorage and read impedance discontinuities along the tendon. Grout-filled sections have high permittivity and loss, while air-filled voids give a sharp lower-permittivity/higher-impedance signature and reflections at void boundaries, so the trace maps grout loss without drilling or ultrasonic coupling. Calibrate on a reference duct and compare both-end measurements to separate real voids from couplers, spacers and anchorage effects.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Divide the tool into smaller parts"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dual-tracer breakthrough mapping",
+    "description": "Cap and seal both anchorages and inject a low-pressure nitrogen carrier with SF6 and a trace of helium at one end, sniffing at the far anchorage and at any couplers or vents with a portable SF6/ECD or mass spectrometer. SF6 breakthrough proves a continuous void channel because its large molecule cannot diffuse rapidly through concrete, while helium breakthrough flags porous leaks; breakthrough time and pressure decay give connected free volume, and existing couplers or external packers isolate segments for a length-by-length map.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Add an additive that is easy to detect",
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Lock-in strand-heating thermography",
+    "description": "Pass a controlled, slowly modulated AC current through the strand from the anchorages to use the strand as a distributed heater, and record the concrete surface with a calibrated IR camera in lock-in mode over several minutes. Grout-filled zones conduct heat from strand to duct and concrete, while an air void insulates the strand and produces a lower-amplitude, phase-delayed surface thermal wave; lock-in filtering and a reference duct section calibrate weak signals through thick cover.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Build a double Su-Field",
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ultrasonic pulse-echo array tomography (e.g., MIRA-type device)",
+    "description": "Run a dry-point-contact ultrasonic array (e.g., A1040 MIRA or similar) in a dense grid along the duct path: the array images the duct/grout interface and flags air-filled sections as high-amplitude reflectors distinct from the lower-impedance grout-filled zones. Calibrate the interpretation on a short test duct section with known grout voids, then target the few highest-scoring anomalies with drilled inspection holes or borescope entry for confirmation so drilling is minimized.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Radiographic/backscatter imaging of duct cross-section",
+    "description": "Use portable high-energy X-ray (digital radiography) or Cobalt-60/iridium-192 gamma radiography, or one-sided Compton backscatter, to image through the concrete cover and resolve grout-filled vs. air-voided duct segments by density contrast. For thick decks where transmission is impractical, use backscatter geometry from the accessible soffit or side face. Position the source/detector perpendicular across the duct and validate against known grout/void reference blocks for the specific concrete thickness.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Guided-wave ultrasonic inspection from tendon ends",
+    "description": "Clamp magnetostrictive or piezoelectric guided-wave transducers onto the exposed strand at an anchor or coupler and launch ultrasonic guided waves along the tendon; intact grout strongly damps the signal while air-voided ducts show low attenuation and characteristic reflection signatures along the length. Establish baseline attenuation/velocity on a known fully grouted reference tendon, then scan each tendon from its ends to map grout loss without drilling.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 60
+ },
+ {
+  "id": "su_field-6/1",
+  "method": "su_field",
+  "problem": "Thin pieces of soft plastic from liners and gloves occasionally end up in our ground meat. Our metal detector and X-ray system miss them because their density is so close to the product, and visual inspection only sees what is on the surface.",
+  "standards": [
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "4.4.3",
+    "Measure with magnetic additives in the substance"
+   ],
+   [
+    "2.4.5",
+    "Add magnetic additives to a non-magnetic substance"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.1.1",
+    "Change the system so that no measurement is needed"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Magnetoelastic ribbon tags with harmonic interrogation",
+    "description": "Instead of loading film with 1–2 wt% Fe3O4/BaSO4 powder—which leaves a 3 mm fragment with only ~0.001–0.01 mg Fe, roughly 1000× below a 1.5 mm Fe sphere—laminate food-grade PE liner/glove film with discrete 20 µm-thick, 0.2–0.5 mm-wide, 3–5 mm-long magnetoelastic Fe-Si-B ribbons at ≤5 mm pitch, fully encapsulated between food-contact layers. A 20–60 kHz excitation coil and harmonic receive coil at the belt detect the nonlinear magnetoelastic response of any fragment containing a ribbon; the ribbon pitch guarantees a 3 mm fragment carries a resonator, and the resonant signature is independent of meat density. Validate by burying 2–5 mm coupons in ground meat and setting the reject threshold on harmonic amplitude at production speed.",
+    "principles_applied": [
+     "Add an additive that is easy to detect",
+     "Measure with magnetic additives in the substance",
+     "Add magnetic additives to a non-magnetic substance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Conductivity-blocking electrode belt fused with MD/X-ray",
+    "description": "Replace the weak microwave/ultrasonic/UV channel with an electrical-conductivity contrast sensor: press the meat into a 1–2 mm sheet between two food-grade stainless electrode arrays (≈2 mm pitch) on insulating belts and measure AC trans-impedance at 1–10 kHz. Meat is an ionic conductor (~0.5–1 S/m) while PE/PP film is an insulator, so a 2–5 mm fragment blocks local current and produces a high-impedance pixel; fuse that image with the existing metal detector and dual-energy X-ray in a voting reject. Qualify by spiking buried 2–5 mm film coupons at the worst-case centre location and setting the reject on the fused score.",
+    "principles_applied": [
+     "Combine several measuring systems",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Frangible-cuff glove with concentrated ferrous clip",
+    "description": "Keep the breakaway-PPE core but drop the rigid-liner change, which is already covered; make the glove cuff a laser-perforated tear line (≈0.5 mm holes at 1 mm pitch) with a 1.5–2 g food-grade 430 stainless split ring crimped to the cuff, so a snag above ~20 N releases the whole glove as one large object rather than a 2 mm sliver. The ring gives a metal-detector signal roughly 100–150× a 1.5 mm Fe sphere, so the existing MD catches the released glove; the perforated cuff is the designed weakest link and the glove is otherwise food-grade nitrile. A handheld UV lamp can confirm a tear, but detection does not rely on film density or X-ray contrast.",
+    "principles_applied": [
+     "Add an additive that is easy to detect",
+     "Change the system so that no measurement is needed"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Contrast-coded consumables (UV-fluorescent film, metal/X-ray-detectable gloves)",
+    "description": "Specify liners made from a food-contact film loaded with a UV-fluorescent masterbatch (e.g., 1–2% optical brightener/perylene-type tracer) and switch gloves to metal-detectable/X-ray-detectable compounds (iron- or BaSO4/tungsten-filled, typically blue). Because a 50–80 µm film fragment is nearly invisible to X-ray even when loaded, rely on UV flood/line lighting plus a camera at the belt exit to catch fluorescent flecks, while gloves (thicker, higher loading) are caught by your existing metal detector and X-ray. Validate by running 3–5 mm fragments of the actual liner and glove through each detector at production speed and belt loading, and set the reject threshold from those results.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "SWIR hyperspectral line-scan on a raked/thin-spread conveyor",
+    "description": "Install a 900–1700 nm InGaAs hyperspectral line-scan camera (~1–2 mm spatial resolution) over a spreading/raking station that turns the meat into a shallow, agitated layer so buried fragments are brought to the surface before imaging. Polymers have diagnostic C–H overtone absorption bands (~1200 nm, 1700–1760 nm, 2100–2350 nm) that separate PE/PP/PET film from the water-dominated meat spectrum even when the film is white or translucent against fat. Train a chemometric/pixel classifier masked by the hyperspectral signature and drive an air-jet or diverter reject, rejecting the whole package/batch rather than the pixel.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Remove soft film from the product zone entirely and control glove/fragment sources",
+    "description": "Replace disposable film liners with rigid, reusable, washable totes or liner-free combo bins, and ban knives/box-cutters from opening liners or bags over product by moving liner removal outside the room or using dedicated safety cutters so no film slivers are generated. Run a formal glove-control program (single-color blue or detectable gloves, defined change intervals, torn-glove reporting, wrist/sleeve checks at each entry) and a fragment audit that tracks film and glove consumption versus waste to see where pieces actually go missing. This eliminates the hazard at the source so detection becomes a verification step rather than the primary control.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 96
+ },
+ {
+  "id": "su_field-6/2",
+  "method": "su_field",
+  "problem": "Thin pieces of soft plastic from liners and gloves occasionally end up in our ground meat. Our metal detector and X-ray system miss them because their density is so close to the product, and visual inspection only sees what is on the surface.",
+  "standards": [
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "2.4.5",
+    "Add magnetic additives to a non-magnetic substance"
+   ],
+   [
+    "4.4.3",
+    "Measure with magnetic additives in the substance"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Buried ferromagnetic core-layer tag for liners and gloves",
+    "description": "Coextrude a skin/core/skin film whose 20–50 µm core contains 30–50 wt% food-contact-compliant soft-ferrite or iron-oxide microparticles (5–20 µm), with virgin polymer skins on both faces so the taggant never contacts meat and the skin controls softness. Detect shed 1–3 mm fragments with a low-frequency (about 1–10 kHz) phase-sensitive differential induction coil retuned for magnetic permeability rather than conductivity, so the core’s magnetic moment produces an unambiguous phase shift against meat.",
+    "principles_applied": [
+     "Add an internal additive",
+     "Add magnetic additives to a non-magnetic substance",
+     "Introduce a substance in an indirect way"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Acoustic gas-microsphere core tag",
+    "description": "Replace the printed radiopaque/fluorescent grid with a buried core layer containing 5–15 vol% sealed hollow glass microspheres or gas-filled polymer microcapsules (10–30 µm), so every shed fragment carries many gas–polymer acoustic interfaces without relying on fragment position. Detect the fragments with a 2–5 MHz pulse-inversion harmonic ultrasound gate on a flattened meat stream, where the encapsulated gas gives strong nonlinear backscatter while meat, fat and gristle give much weaker harmonic returns.",
+    "principles_applied": [
+     "Introduce a substance in an indirect way",
+     "Add an additive that is easy to detect",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-checking differential magnetic induction reject gate",
+    "description": "Install a balanced gradiometric induction-coil gate around the belt downstream of the grinder and at the patty former, with the product stream cancelling in the differential pair and a ferromagnetic-core fragment unbalancing phase and amplitude. Close the Su-Field with an automatic reject divert and a reference coupon injected each shift to prove sensitivity, so detection is a direct taggant-matched measurement rather than a weak product-vs-plastic density comparison.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Build a Su-Field for the measurement",
+     "Measure with magnetic additives in the substance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "SWIR hyperspectral line-scan with dual-sided illumination",
+    "description": "Install an InGaAs hyperspectral line-scan camera (roughly 1000–1700 nm, 100+ bands, 1–2 mm pixels) over the belt and illuminate both faces of the product, targeting the C–H first-overtone band near 1720 nm and nitrile/vinyl signatures that separate polyolefin films from meat. Because SWIR penetrates only a few millimetres in ground meat, pair it with a roller/spreader that flattens the stream to a controlled thin layer (or deploy it on trim and coarse-grind streams before blending) and use a PLS-DA or CNN pixel classifier plus a morphology filter to reject single-pixel noise. Validate by seeding known 5–50 mm² glove and liner fragments at various depths and measuring per-fragment detection probability.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Terahertz time-domain transmission/reflection scanner",
+    "description": "Add an inline THz time-domain system (0.1–1 THz) that exploits the strong dielectric contrast between polymers (n ≈ 1.5) and water-rich meat, where a 20–200 µm film produces a distinct reflection echo and a measurable time-of-flight thickness signal. Since THz is absorbed within a few millimetres of meat, run it in reflection mode after a roller presses the surface flat, or in transmission across a controlled layer under ~8 mm, and classify echoes by polarity/amplitude to distinguish PE, nitrile and vinyl from fat or gristle. Prototype offline with seeded samples first to set the depth limit and belt-speed/scan-rate trade-off before line integration.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Convert to detectable/contrasting polymers and add UV-fluorescence inspection",
+    "description": "Replace liners and gloves with metal- and X-ray-detectable grades (barium-sulfate or tungsten-loaded compounds, typically giving a several-fold increase in metal-detector and X-ray signal) in a distinctive blue or UV-bright resin, so existing metal detectors and X-ray units catch fragments without new capital equipment. Add a 365 nm UV LED array with a bandpass-filtered camera over the belt to catch optical-brightener fluorescence from surface films, and back it with a glove-accountability and liner tear-inspection program to remove the source. Verify the detectable grades against your current detector settings with seeded fragments at the smallest expected size.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 56
+ },
+ {
+  "id": "su_field-7/1",
+  "method": "su_field",
+  "problem": "Our electroadhesive gripper for capturing defunct satellites holds too weakly on their crinkled multilayer insulation blankets to survive the detumbling loads. Raising the voltage causes arcing risk, and we can't use anything that punctures the surface and creates debris.",
+  "standards": [
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "1.1.3",
+    "Add an external additive"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "2.1.1",
+    "Build a chain Su-Field"
+   ],
+   [
+    "2.2.2",
+    "Divide the tool into smaller parts"
+   ],
+   [
+    "2.2.3",
+    "Use porous or capillary substances"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "2.4.12",
+    "Use an electrorheological liquid"
+   ],
+   [
+    "3.1.1",
+    "Combine systems into a bi-system or poly-system"
+   ],
+   [
+    "3.1.5",
+    "Give the whole and its parts opposite properties"
+   ],
+   [
+    "3.2.1",
+    "Move to the micro-level"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Liquid-metal-backed conformal microstructured pad",
+    "description": "Replace the filled high-k elastomer with a sealed, conformable liquid-metal electrode (eGaIn/Galinstan) behind a 10–25 µm Parylene/silicone dielectric membrane moulded into 50–200 µm pillars, so the electrode itself flows to the MLI wrinkle contour and removes air gaps and sharp edges. A thin PTFE/polyimide barrier on the MLI face and tungsten/graphite contacts to the liquid metal keep the stack vacuum-compatible and arc-resistant. The conformal liquid electrode increases real contact area and permits a lower operating voltage without relying on high-k filler.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Give the substance a structure",
+     "Move to the micro-level"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Addressable contact-sensed microelectrode array with bipolar ramp drive",
+    "description": "Divide the electrode into 5–10 mm pads with independent impedance/capacitance sensing; energize only pads whose measured lift-off confirms intimate contact, leaving crest and valley air gaps off. Drive active pads with a kHz bipolar ramp and hand off load sequentially so detumbling shear is carried by confirmed-contact pads while peak field stays below breakdown.",
+    "principles_applied": [
+     "Divide the tool into smaller parts",
+     "Make the action strong only in selected zones",
+     "Give the field a structure",
+     "Make the system more dynamic"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sealed ER-fluid locking backing under a low-field conformal skin",
+    "description": "Use a thin electroadhesive face only for conformal contact; behind it, separate a sealed 0.2–1 mm elastomer bladder of ER fluid with its own internal electrodes. After the unpowered bladder flows into the crinkles and the face is seated, energize the ER field to near-solidify the bladder and lock the conformed shape and shear path to the CFRP backing; the electroadhesive field remains low and isolated, so the ER field does not add series dielectric or arcing risk. Omit the gecko backup; the locked bladder is the passive hold path.",
+    "principles_applied": [
+     "Build a chain Su-Field",
+     "Use an electrorheological liquid",
+     "Give the whole and its parts opposite properties",
+     "Combine systems into a bi-system or poly-system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Conformable microstructured electrode pad with compliant backing",
+    "description": "Replace the flat rigid pad with a thin-film electrode stack (e.g., 5–25 µm polyimide or silicone dielectric with patterned compliant electrodes) laminated onto a low-modulus silicone foam or granular-jamming bladder that presses the pad into the crinkle valleys at modest normal preload. Add an array of soft, blunt micro-pillars/ridges (hundreds of µm pitch) that locally flatten folds and multiply real contact area without any sharp feature that could pierce the blanket. Size the pillar/skin geometry so contact pressure stays well below the MLI puncture threshold, and validate contact-area gain on representative crinkled MLI coupons rather than flat film.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-voltage force boost via thin high-k dielectric, fine-gap interdigitated electrodes, and electret charge retention",
+    "description": "Increase force-per-volt instead of voltage by shrinking the dielectric to 1–5 µm of Parylene C, ALD Al2O3, or a high-k BaTiO3/polymer composite and using fine-pitch interdigitated or bipolar stacked electrode pairs so each added layer contributes adhesion at the same applied potential. Keep the gap/field product in a verified vacuum-safe window (target <10–20 V/µm surface field, with field-grading at electrode edges and guard rings to suppress field-emission and triple-junction arcing). Optionally add an FEP/PTFE electret or charge-trapping layer that holds persistent polarization, so residual adhesion is maintained with the supply ramped down or pulsed after initial seating.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Rework the load path: damp detumbling loads and add non-puncturing form closure on a gathered fold",
+    "description": "Cut the load the adhesive must carry by first arresting target rates with a non-contact eddy-current damper array (magnet/conductive-shell interaction) or a compliant, damped docking interface so tumbling energy is bled off before full engagement. Then supplement electroadhesion with form closure that never pierces: soft dielectric-elastomer or tendon-driven fingers that gather and pinch a blanket fold or wrap around an existing edge, seam, bracket, or harness run to create a mechanical key. This hybrid keeps the adhesive in a purely normal/conformal role while the gripper's geometry carries the detumbling shear and peel loads.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 66
+ },
+ {
+  "id": "su_field-7/2",
+  "method": "su_field",
+  "problem": "Our electroadhesive gripper for capturing defunct satellites holds too weakly on their crinkled multilayer insulation blankets to survive the detumbling loads. Raising the voltage causes arcing risk, and we can't use anything that punctures the surface and creates debris.",
+  "standards": [
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "1.1.3",
+    "Add an external additive"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "2.1.1",
+    "Build a chain Su-Field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.2",
+    "Divide the tool into smaller parts"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "3.1.1",
+    "Combine systems into a bi-system or poly-system"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ],
+   [
+    "5.1.4",
+    "Use inflatable structures or foam"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Electret-biased compliant dielectric with gel skin",
+    "description": "Use a quasi-permanent electret bias rather than higher voltage: a 25–50 µm nanoparticle-loaded PTFE or CYTOP film, charged to about −300 to −600 V and laminated to a compliant silicone backing, supplies the holding field while a <100 V counter-electrode modulates grip and release. A thin encapsulated fluorosilicone gel skin conforms to MLI wrinkles without puncturing or shedding, and patterned/edge-graded charge zones keep the local field below arc inception at folds. The stored charge raises hold force at low bus voltage without relying on a high-permittivity filler.",
+    "principles_applied": [
+     "Add an internal additive",
+     "Add an external additive",
+     "Make the action strong only in selected zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Traveling-wave electrostatic zipping with ultrasonic seating",
+    "description": "Divide the contact face into a compliant interdigitated electrode pattern driven by multiphase low-voltage AC, e.g. three phases below 200 V, so the peak attractive field travels across the surface as a zipping wave and progressively pulls MLI wrinkles into contact instead of energizing every gap at once. A brief ultrasonic or mechanical seating pulse precedes hold to improve intimate contact, and edge-graded electrode ends suppress local field concentration. No local contact sensing is required; the traveling wave and seating pulse set the engagement sequence while keeping instantaneous field below arcing.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Divide the tool into smaller parts",
+     "Give the field a structure",
+     "Build a double Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Inflatable granular-jamming conformable pad",
+    "description": "Use a sealed elastomer bladder filled with granular media, e.g. 0.2–1 mm glass microbeads, and faced with a thin compliant electrode skin; inflate it to conform to the MLI, then evacuate the bladder so the granules jam and lock the conformed shape. This pneumatic-plus-jamming bi-system maintains distributed contact and shares detumbling loads without passive foam pads or multiple spring pads, while the soft skin avoids punctures and debris. A small valve to the vacuum environment or a closed-loop pump performs the evacuation.",
+    "principles_applied": [
+     "Use inflatable structures or foam",
+     "Make the system more dynamic",
+     "Combine systems into a bi-system or poly-system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Compliant, multi-pad gripper with conforming elastomer electrodes",
+    "description": "Replace the flat electrode with an array of small, individually spring-loaded or foam-backed pads so each pad conforms to local MLI wrinkles, keeping the effective contact area high without increasing voltage. Segmenting the array into independently driven zones also lets you bias the pads that actually achieve contact and avoid concentrating field at gaps where arcing initiates, so the hold force scales with real, measured intimacy of contact rather than nominal pad area.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "High-permittivity dielectric coating to boost force at fixed voltage",
+    "description": "Electroadhesive pressure scales with permittivity and the square of the field across the gap; interposing a thin, high-permittivity, high-breakdown dielectric film (e.g., barium titanate-filled or anodized/ceramic-loaded polymer) between electrode and MLI increases attractive pressure at the same applied voltage. This directly addresses the voltage ceiling by buying force per volt, while also adding a barrier against pinhole breakdowns and arc tracking over the foil surface.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Schmitt trigger scheme: forced-grip interlock plus peeling/rolling release with capacitance-based contact sensing",
+    "description": "Resolve the release and load-margin conflict by using a mechanical peeling (rolling) release rather than direct pull-off, so the demagnetizing/detumbling load direction is decoupled from the release direction. Add real-time capacitance sensing of each electrode pad to detect intimate contact vs. gap, and only command full voltage on pads that are solidly in contact, keeping the electric field below the arc inception threshold on wrinkled or floating regions while still achieving the required total grip.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 79
+ },
+ {
+  "id": "su_field-8/1",
+  "method": "su_field",
+  "problem": "Our silicone suction mount for phones holds well on glass but falls off textured car dashboards within an hour, especially when hot. Sticky adhesives leave residue and customers want to reposition it freely.",
+  "standards": [
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "1.1.3",
+    "Add an external additive"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "3.1.1",
+    "Combine systems into a bi-system or poly-system"
+   ],
+   [
+    "3.2.1",
+    "Move to the micro-level"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Micro-pocketed heat-stable silicone lip",
+    "description": "Mold a single low-compression-set addition-cure silicone cup (about 20–30 Shore A) filled with 5–10 vol% hollow silicone microspheres instead of a migrating plasticizer, so the material stays compliant at 60–80°C. Form a 0.2–0.4 mm flexible peripheral sealing lip and an array of closed-end micro-cups (0.3–1 mm diameter, 0.1–0.3 mm deep, 0.5–1 mm pitch) only in the contact face; avoid open radial channels that create leak paths. The lip concentrates sealing force on locally smooth dashboard patches while each micro-cup retains its own local vacuum for residue-free repositioning.",
+    "principles_applied": [
+     "Add an internal additive",
+     "Give the substance a structure",
+     "Make the action strong only in selected zones",
+     "Move to the micro-level"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-aligning micro-cup array",
+    "description": "Use a flexible TPU or silicone backing carrying 6–12 independent 10–20 mm silicone micro-cups, each with a soft 0.2–0.4 mm lip, a shallow 0.5–1 mL vacuum chamber, and a flexure or ball-joint mount so it self-aligns to the local dashboard slope. Omit the micro-suction film; the poly-system lets each cup find and seal a different local smooth patch while the flexible backing conforms to curved or sloped dashboards. A leak in one cup is isolated, and the assembly can be peeled and repositioned freely without adhesive residue.",
+    "principles_applied": [
+     "Move to the micro-level",
+     "Combine systems into a bi-system or poly-system",
+     "Make the system more dynamic"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "PCM heat-soak buffer in cup body",
+    "description": "Place a sealed, microencapsulated paraffin-in-silicone phase-change buffer (melting at about 55–65°C) in an annular chamber in the rigid cup body and mount neck, not in the sealing face, so it absorbs heat conducted from the hot dashboard before the vacuum chamber warms. Add an aerogel or closed-cell silicone foam disk in the mount neck to slow heat flow toward the phone, while keeping a heat-stable compliant silicone lip on the dashboard face. The buffer acts only in selected zones and leaves the cup fully repositionable and adhesive-free.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Make the system more dynamic",
+     "Counteract the harm with a second field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Heat-stable dual-durometer suction cup",
+    "description": "Overmold a 5–10 Shore A phenyl-silicone outer lip onto a 40–50 Shore A structural silicone or TPU cup, with concentric dual sealing lips and central stiffening ribs to resist compression set and block texture leak paths. Specify compression set <15% at 70°C/24h and validate at 80°C on 0.5–1.5 mm textured dashboard simulators under 200 g load. Add a peel tab so users can reposition without adhesive residue.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Dry micro-suction annular hybrid pad",
+    "description": "Integrate a ring of PDMS mushroom-tip micro-suction structures around the silicone cup, using 20–50 µm cap diameters and 50–100 µm pitch so the ring engages dashboard texture via reversible dry adhesion while the cup carries normal load. Use a peel-off release edge for residue-free repositioning and specify 70°C creep and 1,000-cycle reposition testing. This targets the textured-surface leak paths without sticky adhesives.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Manual vacuum-assist base with release valve",
+    "description": "Add a small bellows or lever pump, one-way check valve, and 5–10 mL vacuum reservoir under the cup so the user can evacuate air after placement and compensate for minor textured-surface leakage. Include a push-button release valve for free repositioning and a visual vacuum indicator that tells the user when to re-pump. Pair with a high-temperature silicone gasket and test vacuum decay at 80°C on textured dashboards.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 41
+ },
+ {
+  "id": "su_field-8/2",
+  "method": "su_field",
+  "problem": "Our silicone suction mount for phones holds well on glass but falls off textured car dashboards within an hour, especially when hot. Sticky adhesives leave residue and customers want to reposition it freely.",
+  "standards": [
+   [
+    "1.1.3",
+    "Add an external additive"
+   ],
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "2.2.2",
+    "Divide the tool into smaller parts"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "3.2.1",
+    "Move to the micro-level"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Snap-in silicone-gel sealing gasket cartridge",
+    "description": "Make the interface an annular, closed-cell platinum-cure silicone-gel gasket (Shore 00 15–25, 0.8–1.2 mm thick) bonded to a 0.3 mm PET carrier and clipped into a dovetail groove around the cup lip, leaving the vacuum cavity open so it can be peeled off and rinsed. Mold a continuous 0.2–0.3 mm sealing bead on the dashboard face and place debris-relief grooves only on the outer edge, terminating before the bead, so texture is conformed without adhesive and the grooves cannot become a leak path. The PET carrier limits gel creep under heat and vacuum, making the pad a washable mechanical gasket rather than a pressure-sensitive film.",
+    "principles_applied": [
+     "Add an external additive",
+     "Separate the substances with a foreign substance",
+     "Make the system more dynamic"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Redundant micro-cup suction skin with molded flap valves",
+    "description": "Replace the single large cup with 30–40 liquid-silicone micro-cups (4–6 mm diameter, 35–45 Shore A) molded on a 0.5–1 mm compliant silicone backing, each with an integral 0.15 mm flap check valve that opens during press-on and closes to trap vacuum. Each cup’s valve discharges through its own dedicated vent channel to atmosphere, not into a shared manifold, so a grain leak or hot-weather venting in one cell cannot drain the array. The compliant backing lets the array follow dashboard curvature while the isolated cells preserve hold on dirty or textured surfaces.",
+    "principles_applied": [
+     "Divide the tool into smaller parts",
+     "Give the field a structure",
+     "Move to the micro-level"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Shingled petal skirt with continuous inner seal",
+    "description": "Build the lip as overlapping soft platinum-cure silicone petals (40 Shore A, 0.4–0.6 mm thick) on a glass-filled PBT/PA carrier, with relief slots cut only through the carrier ribs and a continuous 0.3 mm inner silicone membrane closing the vacuum path. A low-stiffness wave spring or molded elastomer flexure preloads the carrier so each petal deflects independently over dashboard grain and thermal expansion without creating a through-seal leak. Fine 50–100 µm concentric ridges on the soft face increase real contact; no micro-suction or adhesive layer is used.",
+    "principles_applied": [
+     "Make the system more dynamic",
+     "Give the field a structure",
+     "Move to the micro-level"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Hybrid micro-suction + gecko-style dry adhesive pad",
+    "description": "Overmold a thin (0.5–1 mm) layer of high-tack, low-residue TPE or silicone-based micro-suction film onto the suction cup face, so micro-cavities (20–200 µm pillars/pores) create thousands of small suction contacts that conform to dashboard grain instead of relying on one large seal. Because it is a dry (no-tack-residue) elastomer, it releases with a peel-and-lift motion and can be rinsed with water/soap to restore grip, giving free repositioning without adhesive residue. Validate with peel and shear tests on grained ABS/PP dashboard plaques at 23 °C and after 8 h at 85 °C, plus 500 attach/detach cycles.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Lever-actuated vacuum base with heat-stable sealing skirt",
+    "description": "Replace the passive push-on cup with a rigid base plate plus a small cam lever or screw-plunger that evacuates air from a compliant, low-compression-set silicone skirt (platinum-cure, ~40–50 Shore A, with heat stabilizers and a wide, thin sealing lip with concentric ribs to bridge grain). The active vacuum compensates for slow air leakage and thermal expansion on hot dashboards, while the lever releases vacuum instantly for residue-free repositioning. Specify a 24 h/85 °C thermal soak and a 5 kg static shear hold test on textured dashboards as the acceptance criterion.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Removable rigid plate + reusable pressure-sensitive interface film",
+    "description": "Decouple structure from adhesion: a rigid (ABS/PC or aluminum) mounting plate snaps into the phone cradle and carries a replaceable, reusable dry-adhesive interface (silicone gel or polyurethane micro-suction sheet) on its underside, sized larger than the suction cup to spread load across dashboard texture. The stiff plate prevents the peel-inducing flex that makes soft cups pop off on uneven graining, and the interface film can be peeled, washed, and re-applied dozens of times with no residue. Test for 300 reposition cycles and 70 °C/24 h aging to confirm the film does not flow, ooze, or leave ghosting on grained PP/ABS.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 51
+ },
+ {
+  "id": "su_field-9/1",
+  "method": "su_field",
+  "problem": "We need to measure the interface level between the organic and aqueous phases in a glass-lined settler where a thick emulsion layer forms. Float and differential pressure instruments give readings that drift by tens of centimetres, and we can't add new nozzles to the vessel.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Quiescent optical copy chamber",
+    "description": "Use an existing sight-glass or spare side connection to feed a small vertical transparent copy chamber (e.g., 40–60 mm bore borosilicate or PTFE-lined tube) through a low-shear thermosiphon driven by the vessel's own hydrostatic head, so no pump or new nozzle is needed. Mount a vertical array of 850–1300 nm fiber-optic turbidity/reflectance probes at 10–20 mm spacing with sapphire windows; clear organic and aqueous phases are distinguished by refractive-index reflection, while the thick emulsion scatters strongly, giving both band edges. Correlate probe elevations to vessel height using the known tap spacing and pressure equalization, and use the result to correct the drifting float/dP readings.",
+    "principles_applied": [
+     "Measure a copy",
+     "Measure with a physical effect",
+     "Build a Su-Field",
+     "Use fields that are already in the system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Clamp-on acoustic reconciliation",
+    "description": "Keep the existing float and dP instruments and add several clamp-on ultrasonic pitch-catch pairs (1–5 MHz) on the existing vertical sight glass, coupled through the glass with gel couplant and clamped at known elevations. Measure transit-time and attenuation across the sight-glass bore: organic, aqueous, and emulsion have distinct sound speeds and the emulsion is strongly attenuating, so an acoustic profile can be extracted without inserting a probe. Fuse this profile with the float and dP signals in a least-squares or Kalman reconciliation model, calibrating acoustic endpoints against grab samples, to estimate interface level and emulsion thickness while compensating drift.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Use fields that are already in the system",
+     "Combine several measuring systems",
+     "Build a double Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Clip-on thermal threshold ladder",
+    "description": "Use the existing sight-glass column as the copy and clamp a vertical ladder of discrete thermal-pulse point switches at 5–10 cm spacing, each a miniature film heater plus RTD on the outside of the glass, avoiding any new bypass or nozzle. Poll each switch in sequence; a short heat pulse gives a different temperature rise in aqueous (high thermal effusivity), organic (low), and emulsion (intermediate), so successive state changes mark the organic/emulsion and emulsion/aqueous boundaries. Infer the interface and band thickness from the ladder states and use the existing float/dP only as a coarse total-level check.",
+    "principles_applied": [
+     "Measure a copy",
+     "Build a Su-Field",
+     "Use fields that are already in the system",
+     "Replace a measurement with successive detections"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Flushed external bridle from existing nozzles",
+    "description": "Reuse existing upper/lower level or vent/drain nozzles to mount a large-bore PTFE/PFA-lined bridle with a guided-wave radar or RF-admittance interface transmitter. Continuously flush the bridle with clean aqueous phase from an existing wash line and heat-trace it so the thick emulsion cannot accumulate in the measurement chamber. Calibrate the bridle reading against grab samples and use the existing DP as a total-level check.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Non-intrusive gamma density profile",
+    "description": "Mount a collimated gamma source/detector array on the outside of the settler at multiple elevations and scan or continuously profile density versus height through the glass-lined wall. Invert the density profile to locate the aqueous/organic interface and quantify the emulsion band, since the emulsion has an intermediate density. This requires radiation-safety licensing and density calibration but adds no vessel nozzles and is insensitive to probe fouling.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Multi-electrode RF admittance profile through existing top nozzle",
+    "description": "Replace the drifting float with a rigid multi-electrode RF-admittance or segmented-capacitance profile probe inserted through an existing top nozzle, using an isolated/guarded probe suitable for the glass-lined vessel. The electrode array measures dielectric contrast over height to identify the emulsion top and aqueous interface, while the existing DP provides total level. Use sample-derived dielectric endpoints and guarded electrodes to reduce emulsion coating drift, and cross-check periodically with the external bridle or gamma profile.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 80
+ },
+ {
+  "id": "su_field-9/2",
+  "method": "su_field",
+  "problem": "We need to measure the interface level between the organic and aqueous phases in a glass-lined settler where a thick emulsion layer forms. Float and differential pressure instruments give readings that drift by tens of centimetres, and we can't add new nozzles to the vessel.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "4.3.3",
+    "Measure with the resonance of a connected object"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Clamp-on circumferential ring-resonance level profiler",
+    "description": "Clamp a vertical series of small ultrasonic transducer pairs around the existing steel shell at 0.2–0.5 m spacing, each pair exciting a local circumferential flexural/leaky-Lamb ring mode at 20–200 kHz rather than relying on a global vessel resonance. Track the ring mode's frequency and Q at each height; the adjacent organic, emulsion, and aqueous layers load the glass-lined wall differently, so the rag-layer boundaries appear as transitions in damping and phase. Temperature-compensate with shell RTDs and anchor the profile to grab samples or the existing sight glass; no nozzle is cut.",
+    "principles_applied": [
+     "Measure with the resonance of a connected object",
+     "Measure with a physical effect",
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Boundary-loading guided-wave array map",
+    "description": "Use a sparse clamp-on array around the circumference at several heights and measure pitch-catch attenuation and phase of leaky Lamb waves along the shell; guided waves travel in the wall and only sense fluid loading at the wetted boundary, so do not treat the paths as volumetric tomography through the fluid. Invert the boundary measurements into a 2-D map of acoustic loading versus height and angle, where the thick emulsion appears as a finite band of intermediate loading between organic and aqueous. This gives a stable rag-layer profile using existing external wall area, with clamped dry-coupled transducers and temperature compensation.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Give the field a structure",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Stratified-settler observer fusing acoustic load profile with DP/float",
+    "description": "Keep the existing float and differential-pressure transmitters but model them with explicit bias states, and add the clamp-on leaky-Lamb boundary-loading profile as an independent measurement of the rag-layer top and bottom. Feed all signals into a stratified-settler observer/EKF with states for organic/aqueous interface, emulsion thickness, bulk densities, and sensor biases; the acoustic profile corrects the slow tens-of-centimetre drift while DP/float constrain bulk level and density. Commission and periodically re-anchor with existing drain grab samples or sight glass; no new nozzle is required.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Build a Su-Field for the measurement",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Non-invasive gamma density-profile scanning",
+    "description": "Use a Cs-137 source and a NaI detector on a motorised traveller outside the shell (or a fixed 4–6 detector array clamped to the vessel wall) to scan the vertical band where the rag layer sits; gamma attenuation through the glass-lined carbon steel gives a density-versus-height curve with no nozzle penetration. Define the interface where the measured density crosses the midpoint between the organic and aqueous densities read from lab samples, which also yields the emulsion-layer thickness and lets you see the drift on the existing DP/float instruments. A monthly verification scan against grab samples on an existing drain anchors the calibration.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Density-compensated DP solve with automatic zeroing",
+    "description": "Reuse the existing DP nozzle pair but instrument three points (two DP legs plus a top tap) with PTFE-lined diaphragm seals, and add the organic and aqueous phase densities from Coriolis meters already on the outlets so interface level and emulsion thickness are solved simultaneously rather than assuming a fixed density. Fit an equalising valve that auto-zeros the DP transmitters every few hours and temperature-compensate the capillary seals, which removes the tens-of-centimetres drift caused by emulsion density change, seal fill thermal drift and build-up on the wetted faces.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Multi-echo radar profile through one existing nozzle",
+    "description": "Insert a single guided-wave/FMCW radar probe (PTFE-wetted, spanning the full height) through an existing DN80+ instrument nozzle and use full echo-curve permittivity analysis, not just the strongest echo, to pick the top of the rag layer, the bottom of the rag layer and the total liquid level as three separate reflections. This tolerates the gradual dielectric transition across the emulsion and gives two independent interface readings for cross-checking; validate and re-anchor hourly-to-daily against grab samples from an existing drain if the probe is prone to coating.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 55
+ },
+ {
+  "id": "su_field-10/1",
+  "method": "su_field",
+  "problem": "Our pollination drone passes over tomato flowers in greenhouses but transfers very little pollen, so fruit set is far below what bumblebees achieve. Flying closer or with more downwash damages blossoms and blows the pollen away.",
+  "standards": [
+   [
+    "1.1.7",
+    "Apply the maximum action to a linked substance"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.1.1",
+    "Build a chain Su-Field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Pedicel-coupled whole-flower buzz clamp",
+    "description": "The drone uses a soft two-finger silicone clamp (2 mm pads, 0.05–0.15 N) to grip the 2–3 mm flower pedicel or truss branch, then a 0.5–1 g eccentric-mass or piezo actuator vibrates it for 0.2–0.5 s at 100–300 Hz, producing 0.2–0.5 mm flower displacement. The vibration travels through the pedicel to the anther cone, releasing pollen inside the same blossom where it can settle on the adjacent stigma, while rotor downwash is switched off or deflected by a skirt during the burst. The blossom itself is never touched, so the flower stem is the linked intermediate that receives and transmits the action.",
+    "principles_applied": [
+     "Build a chain Su-Field",
+     "Apply the maximum action to a linked substance",
+     "Match the frequency of the field to the object or the tool",
+     "Draw the harmful action to another element"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Focused airborne acoustic buzz horn",
+    "description": "A drone-mounted 2–3 cm exponential horn driven by a 10 W moving-coil exciter emits 0.2–0.5 s bursts at 100–300 Hz and about 100–110 dB SPL at 5–10 cm standoff, giving 0.1–0.5 mm anther-cone displacement without contact or net airflow. A camera aims the horn at the anther cone, and a foam or rubber skirt separates the rotor downwash from the blossom so the released pollen stays in the flower and deposits on the stigma. The focused resonant acoustic field replaces probes, electrostatic chargers, and air puffs.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Give the field a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dual-field pedicel buzz with opposed-jet pollen trap",
+    "description": "Two independent fields act on the same flower: a soft pedicel clamp vibrates at 100–300 Hz to eject pollen, while two 1 mm nozzles spaced 15–25 mm apart emit matched low-speed jets (0.3–1 m/s, under 5 kPa) that meet at a stagnation point just above the stigma, forming a zero-net-flow air cushion that holds the pollen cloud for 0.2–0.5 s. The cushion uses no suction and no unidirectional puff; vibration stops before the cushion is released so pollen settles onto the stigma instead of being blown away. Vision centers the stagnation point on the stigma, and rotor downwash is deflected by a skirt.",
+    "principles_applied": [
+     "Counteract the harm with a second field",
+     "Build a double Su-Field",
+     "Change to a field that is easier to control",
+     "Make the action strong only in selected zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Articulated micro-sonicator end-effector",
+    "description": "Replace global downwash with a drone-mounted, vision-guided piezo or electromagnetic probe that briefly contacts the tomato anther cone and vibrates at 100–300 Hz with ~1–2 mm amplitude and <0.1 N contact force for 0.2–0.5 s, mimicking bumblebee buzz pollination. Use a compliant tip and force/current feedback so the probe disengages if blossom resistance exceeds a threshold, preventing damage.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Electrostatic pollen deposition with low-velocity ion wind",
+    "description": "Charge pollen in a small onboard triboelectric or corona charger and direct it toward the stigma using a low-flow ion-wind nozzle, while maintaining a grounded or oppositely biased collector near the flower to pull pollen onto the stigma instead of blowing it away. Pair with close-range vision to aim at the stigma and limit the charged plume to a few centimeters around the blossom.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Localized micro-puff with suction containment and pollen recapture",
+    "description": "Use flower-level vision to position a concentric nozzle/shroud: a gentle micro-puff dislodges pollen from the anther cone while a surrounding low-vacuum shroud captures airborne pollen and prevents wider dispersal. Recirculate captured pollen through a small impaction filter or direct it back into the puff stream, and cap nozzle velocity and duration based on blossom-tip displacement measured by the camera.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 51
+ },
+ {
+  "id": "su_field-10/2",
+  "method": "su_field",
+  "problem": "Our pollination drone passes over tomato flowers in greenhouses but transfers very little pollen, so fruit set is far below what bumblebees achieve. Flying closer or with more downwash damages blossoms and blows the pollen away.",
+  "standards": [
+   [
+    "1.1.7",
+    "Apply the maximum action to a linked substance"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.1.1",
+    "Build a chain Su-Field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ],
+   [
+    "2.3.3",
+    "Perform one action in the pauses of the other"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Ion-wind pollen shuttle with grounded return path",
+    "description": "Hover offset above the canopy and deliver pollen through a low-velocity corona-charged nozzle, using a ring electrode to collimate a weak ion-wind pulse toward the stigma; a grounded trellis or gutter wire closes the field so charged grains are attracted and held rather than dispersed.",
+    "principles_applied": [
+     "Counteract the harm with a second field",
+     "Build a double Su-Field",
+     "Change to a field that is easier to control",
+     "Give the field a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Force-limited resonant micro-probe on a spring boom",
+    "description": "Replace pneumatic release with a piezo-driven silicone tine on a compliant boom that is gently pressed to the anther cone and swept through its 100–250 Hz resonance, releasing poricidal pollen in a puff while a petal collar shields the rest of the bloom.",
+    "principles_applied": [
+     "Apply the maximum action to a linked substance",
+     "Build a chain Su-Field",
+     "Match the frequency of the field to the object or the tool",
+     "Make the action strong only in selected zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Release-capture pulse sequence with electrostatic settling",
+    "description": "Fire a short, localized jet only at the anther zone, then shut the air off and in the pause apply a brief electrostatic capture pulse or gentle settling flow that draws the liberated pollen onto the stigma, confining the strong field to a millimeter-scale zone.",
+    "principles_applied": [
+     "Counteract the harm with a second field",
+     "Give the field a structure",
+     "Make the action strong only in selected zones",
+     "Perform one action in the pauses of the other"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resonant contact probe tuned to tomato anther frequency",
+    "description": "Replace the airflow with a lightweight end-effector: a small eccentric-mass or piezo-driven tine on a compliant boom that oscillates at 100–250 Hz and delivers a brief, low-amplitude buzz directly to the anther cone, matching the mechanism bumblebees use to eject poricidal pollen. Mount it on a spring-damped arm with a force limit (e.g., 0.05–0.2 N via a strain gauge or series spring) so contact cannot bruise petals, and topically tune the drive frequency by sweeping each flower's anther cone until it visibly releases a pollen puff.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Flower-stage-gated, millimeter-precise visual servoing of the probe tip",
+    "description": "Most current failures are targeting failures: the drone buses whole blooms instead of the anther cone and often touches senescent or unopened flowers. Add a stereo/monocular-plus-depth pipeline that classifies anthesis-stage flowers, estimates the anther cone tip in 3D at <5 mm error, and closes a visual-servo loop so the probe approaches along the flower's axis, contacts only the cone for 0.3–1 s, then retracts. Log per-flower visit counts to guarantee one buzz per receptive flower and to measure fruit-set improvement in trials.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Electrostatic / pre-loaded pollen dispenser with minimal airflow",
+    "description": "Decouple pollen pickup from pollen delivery: carry a small reservoir of collected tomato pollen and metering it through a vibrating sieve, charging grains with a low-power corona/induction electrode so they drift onto the stigma by electrostatic attraction rather than being blasted by downwash. Keep rotor wash away from the flower by hovering offset and using a short, low-velocity delivery nozzle, so air speed at the bloom stays below the threshold that detaches petals or disperses pollen.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 23
+ }
+]

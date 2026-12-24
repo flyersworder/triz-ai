@@ -1,12 +1,38 @@
 """Su-Field analysis pipeline."""
 
 import logging
+import re
 
 from triz_ai.engine.analyzer import AnalysisResult, run_enrichment_tools, search_patents
-from triz_ai.llm.client import LLMClient
+from triz_ai.knowledge.solutions import load_standard_solutions
+from triz_ai.llm.client import LLMClient, StandardSolution
 from triz_ai.patents.repository import PatentRepository
 
 logger = logging.getLogger(__name__)
+
+
+def _from_our_list(recommended: list[StandardSolution]) -> list[tuple[StandardSolution, str]]:
+    """The recommended standards with the name and description from our list.
+
+    The model writes number and name itself, so they may not belong together. An exact name wins,
+    because the reason that the model gives was written for it. Otherwise the number counts.
+    """
+    known = {s.id: s for s in load_standard_solutions()}
+    by_name = {s.name.lower(): s for s in known.values()}
+    found = {}
+    for solution in recommended:
+        number = re.search(r"\d\.\d\.\d+", solution.id)
+        numbered = known.get(number.group()) if number else None
+        standard = by_name.get(solution.name.strip(" .").lower(), numbered)
+        if standard is None:
+            logger.warning("Dropped the unknown standard solution %r", solution.id)
+            continue
+        if standard is not numbered:
+            logger.warning("Standard solution %r is %s by name", solution.id, standard.id)
+        if standard.id not in found:
+            named = solution.model_copy(update={"id": standard.id, "name": standard.name})
+            found[standard.id] = (named, standard.description)
+    return list(found.values())
 
 
 def analyze_su_field(
@@ -26,6 +52,7 @@ def analyze_su_field(
     6. Run enrichment-stage research tools
     """
     result = llm_client.analyze_su_field(problem_text)
+    standards = _from_our_list(result.standard_solutions)
 
     patent_examples = search_patents(
         problem_text, llm_client, store, research_tools=research_tools
@@ -36,7 +63,8 @@ def analyze_su_field(
     suggestions_error = None
     try:
         principles = [
-            {"name": ss.name, "description": ss.applicability} for ss in result.standard_solutions
+            {"name": s.name, "description": f"{description} Why here: {s.applicability}"}
+            for s, description in standards
         ]
         if principles:
             directions = llm_client.generate_solution_directions(
@@ -47,6 +75,8 @@ def analyze_su_field(
                 patent_examples=patent_examples,
             )
             solution_directions = [d.model_dump() for d in directions.directions]
+        else:
+            suggestions_error = "The model found no standard solution for this problem."
     except Exception as error:
         suggestions_error = str(error)
         logger.warning("Solution direction generation failed, continuing without", exc_info=True)
@@ -67,6 +97,6 @@ def analyze_su_field(
             "substances": result.substances,
             "field": result.field,
             "problem_type": result.problem_type,
-            "standard_solutions": [ss.model_dump() for ss in result.standard_solutions],
+            "standard_solutions": [s.model_dump() for s, _ in standards],
         },
     )

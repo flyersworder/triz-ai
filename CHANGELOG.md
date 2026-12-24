@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **After upgrading:** the options `--deep`, `--deep-model` and `--reasoning-effort` no longer exist, and neither does the module `triz_ai.engine.ariz` with `orchestrate_deep()`. Use `analyze` and `route()` instead. Old config files still load.
 
+### Fixed
+
+- **The standard solutions of the Su-Field method are now the published 76.** Up to 0.23.0 there were only 55, and 32 of them had a number that means something else in TRIZ books, or were no standard solutions at all. The numbers now match Altshuller's list. The descriptions are in our own words.
+- A recommended standard solution always gets the name that belongs to its number, because both now come from our list. If the model gives the exact name with a wrong number, the name counts. Unknown ones are left out.
+- If the Su-Field method finds no standard solution, the output now says so instead of only leaving out the inventive ideas.
+
 ### Removed
 
 - **The deep mode (`--deep`).** It took about 3 minutes and gave less useful ideas than the normal mode in our test: it won 4 of 20 problems and lost 14. A simpler version did better, but did not clearly beat the normal mode either. The [test](https://github.com/flyersworder/triz-ai/tree/main/experiments/deep-test) used the default model. For better ideas, try a stronger model with `--model`.

@@ -209,8 +209,7 @@ class TestSeparationPrinciples:
 
 class TestStandardSolutions:
     def test_load_solutions(self):
-        solutions = load_standard_solutions()
-        assert len(solutions) >= 50  # We have 55 in the file
+        assert len(load_standard_solutions()) == 76
 
     def test_has_5_classes(self):
         solutions = load_standard_solutions()
