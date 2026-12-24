@@ -8,7 +8,6 @@ import html
 import os
 import re
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 import httpx2
 import run
@@ -54,15 +53,18 @@ def web(q):
 def one(q):
     w, cost = web(q["question"])
     c = None
-    for a in range(4):
+    error = None
+    for _ in range(4):
         try:
             c = LLMClient().extract_contradiction(q["question"])
             ids = lookup(c.improving_param, c.worsening_param)
             ids = ids or lookup(c.worsening_param, c.improving_param)  # empty cell: use its mirror
             if ids and c.improving_param in P and c.worsening_param in P:
                 break
-        except Exception:
-            ids = []
+        except Exception as e:
+            ids, error = [], e
+    if c is None:
+        raise RuntimeError(f"no contradiction for question {q['n']}: {error}")
     return dict(
         n=q["n"],
         improving=c.improving_param,
@@ -73,9 +75,8 @@ def one(q):
     )
 
 
-with ThreadPoolExecutor(10) as ex:
-    out = list(ex.map(one, qs))
-run.save("web.json", out)
+# web-all.json has every result, web.json only those that do not show the source
+out = run.fill("web-all.json", {q["n"]: q for q in qs}, lambda o: o["n"], one, 10)
 print(
     "web results per question",
     [len(o["web"]) for o in out],

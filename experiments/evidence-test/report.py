@@ -88,7 +88,7 @@ def recheck():
 if __name__ == "__main__":
     judges()
     panels()
-    if (run.ROOT / "power/panel-first.json").exists():  # not after a new run
+    if all((run.ROOT / f / "panel-first.json").exists() for f in ("battery", "power")):
         print("\n--- Before the correction, when some answers still named their source ---")
         panels("panel-first.json")
         print("\n--- End of the old verdicts ---")

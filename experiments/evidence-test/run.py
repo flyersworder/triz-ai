@@ -10,6 +10,7 @@ import logging
 import os
 import random
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -45,7 +46,35 @@ def load(name):
 
 
 def save(name, data):
-    (HERE / name).write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    (HERE / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+
+
+def fill(name, jobs, key, work, threads):
+    """Run work(job) for each job that has no row in the file yet, and save each row as it arrives.
+
+    jobs maps the key of a row to its job. If some fail, the others are kept and the script stops.
+    """
+    rows = load(name) if (HERE / name).exists() else []
+    done = {key(r) for r in rows}
+    lock = threading.Lock()
+
+    def one(job):
+        try:
+            row = work(job)
+        except Exception as error:
+            return str(error)[:200]
+        with lock:
+            rows.append(row)
+            save(name, rows)
+
+    with ThreadPoolExecutor(threads) as pool:
+        failed = [e for e in pool.map(one, [j for k, j in jobs.items() if k not in done]) if e]
+    order = {k: i for i, k in enumerate(jobs)}
+    rows.sort(key=lambda r: order.get(key(r), len(order)))
+    save(name, rows)
+    if failed:
+        sys.exit(f"{len(failed)} failed, the rest is saved in {name}. Run it again. {failed[0]}")
+    return rows
 
 
 def clip(item, source):
@@ -123,7 +152,7 @@ def items_for(version, e):
     }[version]
 
 
-def answers(versions="ABCD", only=None):
+def answers():
     client = LLMClient()
     questions = {q["n"]: q for q in load("questions.json")}
 
@@ -141,6 +170,11 @@ def answers(versions="ABCD", only=None):
                     ],
                     [dict(i) for i in items_for(version, e)],
                 )
+                # Once in 600 answers, the model wrote only a title and "..."
+                if len(batch.directions) < 3 or any(
+                    len(d.description) < 100 for d in batch.directions
+                ):
+                    raise ValueError("incomplete answer")
                 text = "\n\n".join(
                     f"{i}. {d.title}: {d.description}" for i, d in enumerate(batch.directions, 1)
                 )
@@ -151,15 +185,13 @@ def answers(versions="ABCD", only=None):
         raise RuntimeError(f"no answer for question {e['n']} version {version}")
 
     # C is written four times: twice for the test and twice more for the noise check
-    jobs = [
-        (e, v, r)
+    jobs = {
+        (e["n"], v, r): (e, v, r)
         for e in load("evidence-full.json")
-        if only is None or e["n"] in only
-        for v in versions
+        for v in "ABCD"
         for r in range(4 if v == "C" else 2)
-    ]
-    with ThreadPoolExecutor(25) as pool:
-        return list(pool.map(one, jobs))
+    }
+    fill("answers.json", jobs, lambda a: (a["n"], a["version"], a["run"]), one, 25)
 
 
 class Verdict(BaseModel):
@@ -222,7 +254,8 @@ def ask(system, user, schema, model=None):
             time.sleep(3 * (attempt + 1))
 
 
-def judge(rows):
+def judge(rows, name):
+    """Judge all pairs and compare all answers with the known solutions. Saves to the file."""
     questions = {q["n"]: q for q in load("questions.json")}
     text = {(a["n"], a["version"], a["run"]): a["answer"] for a in rows}
     jobs = []
@@ -274,8 +307,15 @@ def judge(rows):
             "reason": v.reason,
         }
 
-    with ThreadPoolExecutor(25) as pool:
-        out = list(pool.map(one, jobs))
+    def key(v):
+        if v["kind"] == "match":
+            return v["kind"], v["n"], v["version"], v["run"]
+        return v["kind"], v["n"], v["pair"], v["run"], v["swapped"]
+
+    def job_key(j):
+        return j if j[0] == "match" else (j[0], j[1], j[2], j[3][1], j[5])
+
+    out = fill(name, {job_key(j): j for j in jobs}, key, one, 25)
     print("judge cost $%.3f in %d calls" % (cost["usd"], cost["calls"]))
     return out
 
@@ -285,6 +325,6 @@ if __name__ == "__main__":
     if step == "evidence":
         evidence()
     elif step == "answers":
-        save("answers.json", answers())
+        answers()
     elif step == "judge":
-        save("verdicts.json", judge(load("answers.json")))
+        judge(load("answers.json"), "verdicts.json")

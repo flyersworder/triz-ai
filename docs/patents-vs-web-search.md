@@ -37,7 +37,7 @@ Problems won. p is from a two-sided sign test; below 0.05 is usually read as unl
 | Comparison (60 problems) | First won | Second won | Tie | p |
 |---|---|---|---|---|
 | Patents vs web search* | 12 | 23 | 24 | 0.09 |
-| Both vs web search* | 24 | 20 | 15 | 0.65 |
+| Both vs web search* | 25 | 19 | 15 | 0.45 |
 | No evidence vs patents | 24 | 13 | 23 | 0.10 |
 | No evidence vs web search* | 12 | 23 | 24 | 0.09 |
 | No evidence vs both | 22 | 22 | 16 | 1.00 |
@@ -48,7 +48,7 @@ Problems won. p is from a two-sided sign test; below 0.05 is usually read as unl
 | By field | Batteries | Power electronics |
 |---|---|---|
 | Patents vs web search | 5-15 (p = 0.04) | 7-8 |
-| Both vs web search | 11-10 | 13-10 |
+| Both vs web search | 11-10 | 14-9 |
 | No evidence vs patents | 12-4 | 12-9 |
 | No evidence vs web search | 6-11 | 6-12 |
 | No evidence vs both | 9-13 | 13-9 |

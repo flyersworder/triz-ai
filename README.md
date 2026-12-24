@@ -114,7 +114,7 @@ triz-ai matrix stats
 | No evidence vs patents | 24 | 13 | 23 |
 | No evidence vs web search | 12 | 23 | 24 |
 | Patents vs web search | 12 | 23 | 24 |
-| Both vs web search | 24 | 20 | 15 |
+| Both vs web search | 25 | 19 | 15 |
 
 Patents lost to both no evidence and web search, and added no clear benefit to web search. Web search won more often, but all of these differences could still be chance. See the [method, all results and limits](https://github.com/flyersworder/triz-ai/blob/main/docs/patents-vs-web-search.md).
 

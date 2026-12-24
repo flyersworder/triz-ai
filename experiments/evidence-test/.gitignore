@@ -1,6 +1,7 @@
 # Texts of web pages belong to their publishers; evidence.json has links and checksums
 evidence-full.json
 web.json
+web-all.json
 # Patent pages and rows, downloaded again when needed
 pages/
 patents.json

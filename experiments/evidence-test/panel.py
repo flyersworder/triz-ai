@@ -64,9 +64,13 @@ def mentions(text):
 
 
 def clean(client, text):
-    """Reword the text until it has no source mention. None if that fails."""
+    """Reword the text until it has no source mention. None if that does not work in 8 attempts.
+
+    Raises an error if the models cannot be reached, because that says nothing about the text.
+    """
     current = text
-    for _ in range(8):
+    errors = attempts = 0
+    while attempts < 8:
         try:
             left = mentions(current)
             if not left:
@@ -74,9 +78,13 @@ def clean(client, text):
             extra = f" Reword at least these places, so that they state the idea directly: {left}"
             out = client._complete(CLEAN + extra, current, Cleaned, max_tokens=8192).answer.strip()
         except Exception as error:
+            errors += 1
+            if errors == 6:
+                raise
             print("retry clean", str(error)[:80], flush=True)
-            time.sleep(5)
+            time.sleep(5 * errors)
             continue
+        attempts += 1
         kept = len(numbers(out) & numbers(text)) / max(len(numbers(text)), 1)
         if 0.75 < len(out) / len(text) < 1.05 and kept > 0.7:
             current = out
@@ -92,37 +100,34 @@ def clean_all(answers):
     client = LLMClient()
     todo = [k for k in answers if not rows.get(k, {}).get("checked")]
     changed = set()
+    failed = []
+
+    def one(key):
+        try:
+            return clean(client, rows[key]["answer"] if key in rows else answers[key])
+        except Exception as error:
+            failed.append(f"{key}: {str(error)[:100]}")
+            return False
+
     with ThreadPoolExecutor(14) as pool:
-        texts = pool.map(
-            lambda k: clean(client, rows[k]["answer"] if k in rows else answers[k]), todo
-        )
-        for key, text in zip(todo, texts, strict=True):
+        for key, text in zip(todo, pool.map(one, todo), strict=True):
+            if text is False:
+                continue
             if text != rows.get(key, {}).get("answer"):
                 changed.add(key)
-            rows.pop(key, None)
-            if text:
-                n, version, number = key
-                rows[key] = {
-                    "n": n,
-                    "version": version,
-                    "run": number,
-                    "answer": text,
-                    "checked": True,
-                }
+            n, version, number = key
+            # null: could not be cleaned, so it is left out and not tried again
+            rows[key] = {
+                "n": n,
+                "version": version,
+                "run": number,
+                "answer": text,
+                "checked": True,
+            }
     save("answers-clean.json", [rows[k] for k in sorted(rows)])
-    missing = sorted(set(answers) - set(rows))
-    print(
-        "cleaned",
-        len(rows),
-        "of",
-        len(answers),
-        "| changed",
-        len(changed),
-        "| missing",
-        missing,
-        flush=True,
-    )
-    return {k: r["answer"] for k, r in rows.items()}, changed
+    dropped = sorted(k for k, r in rows.items() if r["answer"] is None)
+    print("cleaned", len(rows) - len(dropped), "| changed", len(changed), "| left out", dropped)
+    return {k: r["answer"] for k, r in rows.items() if r["answer"]}, changed, failed
 
 
 def sides(name, number):
@@ -167,11 +172,13 @@ def judge(model, jobs, text, questions, keep):
 def main():
     questions = {q["n"]: q["question"] for q in load("questions.json")}
     answers = {(a["n"], a["version"], a["run"]): a["answer"] for a in load("answers.json")}
-    text, changed = clean_all(answers)
+    text, changed, failed = clean_all(answers)
     out = load("panel.json") if (folder / "panel.json").exists() else []
     # A verdict counts only for the texts that were judged
     out = [v for v in out if not {(v["n"], *s) for s in sides(v["pair"], v["run"])} & changed]
     save("panel.json", out)
+    if failed:
+        sys.exit(f"{len(failed)} answers could not be checked. Run this again. {failed[0]}")
     done = {(v["model"], v["n"], v["pair"], v["run"], v["swapped"]) for v in out}
     jobs = []
     for n in questions:

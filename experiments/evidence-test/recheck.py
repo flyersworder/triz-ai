@@ -69,7 +69,8 @@ for judge in sys.argv[1:] or [run.JUDGE, "openrouter/openai/gpt-6.2-sol"]:
     run.ask = lambda s, u, schema: (
         run.Match(reason="", match="no") if schema is run.Match else real_ask(s, u, schema)
     )
-    out = [v for v in run.judge(rows) if v["kind"] == "pair"]
+    name = f"recheck-{judge.split('/')[-1]}.json"
+    out = [v for v in run.judge(rows, name) if v["kind"] == "pair"]
     result[judge] = out
     votes = collections.defaultdict(collections.Counter)
     for v in out:

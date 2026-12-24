@@ -1589,7 +1589,7 @@
   "pair": "A-D",
   "run": 0,
   "swapped": false,
-  "won": "left",
+  "won": "right",
   "p1": null
  },
  {
@@ -1661,7 +1661,7 @@
   "pair": "D-C",
   "run": 0,
   "swapped": false,
-  "won": "right",
+  "won": "left",
   "p1": null
  },
  {
@@ -1670,7 +1670,7 @@
   "pair": "D-C",
   "run": 0,
   "swapped": true,
-  "won": "right",
+  "won": "left",
   "p1": null
  },
  {
@@ -7836,7 +7836,7 @@
   "run": 0,
   "swapped": false,
   "won": "left",
-  "p1": 0.8987616553067848
+  "p1": 0.6023499009991609
  },
  {
   "model": "google/gemini-decision-2",
@@ -7845,7 +7845,7 @@
   "run": 0,
   "swapped": true,
   "won": "left",
-  "p1": 0.34617123430953983
+  "p1": 0.49870014483510455
  },
  {
   "model": "google/gemini-decision-2",
@@ -7907,8 +7907,8 @@
   "pair": "D-C",
   "run": 0,
   "swapped": false,
-  "won": "right",
-  "p1": 0.37179883662320246
+  "won": "left",
+  "p1": 0.6808819310330728
  },
  {
   "model": "google/gemini-decision-2",
@@ -7916,8 +7916,8 @@
   "pair": "D-C",
   "run": 0,
   "swapped": true,
-  "won": "right",
-  "p1": 0.8710791124022388
+  "won": "left",
+  "p1": 0.4721624529183537
  },
  {
   "model": "google/gemini-decision-2",
@@ -14153,7 +14153,7 @@
   "pair": "D-C",
   "run": 0,
   "swapped": false,
-  "won": "right",
+  "won": "left",
   "p1": null
  },
  {
@@ -14162,7 +14162,7 @@
   "pair": "D-C",
   "run": 0,
   "swapped": true,
-  "won": "right",
+  "won": "left",
   "p1": null
  },
  {

@@ -41,7 +41,11 @@ def prompt(kind):
 
 def main():
     questions = {q["n"]: q for q in run.load("questions.json")}
-    text = {(a["n"], a["version"], a["run"]): a["answer"] for a in run.load("answers-clean.json")}
+    text = {
+        (a["n"], a["version"], a["run"]): a["answer"]
+        for a in run.load("answers-clean.json")
+        if a["answer"]
+    }
     jobs = []
     for i, n in enumerate(sorted(questions)):
         order = "BC" if i % 2 else "CB"
@@ -122,7 +126,11 @@ RANGE = {"subtle": (0.93, 1.07), "impressive": (0.93, 1.2), "padded": (1.25, 1.6
 
 def hard():
     questions = {q["n"]: q for q in run.load("questions.json")}
-    text = {(a["n"], a["version"], a["run"]): a["answer"] for a in run.load("answers-clean.json")}
+    text = {
+        (a["n"], a["version"], a["run"]): a["answer"]
+        for a in run.load("answers-clean.json")
+        if a["answer"]
+    }
     used = {(r["n"], r["version"], r["run"]) for r in run.load("flaws.json")}
     free = [k for k in sorted(text) if k not in used]
     jobs = []

@@ -23,7 +23,7 @@ In its output, "left" is the first version of a pair and "right" the second. A =
 | `sources.sql`, `patents.txt` | the BigQuery query for the patent database, and the 2,000 patents it returned |
 | `evidence.json` | contradiction, principles, patents and web pages for each problem |
 | `answers.json` | all 300 answers |
-| `answers-clean.json` | the same answers without source mentions, as the panel saw them (295 in `power/`) |
+| `answers-clean.json` | the same answers without source mentions, as the panel saw them. In `power/`, five are `null`: they could not be cleaned and are left out |
 | `panel.json` | every verdict of the three judges |
 | `panel-first.json`, `answers-clean-first.json` | the verdicts before the correction in `plan.md`, and the texts that still named a source |
 | `verdicts.json`, `recheck.json` | battery only: verdicts of the first judge, and its check without source mentions |
@@ -33,12 +33,12 @@ In its output, "left" is the first version of a pair and "right" the second. A =
 
 ## Run it again
 
-Results will differ, because models and web search change, and the embedding service does not return exactly the same numbers twice. It needs `OPENROUTER_API_KEY` in `.env` and costs about $15. The scripts overwrite the saved files. Set the field first, for example `export EVIDENCE_FOLDER=power EVIDENCE_FIELD="power electronics"`; the default is batteries.
+Results will differ, because models and web search change, and the embedding service does not return exactly the same numbers twice. It needs `OPENROUTER_API_KEY` in `.env` and costs about $15. The steps only add what is missing, so if one stops, run it again. To start from zero, first delete the field's `answers*.json`, `panel*.json`, `match.json` and `web-all.json`. Set the field first, for example `export EVIDENCE_FOLDER=power EVIDENCE_FIELD="power electronics"`; the default is batteries.
 
 1. Run `sources.sql` in BigQuery (about 255 GB scanned) and save the database patents as `patents.json`. Then run `load_patents.py`.
 2. Save the patent pages linked in `questions.json` as `pages/US<number>A1.html`. Then run `collect_web.py`.
 3. Run `run.py evidence`, then `run.py answers`.
-4. Delete `answers-clean.json`, `panel.json` and the two `-first` files. Then run `panel.py` and `match.py`. If `panel.py` stops, run it again: it only adds what is missing.
+4. Run `panel.py` and `match.py`.
 
 Other scripts: `draft.py` and `select_questions.py` made the power electronics problems. `check_questions.py` checked the battery problems. `flaws.py`, `probe.py` and `probe_hard.py` tested the judges. `run.py judge`, `score.py` and `recheck.py` are the first round.
 

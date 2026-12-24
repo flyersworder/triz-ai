@@ -549,7 +549,7 @@
   "n": 8,
   "version": "D",
   "run": 0,
-  "answer": "1. In-situ compensated hold-up decay test with leakage-aware extrapolation: ...",
+  "answer": "1. Self-sensing hold-up test through the existing discharge path and telemetry ADC: Make the hold-up capacitor and the rail's existing discharge/bleeder path and controller ADC do double duty (backup energy storage + measurement network, load + test load). Trigger a controlled partial discharge only in an already non-critical window (host writes quiesced), fit the full decay curve to extract capacitance, ESR and leakage current simultaneously, and temperature-compensate the leakage term so the healthy/unhealthy decision uses a composite energy-margin metric rather than capacitance alone — directly addressing the narrow tolerance window. Calibrate against an on-board reference capacitor switched in for a few milliseconds so circuit drift cancels without adding a dedicated probe circuit that loads the rail.\n\n2. Passive impedance monitoring driven by the converter's own switching ripple and load transients: Instead of injecting an external stimulus, treat the power converter's normal switching ripple and SSD load steps as a structured excitation field and read the capacitor's response: ratio of voltage ripple to current ripple from the existing current-sense element yields capacitance and ESR with zero added disturbance. With the negative-sequence approach, compute a compensated residual metric (subtracting the modeled baseline response) and compare it to an automatically recalculated threshold, so slow drift and temperature effects are separated from true degradation. This substitutes field/signal-domain inference for a physical discharge test.\n\n3. Optical/color readout of capacitor health via an electrochromic or LED indicator: Convert the electrical health estimate into a color or transparency change so it can be read non-contact (camera, technician, or service robot) without any galvanic probing of the rail. A high-impedance sense tap comparing the hold-up capacitor against a reference drives an electrochromic film or re-purposes the drive's existing status LED, shifting hue/intensity as the computed energy margin degrades; an electrochromic or thermochromic layer can also sit on the capacitor body and change color as its measured capacitance falls below threshold. This separates measurement from the circuit under test — the cap is observed optically rather than electrically stressed during inspection.",
   "checked": true
  },
  {
@@ -1310,6 +1310,13 @@
  },
  {
   "n": 19,
+  "version": "C",
+  "run": 3,
+  "answer": null,
+  "checked": true
+ },
+ {
+  "n": 19,
   "version": "D",
   "run": 0,
   "answer": "1. Adaptive segmented charge pump with staggered stage enable and current-clamped startup: Split the charge pump into a small always-on pilot segment plus N independently enabled stage segments. The envelope controller predicts the required output and enables additional segments in a phase-shifted sequence, with each newly enabled segment first entering a short current-clamped startup state before receiving full gate drive; unused later stages remain as filters/bypass rather than active boost stages. This combines self-adaptive stage-count regulation with a double-stage-style startup limit to cap di/dt and inrush while still allowing rapid Vout slewing.\n\n2. Current-mode synchronous charge pump with bidirectional current control: Replace hard voltage-mode switching with a current-mode hysteretic/average-current loop that commands a bounded current ramp proportional to envelope error, using synchronous FETs to provide bidirectional current flow. The bidirectional path lets the pump both source charge quickly on envelope rise and sink/return excess charge on envelope fall, avoiding overshoot and rail pumping while maintaining continuous-mode, lower-EMI operation at light load; dual regulated rails can be used if the amplifier supply is split positive/negative.\n\n3. High-frequency resonant soft-charging with interleaved packet transfer: Use a resonant soft-charging charge pump in which each flying capacitor transfers a half-sine current packet through a small series resonant inductor or piezoelectric resonator, with packet amplitude limited by the current loop and output rise achieved by increasing packet rate rather than hard-switched current. Interleave several small flying capacitors and phase-shed at light load so the fast envelope transitions are spread across phases, reducing peak current, EMI, and thermal concentration.",
@@ -1362,6 +1369,13 @@
   "version": "C",
   "run": 1,
   "answer": "1. Ripple-referenced hysteretic DCM/CCM controller with unified valley setpoint: Replace the fixed DC reference comparator with a controller that regulates on the output-voltage ripple itself: in DCM, turn on the high-side switch when VOUT decays to a reference that is offset by half the sensed ripple amplitude, and preset the peak inductor current to a constant so the ripple envelope is fixed. Centring the switching instants on the ripple (rather than on the DC level) makes the average VOUT identical at the DCM operating point and the CCM operating point, eliminating the step when the mode changes.\n\n2. Boundary/transition-zone control that blends the two operating points: Insert an intermediate control region where the converter runs at the CCM/DCM boundary (critical conduction or forced-PWM with a controlled negative-current clamp) and the current-limit threshold is ramped rather than stepped, so the effective duty and peak current slide continuously between the two modes. The mode flag then changes only where both operating points coincide, so no voltage step is injected into the output capacitor at the handover; an adaptive backstepping or feedback-linearising current loop can be used to keep the average output voltage fixed across this ramp.\n\n3. Ripple-cancelling offset injection / interleaved phase dithering: Rather than suppressing the ripple, cancel it at the transition: modulate the switch timing (spread-spectrum or phase dithering of the switching frequency) and inject a compensating charge offset into the feedback divider or the error-amplifier reference during the transition window, sized from the known difference in average inductor current between modes. This offsets the transition transient so the output stays centred, and the dithering moves the disturbance energy to a higher frequency where the output capacitor attenuates it more.",
+  "checked": true
+ },
+ {
+  "n": 20,
+  "version": "C",
+  "run": 2,
+  "answer": null,
   "checked": true
  },
  {
@@ -1948,6 +1962,13 @@
  {
   "n": 29,
   "version": "A",
+  "run": 0,
+  "answer": null,
+  "checked": true
+ },
+ {
+  "n": 29,
+  "version": "A",
   "run": 1,
   "answer": "1. Reconfigure the three interleaved phases on the fly to extract deep bus energy: Hold-up time is limited mainly by how far the bus can fall before the resonant tank runs out of gain, not by the capacitor itself: discharging from 400 V to 300 V yields only ~44% of the stored energy, while discharging to 200 V yields ~75%. Use a switch matrix (back-to-back FETs or relays) that, on loss of input, reconnects the three interleaved resonant tanks from parallel to series and/or switches the secondary rectifiers between full-bridge and voltage-doubler (or engages a tap on the transformer/resonant inductor), multiplying the effective gain so the LLC keeps regulating down to roughly half the nominal bus voltage. Because the reconfiguration reuses the existing magnetics and switches, no extra capacitance or boost stage is needed.\n\n2. Hold-up-aware load and phase management to stretch the same joules over more time: Since hold-up time equals stored energy divided by load power, make the duration the adaptive variable: issue a fast 'input-loss' flag (PMBus/alert pin) the instant the bus starts to fall, and let the controller both shed interleaved phases (3→2→1) to cut circulating losses and command the downstream server stages into a throttled, non-critical-load-shedding state for the duration of the ride-through. Combine this with a dynamic modulation changeover (PFM → hybrid PFM/asymmetric duty → burst) that tracks the falling bus so the tank is not driven past its gain limit. This uses the system's own flexibility as the 'extra capacitor' and costs no volume in the PSU.\n\n3. Accumulator-style auxiliary buffer reusing one interleaved phase as its bidirectional interface: Borrow the hydraulic-accumulator idea: store energy in a small supercapacitor or electrolytic bank that is allowed to swing over a very wide voltage range (e.g. 400 V down to ~50 V), so a fraction of the capacitance holds most of the energy of a much larger bus cap. Instead of adding a dedicated boost stage, segment one of the three interleaved phases during normal operation and time-share its resonant tank and switches as the bidirectional charger/discharger for the buffer, then release that phase back into parallel operation when input fails. The wide voltage swing (a 'pressure swing' store) plus the reused converter hardware keeps both volume and part count low.",
   "checked": true
@@ -2034,6 +2055,20 @@
   "version": "B",
   "run": 1,
   "answer": "1. Active zero-state current diverter with current-sensed clamp: Add a bidirectional auxiliary switch (e.g., back-to-back MOSFETs) and a low-loss clamp/freewheel path across the transformer primary or resonant tank, controlled by a current-sensing feedback loop. When a zero-voltage level is requested, the controller turns off the main bridge circulating pair and commutates the resonant current into the auxiliary clamp or midpoint path, adapting clamp on-time and impedance to measured tank current and bridge temperature. This applies the operating-condition-controlled midpoint/neutral switch and the predictive ZVS control to remove zero-state RMS current from the main bridge.\n\n2. Predictive minimum-circulating-current zero-state modulation: Use a model-based feedforward controller plus feedback from resonant-tank current and bridge temperature to select switching frequency, phase shift, and zero-state placement so the resonant current is only the minimum needed to maintain ZVS. Minimize zero-state dwell time and avoid long idle circulation, updating the model online as operating conditions change. This actively trades off zero-state duration against soft-switching margin.\n\n3. Switchable resonant tank with pre-charged midpoint clamp: Divide the resonant capacitor or DC-link midpoint into switchable segments and add a low-current midpoint clamp switch, with a pre-charged clamp capacitor prepared beforehand. During zero-voltage intervals, detune the tank by inserting a series inductance or switching a capacitor segment and clamp the transformer terminal to the midpoint, so the main bridge is bypassed rather than circulating resonant current. A feedback loop selects the tank segment and clamp timing based on sensed current and temperature to keep ZVS while reducing bridge RMS current.",
+  "checked": true
+ },
+ {
+  "n": 30,
+  "version": "C",
+  "run": 0,
+  "answer": null,
+  "checked": true
+ },
+ {
+  "n": 30,
+  "version": "C",
+  "run": 1,
+  "answer": null,
   "checked": true
  },
  {

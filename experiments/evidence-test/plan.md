@@ -74,3 +74,12 @@ A code review found that some answers still named their source when the panel ju
 - Every comparison with a changed answer is judged again by all three judges. Verdicts on unchanged pairs stay.
 - The new result replaces the old one, whatever it is. The old verdicts and texts stay in `panel-first.json` and `answers-clean-first.json`.
 - **Outcome:** the conclusion did not change. Five power electronics answers could not be cleaned and are left out. The noise check now fails in power electronics (4-14, p = 0.03), so that field is not trusted on its own.
+
+## Correction: one empty answer (written 2026-12-24, before writing it again)
+
+A second code review found that one of the 600 answers was only a title followed by "..." (79 characters): power electronics, question 8, both sources, first answer. All others have three full directions.
+
+- An answer now needs three directions of at least 100 characters each. All others pass this.
+- That answer is written again with the same prompt and evidence. The first one that passes is used, and its comparisons are judged again. The five answers that could not be cleaned stay out.
+- The new result replaces the old one, whatever it is.
+- **Outcome:** both sources against web search is now 25-19 instead of 24-20. All other rows and the conclusion stay the same.

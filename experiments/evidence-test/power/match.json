@@ -438,7 +438,7 @@
   "version": "D",
   "run": 0,
   "match": "no",
-  "reason": "The answer proposes a hold-up decay test with leakage-aware extrapolation rather than measuring the voltage rise during startup charging with a known constant current."
+  "reason": "None of the proposed directions use the known solution's core idea of measuring capacitance during startup by charging the capacitor with a known constant current and timing its voltage rise between two thresholds."
  },
  {
   "n": 8,

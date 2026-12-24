@@ -1,7 +1,6 @@
 """Only the known-solution check of run.py, for the current folder."""
 
 import collections
-from concurrent.futures import ThreadPoolExecutor
 
 import run
 
@@ -21,9 +20,13 @@ def one(a):
     }
 
 
-with ThreadPoolExecutor(25) as pool:
-    out = list(pool.map(one, [a for a in run.load("answers.json") if a["run"] < 2]))
-run.save("match.json", out)
+def key(row):
+    return row["n"], row["version"], row["run"]
+
+
+out = run.fill(
+    "match.json", {key(a): a for a in run.load("answers.json") if a["run"] < 2}, key, one, 25
+)
 print("cost $%.2f" % run.cost["usd"])
 for v in "ABCD":
     c = collections.Counter(m["match"] for m in out if m["version"] == v)
