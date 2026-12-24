@@ -22,7 +22,11 @@ from pydantic import BaseModel
 ROOT = Path(__file__).parent
 load_dotenv(ROOT.parent.parent / ".env")
 HERE = ROOT / os.environ.get("EVIDENCE_FOLDER", "battery")  # or "power"
-FIELD = os.environ.get("EVIDENCE_FIELD", "battery")
+FIELD = {"battery": "battery", "power": "power electronics"}.get(HERE.name) or os.environ.get(
+    "EVIDENCE_FIELD"
+)
+if not FIELD:
+    sys.exit("Set EVIDENCE_FIELD, which the judges are told, for example 'power electronics'.")
 
 import litellm  # noqa: E402
 
@@ -164,7 +168,7 @@ def answer_digest(question, version, e):
 
 
 def match_digest(q, answer):
-    return digest(q["question"], q["solution"], answer)
+    return digest(MATCH, q["question"], q["solution"], answer)
 
 
 def answers():
@@ -291,7 +295,7 @@ def judge(rows, name):
         q = questions[job[1]]
         if job[0] == "match":
             return match_digest(q, text[job[1:]])
-        return digest(q["question"], text[job[1], *job[3]], text[job[1], *job[4]])
+        return digest(COMPARE, q["question"], text[job[1], *job[3]], text[job[1], *job[4]])
 
     def one(job):
         if job[0] == "match":

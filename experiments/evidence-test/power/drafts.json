@@ -10,7 +10,8 @@
   "solution": "With the high-voltage contactor open, use the existing DC-DC converter in reverse to pre-charge the buses from the low-voltage auxiliary battery, ramping and limiting its current draw. This removes dedicated pre-charge hardware and works independently of the traction battery's charge.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "99e95a7ded27"
  },
  {
   "patent": "US-2026061849-A1",
@@ -23,7 +24,8 @@
   "solution": "Continuously determine the healthy converter's spare current (its maximum available output minus its own load consumption) and limit the cross-domain power transfer through a bidirectional converter to that margin, with the failed side's battery supplying the remainder. The healthy domain is thus never overdrawn.",
   "hint": "none",
   "hint_phrase": "supporting them at a fixed maximum current can overburden the healthy side and drain its battery",
-  "bad": []
+  "bad": [],
+  "of": "d0a5be8836c8"
  },
  {
   "patent": "US-2026131671-A1",
@@ -36,7 +38,8 @@
   "solution": "Place a small auxiliary battery inside the high-voltage area of the inverter, feeding the gate driver power supply when the main battery is lost. The high-voltage-side circuits thus stay powered, without depending on the traction battery, for safety actions such as DC bus discharge.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "87a6d41a9ab3"
  },
  {
   "patent": "US-2026266469-A1",
@@ -46,7 +49,8 @@
   "suitable": false,
   "topic": "Cooking appliance",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "c4192cb7c6c3"
  },
  {
   "patent": "US-2026098747-A1",
@@ -61,7 +65,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Brass shielding housings or massive shields are expensive, and ferrite cores compromise magnetic-field resistance."
-  ]
+  ],
+  "of": "0beaca4abb84"
  },
  {
   "patent": "US-2026189231-A1",
@@ -77,7 +82,8 @@
   "bad": [
    "stated: A fast turn-on drives a high charging current that can overheat the transistor, and tripping thermal protection leaves the capacitor uncharged and the load off.",
    "stated: The gate voltage is shaped by charging a small buffered capacitor with a switchable current source."
-  ]
+  ],
+  "of": "deddc4b53cdd"
  },
  {
   "patent": "US-2026118940-A1",
@@ -87,7 +93,8 @@
   "suitable": false,
   "topic": "Software updates",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "b263e8779242"
  },
  {
   "patent": "US-2026142570-A1",
@@ -102,7 +109,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Charging a battery and regulating the load from it covers peaks, but cascaded conversion stages waste energy and create heat."
-  ]
+  ],
+  "of": "a507a8b793ad"
  },
  {
   "patent": "US-2026107552-A1",
@@ -115,7 +123,8 @@
   "solution": "Cut a hole completely through the motherboard and seat the power module in it, attached directly to the processor substrate. Current then bypasses the board layers and solder balls, shortening the path and reducing impedance, while the processor remains mounted on the motherboard.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "2e000acaaf3c"
  },
  {
   "patent": "US-2026188258-A1",
@@ -125,7 +134,8 @@
   "suitable": false,
   "topic": "Display gate driver",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "fad51d39ee55"
  },
  {
   "patent": "US-2026213285-A1",
@@ -140,7 +150,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Each storage cell is integrated with its own power electronics for power flow and cell conditioning, forming controllable energy blocks."
-  ]
+  ],
+  "of": "1fccfd1a2dfb"
  },
  {
   "patent": "US-2026149436-A1",
@@ -155,7 +166,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: At high repetition rates, the voltage oscillating on the peaking capacitor after discharge has not attenuated sufficiently before the next pulse, causing pulse energy variation."
-  ]
+  ],
+  "of": "ede2549c92c4"
  },
  {
   "patent": "US-2026186033-A1",
@@ -170,7 +182,8 @@
   "hint_phrase": "Temperature sensors only see their immediate vicinity and can miss localised heating elsewhere.",
   "bad": [
    "stated: Total on-chip dissipation is computed as input power (converter input voltage times average input current) minus output power (load voltage times load current)."
-  ]
+  ],
+  "of": "251afb3aa2c3"
  },
  {
   "patent": "US-2026149267-A1",
@@ -183,7 +196,8 @@
   "solution": "In standby, close a shunt switch in parallel with the load, providing a low-resistance path that carries leakage current from one supply leg back to the other, bypassing the load. Open it before turning the breaker on, so normal power delivery is unaffected.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "448f1ea60d58"
  },
  {
   "patent": "US-2026155662-A1",
@@ -196,7 +210,8 @@
   "solution": "Reuse the isolated bidirectional DC-DC converters already linking each pack to a common DC bus: discharge a high pack to regulate the bus voltage while another converter draws from the bus to charge a low pack with regulated current, moving charge instead of dissipating it.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "b6384b0a20f2"
  },
  {
   "patent": "US-2026088703-A1",
@@ -213,7 +228,8 @@
    "stated: Droop sharing responds quickly, but shares inaccurately and degrades voltage regulation.",
    "stated: Leader-follower active sharing provides better steady-state accuracy, but is slow, prone to hunting or oscillations, and loses accuracy under light loads.",
    "stated: A single outer voltage loop located in the backplane generates a common current command sent to the inner current loop of each module."
-  ]
+  ],
+  "of": "0a3d156505b7"
  },
  {
   "patent": "US-2026269622-A1",
@@ -226,7 +242,8 @@
   "solution": "On detecting the AC disturbance, make both onshore pole converters deliver substantially the same active power, for example by giving both the lower of their two references. Pole currents and DC voltages then move together, so neutral current stays near zero and both braking systems act alike.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "36bb302be9b1"
  },
  {
   "patent": "US-2026254250-A1",
@@ -241,7 +258,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Normal loads below the threshold continue to receive the full reference voltage."
-  ]
+  ],
+  "of": "183df449da43"
  },
  {
   "patent": "US-2026128611-A1",
@@ -254,7 +272,8 @@
   "solution": "During startup, charge the capacitor with a known constant current and time its voltage rise between two thresholds, giving C = I·Δt/ΔV. The measurement reuses the charging that must happen anyway, so normal operation is not disturbed.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "22e8a9a2a274"
  },
  {
   "patent": "US-2026074488-A1",
@@ -267,7 +286,8 @@
   "solution": "House the power electronics in their own enclosure that hangs on lift-off hinges as the panel's door and connects through a plug-in wire harness. It adds no separate box, yet can be swapped without opening the panel interior or disconnecting household circuits.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "b8cb60d72881"
  },
  {
   "patent": "US-2026189213-A1",
@@ -280,7 +300,8 @@
   "solution": "Inject a digitally computed compensation current into a winding coupled to the main inductor, and continuously correct it using the measured residual high-frequency current or voltage on the line. This closed loop cancels noise flux while adapting to inductance drift, saturation and aging.",
   "hint": "weak",
   "hint_phrase": "Electronically boosting a smaller inductor can cause oscillation, or lose effectiveness when temperature and load current shift its inductance away from the assumed value.",
-  "bad": []
+  "bad": [],
+  "of": "054f8a0ee717"
  },
  {
   "patent": "US-2026238127-A1",
@@ -296,7 +317,8 @@
   "bad": [
    "stated: A multiphase buck regulator can replace inductors with transformers having series-connected secondaries to improve transient response.",
    "stated: The reconstructed total current is corrected using a sensed signal of the current passing through the coupling inductor loading the secondary loop."
-  ]
+  ],
+  "of": "76f84ccf27a3"
  },
  {
   "patent": "US-2026213646-A1",
@@ -309,7 +331,8 @@
   "solution": "Above a set temperature, adapt the overcurrent detection threshold using a replica transistor's body-diode forward voltage. The threshold then tracks the level at which the real diode clamps the sensed signal, so the comparator still trips despite current bypassing the MOSFET channel.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "7efe50e9f5a2"
  },
  {
   "patent": "US-2026135462-A1",
@@ -322,7 +345,8 @@
   "solution": "Connect two full-bridge primaries in series and their low-voltage bridges in parallel, halving primary voltage stress while sharing output current. Couple all windings on one core, with each bridge's switches placed beside its winding ends on separate core sides, reducing volume and current-path resistance.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "0ff34dcc1197"
  },
  {
   "patent": "US-2026171889-A1",
@@ -337,7 +361,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: AC mains is rectified and high-voltage DC is supplied directly to a MOSFET inverter bridge."
-  ]
+  ],
+  "of": "41f098b3b819"
  },
  {
   "patent": "US-2026149361-A1",
@@ -350,7 +375,8 @@
   "solution": "After the sensed inductor current falls to zero, extend the discharge phase by an adaptive delay, set from the on-time and input and output voltages, before starting the next charge cycle. The resulting negative current offsets the positive current, bringing the average to the target.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "af85c5032cca"
  },
  {
   "patent": "US-2026189143-A1",
@@ -363,7 +389,8 @@
   "solution": "Place an extra back-to-back series switch at the input side of each switch leg, keep it on at low duty ratios, and above the threshold time it to block the path between the capacitors and the input capacitor during surge-prone intervals, preventing reverse current while allowing wider duty-ratio regulation.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "6e6f8dddc4d9"
  },
  {
   "patent": "US-2026246378-A1",
@@ -376,7 +403,8 @@
   "solution": "Build the first stage with low-voltage devices and always keep it in the chain; make only the later high-voltage stages, including the final one, stoppable and bypassable according to the detected input voltage. The low-voltage stage thus never sees high voltage, while unnecessary stages draw no current.",
   "hint": "none",
   "hint_phrase": "known stage-reduction scheme prevents their use because high voltage can appear where they would sit",
-  "bad": []
+  "bad": [],
+  "of": "7fe14c43ea70"
  },
  {
   "patent": "US-2026100633-A1",
@@ -389,7 +417,8 @@
   "solution": "Control the four primary switches asymmetrically, inserting a freewheeling interval with both low-side switches and both synchronous rectifiers on, which shorts the transformer. Sequenced turn-offs then let the existing transformer current discharge each incoming switch's output capacitance to zero before it turns on.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "79fec50df5f1"
  },
  {
   "patent": "US-2026246388-A1",
@@ -402,7 +431,8 @@
   "solution": "Average the switch-node voltage, which equals the input voltage, and compare it with a threshold. When exceeded, stop switching and discharge the bulk capacitor through the primary winding and a current-limited transistor path to ground, removing the stored overvoltage.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "ba987f60a752"
  },
  {
   "patent": "US-2026149373-A1",
@@ -415,7 +445,8 @@
   "solution": "Monitor how long the low-side switch has been off and, once this exceeds a threshold, OR a refresh pulse into its PWM drive signal. This recharges the bootstrap capacitor only when needed, without otherwise disturbing the normal control method.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "9e5957b45613"
  },
  {
   "patent": "US-2026180464-A1",
@@ -428,7 +459,8 @@
   "solution": "Turn on all switches in both upper and lower arms, not just the faulty side, so the generator current is shared between both arms. This keeps the generator phases shorted for protection while reducing conduction losses and temperature rise in each switch.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "db5cd11c3578"
  },
  {
   "patent": "US-2026135476-A1",
@@ -441,7 +473,8 @@
   "solution": "During gain-up, make the output follow a programmable voltage ramp by adjusting the transfer-phase duty cycle, gated by comparing the flying capacitor voltage with a reference. This meters charge delivery, holding current steady and avoiding overshoot without relying on FET resistance to limit it.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "ee3df73645d0"
  },
  {
   "patent": "US-2026121539-A1",
@@ -457,7 +490,8 @@
   "bad": [
    "stated: At light load, only a small subset of transistors in the hybrid phase is switched at low frequency into a nonlinear inductor with high inductance.",
    "stated: At heavy load, stronger transistors are used and the inductor's inductance drops with current, preserving high-current capability without a dedicated extra phase."
-  ]
+  ],
+  "of": "6d3103d72bbf"
  },
  {
   "patent": "US-2026221879-A1",
@@ -470,7 +504,8 @@
   "solution": "Calculate half the inductor ripple current from input and output voltages, and clamp the loop's current demand to at least this value. Then add it (peak control) or subtract it (valley control) to set the comparator threshold, so the loop's operating point adapts and stays consistent across modes.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "cdcf0e73a547"
  },
  {
   "patent": "US-2026269730-A1",
@@ -483,7 +518,8 @@
   "solution": "Combine the time-shifted PWM signals of a group of phases into one mixed signal on a single line, then split it back into individual phase signals at a multi-phase power stage module. Because interleaved pulses occupy different time slots, one path can carry several commands.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "751d5e3098a4"
  },
  {
   "patent": "US-2026238113-A1",
@@ -496,7 +532,8 @@
   "solution": "Charge the floating supplies from a reference circuit and, in low-power mode, turn on an active clamp that gives the driver return current an alternative path around the blocking body diode. The clamp is selected according to output voltage, so the supplies reach full level while the output stack stays off.",
   "hint": "none",
   "hint_phrase": "return current flows through a body diode and limits the capacitor voltage",
-  "bad": []
+  "bad": [],
+  "of": "bb8f7fb2efdf"
  },
  {
   "patent": "US-2026112969-A1",
@@ -511,7 +548,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: A constant on-time buck converter supplying a processor enters discontinuous conduction mode at light load."
-  ]
+  ],
+  "of": "4ecc99aa4f88"
  },
  {
   "patent": "US-2026246394-A1",
@@ -524,7 +562,8 @@
   "solution": "Adapt the voltage-loop error gain to the load: when the load changes significantly, reset it to a high initial value for fast response; when the load is stable, reduce it as load increases, lowering effective bandwidth and suppressing harmonics.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "512918bdb83b"
  },
  {
   "patent": "US-2026106548-A1",
@@ -537,7 +576,8 @@
   "solution": "Each secondary latches its received trigger and holds it pending until its high-side switch is off and its minimum off time has expired, then turns on. A trigger arriving too early is thus delayed rather than lost, with no feedback to the primary.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "1d42e159b70e"
  },
  {
   "patent": "US-2026074608-A1",
@@ -550,7 +590,8 @@
   "solution": "Delay the switching control signal so the loop's error voltage settles near the reference, but shrink this delay as the error voltage rises above the reference. Full compensation remains near the transition point, while high duty-cycle demands are no longer limited by the delay.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "adfe90d1c2a3"
  },
  {
   "patent": "US-2026060739-A1",
@@ -565,7 +606,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Oscillations lead to brief large deviations causing tissue sticking or bleeding."
-  ]
+  ],
+  "of": "a7ed63fd2d35"
  },
  {
   "patent": "US-2026088827-A1",
@@ -575,7 +617,8 @@
   "suitable": false,
   "topic": "Delta-sigma ADC",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "b12101aafab6"
  },
  {
   "patent": "US-2026142549-A1",
@@ -588,7 +631,8 @@
   "solution": "An external device sends bits by drawing current pulses from the output terminal; the regulator senses them through a mirror of its pass-device current and stores the resulting digital word. Signalling in the current domain works with the low-impedance output, since the regulator naturally supplies the current instead of opposing it.",
   "hint": "none",
   "hint_phrase": "drawing current pulses from the output terminal",
-  "bad": []
+  "bad": [],
+  "of": "6f3077e77fbb"
  },
  {
   "patent": "US-2026180450-A1",
@@ -598,7 +642,8 @@
   "suitable": false,
   "topic": "Boost converter control",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "3bcd1eddb618"
  },
  {
   "patent": "US-2026246374-A1",
@@ -611,7 +656,8 @@
   "solution": "Embed the magnetic body in a section of the board and wrap a round or flat copper wire coil around that section, connected to board pads. The turn count and copper cross-section then no longer depend on the number of board layers, and the horizontal footprint can shrink.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "c48793206616"
  },
  {
   "patent": "US-2026142584-A1",
@@ -627,7 +673,8 @@
   "bad": [
    "stated: In a traction inverter, a film capacitor has electrodes on two opposite end faces and sits on a liquid-cooled plate.",
    "stated: The bus bar connected to the far electrode is used as a heat path to the cooled plate at the terminal block."
-  ]
+  ],
+  "of": "bdb9e647326e"
  },
  {
   "patent": "US-2026171892-A1",
@@ -642,7 +689,8 @@
   "hint_phrase": "Altering the modulating waves to rebalance these losses can provoke common-mode oscillation.",
   "bad": [
    "stated: Increasing the modulating wave amplitude shortens the zero-level duration to balance device losses."
-  ]
+  ],
+  "of": "0a592c3b98ba"
  },
  {
   "patent": "US-2026106615-A1",
@@ -660,7 +708,8 @@
    "unsupported: The PMOS control switches have opposed body diodes.",
    "stated: The charging path is enabled from the first dead time and disabled at the second dead time.",
    "stated: No body diode ever conducts forward, which eliminates reverse recovery while blocking high voltage."
-  ]
+  ],
+  "of": "9e153084ab64"
  },
  {
   "patent": "US-2026081588-A1",
@@ -675,7 +724,8 @@
   "hint_phrase": "none",
   "bad": [
    "stated: Each switch's control circuit is fed its own command signal and the other switch's command signal."
-  ]
+  ],
+  "of": "605348233b51"
  },
  {
   "patent": "US-2026163480-A1",
@@ -688,7 +738,8 @@
   "solution": "Power a small floating trickle charge pump between the switching node and ground, which draws charge from the switching node itself to top up the bootstrap capacitor. It runs only when that node is high, turning on and off automatically, and needs no connection to the high-voltage rail.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "d2dbfa06e7d2"
  },
  {
   "patent": "US-2026121508-A1",
@@ -703,7 +754,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Each semiconductor technology is driven separately using voltage sources with gate resistors for one device and controllable current sources for the other."
-  ]
+  ],
+  "of": "09509f9415b1"
  },
  {
   "patent": "US-2026135486-A1",
@@ -718,7 +770,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: Large inductance and capacitance keep ripple low, but slow transient response and add cost, losses, and board area."
-  ]
+  ],
+  "of": "f32b98d07b40"
  },
  {
   "patent": "US-2026204999-A1",
@@ -731,7 +784,8 @@
   "solution": "During power-down, after lowering the switching frequency to its limit, briefly turn on another phase's secondary synchronous rectifiers during a phase's primary dead time. This phase-staggered short-circuiting stores extra energy in the resonant tank, which is then released to raise gain and prolong hold-up using existing hardware.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "ebbd4fb849ef"
  },
  {
   "patent": "US-2026196916-A1",
@@ -747,7 +801,8 @@
   "bad": [
    "stated: The gain's sensitivity to frequency varies strongly across the operating range.",
    "stated: Frequency changes can move the voltage too abruptly, causing large ripple, or too slowly, exceeding the designed response time."
-  ]
+  ],
+  "of": "16fbcf938567"
  },
  {
   "patent": "US-2026246385-A1",
@@ -760,7 +815,8 @@
   "solution": "Connect a bidirectional switch directly across the transformer winding and turn it on to create the zero-voltage state, so freewheeling current bypasses the bridge transistors. The bridge then uses simple duty-cycle control instead of phase shifting, and one bridge leg can even be replaced by capacitors.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "2a1fe7174952"
  },
  {
   "patent": "US-2026149370-A1",
@@ -773,7 +829,8 @@
   "solution": "Keep a fixed 50% duty cycle and, among redundant switching states for the required voltage level, select the one whose measured capacitor combination gives the highest voltage, discharging it. Set the switching frequency from that actual voltage (predicted gain plus closed-loop correction) to regulate the output and ensure smooth transitions.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "1b649179361b"
  },
  {
   "patent": "US-2026100651-A1",
@@ -786,7 +843,8 @@
   "solution": "Integrate a primary-winding voltage signal during the low-side on-time and again during the high-side on-time, and turn off the high-side switch when the two volt-second values match. This ends each release interval just as the stored magnetizing energy is delivered, automatically tracking operating conditions and preventing reverse energy flow.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "62f424732599"
  },
  {
   "patent": "US-2026121545-A1",
@@ -799,7 +857,8 @@
   "solution": "Drive the phases from three half-bridge legs, 120 degrees apart, feeding three series inductor-capacitor-transformer branches joined in a star (Y) arrangement, with full-bridge rectification. The interconnected phases naturally balance tolerance-induced current differences and allow lower transformer flux density, reducing core loss.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "8b6fdda7eda4"
  },
  {
   "patent": "US-2026229991-A1",
@@ -815,7 +874,8 @@
   "bad": [
    "stated: Giving each source its own complete, independently operating conversion chain makes the circuit costly and complex to control.",
    "stated: The higher-voltage source is controlled to carry the main or larger power to improve conversion efficiency."
-  ]
+  ],
+  "of": "119424192274"
  },
  {
   "patent": "US-2026221871-A1",
@@ -832,7 +892,8 @@
    "stated: Pulsing the reset switch prior to main switch turn-on reduces switching losses by aiding zero-voltage switching.",
    "stated: Pulsing the reset switch delays energy delivery during sudden load increases and causes circulating current and conduction loss.",
    "stated: The reset switch pre-pulse is omitted and the main switch is turned on when the ringing switch-node voltage reaches its peak or valley with near-zero slope near the calculated turn-on time."
-  ]
+  ],
+  "of": "09ef4fed3ec2"
  },
  {
   "patent": "US-2026081562-A1",
@@ -845,7 +906,8 @@
   "solution": "Set the converter's DC output near the average level, below the usual average-tracking voltage, and use an amplifier, AC-coupled through the boost hold capacitor, to add voltage only for envelope peaks. This cuts back-off without compressing peaks, while relaxing the amplifier's bandwidth and timing requirements.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "3795d4de7351"
  },
  {
   "patent": "US-2026246436-A1",
@@ -860,7 +922,8 @@
   "hint_phrase": "none",
   "bad": [
    "stated: Normalization is carried out in analog before any digital conversion."
-  ]
+  ],
+  "of": "ec9c563ddfb8"
  },
  {
   "patent": "US-2026106617-A1",
@@ -870,7 +933,8 @@
   "suitable": false,
   "topic": "Switch synchronization",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "6afaded9d7c1"
  },
  {
   "patent": "US-2026246461-A1",
@@ -886,7 +950,8 @@
   "bad": [
    "stated: A three-switch module is used to switch connection of vehicle batteries between series and parallel, as well as to generate heat on demand.",
    "stated: The unipolar chip preserves efficiency, while selected conduction modes can deliberately generate heat."
-  ]
+  ],
+  "of": "07a12bd3864c"
  },
  {
   "patent": "US-2026066898-A1",
@@ -896,7 +961,8 @@
   "suitable": false,
   "topic": "Analog sampling switches",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "e75ce1a4b455"
  },
  {
   "patent": "US-2026238196-A1",
@@ -906,7 +972,8 @@
   "suitable": false,
   "topic": "RF frequency multiplier",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "bbd6d950f146"
  },
  {
   "patent": "US-2026269822-A1",
@@ -922,7 +989,8 @@
   "bad": [
    "stated: An on-chip circuit detects when the supply voltage gets too low, but its own transistors age in service, causing its detection voltage to gradually rise.",
    "stated: Covering this drift with margin during shipment testing keeps detection within limits over the product's life, but lowers yield and raises test cost."
-  ]
+  ],
+  "of": "cd58ed3dee86"
  },
  {
   "patent": "US-2026156904-A1",
@@ -932,7 +1000,8 @@
   "suitable": false,
   "topic": "IC aging repair",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "3a96be616de8"
  },
  {
   "patent": "US-2026088818-A1",
@@ -942,7 +1011,8 @@
   "suitable": false,
   "topic": "Quantum control electronics",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "bdadb3ef2d3a"
  },
  {
   "patent": "US-2026205111-A1",
@@ -957,7 +1027,8 @@
   "hint_phrase": "Connect a second light-triggered insulator-metal transition element",
   "bad": [
    "stated: A low-voltage control circuit drives a relay coil through a material switch that turns conductive upon application of a light pulse."
-  ]
+  ],
+  "of": "410e51931a0e"
  },
  {
   "patent": "US-2026074681-A1",
@@ -970,7 +1041,8 @@
   "solution": "Split the low-side switch into a large main transistor and a small parallel one, and keep the small one on through the dead time until the high-side turns on (sensed via the switch-node rise). Current bypasses the body diode, preventing stored charge.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "f698db0ea394"
  },
  {
   "patent": "US-2026171950-A1",
@@ -983,7 +1055,8 @@
   "solution": "Detect when the kickback in the floating phase actually starts and ends, and ignore zero-crossings for a set time after its detected end, as well as around PWM edges. The blanking window thus follows the real kickback duration instead of a load-based estimate.",
   "hint": "none",
   "hint_phrase": "duration is hard to estimate from load conditions",
-  "bad": []
+  "bad": [],
+  "of": "e328ebf040a9"
  },
  {
   "patent": "US-2026155812-A1",
@@ -996,7 +1069,8 @@
   "solution": "Place complementary passgates in the differential signal path, with their gates driven by source followers fed from the input signals. Programming the follower currents sets the gate voltage offsets, and thus passgate impedance and attenuation, without capacitors or large resistors.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "ae406f98d630"
  },
  {
   "patent": "US-2026082606-A1",
@@ -1009,7 +1083,8 @@
   "solution": "Place emitter-connected electrodes in floating regions beside separately driven second gates. Controlling these gates around turn-off drains accumulated holes through the electrodes, speeding turn-off, while carrier storage is preserved during normal conduction.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "2ac74d79da6f"
  },
  {
   "patent": "US-2026149445-A1",
@@ -1022,7 +1097,8 @@
   "solution": "Use two series-connected n-channel FETs, one per surge polarity, as the main discharge path, each gate tapped from its own oppositely oriented rectifier-chain voltage divider. The chains set the trigger thresholds and attenuate or block spikes, so small FETs carry the surge while their own gates stay protected.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "a0d4770325b1"
  },
  {
   "patent": "US-2026074686-A1",
@@ -1035,7 +1111,8 @@
   "solution": "Monitor the voltage at the node between the two cascoded transistors during turn-on and time how long it stays on a plateau above a threshold. A plateau lasting beyond a calibrated duration indicates overcurrent, allowing fast detection without waiting for a current-sense signal to settle.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "836b1a69cf5d"
  },
  {
   "patent": "US-2026081473-A1",
@@ -1050,7 +1127,8 @@
   "hint_phrase": "none",
   "bad": [
    "stated: The carrier signal is attenuated and clamped to a voltage range."
-  ]
+  ],
+  "of": "98549e5a0a05"
  },
  {
   "patent": "US-2026095532-A1",
@@ -1060,7 +1138,8 @@
   "suitable": false,
   "topic": "Power sequencing",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "8d85c2623715"
  },
  {
   "patent": "US-2026098892-A1",
@@ -1073,7 +1152,8 @@
   "solution": "Use a companion circuit, built from components matched to the stressed ones, to measure an aging indicator such as threshold voltage before and after stress. Compare the readings and lower voltage, current or frequency only when aging warrants it, trading some performance for continued service.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "40111856eef5"
  },
  {
   "patent": "US-2026255449-A1",
@@ -1083,7 +1163,8 @@
   "suitable": false,
   "topic": "Induction cooking",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "f8b2ebc76411"
  },
  {
   "patent": "US-2026181830-A1",
@@ -1096,7 +1177,8 @@
   "solution": "Use a two-phase loop: coolant boils in an evaporator on the module and condenses in channels running parallel to interleaved air passages. Both are parallel to the module's mounting face, giving efficient heat transport and air heat exchange without the module blocking airflow.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "5402455fa527"
  },
  {
   "patent": "US-2026223337-A1",
@@ -1111,7 +1193,8 @@
   "hint_phrase": "",
   "bad": [
    "stated: In a Marx generator, series-connected switch stages sit on water-cooled plates that take on each stage's potential."
-  ]
+  ],
+  "of": "7092ca840b4f"
  },
  {
   "patent": "US-2026076186-A1",
@@ -1121,7 +1204,8 @@
   "suitable": false,
   "topic": "SiC power devices",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "e319c0bb0e58"
  },
  {
   "patent": "US-2026150729-A1",
@@ -1134,7 +1218,8 @@
   "solution": "Split the chips into groups with separate power rails, and set each rail's voltage independently from that group's sensor data, such as temperature. Each group can then meet its own thermal, power and performance targets instead of being constrained by a shared voltage.",
   "hint": "none",
   "hint_phrase": "none",
-  "bad": []
+  "bad": [],
+  "of": "208786fa135e"
  },
  {
   "patent": "US-2026165121-A1",
@@ -1147,7 +1232,8 @@
   "solution": "Surround the plate's joint area with a solder-receiving groove that, seen from above, overlaps only one or two of the block's four edges rather than matching its whole outline. Surplus solder can still escape into it there, so one groove design serves blocks of different sizes.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "7e02b7d0579f"
  },
  {
   "patent": "US-2026167013-A1",
@@ -1160,7 +1246,8 @@
   "solution": "Embed a capacitor inside the power module, connected across the DC terminals close to the switches and stacked over the circuit board's insulating or metal layer. Its local capacitance offsets the parasitic inductance of the path to the external DC link capacitor, suppressing surges and ringing.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "f429d0f1c5f6"
  },
  {
   "patent": "US-2026149448-A1",
@@ -1173,7 +1260,8 @@
   "solution": "Use two independently addressed transistor arrays with one shared comparator, so any cell in one can be compared with any cell in the other, squaring the number of challenge-response pairs. Bias the cell transistors in subthreshold to amplify process mismatch and improve stability.",
   "hint": "none",
   "hint_phrase": "",
-  "bad": []
+  "bad": [],
+  "of": "f7ddf69b481e"
  },
  {
   "patent": "US-2026176985-A1",
@@ -1183,7 +1271,8 @@
   "suitable": false,
   "topic": "Thermal energy storage",
   "question": "",
-  "solution": ""
+  "solution": "",
+  "of": "51dd59536cc0"
  },
  {
   "patent": "US-2026121424-A1",
@@ -1198,6 +1287,7 @@
   "hint_phrase": "",
   "bad": [
    "stated: The matching sensor is selected as normal, allowing the pack to stay in service."
-  ]
+  ],
+  "of": "f55c14edb90f"
  }
 ]

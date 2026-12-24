@@ -5,6 +5,7 @@ import json
 from math import comb
 
 import panel
+import probe
 import run
 import score
 
@@ -25,15 +26,9 @@ def fisher(a, b, c, d):
 
 
 def judges():
-    print("Judge test, harder set: correct of 60 | padded copy preferred, of 30")
-    for model, rows in sorted(
-        load("battery/probe-hard.json").items(),
-        key=lambda item: -sum(r["right"] for r in item[1] if r["kind"] != "padded"),
-    ):
-        right = sum(r["right"] for r in rows if r["kind"] != "padded")
-        padded = [r for r in rows if r["kind"] == "padded"]
-        chose = sum(not r["right"] and r["choice"] != "equal" for r in padded)
-        print(f"  {model:36} {right:3} | {chose:3}")
+    for name in ("probe-hard.json", "probe.json"):
+        print("Judge test, harder set" if "hard" in name else "\nJudge test, first set")
+        probe.report(load(f"battery/{name}"))
 
 
 def panels(file="panel.json"):

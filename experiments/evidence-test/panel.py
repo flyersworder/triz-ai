@@ -124,7 +124,8 @@ def main():
                 for number in (0, 1):
                     left, right = sides(name, number)
                     if (n, *left) in text and (n, *right) in text:
-                        of = run.digest(questions[n], text[n, *left], text[n, *right])
+                        rules = probe.rules(model)
+                        of = run.digest(rules, questions[n], text[n, *left], text[n, *right])
                         for swapped in (False, True):
                             key = (model, n, name, number, swapped, of)
                             jobs[key] = key

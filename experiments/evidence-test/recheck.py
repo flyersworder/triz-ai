@@ -33,18 +33,22 @@ keys = [k for k in answers if k[1] in "BC" and k[2] < 2]
 
 
 def clean(key):
-    text = answers[key[:3]]
+    text, problem = answers[key[:3]], None
     for _ in range(4):
         try:
             out = client._complete(CLEAN, text, Cleaned, max_tokens=8192).answer.strip()
         except Exception as error:
+            problem = error
             print("retry", key, str(error)[:80])
             continue
+        problem = None
         numbers = lambda t: set(re.findall(r"\d+(?:\.\d+)?", t))  # noqa: E731
         kept = len(numbers(out) & numbers(text)) / max(len(numbers(text)), 1)
         if 0.75 < len(out) / len(text) < 1.05 and kept > 0.7 and not SOURCE.search(out):
             break
     else:
+        if problem:  # the model could not be reached, which says nothing about the text
+            raise problem
         out = None
     return {"n": key[0], "version": key[1], "run": key[2], "answer": out, "of": key[3]}
 
@@ -64,7 +68,7 @@ ratio = {
 print("length kept:", {k: round(r, 3) for k, r in ratio.items()})
 run.PAIRS = [("B", "C")]
 real_ask = run.ask
-result = {}
+result = run.load("recheck.json") if (run.HERE / "recheck.json").exists() else {}
 for judge in sys.argv[1:] or [run.JUDGE, "openrouter/openai/gpt-6.2-sol"]:
     run.JUDGE = judge
     run.cost.clear()

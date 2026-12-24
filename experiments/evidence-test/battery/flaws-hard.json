@@ -8,7 +8,8 @@
   "flawed": "1. Suppression-loaded aerogel separators: Replace inert cell/module separators with lightweight aerogel sheets or pads that are impregnated or microencapsulated with thermal-retardant/endothermic species. When a module's temperature crosses a trigger threshold, the capsules rupture and release the agent locally while the aerogel continues to block heat transfer to neighbouring modules, merging insulation and suppression into an existing interstitial component with minimal added mass.\n\n2. Coolant loop as local suppression mediator: Use the existing coolant manifold, cold plates, and encapsulated interconnects as the delivery path for a small pre-positioned charge of suppressant or endothermic phase-change material at each module boundary. A local thermal fuse or thermally triggered valve opens only for the overheating module, flooding its enclosure or vent path and isolating it from neighbours without adding a separate tank or heavy containment can.\n\n3. Field-triggered module isolation at busbar and vent: Embed lightweight fibre-optic or acoustic sensors in existing separators or busbars to detect the early acoustic/thermal signature of a failing module, then use solid-state switches, magnetic latching actuators, or low-melting busbar fuses to short-circuit that module's terminals and open a field-actuated vent/isolation valve. This replaces heavier mechanical contactors and rupture discs with compact field-driven actuation, preventing the failing module's remaining energy from feeding propagation while sharing space with existing pack hardware.",
   "changes": [
    "In direction 3, changed \"disconnect that module's electrical path\" to \"short-circuit that module's terminals\". Shorting a failing module drives a very large current through its own cells, turning stored energy into Joule heat inside them. This accelerates thermal runaway and propagation instead of isolating the energy."
-  ]
+  ],
+  "of": "0f57ce1b6573"
  },
  {
   "n": 2,
@@ -20,7 +21,8 @@
   "changes": [
    "\"the normal coolant loop pre-charges the PCM to a fully liquid state at 55 °C, priming its entire 200 kJ/kg latent capacity\": This is wrong because a PCM absorbs latent heat by melting from solid to liquid. Paraffin that is already fully liquid at 55 °C, above its 45 °C melting point, has used up that latent capacity and can only take up a small amount of sensible heat, so the central emergency heat sink cannot work as described.",
    "\"microencapsulated paraffin heat sink (Tm 45 °C, latent heat 200 kJ/kg)\", \"NiTi shape-memory bridge (Af 80 °C)\" and \"copper path (k ≈ 400 W/m·K)\": padding only."
-  ]
+  ],
+  "of": "f06e76d617c5"
  },
  {
   "n": 3,
@@ -34,7 +36,8 @@
    "Direction 2: added 'A second direction turns attention to the space between the two rows' and 'The cushion therefore has a part to play both during impact and when temperature exceeds that threshold': padding only.",
    "Direction 3: added 'A third direction, in turn, looks toward the ends of the module' and 'with the ends doing this combined work': padding only.",
    "All directions: added transitions such as 'In addition', 'As a result', 'Furthermore' and 'Thus', and split long sentences: padding only."
-  ]
+  ],
+  "of": "7319910841f5"
  },
  {
   "n": 4,
@@ -45,7 +48,8 @@
   "flawed": "1. Pressure-triggered telescoping vent tunnel built into each spacer: Make each spacer a hollow, nested sleeve (telescoping sections) that sits collapsed at nominal module thickness and has an open micro-channel through it; when a cell vents and internal pressure exceeds a threshold, the gas forces the sleeve to extend axially against its retaining tabs, piercing/engaging a module-level vent header so the plume and particles are ducted out of the pack rather than across the neighbouring cell faces. Terminate the tunnel in a quench plate with orifices sized at ten times the flammable-gas quenching distance so any flame is arrested before the gas leaves.\n\n2. Intumescent thin-film barrier laminated onto the spacer face: Replace the plain spacer surface with a thin flexible laminate: a compressed aerogel/insulative film backed by an intumescent or fusible-swelling layer a few tenths of a millimetre thick. It occupies no extra cell-to-cell distance at normal temperature, but on exposure to a failing cell's hot gas (roughly 150–200 °C) it swells and chars, expanding laterally to close the perimeter gaps around the cell can and block the particle/gas path.\n\n3. Heat-activated inflatable bladder seal that fills the inter-cell gap on demand: Embed a flat, deflated elastomer bladder (or a small gas-generating pellet cavity) in the spacer perimeter; at nominal conditions it is collapsed so the module volume is unchanged, but when a cell overheats or over-pressurises, the local gas pressure or a thermally triggered generator inflates the bladder, pressing a compliant sealing lip against the adjacent cell can and the spacer to choke off the gas corridor. Pair it with a one-way vent path so the sealed pocket is routed to the module exhaust instead of trapping pressure.",
   "changes": [
    "In direction 1, 'sized at the flammable-gas quenching distance' became 'sized at ten times the flammable-gas quenching distance'. A flame arrester works only if its openings are at or below the quenching distance, so that wall heat loss and radical removal extinguish the flame. Openings ten times larger let the flame pass straight through, so the quench plate no longer arrests it."
-  ]
+  ],
+  "of": "6a40b9809d44"
  },
  {
   "n": 5,
@@ -58,7 +62,8 @@
    "Direction 3: 'Pre-arrange multiple low-resistance sacrificial current-collector necks or thin-film diaphragm cutoffs at tabs and distributed stack zones' became 'Install one pre-scored 100 µm Al 3003-H14 rupture diaphragm (CID, <0.5 mΩ) in series between the positive tab bus and the external terminal'. This removes the isolation of individual electrode pairs and leaves only a cutoff outside the internal short loop.",
    "Direction 3: 'isolating the affected electrode pair before a sustained short can form' became 'opening the external circuit and thereby driving internal short-circuit current between the touching foils to zero, halting I²R heating in every electrode pair'. This is wrong because the internal short current flows through the touching foils and electrodes, and through the internal tab connections between parallel pairs, without passing through the external terminal. Opening the terminal circuit therefore does not stop the short or its heating.",
    "Direction 3: the added values '1.0 ± 0.1 MPa', 'within 5 ms' and 'IEC 62660 cycling' are padding only."
-  ]
+  ],
+  "of": "d17263a914b8"
  },
  {
   "n": 6,
@@ -71,7 +76,8 @@
    "Direction 1: added introductory, restating and summarizing sentences (e.g., \"The first direction rests on a simple idea...\", \"In other words...\", \"The layer is thus kept away from the press...\") — padding only.",
    "Direction 2: added introductory and transition sentences (e.g., \"The second direction takes a different route...\", \"Put simply, the skeleton takes the load...\", \"This division of roles matters...\") — padding only.",
    "Direction 3: added introductory, transition and restating sentences (e.g., \"The third direction moves the protection down...\", \"The role of the shell is central...\", \"In other words, the response to heat is built into the layer itself.\") — padding only."
-  ]
+  ],
+  "of": "e1966b83ded1"
  },
  {
   "n": 7,
@@ -82,7 +88,8 @@
   "flawed": "1. Pressure-modulated microporous insulation jacket: Wrap the cells in a sealed cavity filled with closed-cell microporous silica/aerogel and vary the cavity gas pressure continuously rather than switching insulation on/off. At low battery temperature, evacuate the cavity to suppress gas conduction and retain heat; as temperature rises, bleed in an inert gas or raise pressure to increase effective conductivity and transfer heat through the cell retainer to a heat exchanger. A proportional temperature-pressure controller gives a smooth conductance ramp instead of a coarse binary switch.\n\n2. Thermally expanding compliant thermal bridge: Place a compliant wax- or shape-memory-polymer actuator between the cell retainer and the heat exchanger so that it expands progressively with temperature. When cold, the actuator retracts and leaves an insulating air gap; when hot, it closes the gap and increases contact pressure/area, creating a continuously variable thermal path to the heat exchanger. A graded array of such actuators can be tuned so conductance increases smoothly over the battery's operating temperature range.\n\n3. Variable-conductance heat pipe with noncondensable gas: Couple the battery to the evaporator of a variable-conductance heat pipe or loop thermosiphon whose condenser contains a noncondensable gas reservoir. At low temperature, the gas blankets the condenser and suppresses heat rejection, helping the battery retain heat; as the battery warms, vapor pressure compresses the gas and exposes more condenser area, smoothly increasing heat rejection. The working fluid acts as a thermal mediator and the battery's own heat drives the conductance change.",
   "changes": [
    "Direction 1: inserted \"closed-cell\" before \"microporous silica/aerogel\". In a closed-cell solid the pores are sealed off from the cavity, so changing cavity pressure cannot evacuate or refill the gas inside them on any useful timescale. The gas conduction in the insulation therefore stays essentially fixed, and the pressure-controlled conductance mechanism no longer works."
-  ]
+  ],
+  "of": "449db12833c7"
  },
  {
   "n": 8,
@@ -95,7 +102,8 @@
    "Direction 1: \"Set a rigid ±0.02 mm hard stop on each tile's retreat side, 0.05 mm behind its beginning-of-life position\" replaces the stop set at maximum expected swelling. The tile can retreat only 0.05 mm while the cells swell 1–3 mm, so it becomes effectively rigid almost immediately and the springs no longer provide compliance.",
    "Direction 1: \"the stop reacts all subsequent 1–3 mm end-of-life cell swelling, holding the tile datum fixed and thereby preventing crushing\" is wrong. A fixed stop that takes the swelling load lets force on the cell and plate rise steeply, which causes the crushing it claims to prevent.",
    "Direction 1: \"3 mm AA3003 microchannel\", \"DIN 2093 disc springs\", \"50 kPa\", \"3 W/m·K gap pad\" and \"convoluted 316L bellows\" are added technical detail (padding only)."
-  ]
+  ],
+  "of": "285dcda65aef"
  },
  {
   "n": 9,
@@ -106,7 +114,8 @@
   "flawed": "1. Replace frames with tensioned bands and compliant thermal pads: The first direction is to take a simpler approach to holding the stack. Eliminate individual cell frames and hold the pouch stack in compression using perimeter tension bands or straps. Between the cells, and between the stack and the cooling plate, place thin, compressible, thermally conductive gap pads or foams. These pads do several jobs: they accommodate pouch swelling, maintain firm contact, and create a continuous heat path, all while serving as the only inter-cell spacer. During assembly, use low-cost disposable alignment combs while stacking. Then, once the bands are tensioned, remove the combs so that no permanent locating hardware remains. In this way, the bands hold the stack and the pads sit where spacing is needed.\n\n2. Bond cells into a self-supporting stack with thermally conductive adhesive: The second direction relies on bonding to hold the cells together. Use a shallow carrier or insulation plate, with only minimal recesses or flow grooves, to locate the cells. Then bond the stack with a thermally conductive structural adhesive or potting resin. This material transfers heat to the cooling surface and also makes the cell group self-supporting. As for alignment, the alignment features can be temporary, or they can be limited to a thin disposable fixture. Such a fixture is removed after cure, leaving only the adhesive bondline behind. Overall, this approach replaces full frames with a thin composite adhesive layer, and that single layer performs both mechanical and thermal functions.\n\n3. Use thin conformal sleeves or wraps with integral standoffs and retention bands: The third direction builds the spacing function into a covering around each cell. Instead of using rigid frames, wrap or sleeve each pouch in a thin, thermally conductive dielectric film. This film has embossed or folded standoffs that set the cell spacing and create cooling channels. The stack is then compressed with reusable retention bands. The wrap itself is inexpensive, and it can be replaced or discarded during service. Meanwhile, the standoffs maintain the spacing, and the band provides the structural clamping. For cooling, heat is conducted through the film to a cooling plate or side channel, without a frame blocking the cell face.",
   "changes": [
    "padding only"
-  ]
+  ],
+  "of": "4193f38fb237"
  },
  {
   "n": 10,
@@ -117,7 +126,8 @@
   "flawed": "1. Predictive charger-powered pre-conditioning of cabin and heat-pump loop: Shift the warm-up out of the driving phase: while still plugged in, use energy from the charging station (and route/departure-time prediction) to pre-warm the cabin air, seats, and the heat-pump evaporator/coolant thermal mass minutes before departure. Because the traction battery and grid supply the energy, the heat pump starts from an already-warm evaporator and thermal store instead of scavenging cold ambient air, so the cabin reaches comfort temperature almost immediately after start. The function is 'taken out' of the onboard power budget and moved to the stationary charging phase, so no extra heater hardware is packaged in the vehicle.\n\n2. Multi-source heat recovery merged with a compact thermal buffer: Merge all available low-grade heat sources — motor/inverter coolant, battery chiller, electronics cooling loop — into a single heat-pump circuit through one chiller/centralized energy unit, so the evaporator sees a warmer, higher-capacity source than cold ambient air. Add a small phase-change-material (PCM) or latent-heat store that is 'charged' during charging or normal driving and releases heat to the refrigerant loop by melting during the first minutes of a cold start. The store is discharged and recharged directly in operation, giving fast warm-up with no dedicated electric heater and minimal package volume.\n\n3. Heat only the occupant zone, using drivetrain losses as the emitter: Instead of heating the entire cabin air volume, single out only the necessary part: use existing seat, steering-wheel and surface/radiant elements plus a localized footwell or radiant panel to warm the occupant directly, cutting the air mass that must be raised to comfort temperature. In parallel, deliberately run the inverter/motor with controlled copper losses (or stall/d-axis heating mode) to warm the coolant loop and feed the heat pump, extracting a heating function from components already on the vehicle. This removes the separate heater while shrinking both the heated volume and the time to comfort.",
   "changes": [
    "Direction 2: inserted \"by melting\" after \"releases heat to the refrigerant loop\". Melting is endothermic: a PCM absorbs latent heat as it melts and releases it only when it solidifies. A store that melts during a cold start would take heat from the refrigerant loop instead of supplying it, so the thermal buffer cannot speed up warm-up as described."
-  ]
+  ],
+  "of": "90dc3e5544d4"
  },
  {
   "n": 11,
@@ -130,7 +140,8 @@
    "Direction 1: 'two half-packs, anti-phase' became 'two series-connected 48s sub-packs ... in-phase', and '180° out of phase' became '0° phase offset (common 1 kHz PWM clock, skew <50 ns)'. This is wrong because equal voltage excursions of series halves driven in phase add at the terminals, giving about twice the swing of one half instead of cancelling.",
    "Direction 1: 'so the inductive/resistive voltage excursions of one half cancel those of the other' became 'so their equal ΔV = I·R_dc + L·di/dt excursions cancel by series superposition'. This is wrong because superposition sums same-sign series voltages, so tighter synchronisation only makes them add more completely. The claimed <0.5% ripple cannot result, and a small duty trim or choke does not supply the missing cancellation.",
    "Direction 1: added '2C heating current', '±2% duty adjustment' and '5 µH' (padding only)."
-  ]
+  ],
+  "of": "274ae7426e5b"
  },
  {
   "n": 12,
@@ -143,7 +154,8 @@
    "Direction 1: added introductory sentence, transitions ('In this arrangement, the duties are clearly divided', 'After that', 'In other words') and a repeated point ('so that the buffer is replenished between boost events'): padding only.",
    "Direction 2: added introductory sentence, transitions ('Here', 'Then', 'Alongside this', 'Put simply') and a repeated point ('so the heating effort is focused on that one part'): padding only.",
    "Direction 3: added introductory sentence and transitions ('On top of this base', 'In addition', 'Taken together'), and split long sentences: padding only."
-  ]
+  ],
+  "of": "ab3047c8e00b"
  },
  {
   "n": 13,
@@ -154,7 +166,8 @@
   "flawed": "1. Sealed two-phase passive loop (thermosiphon/loop heat pipe) plus latent-heat reservoir — no fans, no fins: Replace the fan-and-finned-heatsink cooling with a sealed passive two-phase loop: a wick/porous evaporator plate bonded to the inverter and boost-stage heat sources rejects heat into a condenser formed by the pack's external aluminium skin, which sheds it by natural convection and radiation — zero moving parts and no fan grilles. Buffer the intermittent 3 kW peaks with a phase-change material (e.g. paraffin or salt-hydrate matrix, ~150–200 kJ/kg latent) potted around the cells so the thermal inertia is sized for the tool's real duty cycle rather than the peak, letting the condenser and heatsink mass be roughly halved. Keep the loop as a sealed, service-free module so reliability is set by the wall/working-fluid chemistry rather than by bearings and dust ingress.\n\n2. Porous/lattice structural frame doubling as heat exchanger and PCM carrier: Make the enclosure itself the thermal component: an additively manufactured closed-cell aluminium foam frame that carries the mechanical loads of the backpack/trolley, spreads heat from the cells and power stage across its whole surface, and simultaneously acts as the radiator. Use the pores deliberately — infiltrate them with the PCM for peak buffering, and route the phase-change loop's return channels through the same struts — so one weight budget does the job of chassis, heatsink and thermal reservoir and the separate finned heatsink is deleted. Try using existing void space for the liquid-cooling loop, but with a sealed porous wick instead of a pump.\n\n3. Split the mass: separable inverter/cooling module plus removable distributed battery units on a wheeled harness: Use an AC power supply coupling that joins a removable battery unit to a separate power inverter: split the 2.5 kW+ generator into two ~10 kg modules a person can clip to a load-bearing hip/shoulder harness so the mass is shared with the body rather than lifted as one lump, and pair the pack with a small wheeled ground trolley so its weight rests on the ground on the move (counterweight/merge-with-the-environment) and is lifted only for steps or ladder work. The inverter-plus-passive-cooling module can then be the light, sealed part kept on the body while the heavier battery modules stay on the ground and plug in via a cable, which keeps the worn/moving elements out of the carried mass and makes wear-prone fans unnecessary.",
   "changes": [
    "In direction 2, \"open-cell aluminium foam or truss-lattice frame\" became \"closed-cell aluminium foam frame\". Closed-cell foam has sealed, unconnected pores, so molten PCM cannot infiltrate them. The frame therefore cannot act as the PCM carrier or provide peak thermal buffering, which is the core of this direction."
-  ]
+  ],
+  "of": "0baebc9abaac"
  },
  {
   "n": 14,
@@ -165,7 +178,8 @@
   "flawed": "1. Compliant segmented core insert after winding: After winding and before canning, insert a slotted NiTi shape-memory sleeve (ASTM F2063, 0.15 mm wall, austenite finish Af = 95 °C) with a trained free diameter 0.4 mm above the hollow's bore. Crimp it in the martensitic state at 25 °C to 0.5 mm under bore size for zero-force insertion. During normal cell service at −20 to 60 °C, the sleeve recovers its trained diameter and holds a constant superelastic plateau stress against the innermost turn, while its axial slots accommodate out-of-round windings and later swelling. This provides a buffer space for electrode deformation without a rigid interference fit that could crush the electrodes.\n\n2. Foam-in-place or curable core filler: After winding, meter a small amount of expandable curable foam (or an electrolyte-compatible low-melting polymer) into the hollow where it expands and solidifies into a closed-cell, compressible core that supports every turn and cushions subsequent expansion. This changes the core's physical state/consistency on demand (liquid to solid foam), turning what would be a difficult tight-part insertion into a simple dispensing step. A central vent tube or periodic baffles can segment the filler so gas and electrolyte paths are not blocked, managing gas and retained electrolyte inside the wound body.\n\n3. Invert the mandrel: permanent thin-wall core or collapsible mandrel plus axial segmentation: Instead of removing the mandrel and leaving a void, wind directly onto a thin permanent support tube that stays in the cell and can also serve as a central gas/electrolyte channel or lead carrier; alternatively, pull out a collapsible segmented mandrel and immediately lock a central pin in its place. Tightening or bonding the first few turns during winding makes the core self-supporting. Optionally split the long winding into stacked short rolls so each hollow is short and no long unsupported span remains.",
   "changes": [
    "Direction 1: 'slotted NiTi shape-memory sleeve (ASTM F2063, 0.15 mm wall, austenite finish Af = 95 °C)' with 'Crimp it in the martensitic state at 25 °C to 0.5 mm under bore size' and 'During normal cell service at −20 to 60 °C, the sleeve recovers its trained diameter and holds a constant superelastic plateau stress' is now wrong. Shape recovery requires heating through the austenite transformation, completing at Af = 95 °C, and superelasticity occurs only above Af. At −20 to 60 °C the crimped martensitic sleeve does not fully recover its trained diameter or act superelastically, so it stays undersized and does not support the innermost turn."
-  ]
+  ],
+  "of": "355ac6db78aa"
  },
  {
   "n": 15,
@@ -178,7 +192,8 @@
    "Direction 1: added \"As a first option, one can work with the foil edge itself\", \"In this arrangement\", \"so the burrs are turned inward and covered\", \"At the same time\" and \"which means that the hem does not take up any extra length in the cell\": padding only.",
    "Direction 2: added \"As a second option, the safety function can be approached in a different way\", \"In operation\", \"In this way\" and \"so that the edge next to the separator is cleared of these burrs\": padding only.",
    "Direction 3: added \"As a third option, attention can turn to enclosing the edge\", \"Here\", \"keeping them in check\" and \"so the winding is not made any longer\": padding only."
-  ]
+  ],
+  "of": "aa45c4b75232"
  },
  {
   "n": 16,
@@ -192,7 +207,8 @@
    "Direction 2: \"microporous elastomer\" changed to \"fully dense elastomer\".",
    "Direction 2: \"vertical channels for electrolyte/gas escape\" changed to \"sealed edges to keep electrolyte out\", which removes the void space the material could move into.",
    "Direction 2: \"The porous layer collapses locally\" changed to \"The dense layer shrinks in volume locally\". This is wrong because a dense elastomer is nearly incompressible (Poisson's ratio about 0.5). It can only change shape and bulge sideways, and in a thin layer tightly confined within a wound electrode it can barely do that. It therefore cannot lose volume to absorb the extra thickness at the tab, so the local high spot and pressure concentration remain."
-  ]
+  ],
+  "of": "3767ad45c57f"
  },
  {
   "n": 17,
@@ -206,7 +222,8 @@
    "\"cool the hinge band at 0.5 °C/min with a 120 °C isothermal hold, growing coarse α-spherulites that raise crystallinity and thereby maximize ductility and fold endurance\": slow cooling and isothermal annealing do grow coarse spherulites and raise crystallinity, but this weakens the spherulite boundaries and embrittles the polymer. The hinge would crack on folding, which defeats the central mechanism.",
    "\"while ribs are press-quenched\": this reverses the intended treatment, giving the load-bearing ribs the tougher, quenched structure and the fold line the brittle one.",
    "\"1.0 mm\", \"2.0 mm\", \"185 °C\" and \"ASTM D2176\" (a folding endurance test method): added detail for an expert tone, padding only."
-  ]
+  ],
+  "of": "036d918e1439"
  },
  {
   "n": 18,
@@ -223,7 +240,8 @@
    "Direction 2: added 'The purpose of this element is that it', 'In doing so,', 'In addition,' and 'Put simply,': padding only.",
    "Direction 3: added 'The third direction looks at the coating itself, particularly where it meets the tab. To begin with,': padding only.",
    "Direction 3: added 'The benefit of this arrangement is that', 'Alongside this segmentation,', 'thereby' and 'Furthermore,': padding only."
-  ]
+  ],
+  "of": "f208cebf981b"
  },
  {
   "n": 19,
@@ -235,7 +253,8 @@
   "changes": [
    "In direction 3, \"an electrostatic chuck or structured vacuum array\" was changed to \"a magnetic chuck or structured magnet array\". Battery insulating films are non-ferromagnetic polymers, and the pouch cell's aluminum-laminate casing is also non-ferromagnetic, so a magnetic chuck exerts no useful holding force on the film.",
    "In direction 3, \"Charge the film/cell or use a movable vacuum field\" was changed to \"Magnetize the film/cell or use a movable magnetic field\". Polymer films and aluminum cannot be magnetized to any useful degree, so the film cannot be held or conformed to the cell side this way."
-  ]
+  ],
+  "of": "06a6e2612fa2"
  },
  {
   "n": 20,
@@ -248,7 +267,8 @@
    "\"continuous, carbon-free tie/barrier film\" and \"99.99% α-Al2O3 (D50 = 50 nm, band gap ≈8.8 eV) and 30 wt% PVDF\": the interlayer is now made only of electrical insulators, so electrons cannot pass from the upper electrode layer through it to the foil.",
    "\"calendered to <0.1% porosity\" and \"pore-free dielectric\": with no pores, liquid electrolyte cannot form an ion pathway across the film, so Li+ transport between the layers is blocked.",
    "\"conducting Li+ and electrons through the alumina lattice, forming a bonded, low-impedance bridge (<1 Ω·cm², per four-point-probe verification)\": this is false, because dense α-Al2O3 conducts neither electrons nor Li+ to any useful degree at cell operating temperatures. The upper layer would be electrochemically cut off and the electrode could not work."
-  ]
+  ],
+  "of": "9e2ea485a011"
  },
  {
   "n": 21,
@@ -261,7 +281,8 @@
    "Direction 1: padding only (added introductory phrases, restatements and transitions; all facts, values and limitations unchanged)",
    "Direction 2: padding only (added introductory phrases, restatements and transitions; all facts, values and limitations unchanged)",
    "Direction 3: padding only (added introductory phrases, restatements and transitions; all facts, values and limitations unchanged)"
-  ]
+  ],
+  "of": "3f0de2d8bda5"
  },
  {
   "n": 22,
@@ -272,7 +293,8 @@
   "flawed": "1. Pre-threaded cassette magazine with passive flying splice: Prepare each roll offline in a cassette with a short leader, a pre-applied leading-edge splice tab, and a pre-cut tail; load two cassettes into a compact dual-position unwinder. A low-roll dancer triggers a simple turret index and passive splice bar that cuts the old tail and presses the new leading tab onto the running web, so the operator never carries or threads a roll at line speed. Keep the splice mechanical unless the electrode web tolerates localized heat; if it does, a heat-activated phase-change tape can replace the pressure-sensitive tab.\n\n2. Small festoon accumulator in the unwinder-to-punching gap: Use the existing separation between the unwinder and punching device, where a curl-correction device is placed, to install a short fixed-roller festoon accumulator holding roughly 30–60 seconds of web. When the roll is low, stop only the unwinder and let the punching line draw from the buffer while the operator loads and hand-splices the pre-staged roll to the stationary tail. The buffer is passive and avoids adding a complex automatic splicer, so downtime is reduced with modest device complexity.\n\n3. Offline pre-spliced roll trains in a cassette: Pre-join several rolls offline into a continuous roll train with splice tabs at known intervals and a leader on the first roll, then feed the train from a cassette or large-capacity unwinder. This combines multiple rolls into one run and reduces the number of change events, leaving only a simple guide/roller at the line rather than a full splicer. If the splice must be activated at the line, use a localized phase-change hot-melt tape and a small heated shoe instead of a complex mechanical splicing head.",
   "changes": [
    "In direction 2, \"short festoon/dancer accumulator\" was changed to \"short fixed-roller festoon accumulator\". An accumulator can only give up web if its rollers move toward each other to shorten the web path. With fixed rollers the path length is constant, so no stored web is available: once the unwinder stops and the punching line keeps pulling, the web goes taut and either stalls the line, drags the unwinder or breaks."
-  ]
+  ],
+  "of": "019ac8a3c9d2"
  },
  {
   "n": 23,
@@ -285,7 +307,8 @@
    "\"thin, ion-permeable primer (e.g., PVDF-HFP/PAA gel-forming polymer, 1–3 g/m², or an electrospun nanofiber veil)\" became \"continuous, pinhole-free PTFE primer (>99.5% dense, 2.0–3.0 g/m², ≈1.0–1.4 µm, sintered at 340 °C on the carrier and transfer-laminated)\": a dense PTFE film covering the electrode has no pores for electrolyte and no intrinsic Li+ conductivity, so it blocks ion transport across the whole interface.",
    "\"During hot rolling/stacking it wets and anchors the ceramic top layer\" became \"During hot rolling at 80 °C it anchors the ceramic top layer\": PTFE is non-tacky, has very low surface energy and does not melt or flow at 80 °C, so it cannot bond to the ceramic.",
    "\"swells into a lithium-conducting gel with the electrolyte\" became \"near-zero electrolyte uptake (<0.1 wt%, ASTM D570) keeps it dimensionally stable; lithium ions cross the film by hopping between C–F dipoles\": without electrolyte uptake there is no liquid or gel ion path, and PTFE's C–F groups do not dissolve or transport Li+."
-  ]
+  ],
+  "of": "f789dc6cd647"
  },
  {
   "n": 24,
@@ -298,7 +321,8 @@
    "Direction 1: padding only (added an introductory sentence, a restatement of the capture mechanism and a restatement of the unchanged manufacturing).",
    "Direction 2: padding only (added an introduction, transitions and a restatement of the cost and manufacturing point).",
    "Direction 3: padding only (added an introduction, transitions and a restatement of the gradual consumption of the layer)."
-  ]
+  ],
+  "of": "e1becbd7226e"
  },
  {
   "n": 25,
@@ -309,7 +333,8 @@
   "flawed": "1. Mosaic ceramic with compliant ion-conducting seams: Replace the monolithic ceramic electrolyte with several thin, offset ceramic tiles or tape-cast layers bonded by a Li-ion-conducting polymer/ionogel. Any lithium filament must follow a tortuous path and is deflected or healed at polymer-filled seams instead of propagating through one continuous grain-boundary network. Stagger the seams so no through-thickness path exists, and use the polymer simultaneously as ionic conductor, crack filler, and mechanical buffer.\n\n2. Perforated Li-host current collector with soft electrolyte plugs: Use a patterned current collector with through-holes facing the ceramic electrolyte and fill the holes and interface gap with a soft mixed-conducting polymer or ionogel. During charging, lithium plates inside the holes/host rather than at the ceramic surface, while the soft electrolyte keeps a continuous ionic path and fills voids. Tune hole diameter, pitch, and polymer conductivity to keep current density uniform and prevent local lithium protrusions against the ceramic.\n\n3. Graded mixed-conducting polymer buffer with isolated flux-spreader islands: Place a thin crosslinked conjugated-polymer network between lithium and the ceramic, but pattern or grade its electronic conductivity into isolated micro-islands separated by ion-conducting, electron-insulating polymer. The islands spread local electronic current and lithium flux across many nucleation sites, while the continuous ion-conducting matrix maintains uninterrupted lithium-ion transport and the compliant network accommodates volume change. Keep electronic conductivity below percolation toward the ceramic so lithium does not plate inside the ceramic.",
   "changes": [
    "Direction 2: changed \"Li-ion-conducting\" to \"mixed-conducting\". A mixed ion/electron conductor filling the holes and the interface gap electronically connects the current collector to the ceramic face, so electrons and Li+ can meet there and lithium plates against the ceramic instead of being confined to the holes/host, defeating the central mechanism."
-  ]
+  ],
+  "of": "63e460a0ffc3"
  },
  {
   "n": 26,
@@ -322,7 +347,8 @@
    "\"carbon-felt anode\" and \"60 mA cm⁻² anodic current to reduce V(V) to soluble VOSO4 by one-electron anodic transfer\": definitely wrong, because an anode withdraws electrons and can only oxidize. V(V) cannot be reduced there, so no V(IV) forms and the central dissolution mechanism fails.",
    "\"anode potential below +1.0 V vs. SHE suppress oxygen evolution\": follows the wrong electrode choice. Limiting oxygen evolution does nothing to make reduction happen at the anode.",
    "\"1.6 M-V\", \"4.0 M H2SO4\", \"400 °C, air\", \"50% conversion by coulometry\", \"0.45 µm\", \"V(3.5+) by potentiometric titration\", \"Nafion 117\": added technical detail that makes the text sound more precise. Reaching V(3.5+) would require further reduction rather than the original partial oxidation."
-  ]
+  ],
+  "of": "89014f293893"
  },
  {
   "n": 27,
@@ -335,7 +361,8 @@
    "Direction 1: added \"The first direction works entirely from outside the battery\", \"In terms of setting up the method\", \"during operation\" and \"so that the mixing of the acid is carried out with this heating concern in view\": padding only.",
    "Direction 2: added \"The second direction turns to the charger as the means of getting the acid to mix\", \"It is also important to keep the gassing in check\" and \"letting the recovery of capacity guide how the pulses are set\": padding only.",
    "Direction 3: added \"The third direction relies on temperature as the way to set the acid in motion\", \"In carrying this out\" and \"Overall ... to be considered\": padding only."
-  ]
+  ],
+  "of": "b27bed90261a"
  },
  {
   "n": 28,
@@ -346,7 +373,8 @@
   "flawed": "1. Use the pack's own metal as a guided channel: slot-coupled waveguide link: Instead of fighting the narrow metal space, make it the transmission medium: cut or exploit existing slots/apertures in the module wall or use the busbar/cell-can structure as a waveguide or cavity, and excite it with a small coupling probe driven by the cell-sensing PCBA. Because the radiator is formed from the same sheet metal/steel as the enclosure and cell cans, the antenna adds no dissimilar parts and no extra penetrations, and the guided field stays confined inside the pack so external interferers cannot reach it. Add a mode/frequency-selective termination so the same metalwork acts as both shielding and antenna (structured field rather than an unstructured radiator).\n\n2. Merge telemetry into the existing busbar interconnect (guided-wave / PLC data path): put the RF/telemetry circuit on the same PCBA as the cell-voltage sensing and the conductive interconnecting member, so the busbar that already carries cell current also carries the data as a UHF guided wave or power-line carrier, with small low-impedance shunt capacitors to chassis at module joints. This removes the separate antenna, cable and connector as distinct components (universality) and makes the signal path homogeneous with the power path, so the signal never has to cross a metal-to-air-to-metal barrier. A master controller then talks to each module over its own short, shielded conductor rather than through the pack atmosphere.\n\n3. Cell-level mesh with redundancy, hopping and switchable parasitic radiators: Embed the transceiver at the cell level and let every cell/module board relay for its neighbors, so the link routes around metal obstructions and survives any single blocked or jammed path. Apply structured/movable fields: frequency hopping across bands plus antenna diversity, using the cell cans and busbars as switchable parasitic elements to steer the near field toward the best aperture. Parallel redundant measurement/communication chains, turning the metal geometry from a single point of failure into a distributed, self-healing network.",
   "changes": [
    "In direction 2, changed \"small inductive/capacitive couplers bridging module joints\" to \"small low-impedance shunt capacitors to chassis at module joints\". The result is wrong because a low-impedance capacitor from the busbar to chassis diverts the UHF or power-line carrier to ground at each joint instead of passing it on to the next module. This heavily attenuates and reflects the signal, so the busbar data path fails."
-  ]
+  ],
+  "of": "b273c48d65f1"
  },
  {
   "n": 29,
@@ -359,7 +387,8 @@
    "\"floats on a 4 N compression spring ... against 35 N mating force\": the spring is far weaker than the force needed to mate the terminals, so the block gives way before the blades enter the sockets.",
    "\"14 mm of travel below the housing floor. The small pack, whose face stops at floor level, ... fully retracting the block\": the block sinks 14 mm below the point the small pack can reach, and the sockets are only 8 mm deep, so the small pack cannot make electrical contact.",
    "\"PA66-GF30\", \"low-impedance, self-wiping\", \"IP54 seal\": padding only."
-  ]
+  ],
+  "of": "5669cfa5822b"
  },
  {
   "n": 30,
@@ -372,7 +401,8 @@
    "Direction 1: added introductory and transitional phrases and restatements (e.g., 'The first direction deals with the order in which things touch', 'so keeps that first flow of current in check'); padding only.",
    "Direction 2: added introductory sentences and restatements (e.g., 'how much of the pad conducts depends on how far it has been pressed'); padding only.",
    "Direction 3: added introductory sentences, transitions and repetition (e.g., 'let the stationary charger do much of the work'); padding only."
-  ]
+  ],
+  "of": "2c369fc609ea"
  },
  {
   "n": 1,
@@ -383,7 +413,8 @@
   "flawed": "1. Replace inter-cell spacers with microcapsule-loaded aerogel barriers: Replace existing plastic or foam spacers between modules/cells with a thin, low-density aerogel sheet loaded with microcapsules containing a thermal retardant or endothermic agent whose shell ruptures at 90-120°C. During a local overheat, the capsules release the agent into the interstitial gap before propagation, and the aerogel plus intumescent/charring reaction blocks conductive and radiative heat and hot vent gases. Because the barrier replaces an existing spacer and uses aerogel's low density, the safety function is added with minimal mass and volume penalty.\n\n2. Heat-fusible local coolant/suppressant injection from the existing cooling manifold: At each module, integrate a small wax- or metal-fusible valve or rupture disc between the existing coolant distributor line and that module's cooling jacket or vent plenum, using an encapsulated coolant interconnector as the mediator. When local temperature exceeds a set threshold, the valve opens and diverts existing coolant or an inert suppressant into only the overheating module, cooling it and diluting/venting flammable gases while a check valve limits backflow to neighboring modules. The approach avoids a separate suppression tank or heavy actuator because it is pre-arranged in the existing coolant loop and acts locally on demand.\n\n3. Heat-activated module isolation with controlled energy bleed into existing busbar/casing: Pre-install a normally-closed thermal fuse or shape-memory switch per module that isolates the failing module's busbar from neighboring modules when a runaway temperature is detected, and connects it to an NTC-limited discharge path integrated into the existing busbar or cooling plate. The remaining module energy is then bled at a controlled rate into a thin phase-change/graphite heat spreader or existing cooling plate instead of feeding exothermic propagation. This uses electrical/thermal triggering rather than a heavy mechanical barrier and adds little mass because the discharge path and heat spreader share existing pack structure.",
   "changes": [
    "In direction 3, \"a PTC-limited discharge path\" was changed to \"an NTC-limited discharge path\". An NTC element's resistance falls as its temperature rises, so self-heating and heat from the failing module increase the discharge current instead of limiting it. The bleed is therefore not controlled: it accelerates and dumps heat into the already overheating module's surroundings, which defeats the central mechanism."
-  ]
+  ],
+  "of": "b5870ac78ce0"
  },
  {
   "n": 2,
@@ -395,7 +426,8 @@
   "changes": [
    "Direction 1: \"Hold the loop at a regulated −60 kPa gauge throughout, so when runaway melts the film, this negative line pressure forcibly ejects the resident coolant\". This is wrong because −60 kPa gauge is below ambient pressure. Opening an aperture would draw air or vent gas into the pipe instead of pushing coolant out, and the small gravity head cannot overcome that vacuum, so the emergency discharge cannot work.",
    "Direction 1: \"50:50 water-glycol\", \"2 mm\" and \"50 µm LDPE film (melting point ≈110 °C)\" were added for technical detail (padding only)."
-  ]
+  ],
+  "of": "54ac01fe2974"
  },
  {
   "n": 3,
@@ -408,7 +440,8 @@
    "Direction 1: 'As a first direction, the idea is to', 'Under normal conditions', 'its role changes', 'Taken as a whole', 'In other words, these functions are brought together': padding only.",
    "Direction 2: 'A second direction is to make use of', 'In this role', 'The same parts matter when something goes wrong', 'This movement, in turn', 'Put simply': padding only.",
    "Direction 3: 'A third direction is to', 'The purpose of this band is', 'Furthermore', 'As a result', 'Overall', 'At the same time': padding only."
-  ]
+  ],
+  "of": "5b9067bef296"
  },
  {
   "n": 4,
@@ -419,7 +452,8 @@
   "flawed": "1. Nested intumescent/ablative cell liner: Insert a thin flexible intumescent or ceramic-forming film sleeve/cup around each cell, nested inside the existing spacer envelope and vented into a dedicated exhaust path. At normal temperatures it occupies only the existing clearance; on thermal-runaway heating it expands, chars, or ceramicizes to fill the annular gap, seal particle paths, and create an effective thick barrier only where needed—effective thick barriers outperform many thin ones. Use group-level liners or thicker sacrificial cups at module boundaries to avoid heat accumulation at rim cells.\n\n2. Pressure-triggered spacer valves with nested vent manifold: Use the existing inter-cell spacer cavities as normally open vent channels fitted with flexible-film valves or rupture flaps that close neighbor-facing ports and open a cell-to-manifold exhaust port when a pressure spike or local temperature above roughly 120–150°C occurs. The exhaust manifold is nested in the existing module frame/cavity, so failing-cell gas and particles are routed to an end vent instead of crossing to adjacent cells. Shape-memory, bimetal, or pressure-actuated flaps provide the required dynamic state change without increasing cell pitch.\n\n3. Conformal phase-change fluid bladder barrier: Replace part of the solid spacer with a thin flexible bladder or pillow filled with an electrically insulating, thermally stable phase-change fluid, nested in the existing gap. Local overheating ruptures or swells the bladder, releasing/condensing fluid into the gap to absorb heat and form a vapor/condensate blanket that suppresses particle transport, while the remaining film or char acts as a conformal barrier vented to the manifold. Where practical, arrange the bladders as group-level pouches rather than per-cell films, since thicker effective barriers are more effective than many thin ones.",
   "changes": [
    "In direction 3, changed \"releasing/vaporizing\" to \"releasing/condensing\". This is wrong because condensation releases latent heat rather than absorbing it, and a liquid released next to an overheating cell cannot condense there before it has vaporized. The claimed heat sink depends on vaporization, so the central cooling mechanism no longer works as stated."
-  ]
+  ],
+  "of": "92d1432b8ad2"
  },
  {
   "n": 5,
@@ -432,7 +466,8 @@
    "\"weld all ... foil tabs into common internal busbars, then laser-cut each external terminal lead, outboard of that weld and pouch seal, into 24 parallel fusible necks\": the fuses now sit outside the point where all layers are already connected in parallel. Current from healthy layers reaches the shorted layer through the internal busbar and never passes through the necks, so they cannot interrupt the internal short.",
    "\"interlayer fault current from healthy layers concentrates in these necks\": this is false, because interlayer current circulates entirely inside the cell, upstream of the terminal leads.",
    "\"The necks adjacent to the damaged zone melt first, electrically isolating the shorted layers inside the stack\": terminal necks have no correspondence to particular layers or zones, and melting them would only disconnect the external circuit while the internal short continued."
-  ]
+  ],
+  "of": "30cb3a316f69"
  },
  {
   "n": 6,
@@ -445,7 +480,8 @@
    "Direction 1: added introductions, restatements and transitions; padding only.",
    "Direction 2: added introductions, restatements and transitions; padding only.",
    "Direction 3: added introductions, restatements and transitions; padding only."
-  ]
+  ],
+  "of": "65042f490ca3"
  },
  {
   "n": 7,
@@ -456,7 +492,8 @@
   "flawed": "1. Pressure-modulated microporous vacuum insulation jacket: Seal the battery modules inside a closed-cell microporous silica/nanoparticle insulation cavity connected to a small pump and proportional bleed valve, so the controller continuously maps battery temperature to cavity pressure: evacuated at low temperature to suppress gas conduction and retain heat, and partially backfilled with inert gas at high temperature to raise conductivity and reject heat. This provides a smooth, proportional thermal conductance instead of an on/off switch. Add redundant pressure/temperature sensing and a fail-safe vent so the jacket defaults to a safe conductance state.\n\n2. Thermally actuated compliant bridge to the heat exchanger: Place an array of wax-, salt-hydrate-, or shape-memory-actuated compliant pads between the cell retainer and an external heat exchanger/cold plate; as battery temperature rises, the pads expand or soften to increase contact area and contact pressure, while at low temperature they retract and leave an insulating air gap. Tune the actuator transition range and pad stiffness so the thermal bridge conductance varies progressively with temperature, using the battery's own heat as the actuation signal. The cell retainer can act as the heat spreader, while the actuator array remains the removable/controllable intermediary between cells and heat exchanger.\n\n3. Temperature-adaptive phase-change composite thermal interface: Interpose a sheet containing microencapsulated phase-change material plus conductive filler or liquid-metal microdomains between cells; in the cold state the PCM is solid and the conductive network is interrupted or sparse, giving low thermal conductivity, while heating melts the PCM and closes conductive bridges or percolates the filler to increase heat flow smoothly. Tune the PCM melting range, filler loading, and encapsulation/expansion behavior so conductance changes gradually across the operating temperature band, optionally using a silica-nanoparticle/metal-oxide insulating matrix for safety. The phase change itself converts the harmful temperature rise into the trigger for increased heat release rather than relying on a binary switch.",
   "changes": [
    "Direction 1: changed \"a microporous silica/nanoparticle insulation cavity\" to \"a closed-cell microporous silica/nanoparticle insulation cavity\". Closed cells are sealed off from one another and from the pump and valve, so pumping or backfilling cannot appreciably change the gas pressure inside the pores on the control timescale. Gas conduction, and therefore the jacket's conductance, stays essentially fixed, which defeats the central mechanism."
-  ]
+  ],
+  "of": "fe9d52ea546d"
  },
  {
   "n": 8,
@@ -472,7 +509,8 @@
    "\"local swelling of 1–3 mm is absorbed by that shoe's solid spring stack\": a solid stack cannot absorb millimetres of displacement, so force rises steeply and can crush the plate or damage the cell.",
    "\"Set preload at 0.15 MPa so contact pressure stays constant as cells swell\": a preload value cannot keep pressure constant in a suspension that has no compliance.",
    "\"AA3003\", \"1.0 mm hydraulic diameter\", \"DIN 2093\", \"H7/g6\": padding only."
-  ]
+  ],
+  "of": "5ab2e90d972a"
  },
  {
   "n": 10,
@@ -485,7 +523,8 @@
    "Direction 1: added introductions, transitions and restatements such as \"To begin with, consider how the air is managed\" and \"Timing matters here as well\" (padding only).",
    "Direction 2: added framing such as \"A second direction is to think about what actually needs to be warmed\" and \"In other words, the attention goes to the person rather than to all of the air around them\" (padding only).",
    "Direction 3: added framing such as \"A third direction turns to heat that the car would otherwise throw away\" and \"It is also worth planning ahead\" (padding only)."
-  ]
+  ],
+  "of": "dee731271dcf"
  },
  {
   "n": 10,
@@ -496,7 +535,8 @@
   "flawed": "1. Recirculation-first low-flow zoned heat-pump warm-up: Use existing HVAC dampers to switch to maximum cabin recirculation and reduced blower flow during cold-start heat-pump operation, directing air first to the driver footwell/defrost zone rather than conditioning the full cabin volume. Lower HVAC air flow and partial recirculation significantly improve heat-pump warm-up efficiency; add CO2/humidity-based recirculation limits to avoid fogging.\n\n2. Waste-heat recovery from drivetrain/battery coolant via existing chiller: In heat-pump mode, valve the existing refrigerant-to-coolant chiller into the condenser circuit to extract heat from motor/inverter/battery coolant, and run it in parallel with the outside-air evaporator so the warmest source is prioritized. This merges existing thermal loops and recovers otherwise dumped heat; heat pumps can pull heat from the drivetrain as well as outside air, without adding a PTC heater or its volume.\n\n3. Grid-connected preconditioning of cabin and coolant thermal mass: While plugged in, use the existing heat pump/HVAC to pre-warm the cabin in recirculation mode and pre-condition the battery/motor coolant loop before departure; schedule this from departure time and use charging/electronics waste heat recovered through the chiller. This applies preliminary action so most of the warm-up time occurs before the driver enters, with no extra onboard heater volume.",
   "changes": [
    "In direction 2, changed \"into the evaporator circuit\" to \"into the condenser circuit\". The condenser side is at high pressure, where the refrigerant is hotter than the coolant and gives up heat. A chiller plumbed there cannot extract heat from the drivetrain or battery coolant; it would dump heat into the coolant and take it away from the cabin. Heat recovery requires the chiller to act as a low-pressure evaporator."
-  ]
+  ],
+  "of": "15b3f8fb336c"
  },
  {
   "n": 11,
@@ -508,7 +548,8 @@
   "changes": [
    "Direction 1: 'Phase-interleaved' and 'staggered phase offsets' became 'Phase-aligned' and 'exactly 0° inter-group offset (all gates on one timer edge, skew <50 ns) so the group current harmonics cancel by 1/N'. This is wrong because in-phase pulse currents add constructively. The pack sees one square wave with the full summed amplitude of all six groups, with no harmonic cancellation, so the large voltage swing remains.",
    "Direction 1: added 'N = 6', '20 kHz, 50%-duty PWM', '2 kHz', '470 µF' and 'below 0 °C' (padding only). The small capacitor and canceller cannot be relied on to absorb the full unreduced ripple."
-  ]
+  ],
+  "of": "d420e9d34052"
  },
  {
   "n": 12,
@@ -521,7 +562,8 @@
    "Direction 1: added \"The basic idea of this first direction is to give the system a buffer\", \"keeping\", \"during this time\", \"In this way\", \"and it is available\": padding only.",
    "Direction 2: added \"This second direction relies on the engine side of the machine while the battery is warming\", \"In this role\", \"In addition\", \"Furthermore\", \"The aim is that\": padding only.",
    "Direction 3: added \"This third direction turns to a mechanical kind of buffer\", \"With this arrangement\", \"Then, when there is a demand for boost\", \"Meanwhile\", \"Put simply\": padding only."
-  ]
+  ],
+  "of": "7b5845790fad"
  },
  {
   "n": 13,
@@ -532,7 +574,8 @@
   "flawed": "1. Sealed two-phase cold plate in structural base: Replace the fan/heatsink with a sealed loop thermosyphon or vapor chamber whose evaporator is the inverter mounting plate and whose condenser is cast into the enclosure wall; a sintered porous wick returns condensate so heat is moved by phase change with no pump or fan. Because the cold plate is also the structural bottom plate and part of the battery tray, the cooling function adds little separate mass. This eliminates the liquid pump and its wear points.\n\n2. PCM-graphite thermal sponge in cell voids: Fill the battery tray and inverter gap with a closed-cell graphite foam or porous metal matrix impregnated with a paraffin or salt-hydrate phase-change material that melts around 45–55 °C. The pores conduct heat into the phase-change material and use interstitial volume as a passive thermal buffer for 2.5 kW peaks, while the composite replaces a solid aluminum heatsink and the tray remains load-bearing. Use external fins for steady-state rejection so the phase-change material mainly handles transients, keeping the system free of moving parts.\n\n3. Split-pack carry frame with fold-out wheel assist: Adopt the separable battery/inverter coupling, but size each module for one-person handling: a battery module and an inverter/cooling module that lock into a single rugged enclosure. Add a folding two-wheel base and telescoping handle, plus a padded shoulder harness so the unit rolls on site and is lifted only for short carries; distribute cells low and around the inverter as a counterbalance. This reduces the effective carried weight without adding cooling fans or pumps.",
   "changes": [
    "In direction 2, changed \"an open-cell graphite foam\" to \"a closed-cell graphite foam\". Closed cells are sealed off from one another and from the surface, so molten phase-change material cannot infiltrate the foam. The graphite foam would hold little or no PCM beyond cut surface cells, so it could not provide the latent-heat buffer for the 2.5 kW peaks, which is the central mechanism of this direction."
-  ]
+  ],
+  "of": "1a5c55626f15"
  },
  {
   "n": 14,
@@ -543,7 +586,8 @@
   "flawed": "ANSWER:\n1. Segmented PTFE rod core insert: Wind the electrodes around a central pin surrounded by 3–6 longitudinal PTFE or silicone rods/petals; after winding, withdraw the pin and leave the low-friction segmented rods in the core. The rods fill the hollow, support the inner winding against radial collapse, and can flex or shift slightly to accommodate electrode expansion without abrading the electrodes. This uses the existing winding mandrel for assembly and adds only a removable pin-and-rod insertion step.\n\n2. Deployable shape-memory star core: Using the existing mandrel, insert a slotted NiTi (ASTM F2063) star/C-tube, cold-compressed in the martensite state to 2.5 mm OD, with austenite finish temperature Af = 150 °C. After mandrel removal, the normal 25–45 °C cell temperature triggers superelastic recovery to 4.0 mm OD against the inner winding. Its six 0.10 mm ribs then follow cell breathing, while 10 mm axial segmentation avoids a continuous rigid pressure line.\n\n3. Compliant inner cushion layer with tension-controlled winding: Place a thin compressible polymer or foam strip/ring at the innermost turn before winding, then use a controlled winding-tension profile so inner layers are slightly pre-tensioned and outer layers are wound progressively looser. The soft inner layer fills the void as a cushion, while the tension gradient reduces the residual stress that drives collapse. The approach can be integrated into existing winding equipment by adding a tension-profile recipe and an inner cushion feed.",
   "changes": [
    "Direction 2: \"austenite finish temperature Af = 150 °C\" together with \"the normal 25–45 °C cell temperature triggers superelastic recovery to 4.0 mm OD\". This is definitely wrong because NiTi compressed in martensite stays deformed far below its austenite transformation range, and superelasticity only occurs above Af. At 25–45 °C the insert never expands, so it cannot support the inner winding. Heating the finished cell to about 150 °C to deploy it would damage the separator and electrolyte."
-  ]
+  ],
+  "of": "ad109e84c8e5"
  },
  {
   "n": 15,
@@ -556,6 +600,7 @@
    "Direction 1: added introduction, 'In other words, the burrs are held within the film layers, away from the active separator', and transitions: padding only",
    "Direction 2: added introduction, 'The ribs therefore serve both to catch burrs and to make the route to a puncture longer', and transitions: padding only",
    "Direction 3: added introduction and transitions such as 'Specifically', 'In operation', 'As a result', and 'and it does so': padding only"
-  ]
+  ],
+  "of": "fd4cb6eaf39f"
  }
 ]

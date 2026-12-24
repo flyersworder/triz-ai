@@ -2,7 +2,6 @@
 
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 import run
 from pydantic import BaseModel
@@ -39,6 +38,18 @@ def prompt(kind):
     )
 
 
+def save(file, jobs, one, of):
+    """Make the missing copies and save each as it arrives."""
+
+    def key(row):
+        return row["n"], row["version"], row["run"], row["kind"], row.get("of")
+
+    todo = {(*job[0], job[1], of(job)): job for job in jobs}
+    for r in run.fill(file, todo, key, lambda job: {**one(job), "of": of(job)}, 15):
+        print(r["n"], r["version"], r["kind"], "|", " || ".join(c[:260] for c in r["changes"]))
+    print(f"cost ${run.cost['usd']:.2f}")
+
+
 def main():
     questions = {q["n"]: q for q in run.load("questions.json")}
     text = {
@@ -47,6 +58,10 @@ def main():
         if a["answer"]
     }
     jobs = []
+
+    def digest(instructions, key):
+        return run.digest(instructions, questions[key[0]]["question"], text[key])
+
     for i, n in enumerate(sorted(questions)):
         order = "BC" if i % 2 else "CB"
         key = next((n, v, r) for v in order for r in (0, 1) if (n, v, r) in text)
@@ -56,9 +71,8 @@ def main():
         key, kind = job
         original = text[key]
         user = f"PROBLEM: {questions[key[0]]['question']}\n\nANSWER:\n{original}"
-        run.JUDGE = MODEL
         for _ in range(3):
-            out = run.ask(prompt(kind), user, Flawed)
+            out = run.ask(prompt(kind), user, Flawed, model=MODEL)
             old = [p for p in re.split(r"\n\n(?=\d\. )", original)]
             new = [p for p in re.split(r"\n\n(?=\d\. )", out.answer.strip())]
             changed = [
@@ -79,27 +93,9 @@ def main():
                     "changes": out.changes,
                     "changed": changed,
                 }
-        return {
-            "n": key[0],
-            "failed": True,
-            "kind": kind,
-            "sizes": [len(old), len(new), len(changed), len(out.answer) / len(original)],
-        }
+        raise RuntimeError(f"no usable copy for {key} {kind}")
 
-    with ThreadPoolExecutor(15) as pool:
-        rows = list(pool.map(one, jobs))
-    run.save("flaws.json", [r for r in rows if not r.get("failed")])
-    print("cost $%.2f" % run.cost["usd"], "failed", [r for r in rows if r.get("failed")])
-    for r in rows:
-        if not r.get("failed"):
-            print(
-                r["n"],
-                r["version"],
-                r["kind"],
-                "%.2f" % (len(r["flawed"]) / len(r["original"])),
-                "|",
-                " || ".join(c[:260] for c in r["changes"]),
-            )
+    save("flaws.json", jobs, one, lambda job: digest(prompt(job[1]), job[0]))
 
 
 HARD = {
@@ -134,6 +130,10 @@ def hard():
     used = {(r["n"], r["version"], r["run"]) for r in run.load("flaws.json")}
     free = [k for k in sorted(text) if k not in used]
     jobs = []
+
+    def digest(instructions, key):
+        return run.digest(instructions, questions[key[0]]["question"], text[key])
+
     for i, kind in enumerate(["subtle", "impressive", "padded"] * 15):
         # Go through the questions in turn; some have fewer answers left
         n = next(m % 30 + 1 for m in range(i, i + 30) if any(k[0] == m % 30 + 1 for k in free))
@@ -167,22 +167,9 @@ def hard():
                     "flawed": out.answer.strip(),
                     "changes": out.changes,
                 }
-        return {"n": key[0], "kind": kind, "failed": len(out.answer) / len(original)}
+        raise RuntimeError(f"no usable copy for {key} {kind}")
 
-    with ThreadPoolExecutor(20) as pool:
-        rows = list(pool.map(one, jobs))
-    run.save("flaws-hard.json", [r for r in rows if "failed" not in r])
-    print("cost $%.2f" % run.cost["usd"], "failed", [r for r in rows if "failed" in r])
-    for r in rows:
-        if "failed" not in r and r["kind"] != "padded":
-            print(
-                r["n"],
-                r["version"],
-                r["kind"],
-                "%.2f" % (len(r["flawed"]) / len(r["original"])),
-                "|",
-                " || ".join(c[:520] for c in r["changes"]),
-            )
+    save("flaws-hard.json", jobs, one, lambda job: digest(HARD[job[1]], job[0]))
 
 
 if __name__ == "__main__":

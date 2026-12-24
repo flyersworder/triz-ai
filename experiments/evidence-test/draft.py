@@ -4,7 +4,6 @@ import html
 import json
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Literal
 
@@ -16,7 +15,7 @@ CHECKER = "openrouter/google/gemini-3.8-flash"
 sources, pages, folder = (
     json.loads(Path(sys.argv[1]).read_text()),
     Path(sys.argv[2]),
-    Path(sys.argv[3]),
+    Path(sys.argv[3]).resolve(),
 )
 
 
@@ -92,6 +91,7 @@ def one(source):
         "patent": source["id"],
         "title": source["title"],
         "url": f"https://patents.google.com/patent/{number(source)}/en",
+        "of": run.digest(WRITE, CHECK, body),
         **d.model_dump(),
     }
     if d.suitable:
@@ -112,9 +112,10 @@ def one(source):
     return row
 
 
-with ThreadPoolExecutor(20) as pool:
-    rows = list(pool.map(one, sources[: int(sys.argv[4]) if len(sys.argv) > 4 else None]))
-(folder / "drafts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
+sources = sources[: int(sys.argv[4]) if len(sys.argv) > 4 else None]
+run.HERE = folder
+jobs = {(s["id"], run.digest(WRITE, CHECK, text(s))): s for s in sources}
+rows = run.fill("drafts.json", jobs, lambda r: (r["patent"], r.get("of")), one, 20)
 good = [r for r in rows if r["suitable"]]
 print("cost $%.2f" % run.cost["usd"], "suitable", len(good), "of", len(rows))
 for i, r in enumerate(good):

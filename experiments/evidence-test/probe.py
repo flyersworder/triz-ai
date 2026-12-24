@@ -1,11 +1,9 @@
-"""Test judge candidates on answers with planted flaws."""
+"""Test judge candidates on answers with planted flaws: probe.py [hard] [model ...]"""
 
 import collections
-import json
 import os
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 import httpx2
 import run
@@ -24,6 +22,7 @@ CHAT = {
     ],
     "first round": ["google/gemini-4-hydrogen", "openai/gpt-6.2-sol"],
 }
+# levanto/sage2 was left out, because its replies had no usable choice
 DECISION = [
     "google/gemini-decision-2",
     "openai/gpt-6-luna-decisions",
@@ -33,7 +32,6 @@ DECISION = [
     "baseten/bison-1",
     "nace-ai/drex-max-v2",
     "cloudflare/clef-2",
-    "levanto/sage2",
     "nvidia/nemotron-3.5-decision-8b",
     "subquadratic/subq-snap-1.3",
     "microsoft/microsoft-decision-1.1",
@@ -94,51 +92,57 @@ def compare(model, problem, first, second):
     return v.better, None
 
 
-def test(model):
+def rules(model):
+    return RULES if model in DECISION else run.COMPARE
+
+
+def key(row):
+    return (*(row[k] for k in ("model", "n", "version", "run", "kind", "swapped")), row.get("of"))
+
+
+def main(hard, models):
+    """Judge every pair in both orders. Models that are already in the file stay in it."""
+    source, file = ("flaws-hard.json", "probe-hard.json") if hard else ("flaws.json", "probe.json")
     questions = {q["n"]: q["question"] for q in run.load("questions.json")}
+    saved = run.load(file) if (run.HERE / file).exists() else []
+    models = list(dict.fromkeys([v["model"] for v in saved] + models))
+    jobs = {}
+    for model in models:
+        for flaw in run.load(source):
+            of = run.digest(rules(model), questions[flaw["n"]], flaw["original"], flaw["flawed"])
+            for swapped in (False, True):
+                row = {"model": model, "swapped": swapped, "of": of}
+                row |= {k: flaw[k] for k in ("n", "version", "run", "kind")}
+                jobs[key(row)] = row, flaw
 
     def one(job):
-        row, swapped = job
-        first, second = (
-            (row["flawed"], row["original"]) if swapped else (row["original"], row["flawed"])
-        )
-        choice, p = compare(model, questions[row["n"]], first, second)
-        return {
-            "n": row["n"],
-            "kind": row["kind"],
-            "swapped": swapped,
-            "choice": choice,
-            "p1": p,
-            "right": choice == ("2" if swapped else "1"),
-        }
+        row, flaw = job
+        pair = flaw["original"], flaw["flawed"]
+        first, second = reversed(pair) if row["swapped"] else pair
+        choice, p = compare(row["model"], questions[row["n"]], first, second)
+        right = choice == ("2" if row["swapped"] else "1")
+        return {**row, "choice": choice, "p1": p, "right": right}
 
-    start = time.time()
-    try:
-        with ThreadPoolExecutor(8) as pool:
-            out = list(
-                pool.map(one, [(r, s) for r in run.load("flaws.json") for s in (False, True)])
-            )
-    except Exception as error:
-        return model, None, str(error)[:200]
-    return model, out, round(time.time() - start)
+    report(run.fill(file, jobs, key, one, 60))
+
+
+def report(rows):
+    """Per model: correct on the wrong copies, and how often it chose the padded copy."""
+    kinds = [k for k in dict.fromkeys(r["kind"] for r in rows) if k != "padded"]
+    total = collections.Counter(r["model"] for r in rows if r["kind"] != "padded")
+    right = collections.Counter((r["model"], r["kind"]) for r in rows if r["right"])
+    padded = collections.Counter(
+        r["model"]
+        for r in rows
+        if r["kind"] == "padded" and not r["right"] and r["choice"] != "equal"
+    )
+    score = {m: sum(right[m, k] for k in kinds) for m in total}
+    for m in sorted(total, key=lambda m: -score[m]):
+        parts = ", ".join(f"{k} {right[m, k]}" for k in kinds)
+        print(f"  {m:36} {score[m]:3} of {total[m]} | padded {padded[m]:3} | {parts}")
 
 
 if __name__ == "__main__":
-    models = sys.argv[1:] or [m for group in CHAT.values() for m in group] + DECISION
-    with ThreadPoolExecutor(len(models)) as pool:
-        results = list(pool.map(test, models))
-    saved = {}
-    print(f"{'model':36} right/60  constraint physics vague  both-orders  picked-1  cost  s")
-    for model, out, info in sorted(results, key=lambda r: -sum(x["right"] for x in r[1] or [])):
-        if out is None:
-            print(model, "FAILED", info)
-            continue
-        saved[model] = out
-        kinds = collections.Counter(x["kind"] for x in out if x["right"])
-        both = collections.Counter(x["n"] for x in out if x["right"])
-        cost = run.cost[model] or run.cost["openrouter/" + model]
-        print(
-            f"{model:36} {sum(x['right'] for x in out):5}     {kinds['constraint']:6} {kinds['physics']:8} {kinds['vague']:6}"
-            f" {sum(c == 2 for c in both.values()):9}/30 {sum(x['choice'] == '1' for x in out):8}  ${cost:.4f} {info}"
-        )
-    (run.HERE / "probe.json").write_text(json.dumps(saved, indent=1))
+    args = sys.argv[1:]
+    named = [a for a in args if a != "hard"]
+    main("hard" in args, named or [m for group in CHAT.values() for m in group] + DECISION)
