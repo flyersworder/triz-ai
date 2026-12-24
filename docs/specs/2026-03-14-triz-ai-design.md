@@ -116,7 +116,7 @@ class Parameter(BaseModel):
     description: str
 ```
 
-Parameters 1-39 are Altshuller's original set. Parameters 40-50 are modern extensions inspired by Mann's Matrix 2010, covering domains like function efficiency (40), harmful emissions (42), security (44), safety (45), sustainability (46), scalability (49), and aesthetics (50).
+Parameters 1-39 are Altshuller's original set. Parameters 40-50 are modern extensions inspired by Mann's Matrix 2010 (never compared with it), covering domains like function efficiency (40), harmful emissions (42), security (44), safety (45), sustainability (46), scalability (49), and aesthetics (50).
 
 ### Contradiction Matrix
 
@@ -165,7 +165,7 @@ For Su-Field analysis. The published standards with their numbers, described in 
 
 ### Evolution Trends (8)
 
-For technology evolution analysis: increasing ideality, energy conductivity, dynamization, transition to micro-level, etc. Each trend has numbered stages. Stored in `evolution_trends.json`.
+For technology evolution analysis: the modern set by Zlotin and Zusman (S-curve, ideality, supersystem, micro-level, dynamism, uneven development, matching, less human involvement), not Altshuller's original eight laws. The numbered stages of each trend are our own summary. Stored in `evolution_trends.json`.
 
 ## CLI Commands
 

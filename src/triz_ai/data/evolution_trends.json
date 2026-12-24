@@ -39,8 +39,8 @@
     "stages": [
       {"stage": 1, "name": "Macro-level mechanism", "description": "The system uses macro-scale mechanical parts (gears, levers, springs)."},
       {"stage": 2, "name": "Molecular/chemical level", "description": "Functions performed by chemical reactions, molecular interactions, or material properties."},
-      {"stage": 3, "name": "Field-based mechanism", "description": "Functions performed by fields (electromagnetic, acoustic, thermal) instead of substances."},
-      {"stage": 4, "name": "Quantum/atomic level", "description": "Functions performed at quantum or atomic level, exploiting quantum effects."}
+      {"stage": 3, "name": "Atomic level", "description": "Functions performed by atoms, ions or electrons, including quantum effects."},
+      {"stage": 4, "name": "Field-based mechanism", "description": "Functions performed by fields (electromagnetic, acoustic, thermal) instead of substances."}
     ]
   },
   {

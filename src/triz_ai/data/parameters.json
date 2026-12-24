@@ -2,197 +2,197 @@
   {
     "id": 1,
     "name": "Weight of moving object",
-    "description": "The mass of the object in a gravitational field. The force that the body exerts on its support or suspension in the field of gravity."
+    "description": "How heavy an object is that moves, or whose position changes, during use, and the force with which it loads what carries it."
   },
   {
     "id": 2,
     "name": "Weight of stationary object",
-    "description": "The mass of the object in a gravitational field when the object is not moving. The force that the body exerts on its support or suspension."
+    "description": "How heavy an object is that stays in place during use, and the force with which it loads its support or the surface below."
   },
   {
     "id": 3,
     "name": "Length of moving object",
-    "description": "Any one linear dimension of the moving object, not necessarily the longest."
+    "description": "A length, width, height, thickness or distance of an object that moves. It need not be the longest dimension."
   },
   {
     "id": 4,
     "name": "Length of stationary object",
-    "description": "Any one linear dimension of the stationary object, not necessarily the longest."
+    "description": "A length, width, height, thickness or distance of an object that stays in place. It need not be the longest dimension."
   },
   {
     "id": 5,
     "name": "Area of moving object",
-    "description": "A geometric characteristic of the moving object described by the part of a plane enclosed by a line. The square measure of the surface of the moving object."
+    "description": "The size of an inner or outer surface of an object that moves, or the area that it takes up."
   },
   {
     "id": 6,
     "name": "Area of stationary object",
-    "description": "A geometric characteristic of the stationary object described by the part of a plane enclosed by a line. The square measure of the surface of the stationary object."
+    "description": "The size of an inner or outer surface of an object that stays in place, or the area that it takes up."
   },
   {
     "id": 7,
     "name": "Volume of moving object",
-    "description": "The cubic measure of space occupied by the moving object. Length times width times height for a rectangular object."
+    "description": "The space that an object fills or needs if it moves during use."
   },
   {
     "id": 8,
     "name": "Volume of stationary object",
-    "description": "The cubic measure of space occupied by the stationary object. Length times width times height for a rectangular object."
+    "description": "The space that an object fills or needs if it stays in place."
   },
   {
     "id": 9,
     "name": "Speed",
-    "description": "The velocity of an object; the rate of a process or action in time."
+    "description": "How fast an object moves, or how fast a process or an action runs."
   },
   {
     "id": 10,
     "name": "Force (intensity)",
-    "description": "Force measures the interaction between systems. In Newtonian physics force equals mass times acceleration. In TRIZ force is any interaction that is intended to change an object's condition."
+    "description": "How strongly one object acts on another to change its state or motion. It need not be a mechanical force."
   },
   {
     "id": 11,
     "name": "Stress or pressure",
-    "description": "Force per unit area. Also used for tension."
+    "description": "Force per area inside or on an object, including tension and the pressure of gases and liquids."
   },
   {
     "id": 12,
     "name": "Shape",
-    "description": "The external contours, appearance of a system."
+    "description": "The outer form or contour of an object, if it matters for the function."
   },
   {
     "id": 13,
     "name": "Stability of the object's composition",
-    "description": "The wholeness or integrity of the system; the relationship of the system's constituent elements. Wear, chemical decomposition, and disassembly are all decreases in stability."
+    "description": "How well an object keeps its parts, structure and composition together. Wear, corrosion, chemical decay and falling apart reduce it."
   },
   {
     "id": 14,
     "name": "Strength",
-    "description": "The extent to which the object is able to resist changing in response to force. Resistance to breaking."
+    "description": "How much load an object can take before it breaks or deforms permanently."
   },
   {
     "id": 15,
     "name": "Duration of action by a moving object",
-    "description": "The time that the moving object can perform the action. Service life. Mean time between failures for a moving object."
+    "description": "How long an object that moves can do its work, also its service life or its time between failures."
   },
   {
     "id": 16,
     "name": "Duration of action by a stationary object",
-    "description": "The time that the stationary object can perform the action. Service life. Mean time between failures for a stationary object."
+    "description": "How long an object that stays in place can do its work, also its service life or its time between failures."
   },
   {
     "id": 17,
     "name": "Temperature",
-    "description": "The thermal condition of the object or system. Includes the ability of the system to raise or lower its temperature and the ability to withstand temperature changes."
+    "description": "How hot or cold an object is or gets, including related thermal properties such as heat capacity."
   },
   {
     "id": 18,
     "name": "Illumination intensity",
-    "description": "Light flux per unit area, measured in lux. Also includes any optical properties of the system such as brightness, color quality, etc."
+    "description": "How much light falls on a surface, and other properties of light such as brightness, color and quality of illumination."
   },
   {
     "id": 19,
     "name": "Use of energy by moving object",
-    "description": "The energy required to perform a particular action with a moving object. The measure of the object's capacity for doing work."
+    "description": "The energy that an object needs to do its work if it moves."
   },
   {
     "id": 20,
     "name": "Use of energy by stationary object",
-    "description": "The energy required to perform a particular action with a stationary object. The measure of the object's capacity for doing work."
+    "description": "The energy that an object needs to do its work if it stays in place."
   },
   {
     "id": 21,
     "name": "Power",
-    "description": "The time rate at which work is performed. The rate of use of energy."
+    "description": "How much work is done, or how much energy is used, per unit of time."
   },
   {
     "id": 22,
     "name": "Loss of energy",
-    "description": "The reduction of the energy involved in completing a particular action. Use of energy that does not contribute to the desired function."
+    "description": "Energy that is used up without helping the function, such as waste heat."
   },
   {
     "id": 23,
     "name": "Loss of substance",
-    "description": "Partial or complete, permanent or temporary loss of some of a system's materials, substances, parts, or subsystems."
+    "description": "Material or parts that the system loses, for a while or for good, completely or in part."
   },
   {
     "id": 24,
     "name": "Loss of information",
-    "description": "Partial or complete, permanent or temporary loss of data or access to data in or by a system. Includes sensory data such as aroma, texture, etc."
+    "description": "Data or signals that a system loses or cannot access, for a while or for good, including what people can sense."
   },
   {
     "id": 25,
     "name": "Loss of time",
-    "description": "Time is the duration of an activity. Improving loss of time means reducing the time taken for the activity."
+    "description": "Time that an activity takes without need. Improving it means that the work is finished sooner."
   },
   {
     "id": 26,
     "name": "Quantity of substance/the matter",
-    "description": "The number or amount of a system's materials, substances, parts, or subsystems which might be altered or would be difficult to alter."
+    "description": "How much material, or how many parts, a system needs or contains."
   },
   {
     "id": 27,
     "name": "Reliability",
-    "description": "A system's ability to perform its intended functions in predictable and consistent ways under expected conditions."
+    "description": "How dependably a system does its job, in a predictable way and under the expected conditions."
   },
   {
     "id": 28,
     "name": "Measurement accuracy",
-    "description": "The closeness of the measured value to the actual value of a property of a system. Reducing the error of measurement increases measurement accuracy."
+    "description": "How close a measured value is to the true value. Smaller measurement errors mean higher accuracy."
   },
   {
     "id": 29,
     "name": "Manufacturing precision",
-    "description": "The extent to which the actual characteristics of the system or object match the specified or required characteristics."
+    "description": "How closely a finished object matches its specification, such as dimensions within tolerance."
   },
   {
     "id": 30,
     "name": "Object-affected harmful factors",
-    "description": "Susceptibility of a system to externally generated harmful effects."
+    "description": "How sensitive the object is to harmful effects that come from outside. Improving it means that they do less damage."
   },
   {
     "id": 31,
     "name": "Object-generated harmful factors",
-    "description": "A harmful effect is one that reduces the efficiency or quality of the functioning of the object or system. Harmful effects generated by the object or system as part of its operation."
+    "description": "Harm that the object itself causes to its surroundings or to its own function while it works. Improving it means less of this harm."
   },
   {
     "id": 32,
     "name": "Ease of manufacture",
-    "description": "The degree of facility, comfort, or effortlessness in manufacturing or fabricating the object or system."
+    "description": "How simple and cheap it is to make, process or assemble the object."
   },
   {
     "id": 33,
     "name": "Ease of operation",
-    "description": "Simplicity: the process is not complex, does not require a large number of people or significant effort. Convenience of use."
+    "description": "How simple it is to use the system: few steps, few people, no special tools or skills."
   },
   {
     "id": 34,
     "name": "Ease of repair",
-    "description": "Quality characteristics such as convenience, comfort, simplicity, and time to repair faults, failures, or defects in a system."
+    "description": "How simple and quick it is to find and fix a fault."
   },
   {
     "id": 35,
     "name": "Adaptability or versatility",
-    "description": "The extent to which a system or object positively responds to external changes. A resistance to change or a system that can be used in multiple ways under a variety of circumstances."
+    "description": "How well a system copes with changed conditions, or in how many ways it can be used."
   },
   {
     "id": 36,
     "name": "Device complexity",
-    "description": "The number and diversity of elements and element interrelationships within a system. The user may be unaware of the complexity."
+    "description": "How many different parts and connections a system has, and how hard it is to master. Improving it means a simpler system."
   },
   {
     "id": 37,
     "name": "Difficulty of detecting and measuring",
-    "description": "Measuring or monitoring systems that are complex, costly, require a long time, or are difficult to set up. Making measurements more difficult and less accurate."
+    "description": "How much effort, time and cost it takes to detect or measure something. Improving it means that measuring gets easier."
   },
   {
     "id": 38,
     "name": "Extent of automation",
-    "description": "The extent to which a system or object performs its functions without human interface. The lowest level of automation includes the use of a manual tool."
+    "description": "How much a system does without people, from hand tools to machines that control themselves."
   },
   {
     "id": 39,
     "name": "Productivity",
-    "description": "The number of functions or operations performed by a system per unit time. The time for a unit function or operation. The output per unit time, or the cost per unit output."
+    "description": "How much output a system gives per unit of time, or how little one unit of output costs."
   },
   {
     "id": 40,

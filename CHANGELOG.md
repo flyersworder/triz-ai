@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Principle 27 (cheap short-living objects) said the opposite of what it means:** to replace an *inexpensive* object with several inexpensive ones. It now says *expensive*. The matrix recommends this principle in 122 of its 1,248 classic cells.
+- The transition to the micro-level (trend 4) now ends with fields, after the atomic level.
+
+### Added
+
+- The `LICENSE` file with the MIT license. The package was already declared as MIT, but the file was missing.
+
+### Changed
+
+- The descriptions of the 40 principles and of parameters 1-39 are now in our own words. Many followed two articles of The TRIZ Journal closely. Numbers and names have not changed.
+- The separation between parts and whole now includes combining systems, which Altshuller lists as a way to resolve physical contradictions.
+
 ## [0.24.0] - 2026-12-24
 
 **After upgrading:** the options `--deep`, `--deep-model` and `--reasoning-effort` no longer exist, and neither does the module `triz_ai.engine.ariz` with `orchestrate_deep()`. Use `analyze` and `route()` instead. Old config files still load.
