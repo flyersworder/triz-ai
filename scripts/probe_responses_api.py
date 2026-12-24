@@ -35,9 +35,8 @@ from dotenv import load_dotenv
 from litellm import ModelResponse
 from pydantic import BaseModel
 
-from triz_ai.engine.ariz import StructuredProblemModel
 from triz_ai.llm.client import ProblemClassification
-from triz_ai.llm.prompts import classify_problem_prompt, deep_reformulation_prompt
+from triz_ai.llm.prompts import classify_problem_prompt
 
 load_dotenv()
 litellm.suppress_debug_info = True  # type: ignore[assignment]
@@ -53,7 +52,6 @@ TEST_PROBLEM = (
 # Map of --schema arg → (response_model, system_prompt_fn)
 SCHEMAS: dict[str, tuple[type[BaseModel], Any]] = {
     "problem_classification": (ProblemClassification, classify_problem_prompt),
-    "structured_problem": (StructuredProblemModel, lambda: deep_reformulation_prompt()),
 }
 
 
@@ -344,19 +342,6 @@ def _summarize_parsed(parsed: BaseModel) -> str:
             f"secondary={parsed.secondary_method!r}, conf={parsed.confidence}\n"
             f"                reformulated: {parsed.reformulated_problem[:80]}…"
         )
-    if isinstance(parsed, StructuredProblemModel):
-        tc1 = parsed.technical_contradiction_1
-        pc = parsed.physical_contradiction
-        ri = parsed.resource_inventory
-        return (
-            f"reformulated: {parsed.reformulated_problem[:70]}…\n"
-            f"                TC1: improve {tc1.improving_param_id} "
-            f"({tc1.improving_param_name}) vs worsen {tc1.worsening_param_id} "
-            f"({tc1.worsening_param_name})\n"
-            f"                PC: {'present' if pc else 'None'} | "
-            f"resources: {len(ri.substances)} substances, {len(ri.fields)} fields\n"
-            f"                tools: {parsed.recommended_tools}"
-        )
     return str(parsed)[:200]
 
 
@@ -403,14 +388,14 @@ def main() -> int:
         "--max-tokens",
         type=int,
         default=None,
-        help="max_tokens override (default: 1024 for simple, 4096 for nested schemas).",
+        help="max_tokens override (default: 1024).",
     )
     args = parser.parse_args()
 
     response_model, system_prompt_fn = SCHEMAS[args.schema]
     system_prompt = system_prompt_fn()
     user_prompt = TEST_PROBLEM
-    max_tokens = args.max_tokens or (4096 if args.schema in {"structured_problem"} else 1024)
+    max_tokens = args.max_tokens or 1024
 
     results: list[ProbeResult] = []
     if "a" in args.paths.lower():

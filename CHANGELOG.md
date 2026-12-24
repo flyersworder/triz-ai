@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+**After upgrading:** the options `--deep`, `--deep-model` and `--reasoning-effort` no longer exist, and neither does the module `triz_ai.engine.ariz` with `orchestrate_deep()`. Use `analyze` and `route()` instead. Old config files still load.
+
+### Removed
+
+- **The deep mode (`--deep`).** It took about 3 minutes and gave less useful ideas than the normal mode in our test: it won 4 of 20 problems and lost 14. A simpler version did better, but did not clearly beat the normal mode either. The [test](https://github.com/flyersworder/triz-ai/tree/main/experiments/deep-test) used the default model. For better ideas, try a stronger model with `--model`.
+- The settings `llm.deep_model`, `llm.reasoning_effort`, `llm.deep_request_timeout` and `llm.deep_max_output_tokens`. They are ignored if they are still in a config file.
+
 ## [0.23.0] - 2026-12-24
 
 **After upgrading:**

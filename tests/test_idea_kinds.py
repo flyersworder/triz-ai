@@ -331,7 +331,6 @@ def test_practical_output_has_no_patent_advice(monkeypatch):
     "args",
     [
         ["--ideas", "novel"],
-        ["--ideas", "both", "--deep"],
         ["--ideas", "practical", "--method", "trimming"],
     ],
 )

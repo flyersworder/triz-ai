@@ -1,7 +1,9 @@
 """A simpler --deep against the normal mode. See plan.md.
 
 Usage: uv run python deep.py tune LABEL    on the 20 problems of quality-test
-       uv run python deep.py test LABEL    on 30 new problems
+       uv run python deep.py test LABEL    on 30 new problems (never run)
+
+With the saved files, "tune simple1" and "tune simple2" only recompute the results.
 """
 
 import json
@@ -19,7 +21,6 @@ import quality  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 from quality import run  # noqa: E402
 
-from triz_ai.engine import ariz  # noqa: E402
 from triz_ai.engine.router import route  # noqa: E402
 from triz_ai.llm.client import LLMClient, SolutionDirection  # noqa: E402
 from triz_ai.tools import add_context  # noqa: E402
@@ -59,6 +60,8 @@ def analysis_text(m):
 
 
 def simpler_deep(problem):
+    from triz_ai.engine import ariz  # needs triz-ai 0.23.0 or earlier
+
     client = LLMClient()
     with ThreadPoolExecutor(5) as pool:
         practical = pool.submit(client.practical_directions, problem)

@@ -29,7 +29,6 @@ import run  # noqa: E402
 from panel import PANEL  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
-from triz_ai.engine.ariz import orchestrate_deep  # noqa: E402
 from triz_ai.knowledge.contradictions import common_principles, lookup  # noqa: E402
 from triz_ai.llm.client import LLMClient  # noqa: E402
 
@@ -132,6 +131,8 @@ def right_principles(evidence):
 def write(version, question, evidence):
     """The directions of one new answer."""
     if version == "D":
+        from triz_ai.engine.ariz import orchestrate_deep  # needs triz-ai 0.23.0 or earlier
+
         solutions = orchestrate_deep(
             question, LLMClient(), None
         ).verification.synthesized_solutions

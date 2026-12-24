@@ -73,15 +73,6 @@ triz-ai analyze "Reduce the BOM cost of this gate driver circuit"
 triz-ai analyze "What is the next generation of SiC packaging technology?"
 # → Routes to: trends analysis
 
-# Deep ARIZ-85C analysis (experimental, see below) — reformulates, runs multiple tools, verifies against IFR
-triz-ai analyze "How to increase SiC MOSFET switching speed without increasing EMI" --deep
-
-# Deep with a reasoning model for reformulation/synthesis, cheaper model for pipelines
-triz-ai analyze "problem" --deep \
-  --model "openrouter/deepseek/deepseek-v4.1-flash-1214" \
-  --deep-model "openrouter/deepseek/deepseek-r1-0528" \
-  --reasoning-effort high
-
 # Force a specific method
 triz-ai analyze "How to detect delamination" --method su-field
 
@@ -201,7 +192,7 @@ A patent database is still useful for `discover`, `evolve` and novelty checks (`
 
 | Command | Description |
 |---------|-------------|
-| `analyze` | Auto-routes to the best TRIZ tool (6 methods); `--method` to force one; `--ideas` for practical or inventive ideas only; `--deep` for full ARIZ-85C |
+| `analyze` | Auto-routes to the best TRIZ tool (6 methods); `--method` to force one; `--ideas` for practical or inventive ideas only |
 | `consolidate` | Consolidate web search observations into matrix data and candidate principles |
 | `discover` | Find underused principles in a domain and generate patent-grounded ideas |
 | `evolve` | Discover candidate new TRIZ principles (`--parameters` for parameters) |
@@ -222,34 +213,6 @@ A patent database is still useful for `discover`, `evolve` and novelty checks (`
 | `trends` | Where is this technology going? |
 
 All commands support `--format text|json|markdown` and `--model` to override the LLM model.
-
-### Deep ARIZ-85C Analysis (experimental)
-
-> With the default model, `--deep` gave less useful ideas than the normal mode in our test (it won 4 of 20 problems and lost 14) and no more novel ones (9 to 9). It takes about 3 minutes. We did not test it with a stronger `--deep-model`.
-
-Use `--deep` for a full 3-pass analysis that reformulates the problem, runs multiple TRIZ tools in parallel, and verifies solutions against the Ideal Final Result:
-
-```bash
-# Basic deep analysis
-triz-ai analyze "problem" --deep
-
-# Use a reasoning model for reformulation/synthesis, cheaper model for pipelines
-triz-ai analyze "problem" --deep \
-  --deep-model "openrouter/deepseek/deepseek-r1-0528" \
-  --reasoning-effort high
-
-# Mix models: cheap for Pass 2 pipelines, reasoning for Passes 1 & 3
-triz-ai analyze "problem" --deep \
-  --model "openrouter/deepseek/deepseek-v4.1-flash-1214" \
-  --deep-model "openrouter/anthropic/claude-sonnet-5.5" \
-  --reasoning-effort medium
-```
-
-| Flag | Affects | Purpose |
-|------|---------|---------|
-| `--model` | Pass 2 (pipelines) + fallback | Base model for parallel tool research |
-| `--deep-model` | Pass 1 & 3 | Reasoning model for reformulation + synthesis |
-| `--reasoning-effort` | Pass 1 & 3 | `low`/`medium`/`high` — litellm translates across providers |
 
 ## Research Tools (Programmatic API)
 
@@ -281,16 +244,9 @@ web_search = ResearchTool(
     stages=["context", "enrichment"],
 )
 
-# Normal mode: all tools run automatically at their declared stages
+# All tools run automatically at their declared stages
 result = route("battery energy density", LLMClient(), research_tools=[google_patents, web_search])
 # result.enrichment contains enrichment-stage results
-
-# Deep mode: LLM selects which tools to use
-from triz_ai.engine.ariz import orchestrate_deep
-
-result = orchestrate_deep(
-    "battery problem", LLMClient(), store=None, research_tools=[google_patents, web_search]
-)
 ```
 
 Each tool's `fn(query, context)` receives a search query and a context dict with `{"stage": str}` plus stage-specific data. Return format depends on stage:
@@ -306,11 +262,11 @@ src/triz_ai/
   config.py            # Config loading (--config / TRIZ_AI_CONFIG / ~/.triz-ai/config.yaml)
   data/                # TRIZ JSON data (principles, parameters, matrix, separation, solutions, trends)
   knowledge/           # Loaders for all TRIZ knowledge data
-  engine/              # analyzer, router, ariz orchestrator, 5 pipelines, classifier, generator, evaluator
+  engine/              # analyzer, router, 5 pipelines, classifier, generator, evaluator
   patents/             # PatentRepository protocol + SQLite default, vector search, ingestion
   evolution/           # Candidate principle & parameter discovery, review, and self-evolution
   llm/                 # litellm wrapper with pydantic validation
-tests/                 # 227 unit tests
+tests/                 # Unit tests
 ```
 
 ## Configuration
@@ -328,11 +284,7 @@ llm:
   default_model: openrouter/deepseek/deepseek-v4.1-flash-1214
   classify_model: openrouter/deepseek/deepseek-v4.1-flash-1214
   # router_model: null           # model for problem classification (defaults to classify_model)
-  # deep_model: null             # model for ARIZ deep passes 1 & 3 (defaults to default_model)
-  # reasoning_effort: null       # low/medium/high for reasoning models in deep mode
   request_timeout: 120           # seconds, PER ATTEMPT (see note below)
-  deep_request_timeout: 600      # seconds; --deep passes 1 & 3 run much longer
-  deep_max_output_tokens: 32768  # output budget for --deep passes 1 & 3
   max_retries: 1                 # retries per completion
 
 embeddings:
@@ -356,11 +308,9 @@ evolution:
 
 Every provider call is bounded, because litellm's own default is **6000 seconds** (100 minutes) — an unresponsive provider would otherwise hang the CLI rather than fail.
 
-**`request_timeout` is per attempt, not per call.** The worst case for one completion is `request_timeout × (max_retries + 1)`, so the defaults above give roughly 240s before `analyze` gives up. Lower `request_timeout` if you would rather fail fast; raise it if you run deep mode against a slow reasoning model and see legitimate calls cut off.
+**`request_timeout` is per attempt, not per call.** The worst case for one completion is `request_timeout × (max_retries + 1)`, so the defaults above give roughly 240s before `analyze` gives up. Lower `request_timeout` if you would rather fail fast; raise it if you use a slow reasoning model and see legitimate calls cut off.
 
-If a model runs out of output budget mid-response you get a `TruncatedResponseError` naming the limit and the setting to raise, rather than a JSON parse error. Models that emit reasoning into the response body are the usual cause — they can spend the entire budget before any JSON appears.
-
-**Deep mode gets its own, much larger bound.** `--deep` pass 3 verifies every candidate from every method in a single call and routinely runs 1-3 minutes (measured up to 283s). It uses `deep_request_timeout` rather than `request_timeout`, because the ordinary bound would cut it off mid-flight and force a retry — costing more wall clock than simply waiting.
+If a model runs out of output budget mid-response you get a `TruncatedResponseError` naming the limit, rather than a JSON parse error. Models that emit reasoning into the response body are the usual cause — they can spend the entire budget before any JSON appears.
 
 `embeddings.request_timeout` is separate and much smaller on purpose: `litellm.embedding` retries about three times internally and offers no way to disable it, so its effective bound is roughly `request_timeout × 3`. Sharing a single 120s value would mean a ~390s embedding hang.
 
@@ -374,8 +324,6 @@ Any [litellm-supported model string](https://docs.litellm.ai/docs/providers) wor
 llm:
   default_model: gpt-4o              # base model for analysis pipelines
   classify_model: gpt-4o-mini        # smaller model for patent classification during ingest
-  deep_model: o3                     # reasoning model for ARIZ deep passes 1 & 3
-  reasoning_effort: medium           # low/medium/high for the deep model
   api_base: https://llm-proxy.internal/v1
   api_key: your-proxy-token
   ssl_verify: false                # disable for corporate proxies with internal CA certs
@@ -433,7 +381,7 @@ You can also override models per-command:
 
 ```bash
 triz-ai ingest data/ --classify-model gpt-4o-mini
-triz-ai analyze "problem" --deep --deep-model o3 --reasoning-effort high
+triz-ai analyze "problem" --model o3
 ```
 
 ## Development

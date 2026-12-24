@@ -409,7 +409,7 @@ def deep_problems():
 
 
 def write_deep():
-    from triz_ai.engine.ariz import orchestrate_deep
+    from triz_ai.engine.ariz import orchestrate_deep  # needs triz-ai 0.23.0 or earlier
 
     def one(p):
         for attempt in range(3):

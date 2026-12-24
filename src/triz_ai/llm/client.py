@@ -17,7 +17,6 @@ from triz_ai.llm.prompts import (
     classify_patent_prompt,
     classify_problem_prompt,
     cluster_patents_prompt,
-    deep_reformulation_prompt,
     extract_contradiction_prompt,
     extract_physical_contradiction_prompt,
     function_analysis_prompt,
@@ -29,7 +28,6 @@ from triz_ai.llm.prompts import (
     root_cause_analysis_prompt,
     seed_matrix_prompt,
     solution_directions_prompt,
-    solution_verification_prompt,
     su_field_analysis_prompt,
     trends_analysis_prompt,
     trimming_analysis_prompt,
@@ -38,8 +36,6 @@ from triz_ai.llm.prompts import (
 
 if TYPE_CHECKING:
     from litellm import EmbeddingResponse, ModelResponse
-
-    from triz_ai.engine.ariz import SynthesizedSolution
 
 try:
     import litellm
@@ -394,7 +390,7 @@ def _strictify_schema(schema: dict[str, Any]) -> dict[str, Any]:
 _MIN_DESCRIPTION_CHARS = 20
 
 
-def _with_text[S: (SolutionDirection, SynthesizedSolution)](solutions: list[S]) -> list[S]:
+def _with_text(solutions: list[SolutionDirection]) -> list[SolutionDirection]:
     """Drop solutions whose description is only a placeholder, such as "...".
 
     The JSON schema cannot catch these, because "..." is a valid string.
@@ -481,10 +477,9 @@ def _raise_if_truncated(response, model: str, max_tokens: int | None) -> None:
         + (f", used {used}" if used else "")
         + ") before completing the JSON response.\n"
         "Raise the output budget for this call, or use a less verbose model.\n"
-        "  - ARIZ deep mode passes 1 and 3: llm.deep_max_output_tokens in ~/.triz-ai/config.yaml\n"
         "  - Classification and validation calls have a fixed budget of "
         f"{_SHORT_ANSWER_TOKENS} tokens; use a\n"
-        "    model that reasons less (or a lower reasoning effort) for those roles.\n"
+        "    model that reasons less for those roles.\n"
         "Models that emit reasoning into the response body spend the budget before\n"
         "any JSON appears, which is why this can look like a JSON parse failure."
     )
@@ -542,8 +537,6 @@ class LLMClient:
         self.api_key = config.llm.api_key
         self.ssl_verify = config.llm.ssl_verify
         self.request_timeout = config.llm.request_timeout
-        self.deep_request_timeout = config.llm.deep_request_timeout
-        self.deep_max_output_tokens = config.llm.deep_max_output_tokens
         self.max_retries = config.llm.max_retries
         self.embedding_request_timeout = config.embeddings.request_timeout
         self.embedding_model = config.embeddings.model
@@ -663,8 +656,6 @@ class LLMClient:
         retry: bool = True,
         model: str | None = None,
         max_tokens: int | None = None,
-        reasoning_effort: str | None = None,
-        timeout: float | None = None,
     ) -> T:
         """Call LLM and validate response against pydantic model.
 
@@ -688,9 +679,6 @@ class LLMClient:
                 responses to avoid reserving large output windows). Sent on
                 the wire as ``max_completion_tokens``; for reasoning models
                 the budget includes reasoning tokens.
-            reasoning_effort: Optional reasoning effort level for reasoning
-                models (low/medium/high). Passed to litellm which translates
-                across providers (Anthropic, OpenAI o-series, DeepSeek, etc.).
         """
         self._require_api_base()
         use_model = model or self.model
@@ -710,16 +698,12 @@ class LLMClient:
         try:
             if HAS_LITELLM:
                 kwargs = self._litellm_completion_kwargs()
-                if timeout is not None:
-                    kwargs["timeout"] = timeout
                 if max_tokens is not None:
                     # Not `max_tokens`: newer OpenAI models reject it, and litellm
                     # forwards it verbatim for any model missing from its registry.
                     # litellm maps this name to each provider's own (Anthropic
                     # `max_tokens`, Gemini `max_output_tokens`, ...).
                     kwargs["max_completion_tokens"] = max_tokens
-                if reasoning_effort is not None:
-                    kwargs["reasoning_effort"] = reasoning_effort
                 # Non-streaming sync call: always a ModelResponse at runtime. The
                 # stub's union also covers stream=True and the async variant.
                 response = cast(
@@ -740,12 +724,8 @@ class LLMClient:
                     "messages": messages,
                     "response_format": response_format,
                 }
-                if timeout is not None:
-                    oai_kwargs["timeout"] = timeout
                 if max_tokens is not None:
                     oai_kwargs["max_completion_tokens"] = max_tokens
-                if reasoning_effort is not None:
-                    oai_kwargs["reasoning_effort"] = reasoning_effort
                 response = client.chat.completions.create(**oai_kwargs)
                 _raise_if_truncated(response, use_model, max_tokens)
                 raw = response.choices[0].message.content
@@ -766,8 +746,6 @@ class LLMClient:
                     retry=retry,
                     model=use_model,
                     max_tokens=max_tokens // 2,
-                    reasoning_effort=reasoning_effort,
-                    timeout=timeout,
                 )
             if retry and _is_retryable(e):
                 logger.debug("First attempt failed (%s), retrying with stricter prompt", e)
@@ -786,11 +764,6 @@ class LLMClient:
                     retry=False,
                     model=use_model,
                     max_tokens=max_tokens,
-                    reasoning_effort=reasoning_effort,
-                    # Must carry the caller's bound. Dropping it sends a deep-mode
-                    # rescue attempt back to the ordinary 120s request_timeout --
-                    # and this retry is precisely what saves a slow pass 3.
-                    timeout=timeout,
                 )
             raise _friendly_error(e) from e
 
@@ -1076,133 +1049,6 @@ class LLMClient:
             problem_text,
             TrendsResult,
         )
-
-    def deep_reformulate(
-        self,
-        problem_text: str,
-        model: str | None = None,
-        reasoning_effort: str | None = None,
-        research_tool_descriptions: list[dict] | None = None,
-    ):
-        """Deep ARIZ-85C reformulation (Pass 1).
-
-        Args:
-            model: Optional model override for this pass (e.g. a reasoning model).
-            reasoning_effort: Optional effort level (low/medium/high).
-            research_tool_descriptions: Optional list of {"name", "description"} dicts
-                for available research tools. Included in prompt so LLM can recommend
-                which to use.
-        """
-        from triz_ai.engine.ariz import StructuredProblemModel
-
-        return self._complete(
-            deep_reformulation_prompt(research_tool_descriptions=research_tool_descriptions),
-            problem_text,
-            StructuredProblemModel,
-            model=model,
-            max_tokens=self.deep_max_output_tokens,
-            reasoning_effort=reasoning_effort,
-            # Deep passes are far heavier than a normal completion, so they get
-            # their own bound; the ordinary request_timeout would cut them off.
-            timeout=self.deep_request_timeout,
-        )
-
-    def verify_and_synthesize(
-        self,
-        problem_model,
-        candidates: list[dict],
-        model: str | None = None,
-        reasoning_effort: str | None = None,
-    ):
-        """Verify candidates against IFR and synthesize (Pass 3).
-
-        Args:
-            model: Optional model override for this pass (e.g. a reasoning model).
-            reasoning_effort: Optional effort level (low/medium/high).
-        """
-        from triz_ai.engine.ariz import SolutionVerification
-
-        # Build user prompt with full per-direction context so Pass 3 can
-        # cluster near-duplicates across methods (concordance signal) rather
-        # than receive a lossy title-only summary.
-        candidate_summaries = []
-        for c in candidates:
-            dirs = c.get("solution_directions", [])
-            if dirs:
-                dir_lines = []
-                for d in dirs:
-                    title = d.get("title", "")
-                    desc = d.get("description", "")
-                    principles = d.get("principles_applied", []) or []
-                    principles_str = ", ".join(principles) if principles else "—"
-                    dir_lines.append(
-                        f"  - Title: {title}\n"
-                        f"    Description: {desc}\n"
-                        f"    Principles: {principles_str}"
-                    )
-                directions_block = "Solution directions:\n" + "\n".join(dir_lines)
-            else:
-                directions_block = "Solution directions: (none)"
-            summary = (
-                f"Method: {c['method']}\n"
-                f"Reasoning: {c.get('reasoning', 'N/A')}\n"
-                f"{directions_block}"
-            )
-            candidate_summaries.append(summary)
-
-        tc1_desc = problem_model.technical_contradiction_1.intensified_description
-        tc2_desc = problem_model.technical_contradiction_2.intensified_description
-        user_prompt = (
-            f"Problem: {problem_model.reformulated_problem}\n\n"
-            f"Ideal Final Result: {problem_model.ideal_final_result}\n\n"
-            f"Technical Contradiction 1: {tc1_desc}\n"
-            f"Technical Contradiction 2: {tc2_desc}\n\n"
-            f"Candidates:\n\n" + "\n---\n".join(candidate_summaries)
-        )
-
-        def verify() -> SolutionVerification:
-            return self._complete(
-                solution_verification_prompt(),
-                user_prompt,
-                SolutionVerification,
-                model=model,
-                # Pass 3 emits supported_by_methods + source_direction_titles per
-                # synthesized solution while judging every candidate from every
-                # method, making it the largest generation in the system. Measured at
-                # 8.5k-10.5k completion tokens on a simple problem, so the previous
-                # hard-coded 6144 truncated it.
-                max_tokens=self.deep_max_output_tokens,
-                reasoning_effort=reasoning_effort,
-                # Pass 3 verifies every candidate from every method in a single call;
-                # measured at 52s and 115s on a simple problem with the free model.
-                timeout=self.deep_request_timeout,
-            )
-
-        result = verify()
-        # No solutions at all is a valid answer: every candidate may have failed.
-        if result.synthesized_solutions:
-            result.synthesized_solutions = _with_text(result.synthesized_solutions)
-            if not result.synthesized_solutions:
-                result = verify()
-                result.synthesized_solutions = _with_text(result.synthesized_solutions)
-                if not result.synthesized_solutions:
-                    logger.warning("The model returned no usable combined solutions")
-
-        # Clamp LLM-returned concordance fields to the known input set. The
-        # prompt instructs exact, character-for-character matches, but LLM
-        # paraphrasing is a known failure mode — without this filter the CLI
-        # would print fabricated "Merged from:" provenance. Same guardrail
-        # pattern as `validated_obs_ids` in evolution/self_evolve.py.
-        input_titles = {
-            d.get("title", "") for c in candidates for d in c.get("solution_directions", [])
-        }
-        input_methods = {c["method"] for c in candidates}
-        for sol in result.synthesized_solutions:
-            sol.source_direction_titles = [
-                t for t in sol.source_direction_titles if t in input_titles
-            ]
-            sol.supported_by_methods = [m for m in sol.supported_by_methods if m in input_methods]
-        return result
 
     def get_embedding(self, text: str) -> list[float]:
         """Get embedding vector for text."""

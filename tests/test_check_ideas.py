@@ -13,8 +13,8 @@ import pytest
 from rich.console import Console
 
 from triz_ai import cli
-from triz_ai.engine import ariz, router
-from triz_ai.engine.analyzer import AnalysisResult
+from triz_ai.engine import router
+from triz_ai.engine.analyzer import AnalysisResult, analyze_contradiction
 from triz_ai.engine.router import route
 from triz_ai.llm.client import (
     ExtractedContradiction,
@@ -121,13 +121,13 @@ def test_a_failed_check_keeps_the_ideas_and_says_so(check):
 
 
 def test_the_pipelines_leave_the_check_to_the_router():
-    """Deep mode runs them too, and verifies all ideas in its last pass."""
+    """Only the router has the practical ideas to compare with."""
     llm = MagicMock()
     llm.extract_contradiction.return_value = ExtractedContradiction(
         improving_param=27, worsening_param=36, reasoning="r", confidence=0.9
     )
     llm.generate_solution_directions.return_value = SolutionDirectionBatch(directions=[IDEA])
-    result = ariz._get_pipeline_fn("technical_contradiction")("problem", None, llm)
+    result = analyze_contradiction("problem", None, llm)
     assert [d["title"] for d in result.solution_directions] == [IDEA.title]
     llm.check_ideas.assert_not_called()
 

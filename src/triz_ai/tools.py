@@ -13,14 +13,12 @@ VALID_STAGES = {"context", "search", "enrichment"}
 class ResearchTool:
     """A research tool that supplements built-in analysis at specific stages.
 
-    Developers pass these to route() or orchestrate_deep() to supplement
-    the built-in patent DB search and enrich analysis at multiple stages.
+    Developers pass these to route() to supplement the built-in patent DB search
+    and enrich analysis at multiple stages.
 
     Args:
         name: Identifier (e.g. "google_patents", "arxiv").
-        description: Shown to LLM in deep mode so it can decide whether
-            to use this tool. Be specific about what the tool searches
-            and when it's most useful.
+        description: What the tool searches. For people only, no model reads it.
         fn: Callable(query: str, context: dict) -> list[dict].
             context includes {"stage": str} plus stage-specific data.
         stages: Which pipeline stages this tool runs at.
