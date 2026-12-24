@@ -29,3 +29,11 @@ Written on 2026-12-24, before any answer was made. In `quality-test`, `--deep` l
 **`simple1`, as planned:** won 7 and lost 10 in usefulness (p = 0.63), won 11 and lost 6 in novelty (p = 0.33), against 4 to 14 and 9 to 9 for the old `--deep`. It took 145 seconds in the median. One judge gave its main reason for each of the 11 problems where this version had fewer votes in usefulness. Most reasons were that its ideas were speculative or unproven. The prompt for the choice had asked for the less obvious ideas.
 
 **Change 1 (`simple2`):** the choice prefers proven mechanisms with few new parts.
+
+**`simple2`:** won 6 and lost 8 in usefulness (p = 0.79), won 6 and lost 9 in novelty (p = 0.61). It took 160 seconds in the median. The change moved the ideas closer to the usual ones: less speculative, but no longer more novel.
+
+## Stopped before the test that counts
+
+This departs from the plan above. Neither version came close to a clear win on the tuning problems, where results tend to look better than on new ones, and 30 new problems need about 21 wins to 9 for p < 0.05. The remaining budget ($0.91) would also not have covered both a second change and the test. So the simpler version is **not shown to be better**, which is not the same as shown to be equal. The 30 new problems were never written.
+
+**Cost:** $1.09.
