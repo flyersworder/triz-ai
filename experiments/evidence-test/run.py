@@ -6,6 +6,7 @@ Usage: uv run python run.py evidence|answers|judge. README.md explains all steps
 import collections
 import hashlib
 import json
+import logging
 import os
 import random
 import sys
@@ -24,6 +25,7 @@ FIELD = os.environ.get("EVIDENCE_FIELD", "battery")
 
 import litellm  # noqa: E402
 
+from triz_ai.engine import analyzer  # noqa: E402
 from triz_ai.engine.analyzer import search_patents  # noqa: E402
 from triz_ai.knowledge.contradictions import lookup  # noqa: E402
 from triz_ai.knowledge.parameters import load_parameters  # noqa: E402
@@ -68,6 +70,11 @@ def evidence():
     client, store = LLMClient(), PatentStore(db_path=HERE / "patents.db")
     store.init_db()  # without this, searches return nothing
     assert store.search_patents(client.get_embedding("battery"), limit=1)
+    # triz-ai only logs a failed search, which would look like "no patent is close enough"
+    problems = []
+    handler = logging.Handler(logging.WARNING)
+    handler.emit = lambda record: problems.append(record.getMessage())
+    analyzer.logger.addHandler(handler)
 
     def one(pair):
         q, web = pair
@@ -86,6 +93,8 @@ def evidence():
 
     with ThreadPoolExecutor(8) as pool:
         rows = list(pool.map(one, zip(load("questions.json"), load("web.json"), strict=True)))
+    if problems:
+        sys.exit(f"Nothing saved, because {len(problems)} patent searches failed: {problems[0]}")
     save("evidence-full.json", rows)
     publish(rows)
 

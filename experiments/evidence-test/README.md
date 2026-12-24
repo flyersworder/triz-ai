@@ -25,6 +25,7 @@ In its output, "left" is the first version of a pair and "right" the second. A =
 | `answers.json` | all 300 answers |
 | `answers-clean.json` | the same answers without source mentions, as the panel saw them (295 in `power/`) |
 | `panel.json` | every verdict of the three judges |
+| `panel-first.json`, `answers-clean-first.json` | the verdicts before the correction in `plan.md`, and the texts that still named a source |
 | `verdicts.json`, `recheck.json` | battery only: verdicts of the first judge, and its check without source mentions |
 | `match.json` | power electronics only: comparison with the real solutions (for batteries, it is in `verdicts.json`) |
 | `flaws*.json`, `probe*.json` | battery only: answers with planted errors, and how each judge candidate did on them |
@@ -32,12 +33,12 @@ In its output, "left" is the first version of a pair and "right" the second. A =
 
 ## Run it again
 
-Results will differ, because models and web search change. It needs `OPENROUTER_API_KEY` in `.env` and costs about $15. The scripts overwrite the saved files. Set the field first, for example `export EVIDENCE_FOLDER=power EVIDENCE_FIELD="power electronics"`; the default is batteries.
+Results will differ, because models and web search change, and the embedding service does not return exactly the same numbers twice. It needs `OPENROUTER_API_KEY` in `.env` and costs about $15. The scripts overwrite the saved files. Set the field first, for example `export EVIDENCE_FOLDER=power EVIDENCE_FIELD="power electronics"`; the default is batteries.
 
 1. Run `sources.sql` in BigQuery (about 255 GB scanned) and save the database patents as `patents.json`. Then run `load_patents.py`.
 2. Save the patent pages linked in `questions.json` as `pages/US<number>A1.html`. Then run `collect_web.py`.
 3. Run `run.py evidence`, then `run.py answers`.
-4. Run `panel.py` and `match.py`. `panel.py` only judges what is missing, so delete `panel.json` and `answers-clean.json` first.
+4. Delete `answers-clean.json`, `panel.json` and the two `-first` files. Then run `panel.py` and `match.py`. If `panel.py` stops, run it again: it only adds what is missing.
 
 Other scripts: `draft.py` and `select_questions.py` made the power electronics problems. `check_questions.py` checked the battery problems. `flaws.py`, `probe.py` and `probe_hard.py` tested the judges. `run.py judge`, `score.py` and `recheck.py` are the first round.
 
@@ -50,4 +51,4 @@ Other scripts: `draft.py` and `select_questions.py` made the power electronics p
 
 ## Who did what
 
-Claude Code designed and ran the experiment and wrote the battery problems. Claude Sonnet 5.6 drafted the power electronics problems and planted the errors. DeepSeek V4.1 Flash, the default model of triz-ai, wrote the answers. No Claude model judged them. After the runs, the scripts were formatted and their file paths changed; the prompts and rules are as they were used.
+Claude Code designed and ran the experiment and wrote the battery problems. Claude Sonnet 5.6 drafted the power electronics problems and planted the errors. DeepSeek V4.1 Flash, the default model of triz-ai, wrote the answers. No Claude model judged them. After the runs, the scripts were formatted, their file paths changed, and errors that a code review found were fixed: failed searches and judge calls no longer go unnoticed or lose results. None of this affected the saved runs. The prompts are as they were used.

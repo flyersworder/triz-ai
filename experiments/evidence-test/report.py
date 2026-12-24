@@ -2,6 +2,7 @@
 
 import collections
 import json
+from math import comb
 
 import panel
 import run
@@ -10,6 +11,17 @@ import score
 
 def load(path):
     return json.loads((run.ROOT / path).read_text())
+
+
+def fisher(a, b, c, d):
+    """Two-sided p for the table a b / c d."""
+    n, row, column = a + b + c + d, a + b, a + c
+
+    def chance(x):
+        return comb(row, x) * comb(n - row, column - x) / comb(n, column)
+
+    possible = range(max(0, column - (n - row)), min(row, column) + 1)
+    return sum(p for p in map(chance, possible) if p <= chance(a) + 1e-12)
 
 
 def judges():
@@ -24,14 +36,19 @@ def judges():
         print(f"  {model:36} {right:3} | {chose:3}")
 
 
-def panels():
+def panels(file="panel.json"):
     both = []
     for offset, folder in ((0, "battery"), (100, "power")):
-        both += [{**v, "n": v["n"] + offset} for v in load(f"{folder}/panel.json")]
+        both += [{**v, "n": v["n"] + offset} for v in load(f"{folder}/{file}")]
     fields = {"battery": range(100), "power electronics": range(100, 200), "both": range(200)}
+    totals = {}
     for title, numbers in fields.items():
         print(f"\nPanel, {title}")
-        panel.report([v for v in both if v["n"] in numbers])
+        totals[title] = panel.report([v for v in both if v["n"] in numbers])
+    print("\nDo the fields differ? Fisher's exact test")
+    for pair, (left, right) in totals["battery"].items():
+        p = fisher(left, right, *totals["power electronics"][pair])
+        print(f"  {pair:6} p={p:.2f}")
     # How often two judges disagree about a question that both decided
     votes = collections.defaultdict(collections.Counter)
     for v in both:
@@ -45,8 +62,11 @@ def panels():
 
 
 def solutions():
-    rows = [v for v in load("battery/verdicts.json") if v["kind"] == "match"]
-    rows += load("power/match.json")
+    rows = load("power/match.json")
+    if (run.ROOT / "battery/match.json").exists():  # from a new run
+        rows += load("battery/match.json")
+    else:
+        rows += [v for v in load("battery/verdicts.json") if v["kind"] == "match"]
     print("\nAnswers with the core idea of the real patent")
     for version in "ABCD":
         mine = [r["match"] for r in rows if r["version"] == version]
@@ -68,6 +88,10 @@ def recheck():
 if __name__ == "__main__":
     judges()
     panels()
+    if (run.ROOT / "power/panel-first.json").exists():  # not after a new run
+        print("\n--- Before the correction, when some answers still named their source ---")
+        panels("panel-first.json")
+        print("\n--- End of the old verdicts ---")
     solutions()
     recheck()
     print("\nFirst round, one judge")

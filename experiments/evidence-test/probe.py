@@ -63,12 +63,17 @@ def decide(model, problem, first, second):
     }
     error = None
     for attempt in range(4):
-        r = httpx2.post(
-            "https://openrouter.ai/api/v1/decisions",
-            headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
-            json=body,
-            timeout=60,
-        )
+        try:
+            r = httpx2.post(
+                "https://openrouter.ai/api/v1/decisions",
+                headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
+                json=body,
+                timeout=60,
+            )
+        except httpx2.HTTPError as problem:  # such as a timeout
+            error = repr(problem)
+            time.sleep(3 * (attempt + 1))
+            continue
         if r.status_code == 200:
             data = r.json()
             run.cost[model] += data["usage"].get("cost") or 0

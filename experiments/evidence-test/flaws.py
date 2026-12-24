@@ -84,7 +84,7 @@ def main():
 
     with ThreadPoolExecutor(15) as pool:
         rows = list(pool.map(one, jobs))
-    run.save("flaws.json", rows)
+    run.save("flaws.json", [r for r in rows if not r.get("failed")])
     print("cost $%.2f" % run.cost["usd"], "failed", [r for r in rows if r.get("failed")])
     for r in rows:
         if not r.get("failed"):
@@ -163,7 +163,7 @@ def hard():
 
     with ThreadPoolExecutor(20) as pool:
         rows = list(pool.map(one, jobs))
-    run.save("flaws-hard.json", rows)
+    run.save("flaws-hard.json", [r for r in rows if "failed" not in r])
     print("cost $%.2f" % run.cost["usd"], "failed", [r for r in rows if "failed" in r])
     for r in rows:
         if "failed" not in r and r["kind"] != "padded":

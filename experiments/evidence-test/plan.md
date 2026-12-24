@@ -65,3 +65,12 @@ Nobody with battery knowledge is available to check the judges, so they are test
 - **Questions:** 90 random US applications published from March 2026 in the same classes, families left out of the database. Claude Sonnet 5.6 drafted a question and the patent's solution for each, and rejected patents without a clear conflict (14). Gemini 3.8 Flash checked every claim against the patent and looked for hints. The first 30 in random order without a hint or an unsupported claim are used.
 - **Everything else as before:** same versions, evidence amounts, answer model, source filter and decision rule. The panel from the second round judges the answers without source mentions. Its instructions say "power electronics engineer" instead of "battery engineer".
 - **Result over both fields:** the two rounds are also added up, 60 questions, with the same sign test.
+
+## Correction: source mentions that were missed (written 2026-12-24, before judging again)
+
+A code review found that some answers still named their source when the panel judged them. A keyword filter had decided which answers to clean, and it missed part numbers, companies and phrases such as "the cited work". A model (Gemini 3.8 Flash) then read all 595 cleaned answers and found such wording in 88 of 238 web answers, 15 of 120 patent answers, 31 of 118 with both, and 3 of 119 without evidence.
+
+- Those answers are cleaned again until neither the filter nor the model finds a mention.
+- Every comparison with a changed answer is judged again by all three judges. Verdicts on unchanged pairs stay.
+- The new result replaces the old one, whatever it is. The old verdicts and texts stay in `panel-first.json` and `answers-clean-first.json`.
+- **Outcome:** the conclusion did not change. Five power electronics answers could not be cleaned and are left out. The noise check now fails in power electronics (4-14, p = 0.03), so that field is not trusted on its own.

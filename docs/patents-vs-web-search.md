@@ -16,7 +16,7 @@ The [scripts and data](https://github.com/flyersworder/triz-ai/tree/main/experim
 - **Web search:** Parallel, through OpenRouter.
 - **Equal amounts:** up to four items per answer, up to 700 characters each.
 - **No giveaways:** the patent behind each problem and its family were left out of the database. Web results that showed it were removed.
-- **Judging:** three judges from three companies picked the more useful answer, in both orders. The majority decides. Mentions of patents, papers and websites were removed from the answers first, so that they would not reveal the source.
+- **Judging:** three judges from three companies picked the more useful answer, in both orders. The majority decides. Mentions of patents, papers, companies and websites were removed from the answers first, so that they would not reveal the source. A first attempt missed many of them, mostly in web search answers. Those answers were cleaned and judged again; the old verdicts are in the repository and lead to the same conclusion.
 
 ## Were the judges any good?
 
@@ -36,31 +36,33 @@ Problems won. p is from a two-sided sign test; below 0.05 is usually read as unl
 
 | Comparison (60 problems) | First won | Second won | Tie | p |
 |---|---|---|---|---|
-| Patents vs web search | 13 | 21 | 26 | 0.23 |
-| Both vs web search* | 19 | 20 | 20 | 1.00 |
+| Patents vs web search* | 12 | 23 | 24 | 0.09 |
+| Both vs web search* | 24 | 20 | 15 | 0.65 |
 | No evidence vs patents | 24 | 13 | 23 | 0.10 |
-| No evidence vs web search | 11 | 22 | 27 | 0.08 |
-| No evidence vs both* | 19 | 22 | 18 | 0.76 |
-| Web search vs web search (noise check) | 16 | 22 | 22 | 0.42 |
+| No evidence vs web search* | 12 | 23 | 24 | 0.09 |
+| No evidence vs both | 22 | 22 | 16 | 1.00 |
+| Web search vs web search (noise check)* | 12 | 21 | 26 | 0.16 |
 
-\* 59 problems: source mentions could not be removed reliably from the answers to one.
+\* 59 problems: source mentions could not be removed from the web search answers to one.
 
 | By field | Batteries | Power electronics |
 |---|---|---|
-| Patents vs web search | 5-13 | 8-8 |
-| Both vs web search | 12-10 | 7-10 |
+| Patents vs web search | 5-15 (p = 0.04) | 7-8 |
+| Both vs web search | 11-10 | 13-10 |
 | No evidence vs patents | 12-4 | 12-9 |
-| No evidence vs web search | 5-10 | 6-12 |
-| No evidence vs both | 8-14 | 11-8 |
-| Web search vs web search (noise check) | 11-8 | 5-14 |
+| No evidence vs web search | 6-11 | 6-12 |
+| No evidence vs both | 9-13 | 13-9 |
+| Web search vs web search (noise check) | 8-7 | 4-14 (p = 0.03) |
 
-In power electronics, two sets of web search answers differed by 5-14, although they were made in the same way. Differences of that size can come from chance alone.
+**The noise check failed in power electronics.** Two sets of web search answers, made in the same way, differed by 4-14. By the rule in the plan, the judging is too noisy to trust in that field on its own. With 12 comparisons by field, one or two such results can also be chance, and that goes for the 5-15 in batteries too.
+
+**Does it depend on the field?** Two fields cannot tell. The difference between 5-15 and 7-8 can be chance (p = 0.28, Fisher's exact test). Web search helped about equally in both fields when compared with no evidence.
 
 **Real solutions:** another judge checked whether an answer contained the core idea of the real patent. Of 120 answers per version, 27 did without evidence, 29 with patents, 30 with web search and 24 with both.
 
 ### The first judge
 
-The first version of this page used Gemini 4 Hydrogen on the battery problems, with source mentions still in the answers. It preferred web search over patents 18-4 and over no evidence 19-3. Without source mentions, it still preferred web search over patents 16-4 on the 26 problems checked. It also got 60 of 60 in the test above, so web search may help a little with batteries. But the three judges of the panel saw a smaller difference, and no difference between patents and web search in power electronics.
+The first version of this page used Gemini 4 Hydrogen on the battery problems, with source mentions still in the answers. It preferred web search over patents 18-4 and over no evidence 19-3. With most source mentions removed, it still preferred web search over patents 16-4 on the 26 problems checked. It also got 60 of 60 in the test above, so web search may help a little with batteries. The panel agrees for batteries, but less clearly (15-5), and saw no difference in power electronics.
 
 ## Limits
 

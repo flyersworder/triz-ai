@@ -1,4 +1,4 @@
-"""Draft questions from patents: draft.py <sources.json> <folder with pages> <output folder>"""
+"""Draft questions from patents: draft.py <sources.json> <folder with pages> <output folder> [maximum]"""
 
 import html
 import json
@@ -113,7 +113,7 @@ def one(source):
 
 
 with ThreadPoolExecutor(20) as pool:
-    rows = list(pool.map(one, sources[: int(sys.argv[4])]))
+    rows = list(pool.map(one, sources[: int(sys.argv[4]) if len(sys.argv) > 4 else None]))
 (folder / "drafts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
 good = [r for r in rows if r["suitable"]]
 print("cost $%.2f" % run.cost["usd"], "suitable", len(good), "of", len(rows))

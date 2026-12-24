@@ -25,7 +25,8 @@ N = lambda s: re.sub(r"\W", "", (s or "").lower())
 
 
 def web(q):
-    for a in range(3):
+    error = "no results"
+    for _ in range(3):
         try:
             r = httpx2.post(
                 "https://openrouter.ai/api/v1/chat/completions",
@@ -45,9 +46,9 @@ def web(q):
                     for y in x
                 ], (r.get("usage") or {}).get("cost", 0)
         except Exception as e:
-            err = e
+            error = e
         time.sleep(3)
-    return [], 0
+    raise RuntimeError(f"web search failed for '{q[:60]}': {error}")
 
 
 def one(q):

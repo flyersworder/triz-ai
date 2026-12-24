@@ -1,5 +1,7 @@
 """Check added after the first round: patents against web without source mentions, two judges.
 
+Usage: recheck.py [judge ...], by default the two judges that were used.
+
 Known fault, kept as it ran: `kept` counts publication numbers as technical values, so nine answers
 whose patent numbers were removed were wrongly rejected. panel.py has the corrected check.
 """
@@ -61,7 +63,7 @@ run.save("recheck-answers.json", rows)
 run.PAIRS = [("B", "C")]
 real_ask = run.ask
 result = {}
-for judge in sys.argv[1:]:
+for judge in sys.argv[1:] or [run.JUDGE, "openrouter/openai/gpt-6.2-sol"]:
     run.JUDGE = judge
     run.cost.clear()
     run.ask = lambda s, u, schema: (

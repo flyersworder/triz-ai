@@ -107,16 +107,16 @@ triz-ai matrix stats
 
 ## Do I need a patent database?
 
-**No, not for `analyze`.** We compared answers on 60 problems about batteries and power electronics, with 2,000 patents per field. Three AI judges picked the more useful answer without seeing where its evidence came from:
+**No, not for `analyze`.** We compared answers on 60 problems about batteries and power electronics, with 2,000 patents per field. Three AI judges picked the more useful answer with mentions of the sources removed:
 
 | Comparison | First won | Second won | Tie |
 |---|---|---|---|
 | No evidence vs patents | 24 | 13 | 23 |
-| No evidence vs web search | 11 | 22 | 27 |
-| Patents vs web search | 13 | 21 | 26 |
-| Both vs web search | 19 | 20 | 20 |
+| No evidence vs web search | 12 | 23 | 24 |
+| Patents vs web search | 12 | 23 | 24 |
+| Both vs web search | 24 | 20 | 15 |
 
-Patents never came out ahead. Web search won more often, but all of these differences could still be chance. See the [method, all results and limits](https://github.com/flyersworder/triz-ai/blob/main/docs/patents-vs-web-search.md).
+Patents lost to both no evidence and web search, and added no clear benefit to web search. Web search won more often, but all of these differences could still be chance. See the [method, all results and limits](https://github.com/flyersworder/triz-ai/blob/main/docs/patents-vs-web-search.md).
 
 So you can use `analyze` without either. If you want it to consider current information, start with web search: it needs no database and is not limited to one field.
 
