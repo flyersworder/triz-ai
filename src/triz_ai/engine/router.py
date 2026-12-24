@@ -120,7 +120,8 @@ def route(
     - "practical": what an experienced engineer would suggest, from a plain prompt without
       TRIZ. The result has the method "plain_prompt" and no analysis.
     - "both": the two at the same time, inventive ones first. If one of them fails, the
-      result has the other and says why (`suggestions_error`, `practical_error`).
+      result has the other and says why (`suggestions_error`, `practical_error`). If the
+      analysis worked but no ideas could be written, the result has only the analysis.
 
     Text from context-stage research tools reaches both kinds. Search results reach only
     the inventive ones. Enrichment-stage tools run once, for all ideas.
@@ -165,10 +166,8 @@ def route(
         except Exception as error:
             if triz_error:
                 raise triz_error from None
+            logger.warning("Practical ideas could not be written: %s", error)
             if ideas == "both":
-                if not result.solution_directions:
-                    raise
-                logger.warning("Practical ideas could not be written: %s", error)
                 result.practical_error = str(error)
         _check_ideas(result, llm_client, batch.directions if batch else [])
         if ideas == "inventive":
@@ -180,6 +179,9 @@ def route(
         result.solution_directions += [
             d.model_dump() | {"kind": "practical"} for d in batch.directions
         ]
+    # The analysis may have rewritten the problem, and the ideas are for the new text
+    if result.problem != problem_text:
+        problem_text = result.problem
     result.enrichment = run_enrichment_tools(
         problem_text, result.solution_directions, research_tools
     )
@@ -197,12 +199,14 @@ def _check_ideas(
     if not result.solution_directions:
         return
     result.details["ideas_checked"] = False
+    result.details["ideas_compared"] = False
     try:
         ideas = [SolutionDirection.model_validate(d) for d in result.solution_directions]
         checked = llm_client.check_ideas(result.problem, ideas, avoid=avoid).directions
         if checked:
             result.solution_directions = [d.model_dump() for d in checked]
             result.details["ideas_checked"] = True
+            result.details["ideas_compared"] = bool(avoid)
     except Exception as error:
         logger.warning("The ideas could not be checked, keeping them as they are: %s", error)
 

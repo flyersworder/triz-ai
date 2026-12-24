@@ -409,9 +409,20 @@ def _with_text[S: (SolutionDirection, SynthesizedSolution)](solutions: list[S]) 
 
 def _principle_parts(name: str) -> set[str]:
     """The names in a principle: "7. Nested doll/Nesting (of cells)" -> nested doll, nesting."""
-    name = re.sub(r"^\W*(principle)?\W*\d*\W*", "", name.casefold())
+    name = re.sub(r"^\W*(principle\b)?\W*", "", name.casefold())
+    name = re.sub(r"^\d+\W+(?=\w)", "", name)  # a number alone is a name too
     name = re.split(r"\s*[(:,;]|\s[-–—]\s", name)[0]
     return {part.strip() for part in name.split("/") if part.strip()}
+
+
+def _same_principle(name: str, known: list[str]) -> str | None:
+    """The known principle that a model means: the same name if there is one, or a similar one.
+
+    Different principles can have the same short name, such as "Separation in time: ...".
+    """
+    exact = [k for k in known if k.strip().casefold() == name.strip().casefold()]
+    similar = [k for k in known if _principle_parts(k) & _principle_parts(name)]
+    return next(iter(exact + similar), None)
 
 
 def _is_retryable(e: Exception) -> bool:
@@ -927,10 +938,8 @@ class LLMClient:
             raise TrizAIError(f"{self.model} lost ideas in the check twice.")
         for direction in batch.directions:
             # Models shorten names, number them, explain them, or invent some
-            named = [_principle_parts(p) for p in direction.principles_applied]
-            direction.principles_applied = [
-                k for k in known if any(_principle_parts(k) & parts for parts in named)
-            ]
+            meant = {_same_principle(name, known) for name in direction.principles_applied}
+            direction.principles_applied = [k for k in known if k in meant]
         return batch
 
     def generate_ideas(

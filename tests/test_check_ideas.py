@@ -219,3 +219,35 @@ def test_the_prompt_lists_what_to_avoid(replies):
     assert PLAIN.description in replies.prompts[0]
     assert "already suggested" in replies.prompts[0].lower()
     assert "already suggested" not in replies.prompts[1].lower()
+
+
+@pytest.mark.parametrize(
+    ("used", "returned", "expected"),
+    [
+        (["Time: act before", "Time: alternate"], "Time: alternate", ["Time: alternate"]),
+        (["Time: act before", "Time: alternate"], "time: Alternate", ["Time: alternate"]),
+        (["Time: act before", "Time: alternate"], "Time", ["Time: act before"]),  # only one
+        (["Principle 35", "Principle 1"], "Principle 35", ["Principle 35"]),
+        (["35", "1"], "35", ["35"]),
+        (["Principle 35"], "35", ["Principle 35"]),
+    ],
+)
+def test_a_returned_name_stands_for_one_principle(replies, used, returned, expected):
+    """Names of different principles can start with the same words."""
+    ideas = [IDEA.model_copy(update={"principles_applied": [u]}) for u in used]
+    checked = CHECKED.model_dump() | {"principles_applied": [returned]}
+    replies.queue = [{"directions": [checked] * len(used)}]
+    batch = LLMClient().check_ideas("p", ideas)
+    assert batch.directions[0].principles_applied == expected
+
+
+def test_inventive_ideas_say_when_they_were_not_compared(caplog):
+    llm = _llm([CHECKED])
+    result = route("problem", llm, method="trends", ideas="inventive")
+    assert result.details["ideas_compared"] is True
+    assert "not compared" not in _shown(result)
+    llm.practical_directions.side_effect = ProviderUnavailableError("down")
+    result = route("problem", llm, method="trends", ideas="inventive")
+    assert result.details["ideas_compared"] is False
+    assert "not compared" in _shown(result)
+    assert "down" in caplog.text

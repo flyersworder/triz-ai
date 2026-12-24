@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.23.0] - 2026-12-24
+
+**After upgrading:**
+
+- `analyze` recommends other TRIZ principles than before for most contradictions, because the matrix is now the published one.
+- Python code that reads `solution_directions` gets about 6 entries instead of 3. Use `route(..., ideas="inventive")` for TRIZ ideas only.
+- `analyze` takes longer, up to about two minutes with the default model. `--ideas practical` takes about 10 seconds.
 
 ### Added
 
@@ -28,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Patents count as relevant up to a distance of 0.96 instead of 1.0 with the default embedding model. Before, battery patents reached 9 of 60 problems from other fields, now 1.
 - Text in square brackets, such as `[0/90]`, is no longer lost in the printed ideas.
 - The output says when a matrix entry was written by an AI model. This is the case for the modern parameters (40-50), which have no published data.
+- `analyze` exits with code 1 if no ideas could be written. The analysis is still shown.
 - `matrix stats` shows the classic matrix and the modern parameters separately.
 
 ## [0.22.2] - 2026-12-24

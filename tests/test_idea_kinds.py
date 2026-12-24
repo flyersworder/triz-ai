@@ -145,13 +145,15 @@ def test_nothing_left_is_an_error(llm, triz, ideas):
         route("p", llm, ideas=ideas)
 
 
-def test_no_ideas_from_either_side_is_an_error(llm, triz):
-    """Pipelines catch a failure while writing ideas, and report it in the result."""
+def test_the_analysis_is_kept_without_any_ideas(llm, triz):
+    """Pipelines catch a failure while writing ideas, and the analysis is still useful."""
     triz.side_effect = None
-    triz.return_value = AnalysisResult(problem="p", suggestions_error="limit reached")
+    triz.return_value = AnalysisResult(problem="p", reasoning="why", suggestions_error="limit")
     llm.practical_directions.side_effect = ProviderUnavailableError("down")
-    with pytest.raises(ProviderUnavailableError):
-        route("p", llm)
+    result = route("p", llm)
+    assert result.reasoning == "why"
+    assert result.solution_directions == []
+    assert (result.suggestions_error, result.practical_error) == ("limit", "down")
 
 
 def test_an_interrupt_does_not_wait_for_the_practical_ideas(llm, triz):
@@ -192,6 +194,29 @@ def test_enrichment_tools_run_once_and_see_all_ideas(llm, triz, ideas, expected)
     if ideas != "practical":  # the pipeline gets the tool without the stage that runs later
         assert [t.stages for t in triz.call_args.kwargs["research_tools"]] == [["search"]]
     assert tool.stages == ["search", "enrichment"]
+
+
+def test_enrichment_tools_get_the_rewritten_problem(llm, triz):
+    """Root cause analysis rewrites vague problems, and the ideas are for the new text."""
+    triz.side_effect = lambda *_, **__: AnalysisResult(
+        problem="the real problem", solution_directions=[_direction("bellows").model_dump()]
+    )
+    queries = []
+    tools = [
+        ResearchTool(
+            name="c", description="d", stages=["context"], fn=lambda *_: [{"content": "x"}]
+        ),
+        ResearchTool(
+            name="e",
+            description="d",
+            stages=["enrichment"],
+            fn=lambda q, _: queries.append(q) or [],
+        ),
+    ]
+    route("vague", llm, research_tools=tools)
+    triz.side_effect = lambda problem, *_, **__: AnalysisResult(problem=problem)
+    route("clear", llm, research_tools=tools)
+    assert queries == ["the real problem", "clear"]
 
 
 def test_practical_ideas_get_the_text_of_context_tools(llm, triz):
@@ -275,6 +300,16 @@ def test_the_output_names_what_is_missing(monkeypatch):
     text = _shown(monkeypatch, failed).text
     assert "bad pair" in text
     assert "idea practical" in text
+
+
+@pytest.mark.parametrize("args", [[], ["--format", "json"]])
+def test_no_ideas_at_all_is_a_failure_of_the_command(monkeypatch, args):
+    failed = _result(reasoning="why", suggestions_error="limit", practical_error="down")
+    shown = _shown(monkeypatch, failed, *args)
+    assert shown.code == 1
+    if not args:
+        assert "why" in shown.text and "limit" in shown.text and "down" in shown.text
+    assert _shown(monkeypatch, _result("inventive", practical_error="down"), *args).code == 0
 
 
 def test_text_in_square_brackets_is_shown(monkeypatch):

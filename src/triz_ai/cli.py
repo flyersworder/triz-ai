@@ -193,7 +193,7 @@ def analyze(
         _render_deep_analysis(problem, deep_result)
         return
 
-    from triz_ai.engine.router import PLAIN_PROMPT, route
+    from triz_ai.engine.router import route
 
     effective_router_model = router_model or config.llm.router_model
 
@@ -210,9 +210,17 @@ def analyze(
         console.print(f"[red]Analysis failed: {e}[/red]")
         raise typer.Exit(1) from None
 
-    if format != "text":
+    if format == "text":
+        _render_analysis(problem, result)
+    else:
         _output(result.model_dump(), format)
-        return
+    if not result.solution_directions and (result.suggestions_error or result.practical_error):
+        raise typer.Exit(1)
+
+
+def _render_analysis(problem: str, result) -> None:
+    """Render the result of `analyze` as text."""
+    from triz_ai.engine.router import PLAIN_PROMPT
 
     # --- Common header ---
     console.print(Panel(problem, title="[bold]Problem[/bold]", border_style="blue"))
@@ -512,6 +520,11 @@ def _render_solution_directions(result) -> None:
                 console.print(
                     "[yellow]These ideas were not checked for feasibility, because that step "
                     "failed.[/yellow]"
+                )
+            elif kind == "inventive" and result.details.get("ideas_compared") is False:
+                console.print(
+                    "[yellow]These ideas were not compared with practical ones, because those "
+                    "could not be written. Some may be obvious.[/yellow]"
                 )
         console.print(f"\n  [cyan]{i}.[/cyan] [bold]{escape(d['title'])}[/bold]")
         console.print(f"     {escape(d['description'])}")
