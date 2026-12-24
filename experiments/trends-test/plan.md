@@ -1,0 +1,33 @@
+# Better stages for the trends, and a trend about flows
+
+Written on 2026-12-24, before any answer.
+
+## Versions
+
+| Version | Trends |
+|---|---|
+| old | the 8 trends of 0.24.1 |
+| stages | the same 8, with the stages of 4, 5, 7 and 8 corrected after published sequences |
+| flow | like stages, plus a ninth trend: better flows of energy, material and information |
+
+The versions are in `trends-*.json`. The texts are our own.
+
+## Sources
+
+- **Stages:** [Mann's trends, as listed by Nakagawa](https://www.osaka-gu.ac.jp/php/nakagawa/TRIZ/eTRIZ/electures/eTRIZSol0209/eTrendsMann0303.html), and a [chapter on agricultural technology](https://cdn.intechopen.com/pdfs/57628.pdf) for dynamism and human involvement.
+- **Flow trend:** the four parts are in an [overview by TRIZ Consulting](https://www.triz-consulting.de/wp-content/uploads/2020/03/Trends_der_Evolution_technischer_Systeme_Trends_of_Engineering_System_Evolution_TESE.pdf). Some examples come only from search summaries of the MATRIZ wiki, which blocks automated access. The stages are Mann's sequence for energy conversions, applied here to material and information too.
+- **Against a flow trend:** [Zlotin and Zusman](https://www.metodolog.ru/triz-journal/archives/2006/09/04.pdf) left out Altshuller's law of energy flow. They saw it as a condition for a system to exist, and had found cases that contradict it.
+
+## Test
+
+- **Problems:** 20 for the trends method: the 10 of `../quality-test`, and 10 new ones written by the same model with the same instructions in other fields. The writer is not told about flows.
+- **Answers:** one for each problem and version, with the default model and without patents.
+- **Judges and measures:** as in `../quality-test`: the inventive ideas are rewritten to the same length without TRIZ terms, and three AI judges compare them in both orders for usefulness and novelty.
+- **Two separate comparisons:** stages against old, and flow against stages.
+
+## Decisions
+
+- **Stages:** used, because they correct something, unless they clearly lose in usefulness or novelty (p < 0.05).
+- **Flow trend:** added only if it clearly wins in usefulness or novelty (p < 0.05) and does not clearly lose in the other. Otherwise it is left out.
+- 20 pairs show only large differences, such as 15 to 5. How often the flow trend was chosen is reported too, because it cannot help otherwise.
+- **Limit:** $1 for everything.

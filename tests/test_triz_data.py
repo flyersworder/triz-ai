@@ -10,7 +10,7 @@ import pytest
 from triz_ai.knowledge.parameters import get_parameter, load_parameters
 from triz_ai.knowledge.principles import get_principle, load_principles
 from triz_ai.knowledge.separation import load_separation_principles
-from triz_ai.knowledge.trends import get_trend, load_evolution_trends
+from triz_ai.knowledge.trends import get_trend
 from triz_ai.llm import prompts
 
 
@@ -54,16 +54,49 @@ def test_combining_systems_is_a_way_to_separate():
     assert any(t in prompts.extract_physical_contradiction_prompt() for t in scale.techniques)
 
 
-def test_micro_level_trend_ends_with_fields():
-    trend = get_trend(4)
+def _stage_names(trend_id):
+    trend = get_trend(trend_id)
     assert trend is not None
-    names = [s.name.lower() for s in trend.stages]
-    assert "field" in names[-1]
-    assert "atomic" in names[-2]
-    assert all(
-        [s.stage for s in t.stages] == list(range(1, len(t.stages) + 1))
-        for t in load_evolution_trends()
-    )
+    assert [s.stage for s in trend.stages] == list(range(1, len(trend.stages) + 1))
+    return [s.name for s in trend.stages]
+
+
+def test_stages_with_a_published_sequence():
+    """Mann's sequences, as listed by Nakagawa, and the four stages of the S-curve."""
+    assert _stage_names(2) == ["Infancy", "Rapid growth", "Maturity", "Decline / Transition"]
+    assert _stage_names(3)[:3] == ["Mono-system", "Bi-system", "Poly-system"]
+    assert _stage_names(4) == [
+        "Solid block",
+        "Divided solid",
+        "Powder or particles",
+        "Liquid",
+        "Gas or plasma",
+        "Field",
+    ]
+    assert _stage_names(5) == ["Rigid", "Jointed", "Flexible", "Liquid or gas", "Field"]
+    assert _stage_names(8) == [
+        "Person alone",
+        "Hand tool",
+        "Powered tool",
+        "Semi-automated",
+        "Automated, a person decides",
+        "No person needed",
+    ]
+
+
+def test_air_and_hydraulic_pressure_are_not_fields():
+    """Up to 0.24.1 they were in the field stage."""
+    trend = get_trend(5)
+    assert trend is not None
+    field = trend.stages[-1].description.lower()
+    assert "pneumatic" not in field and "hydraulic" not in field
+    assert all(w in trend.description for w in ("feedback", "intermediary"))
+
+
+def test_mismatching_includes_the_use_of_pauses():
+    trend = get_trend(7)
+    assert trend is not None
+    assert "pause" in trend.stages[-1].description
 
 
 def test_descriptions_contain_the_sub_principles():
