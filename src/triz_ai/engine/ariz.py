@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import partial
 from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
@@ -139,7 +140,8 @@ def _get_pipeline_fn(method: str):
     from triz_ai.engine.trimming import analyze_trimming
 
     pipelines = {
-        "technical_contradiction": analyze_contradiction,
+        # Pass 3 verifies the candidates of all methods
+        "technical_contradiction": partial(analyze_contradiction, check=False),
         "physical_contradiction": analyze_physical,
         "su_field": analyze_su_field,
         "function_analysis": analyze_functions,

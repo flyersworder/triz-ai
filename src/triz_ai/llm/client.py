@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from triz_ai.config import load_config
 from triz_ai.llm.prompts import (
+    check_ideas_prompt,
     classify_patent_prompt,
     classify_problem_prompt,
     cluster_patents_prompt,
@@ -852,6 +853,32 @@ class LLMClient:
         raise TrizAIError(
             f"{self.model} returned no usable suggestions twice. Try again, or use another model."
         )
+
+    def check_ideas(
+        self, problem_text: str, ideas: list[SolutionDirection]
+    ) -> SolutionDirectionBatch:
+        """Check whether ideas can work, and repair or replace those that cannot."""
+        known = list(dict.fromkeys(name for idea in ideas for name in idea.principles_applied))
+        listed = "\n\n".join(
+            f"{i}. {idea.title}: {idea.description}\n"
+            f"TRIZ principles: {', '.join(idea.principles_applied) or 'none'}"
+            for i, idea in enumerate(ideas, 1)
+        )
+        batch = self._complete(
+            check_ideas_prompt(),
+            f"Problem: {problem_text}\n\nIdeas:\n{listed}",
+            SolutionDirectionBatch,
+        )
+        batch.directions = _with_text(batch.directions)
+        if not batch.directions:
+            raise TrizAIError(f"{self.model} returned no usable suggestions for the check.")
+        for direction in batch.directions:
+            # Models add explanations to a name, or invent one
+            named = [p.casefold() for p in direction.principles_applied]
+            direction.principles_applied = [
+                k for k in known if any(name.startswith(k.casefold()) for name in named)
+            ]
+        return batch
 
     def generate_ideas(
         self,

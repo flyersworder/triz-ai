@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`analyze` now checks its ideas.** For technical contradictions, a second step tests whether each idea can work, keeps its inventive core, and repairs or replaces what would not work. In a test, the suggestions were more useful than without this step for 30 of 30 problems. It takes one more model call, about 15 seconds with the default model. If the check fails, you get the unchecked ideas and a note. `details["ideas_checked"]` has the outcome. `--deep` verifies its candidates itself and skips this step.
+- The README says what to expect from `analyze`: more novel ideas than a plain prompt, but less useful ones. The test is in `experiments/method-test`.
+
 ### Fixed
 
 - **Most of the contradiction matrix was wrong.** For parameters 1-39 it was meant to be the classic TRIZ matrix, but only 249 of the 1,248 filled cells had the right principles, in all versions up to 0.22.2. 234 cells that are blank in the original were filled. The matrix is now the published one, checked against two independent copies. For blank cells, `analyze` uses general principles and says so.

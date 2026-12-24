@@ -43,7 +43,7 @@ RULES = (
 )
 
 
-def decide(model, problem, first, second):
+def decide(model, problem, first, second, instructions=RULES, word="useful"):
     """Ask a decision model. Returns ('1' or '2', probability of 1)."""
     body = {
         "model": model,
@@ -51,10 +51,10 @@ def decide(model, problem, first, second):
         "questions": {
             "better": {
                 "type": "choice",
-                "instructions": RULES,
+                "instructions": instructions,
                 "criteria": {
-                    "answer_1": "Answer 1 is the more useful answer.",
-                    "answer_2": "Answer 2 is the more useful answer.",
+                    "answer_1": f"Answer 1 is the more {word} answer.",
+                    "answer_2": f"Answer 2 is the more {word} answer.",
                 },
             }
         },

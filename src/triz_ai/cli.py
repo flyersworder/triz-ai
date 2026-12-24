@@ -465,6 +465,11 @@ def _render_solution_directions(result) -> None:
     """Render solution directions (common across all methods)."""
     if result.solution_directions:
         console.print("\n[bold]Solution Directions:[/bold]")
+        if result.details.get("ideas_checked") is False:
+            console.print(
+                "[yellow]These ideas were not checked for feasibility, because that step "
+                "failed.[/yellow]"
+            )
         for i, d in enumerate(result.solution_directions, 1):
             principles_str = ", ".join(d.get("principles_applied", []))
             console.print(f"\n  [cyan]{i}.[/cyan] [bold]{d['title']}[/bold]")

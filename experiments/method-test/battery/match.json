@@ -1,0 +1,1682 @@
+[
+ {
+  "n": 1,
+  "version": "P",
+  "match": "partly",
+  "reason": "It recognizes that the failing module’s electrical energy matters, but proposes isolating it rather than draining that stored energy through an internal load and shedding it as heat.",
+  "of": "89186c0b033b"
+ },
+ {
+  "n": 2,
+  "version": "P",
+  "match": "partly",
+  "reason": "It uses the existing coolant loop and a sensor-triggered valve to redirect coolant for emergency cooling, but it routes coolant through cold plates rather than spraying it over the modules as in the known solution.",
+  "of": "2617e81b1172"
+ },
+ {
+  "n": 3,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 1 uses one central member between the cell rows to provide cooling, a vent-gas duct, and structural support joining the module covers—the core of the known solution.",
+  "of": "dbe9c573ed1e"
+ },
+ {
+  "n": 4,
+  "version": "P",
+  "match": "partly",
+  "reason": "The intumescent spacer proposes sealing the inter-cell gap, but the answer does not extend the spacers to the enclosure wall and seal each cell into its own compartment.",
+  "of": "0ea2d3917f30"
+ },
+ {
+  "n": 5,
+  "version": "P",
+  "match": "partly",
+  "reason": "The PTC laminate includes a conductive polymer layer between the foil and electrode that can limit shorts, but it does not give the specified protective particle-and-binder coatings on the foil and outer stack surfaces.",
+  "of": "202cf209040d"
+ },
+ {
+  "n": 6,
+  "version": "P",
+  "match": "partly",
+  "reason": "Option 3 uses an inorganic ceramic structure to help protect heat-responsive material during pressing, but it does not mix inorganic filler into the conductive polymer layer to prevent solvent damage and squeeze-out.",
+  "of": "f4f711cde810"
+ },
+ {
+  "n": 7,
+  "version": "P",
+  "match": "partly",
+  "reason": "The wax-actuated contact smoothly increases thermal conductance by pressing a compliant interface against the heat sink, capturing the adjustable-compression principle, though it does not use compressible graphene foam.",
+  "of": "e80db8715794"
+ },
+ {
+  "n": 8,
+  "version": "P",
+  "match": "partly",
+  "reason": "It captures the broader idea of allowing compliance to maintain contact while preventing crushing, but does not use slanted ribs to support the plate walls and preserve the coolant channels.",
+  "of": "f522488e5766"
+ },
+ {
+  "n": 9,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 2 gives the core solution: bond pouch cells directly to a cooled plate with thermally conductive adhesive and use raised locating ribs, eliminating frames.",
+  "of": "020224d248ac"
+ },
+ {
+  "n": 10,
+  "version": "P",
+  "match": "partly",
+  "reason": "It proposes using deliberately generated powertrain heat as a warmer heat-pump source, but it does not use the battery’s own current to heat the battery as the known solution specifies.",
+  "of": "a03f3917cddf"
+ },
+ {
+  "n": 11,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea of splitting the pack and using inductive current cancellation to reduce voltage ripple at the terminals.",
+  "of": "72b693802d04"
+ },
+ {
+  "n": 12,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 3 directly matches the known solution by routing hot engine coolant through a battery heat exchanger to warm the battery.",
+  "of": "fb9e43451959"
+ },
+ {
+  "n": 13,
+  "version": "P",
+  "match": "no",
+  "reason": "The answer retains a conventional inverter and proposes chassis, heat-pipe, or supercapacitor cooling rather than series-switching battery modules and transferring switch heat into the cells.",
+  "of": "0140ae0dfb39"
+ },
+ {
+  "n": 14,
+  "version": "P",
+  "match": "partly",
+  "reason": "The answer shares the core idea of supporting the winding from inside the hollow, but it proposes tubes, bonding, or inserted supports rather than a liquid that sets into a gel column.",
+  "of": "15a995f4a445"
+ },
+ {
+  "n": 15,
+  "version": "P",
+  "match": "partly",
+  "reason": "The answer seeks to eliminate the inactive bare-foil margin while retaining safety, but it does not use the key winding geometry of ending both electrodes within the outermost curved bend.",
+  "of": "d4308f011cb2"
+ },
+ {
+  "n": 16,
+  "version": "P",
+  "match": "partly",
+  "reason": "Partly: it proposes changing the tape geometry to reduce wrinkles, but it does not give the key solution of extending the tape across the neighboring bend into the next flat section so the tape edge falls outside the bend.",
+  "of": "5137e8bd5c43"
+ },
+ {
+  "n": 17,
+  "version": "P",
+  "match": "yes",
+  "reason": "It captures the core tradeoff by placing a strong, high-crystallinity sealing skin alongside a ductile, low-modulus region for folding, though it frames this as a multilayer design rather than a crystallinity gradient across the seal.",
+  "of": "0b4e33caee02"
+ },
+ {
+  "n": 18,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 3 proposes a hinge line or relief feature in the bare foil away from the coating to localize bending and divert stress, matching the known solution.",
+  "of": "99b18a31ae78"
+ },
+ {
+  "n": 19,
+  "version": "P",
+  "match": "partly",
+  "reason": "It includes adhesive-free edge zones to prevent blocking during neighboring-film placement, but does not specifically use a foldable non-adhesive strip that is laid flat afterward.",
+  "of": "a55ef1dbc81f"
+ },
+ {
+  "n": 20,
+  "version": "P",
+  "match": "partly",
+  "reason": "It includes heating the slurry to improve coating and post-deposition thickening to limit mixing, but relies on thixotropic recovery or partial drying rather than cooling the coated layers before drying.",
+  "of": "cd4dbf43f07e"
+ },
+ {
+  "n": 21,
+  "version": "P",
+  "match": "partly",
+  "reason": "The answer captures the broad idea of adding an internal lithium source that supplies lithium to the anode in the finished cell, but it omits the specific non-overlapping lithium-foil frame that contacts only the anode tab.",
+  "of": "954c495409b3"
+ },
+ {
+  "n": 22,
+  "version": "P",
+  "match": "yes",
+  "reason": "It proposes a standby roll and an automated cut-and-splice that joins it to the running web, which is the core solution.",
+  "of": "0c7a887ce798"
+ },
+ {
+  "n": 23,
+  "version": "P",
+  "match": "partly",
+  "reason": "It recognizes the value of a porous, discontinuous adhesion layer at the electrode interface, but does not give the specific two-polymer-layer design: a soft film-forming binder beneath a particulate electrode-sticking layer.",
+  "of": "6e005c698c40"
+ },
+ {
+  "n": 24,
+  "version": "P",
+  "match": "partly",
+  "reason": "It recognizes oxidation as the failure mechanism and proposes ways to inhibit it, but it does not use the known solution’s key approach of adding a small amount of rubber to the separator.",
+  "of": "eca707fb6725"
+ },
+ {
+  "n": 25,
+  "version": "P",
+  "match": "yes",
+  "reason": "It directly recommends coating grain boundaries with an insulating phase or using single-crystal ceramic to remove continuous grain-boundary paths, matching the known solution.",
+  "of": "870f3c809b6f"
+ },
+ {
+  "n": 26,
+  "version": "P",
+  "match": "partly",
+  "reason": "It includes electrolytic reduction of vanadium to more soluble forms, but it does not describe separating the undissolved solid, electrolyzing only the clear solution, and repeating the cycle on the remaining solid.",
+  "of": "858dc2cde327"
+ },
+ {
+  "n": 27,
+  "version": "P",
+  "match": "yes",
+  "reason": "The external-agitation direction uses a motor or transducer to mechanically mix the electrolyte, matching the solution’s core idea of motor-driven mixing.",
+  "of": "e786418cd35d"
+ },
+ {
+  "n": 28,
+  "version": "P",
+  "match": "partly",
+  "reason": "The cavity-based antenna design partially shares the idea of using metal enclosure geometry to shape and guide the signal, but it does not specify antennas in a straight line beneath a grooved metal cover.",
+  "of": "34a51fd04d37"
+ },
+ {
+  "n": 29,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 1 uses inner rails for the small pack nested between outer rails for the large pack, matching the known solution’s core idea.",
+  "of": "285b1ee0e691"
+ },
+ {
+  "n": 30,
+  "version": "P",
+  "match": "yes",
+  "reason": "It includes the key idea that ground connects before power, though it presents this as one part of a broader set of solutions rather than the specified movable, raised ground contact that gives way.",
+  "of": "9f88a253d014"
+ },
+ {
+  "n": 1,
+  "version": "S",
+  "match": "yes",
+  "reason": "The answer explicitly proposes draining the failing module’s charge through a resistive load bonded to the cold plate, matching the core solution of dissipating its stored energy as heat through the pack structure.",
+  "of": "145f2e7a75b2"
+ },
+ {
+  "n": 2,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes using the existing coolant loop and sensor-triggered valves for emergency cooling, but does not include the key spray-head diversion over the modules.",
+  "of": "ecccc0126be3"
+ },
+ {
+  "n": 3,
+  "version": "S",
+  "match": "partly",
+  "reason": "It includes a central vent duct and structural spine plus cooling components, but does not integrate cooling, venting, and structural support into the same central member.",
+  "of": "9f2c48deddc8"
+ },
+ {
+  "n": 4,
+  "version": "S",
+  "match": "no",
+  "reason": "The answer proposes alternative vent-management and gap-sealing measures, but it does not extend the spacers to the enclosure wall to create a sealed compartment for each cell.",
+  "of": "d27d0289f530"
+ },
+ {
+  "n": 5,
+  "version": "S",
+  "match": "yes",
+  "reason": "Direction 3 proposes a conductive-particle coating between the foil and active material that becomes resistive during damage, matching the known solution’s core coated-foil approach.",
+  "of": "8bc298e0a423"
+ },
+ {
+  "n": 6,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes rigid inorganic particles to protect the layer during pressing, but does not give the known solution of mixing filler into the conductive polymer layer to resist both solvent damage and squeeze-out.",
+  "of": "0ecc52090040"
+ },
+ {
+  "n": 7,
+  "version": "S",
+  "match": "yes",
+  "reason": "Option 2 uses a compliant conductive layer whose contact pressure and area increase progressively with compression, matching the known solution’s adjustable compressed graphene foam.",
+  "of": "a873d8af0f8f"
+ },
+ {
+  "n": 8,
+  "version": "S",
+  "match": "yes",
+  "reason": "The second approach uses internal ribs to preserve the coolant path while a compliant face moves with cell swelling, capturing the known solution’s core idea.",
+  "of": "7f10b8ee32ca"
+ },
+ {
+  "n": 9,
+  "version": "S",
+  "match": "yes",
+  "reason": "Option 2 directly bonds the cells to the cold plate with thermally conductive adhesive, holding and cooling them without individual frames—the core of the known solution.",
+  "of": "67df26899c50"
+ },
+ {
+  "n": 10,
+  "version": "S",
+  "match": "partly",
+  "reason": "The answer includes using the battery’s stored heat as a heat source, but it misses the key idea of heating the battery with its own current and feeding that heat to the heat pump through a shared compressor and condenser.",
+  "of": "81e475e3853c"
+ },
+ {
+  "n": 11,
+  "version": "S",
+  "match": "yes",
+  "reason": "It describes splitting the pack into two halves and shuttling current between them so their voltage changes largely cancel at the pack terminals.",
+  "of": "bf0bfa26ee37"
+ },
+ {
+  "n": 12,
+  "version": "S",
+  "match": "yes",
+  "reason": "Direction 2 uses engine-heated coolant and a heat exchanger to warm the battery, matching the known solution’s core idea.",
+  "of": "ec07e58171a0"
+ },
+ {
+  "n": 13,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes fanless passive cooling, but it misses the key solution of switching battery modules in series and transferring switch heat into the battery cells.",
+  "of": "6fafa504a4ac"
+ },
+ {
+  "n": 14,
+  "version": "S",
+  "match": "partly",
+  "reason": "The answer correctly aims to support the winding from inside, but it proposes sleeves or a fused separator core rather than filling the hollow with a liquid that sets into a gel column.",
+  "of": "8363f4a1de17"
+ },
+ {
+  "n": 15,
+  "version": "S",
+  "match": "partly",
+  "reason": "It mentions shortening the bare foil, but misses the key geometric solution: ending both electrodes within the outermost curved bend to keep burrs off the flat faces.",
+  "of": "4b7afb2b90c3"
+ },
+ {
+  "n": 16,
+  "version": "S",
+  "match": "partly",
+  "reason": "It recognizes that tape geometry and placement relative to the winding curvature matter, but it does not give the key solution of extending the tape across the bend into the next flat section so its edge lies away from the bend.",
+  "of": "8660353cbe2a"
+ },
+ {
+  "n": 17,
+  "version": "S",
+  "match": "partly",
+  "reason": "It mentions controlling cooling to limit crystallinity and grading seal properties, but does not establish the known solution’s high-crystallinity outer side and low-crystallinity inner side.",
+  "of": "bc478ff9eb18"
+ },
+ {
+  "n": 18,
+  "version": "S",
+  "match": "yes",
+  "reason": "The third proposal moves the foil’s flex point into the bare tab, away from the coating, which captures the known solution’s core idea of localizing the bend there.",
+  "of": "a2bcd37dd65e"
+ },
+ {
+  "n": 19,
+  "version": "S",
+  "match": "yes",
+  "reason": "Option 2 directly leaves edge margins unbonded so they can lift while neighboring pieces are applied, then folds and presses them into place afterward.",
+  "of": "f981f8b7814b"
+ },
+ {
+  "n": 20,
+  "version": "S",
+  "match": "yes",
+  "reason": "The first approach preserves easy flow during coating and rapidly thickens the slurry afterward to limit interlayer mixing, matching the known solution’s flow-then-set principle.",
+  "of": "46568d5bc86b"
+ },
+ {
+  "n": 21,
+  "version": "S",
+  "match": "partly",
+  "reason": "It shares the broad idea of incorporating a lithium source into the cell for first-charge compensation, but it omits the key solution: a lithium-foil frame around the anode that touches only its tab.",
+  "of": "78d9f7b1e881"
+ },
+ {
+  "n": 22,
+  "version": "S",
+  "match": "yes",
+  "reason": "It describes staging a second roll with its leading edge taped and automatically splicing it to the running web before the first roll runs out.",
+  "of": "dbb6f60dd82a"
+ },
+ {
+  "n": 23,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes a porous particulate adhesive layer on top of the ceramic that can bond at contact points while preserving ion pathways, but it does not specify the distinct soft, film-forming polymer layer that binds the ceramic particles.",
+  "of": "ec284c7f2523"
+ },
+ {
+  "n": 24,
+  "version": "S",
+  "match": "no",
+  "reason": "The answer proposes antioxidants, asymmetric protection, and metal-trapping fillers, but does not include the known solution of adding a small amount of rubber to the separator.",
+  "of": "768a1b3badf9"
+ },
+ {
+  "n": 25,
+  "version": "S",
+  "match": "partly",
+  "reason": "The sacrificial layer’s reaction products are intended to block or fill a filament path, but the answer does not target ceramic grain boundaries or eliminate them with a single crystal.",
+  "of": "ef7df6c1373f"
+ },
+ {
+  "n": 26,
+  "version": "S",
+  "match": "yes",
+  "reason": "The first approach captures the core cycle: filter the slurry, electrochemically reduce the clear liquid to more-soluble vanadium forms, and recycle the undissolved solid for further dissolution.",
+  "of": "4a1e698a4a09"
+ },
+ {
+  "n": 27,
+  "version": "S",
+  "match": "yes",
+  "reason": "The answer’s suggestion to invert or turn the battery to remix the acid captures the core idea of rotating the whole battery, though it does not specify motorized rotation.",
+  "of": "2156bad39bb1"
+ },
+ {
+  "n": 28,
+  "version": "S",
+  "match": "yes",
+  "reason": "The first direction proposes a guided antenna or slot-line running along the module row and uses the enclosure to shield outside interference, capturing the core idea of guiding the signal along the pack.",
+  "of": "7c395ece4f99"
+ },
+ {
+  "n": 29,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes nesting the two pack interfaces in one compact mount, but has them share guide rails rather than using two independent nested pairs of rails.",
+  "of": "47e53623af8c"
+ },
+ {
+  "n": 30,
+  "version": "S",
+  "match": "no",
+  "reason": "The answer proposes debounce, protection circuitry, and compliant contacts, but it does not implement the known solution of making the ground contact connect first with a raised, movable charger contact.",
+  "of": "41bd19b278a4"
+ },
+ {
+  "n": 1,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes thermally and electrically isolating the failing module, but does not drain its stored energy through an internal load and dissipate that energy as heat through the housing or a heat sink.",
+  "of": "2be2d8e7b2e3"
+ },
+ {
+  "n": 2,
+  "version": "D",
+  "match": "partly",
+  "reason": "It uses the existing coolant loop and valves for sensor-triggered emergency cooling, but routes coolant through a cold plate rather than diverting it to spray heads over the modules.",
+  "of": "31e6677c41a6"
+ },
+ {
+  "n": 3,
+  "version": "D",
+  "match": "yes",
+  "reason": "The first proposal captures the core idea of one multifunctional structure that cools the cells, routes vent gas, and provides a structural load path, though it does not specify the central member joining the front and rear covers.",
+  "of": "42c54d98802d"
+ },
+ {
+  "n": 4,
+  "version": "D",
+  "match": "partly",
+  "reason": "The answer proposes sealing inter-cell clearances with intumescent material, but it does not extend the spacers to the enclosure wall to create a closed compartment for each cell.",
+  "of": "56e6613833f3"
+ },
+ {
+  "n": 5,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes protective coatings on current-collector foils, but does not describe the known solution’s conductive-particle-and-binder layers beneath the active material and on the stack’s outer foils.",
+  "of": "d5fce0f1a0a3"
+ },
+ {
+  "n": 6,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes rigid alumina or mica particles to resist compaction, but does not address the known solution’s key protection against coating-solvent damage.",
+  "of": "aca5ebd1b2cb"
+ },
+ {
+  "n": 7,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes smoothly varying thermal conductance, including through staged mechanical shunts, but does not use the known solution’s compressible graphene foam whose conductivity rises as it is squeezed.",
+  "of": "f8d1e8df5a5a"
+ },
+ {
+  "n": 8,
+  "version": "D",
+  "match": "yes",
+  "reason": "The answer proposes compliant flexures for slight compression and stiff ribs or backstops that protect coolant passages from collapsing, matching the known solution’s core idea.",
+  "of": "a49ebf89eb45"
+ },
+ {
+  "n": 9,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes integrated retention features and conductive interfaces to reduce parts and improve cooling, but it omits the key solution of bonding cells directly to the cooling plate with heat-conducting adhesive held by plate grooves.",
+  "of": "f7b8f48f8905"
+ },
+ {
+  "n": 10,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes using battery and powertrain heat as an additional heat-pump source, but does not deliberately heat the battery with its own current as the known solution specifies.",
+  "of": "55a041bfec00"
+ },
+ {
+  "n": 11,
+  "version": "D",
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of splitting the pack into groups and driving them in anti-phase so their ripple cancels at the output, though it does not specify the midpoint-connected inductors.",
+  "of": "a3630dbb5fae"
+ },
+ {
+  "n": 12,
+  "version": "D",
+  "match": "yes",
+  "reason": "The answer explicitly proposes routing engine waste heat or coolant through a heat exchanger to warm the battery, matching the known solution.",
+  "of": "cd2394789265"
+ },
+ {
+  "n": 13,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes passive enclosure-based heat rejection, but it omits both key ideas: series-connected battery modules replacing the inverter and transferring switch heat into the battery cells.",
+  "of": "648a4cf644b4"
+ },
+ {
+  "n": 14,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes mechanical support methods that keep the center hollow, rather than filling it with a liquid that sets into a supporting gel column.",
+  "of": "55c52c6fc0c0"
+ },
+ {
+  "n": 15,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes reducing the bare-foil margin and protecting burrs, but misses the key geometry: terminating both electrodes within the outer curved bend rather than on the flat side.",
+  "of": "c0651ba2d5e9"
+ },
+ {
+  "n": 16,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes different tab and insulation designs but does not move the tape edge away from the bend by extending it into the next flat section.",
+  "of": "a9a5e9f94a02"
+ },
+ {
+  "n": 17,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes spatially grading the seal between a dense, moisture-resistant barrier region and a more compliant fold region, but does not use the known solution’s crystallinity gradient.",
+  "of": "cb3d9ce1a3c7"
+ },
+ {
+  "n": 18,
+  "version": "D",
+  "match": "yes",
+  "reason": "The first approach creates a groove or reduced section in the bare tab so it bends there and keeps stress from reaching the coating.",
+  "of": "0daab734962d"
+ },
+ {
+  "n": 19,
+  "version": "D",
+  "match": "yes",
+  "reason": "The first approach directly matches the known solution: it keeps an edge margin folded back while the neighboring film is applied, then lays the margin down to close the seam.",
+  "of": "ba1f24af098a"
+ },
+ {
+  "n": 20,
+  "version": "D",
+  "match": "partly",
+  "reason": "The answer shares the idea of keeping the slurry mobile for leveling and then immobilizing it before drying, but it mainly proposes curing or heating-triggered gelation rather than cooling the coated layers to thicken them.",
+  "of": "20a746fc10f9"
+ },
+ {
+  "n": 21,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes adding a lithium reserve through existing manufacturing steps, but it omits the key solution of a lithium-foil frame around the anode that touches only its tab and transfers lithium inside the finished cell.",
+  "of": "8d0ca92ec021"
+ },
+ {
+  "n": 22,
+  "version": "D",
+  "match": "yes",
+  "reason": "It describes keeping a standby roll loaded and pre-taped, then automatically splicing it to the running web when the first roll runs out.",
+  "of": "62346e819efe"
+ },
+ {
+  "n": 23,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes a function-split bilayer with electrode-facing adhesive and an open ceramic transport layer, but omits the known solution’s distinct soft film-forming ceramic binder and particulate electrode-adhering top layer.",
+  "of": "868cdd7f355b"
+ },
+ {
+  "n": 24,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes oxidation-resistant chemistry incorporated into or applied to the separator, but does not use the known solution’s small rubber addition.",
+  "of": "243af44068c2"
+ },
+ {
+  "n": 25,
+  "version": "D",
+  "match": "yes",
+  "reason": "It directly proposes filling ceramic grain boundaries with Li+-conducting, electron-blocking films to prevent lithium metal penetration while preserving ion transport, matching the known solution’s boundary-engineering approach.",
+  "of": "b39600adf82b"
+ },
+ {
+  "n": 26,
+  "version": "D",
+  "match": "partly",
+  "reason": "It uses electrochemical reduction to make vanadium more soluble, but omits the key step of separating undissolved solids and electrolyzing only the clear solution, then recycling the solids through further cycles.",
+  "of": "d3a4faeb92c6"
+ },
+ {
+  "n": 27,
+  "version": "D",
+  "match": "yes",
+  "reason": "The answer’s electromagnetic circulation and thermosiphon proposals share the core idea of mixing the acid inside the sealed battery, though they do not use motor-driven rotation.",
+  "of": "96a2d664af8e"
+ },
+ {
+  "n": 28,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes a resonant slot/aperture that guides the signal and rejects interference, but it omits the key arrangement of antennas in a straight line beneath a grooved metal part.",
+  "of": "440cee5dae07"
+ },
+ {
+  "n": 29,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes retractable or deployable features selected by pack size, rather than nesting two independent fixed guide-rail pairs with the narrower pair between the wider pair.",
+  "of": "b0c3e42f5a6e"
+ },
+ {
+  "n": 30,
+  "version": "D",
+  "match": "partly",
+  "reason": "It uses mechanical contact sequencing to reduce connection transients, but does not specify that the ground contact connects first or that it is movable and yields as the other contact closes.",
+  "of": "7370765538a7"
+ },
+ {
+  "n": 1,
+  "version": "F",
+  "match": "yes",
+  "reason": "The first approach directly drains the failing module’s stored energy into a dump resistor and sheds the resulting heat through the cooling plate, matching the known solution.",
+  "of": "2a4c0f4d4ce0"
+ },
+ {
+  "n": 2,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 1 uses a sensor-triggered valve to divert the existing coolant loop to the overheating module, matching the core idea of reusing the loop for emergency cooling.",
+  "of": "8698a20bb28b"
+ },
+ {
+  "n": 3,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes a central between-row member combining cooling and gas venting, but does not make that member the structural spine joining the front and rear covers.",
+  "of": "18459377b8b5"
+ },
+ {
+  "n": 4,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes barriers that may reduce inter-cell gas and particle transfer, but does not extend and seal the spacers to the enclosure wall to create closed compartments.",
+  "of": "947f56919a1c"
+ },
+ {
+  "n": 5,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes segmented electrodes, adaptive separator barriers, and sacrificial disconnects, but does not describe coating the foils with a conductive-particle-and-binder protective layer, including coated foils outside the stack.",
+  "of": "f0393b79a790"
+ },
+ {
+  "n": 6,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes protecting the PTC layer from pressing with compressible spacers, but it does not use the known solution of mixing inorganic filler into the polymer to resist solvent damage and squeeze-out.",
+  "of": "2b57018c2216"
+ },
+ {
+  "n": 7,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 2 uses a compliant graphite/graphene thermal bridge whose compression or contact varies to smoothly adjust heat conduction, matching the known solution’s core idea.",
+  "of": "8d72ca72aaf6"
+ },
+ {
+  "n": 8,
+  "version": "F",
+  "match": "yes",
+  "reason": "The answer proposes compliant, movable cooling structures that follow cell swelling while limiting force and preserving coolant channels, which captures the core idea of slanted ribs allowing the plate to flex without collapsing.",
+  "of": "7e4ad1aec039"
+ },
+ {
+  "n": 9,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 3 bonds each cell directly to the cold plate with thermally conductive adhesive for both retention and cooling, matching the core idea, though it omits the raised guides and adhesive grooves.",
+  "of": "b0e580b722a5"
+ },
+ {
+  "n": 10,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes using battery heat as a source for the heat pump, but does not include the key step of heating the battery with its own current or the shared compressor-and-condenser arrangement.",
+  "of": "c04bd3751e29"
+ },
+ {
+  "n": 11,
+  "version": "F",
+  "match": "yes",
+  "reason": "It describes split-pack, out-of-phase pulsing so voltage ripple cancels at the terminals, matching the known solution’s core idea.",
+  "of": "9953d74dc31f"
+ },
+ {
+  "n": 12,
+  "version": "F",
+  "match": "partly",
+  "reason": "It recognizes that warming the battery can restore power availability, but it does not use the known solution of routing hot engine coolant through a battery heat exchanger.",
+  "of": "762b939d5e7b"
+ },
+ {
+  "n": 13,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes passive cooling approaches but omits the key solution of series-switching battery modules and routing switch heat into the battery cells.",
+  "of": "8c523727b3de"
+ },
+ {
+  "n": 14,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 3 fills the hollow with a curable gel that sets into a conformal internal support for the winding.",
+  "of": "da038fd949bf"
+ },
+ {
+  "n": 15,
+  "version": "F",
+  "match": "partly",
+  "reason": "It shares the goal of keeping burrs off the flat faces by relocating or covering the bare foil, but it does not use the key solution of ending the electrodes within the outermost curved bend.",
+  "of": "a40eca26c03c"
+ },
+ {
+  "n": 16,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes tapering, compliant layers, or segmented tape, but does not extend the tape across the bend so its edge lies in the next flat section.",
+  "of": "b42426f0be97"
+ },
+ {
+  "n": 17,
+  "version": "F",
+  "match": "yes",
+  "reason": "The answer proposes a spatially graded seal with a strong, moisture-resistant outer region and a more compliant inner fold zone, matching the known solution’s core idea.",
+  "of": "59aba740ec85"
+ },
+ {
+  "n": 18,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 2 adds a defined hinge line in the bare foil away from the coating so bending occurs there, matching the known solution’s stress-directing score line.",
+  "of": "0ef32cc0ff51"
+ },
+ {
+  "n": 19,
+  "version": "F",
+  "match": "partly",
+  "reason": "It addresses corner interference by segmenting or relieving the film, but does not include the key nonadhesive edge strip that folds aside and is laid flat afterward.",
+  "of": "9f612255dd6b"
+ },
+ {
+  "n": 20,
+  "version": "F",
+  "match": "partly",
+  "reason": "It includes cooling with a chilled roll to thicken or gel the binder, but omits the paired step of heating the slurry for easy coating.",
+  "of": "1d7615d309fe"
+ },
+ {
+  "n": 21,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes a lithium-foil reservoir integrated into the cell, but not the key arrangement: a non-overlapping frame around the anode that touches only its tab and transfers lithium inside the finished cell.",
+  "of": "22e747c8cc01"
+ },
+ {
+  "n": 22,
+  "version": "F",
+  "match": "yes",
+  "reason": "The answer includes the core idea: keep a second roll ready with its leader prepared and automatically splice it to the running roll to reduce downtime.",
+  "of": "d9360e86fdee"
+ },
+ {
+  "n": 23,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes a porous interlayer that can improve adhesion while preserving ion transport, but it does not give the key two-polymer-layer design with a film-forming ceramic binder and a particulate electrode-facing layer.",
+  "of": "46cb0e988ca3"
+ },
+ {
+  "n": 24,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes metal-ion trapping skins and guard strips rather than adding a small amount of rubber to the separator to resist oxidation.",
+  "of": "39b374a4f6d0"
+ },
+ {
+  "n": 25,
+  "version": "F",
+  "match": "partly",
+  "reason": "The laminate proposal partially applies boundary blocking by interrupting through-thickness paths with interlayers, but it does not specifically block ceramic grain boundaries or eliminate them with a single crystal; the other proposals focus on pores and interface nucleation.",
+  "of": "a68ec4feadc7"
+ },
+ {
+  "n": 26,
+  "version": "F",
+  "match": "yes",
+  "reason": "It uses current to electrochemically reduce vanadium oxide into more soluble forms and recycles residual solid, matching the known solution’s core approach.",
+  "of": "e7a581833a3b"
+ },
+ {
+  "n": 27,
+  "version": "F",
+  "match": "partly",
+  "reason": "It includes controlled electrical pulsing to help mix the acid, but it omits the known solution’s central method of rotating the whole battery.",
+  "of": "1f83f9f07d5b"
+ },
+ {
+  "n": 28,
+  "version": "F",
+  "match": "yes",
+  "reason": "The first approach uses a metal channel as a shielded guided-wave path for the radio link, which captures the core idea of guiding the signal through a metal structure while blocking outside interference.",
+  "of": "b8363940b3d0"
+ },
+ {
+  "n": 29,
+  "version": "F",
+  "match": "partly",
+  "reason": "Option 2 uses a nested structure within one receptacle, echoing the known solution’s compact nesting idea, but it does not specify two independent pairs of guide rails with the narrower pair between the wider pair.",
+  "of": "b9f390dbda9b"
+ },
+ {
+  "n": 30,
+  "version": "F",
+  "match": "partly",
+  "reason": "Option 2 shares the idea of staged contact geometry, but it does not specify the key ground-first connection using a raised, movable ground contact.",
+  "of": "1bedeeb11539"
+ },
+ {
+  "n": 1,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It directly recommends draining the failing module through a switched load or resistor and shedding the energy into the cold plate, matching the known solution’s core idea.",
+  "of": "e0bbd41b2b53"
+ },
+ {
+  "n": 2,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Direction 3 uses the existing coolant loop and valves to redirect flow to the affected module, matching the known solution’s core idea of diverting coolant for emergency cooling.",
+  "of": "305ff7be84e3"
+ },
+ {
+  "n": 3,
+  "version": "Q",
+  "match": "partly",
+  "reason": "The first design captures the central member’s vent-duct and structural-spine roles, but it does not also use that member to cool the cells.",
+  "of": "083f39304124"
+ },
+ {
+  "n": 4,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The answer includes extending the spacers to seal against the enclosure walls, closing bypass paths so each cell is compartmentalized, which is the core of the known solution.",
+  "of": "2f95c85cea3d"
+ },
+ {
+  "n": 5,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Option 3 places a conductive-particle-and-binder layer between the active material and foil, matching the core coating idea, though it omits the similarly coated foils on the outside of the stack.",
+  "of": "5c21686443cc"
+ },
+ {
+  "n": 6,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It includes rigid particles to reinforce the PTC layer against pressing, but does not give the known solution of mixing an inorganic filler into the conductive polymer layer to prevent solvent damage and squeeze-out.",
+  "of": "c2d3a932aeb9"
+ },
+ {
+  "n": 7,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea: smoothly varying heat flow by compressing a compliant thermal interface, with greater compression increasing conductance.",
+  "of": "bce1b99d074a"
+ },
+ {
+  "n": 8,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Direction 2 captures the core idea of a compliant plate that follows cell swelling while internal supports preserve coolant-channel height, though it uses a thin skin and dimples/posts rather than slanted ribs.",
+  "of": "0f0cbd592f3a"
+ },
+ {
+  "n": 9,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Direction 1 matches the core idea: bond the cells directly to the cooling plate with thermally conductive adhesive so the plate both locates and cools them.",
+  "of": "99c7561f5c69"
+ },
+ {
+  "n": 10,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It mentions using battery heat as a heat-pump source, but does not propose heating the battery with its own current as the second heat source through the shared compressor and condenser.",
+  "of": "aab2fb86e65d"
+ },
+ {
+  "n": 11,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It captures the core approach of splitting the pack into two halves and circulating current between them so their voltage swings largely cancel at the output.",
+  "of": "8501619675fb"
+ },
+ {
+  "n": 12,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first option directly uses engine-heated coolant passed through a heat exchanger to warm the battery.",
+  "of": "d694b7d7d00b"
+ },
+ {
+  "n": 13,
+  "version": "Q",
+  "match": "no",
+  "reason": "The answer proposes conventional inverter stages and passive case or PCM cooling, rather than switching battery modules in series and transferring switch heat into the battery cells.",
+  "of": "77c3812573e3"
+ },
+ {
+  "n": 14,
+  "version": "Q",
+  "match": "partly",
+  "reason": "The answer shares the key function of supporting the winding from inside the hollow, but it does not use the known solution’s liquid that sets into a gel column.",
+  "of": "15912010933c"
+ },
+ {
+  "n": 15,
+  "version": "Q",
+  "match": "partly",
+  "reason": "The answer includes shortening the bare foil tail and mitigating burrs, but it does not use the key solution of ending both electrodes within the outermost curved bend rather than on a flat side.",
+  "of": "fb454c3d5b6f"
+ },
+ {
+  "n": 16,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It addresses tape wrinkling with more flexible or pre-curved application, but does not clearly extend the tape across the bend so its edge lies in the next flat section.",
+  "of": "4d3e8030a0ad"
+ },
+ {
+  "n": 17,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It proposes spatially zoning the seal to separate the strong barrier region from the flexible fold region, but does not specifically create the known high-to-low crystallinity gradient.",
+  "of": "75ce562465a5"
+ },
+ {
+  "n": 18,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The answer includes a scored or embossed hinge line in the bare tab, away from the coating, to make the foil bend there and reduce stress at the coating.",
+  "of": "a9487fca53f3"
+ },
+ {
+  "n": 19,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It mentions an adhesive-free strip on a tab, but does not describe folding that strip out of the way during the neighboring film’s application and laying it flat afterward.",
+  "of": "a6892bd85deb"
+ },
+ {
+  "n": 20,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The answer’s shear-thinning/recovery and post-coating gelation approaches capture the core idea of keeping slurry spreadable during coating, then thickening it before drying to limit layer mixing.",
+  "of": "3c7ec1fdb221"
+ },
+ {
+  "n": 21,
+  "version": "Q",
+  "match": "no",
+  "reason": "The answer proposes cathode or separator lithium donors, not a lithium-foil frame around the anode that contacts only its tab and transfers lithium inside the finished cell.",
+  "of": "5dea4061d519"
+ },
+ {
+  "n": 22,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It directly recommends a staged second roll with tape and an automatic splice, using an accumulator to keep the line running during the join.",
+  "of": "c87673beae1e"
+ },
+ {
+  "n": 23,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It includes a porous particulate adhesive on top of the ceramic to bond to the electrode while preserving pores, but it does not clearly specify the distinct soft film-forming polymer layer that binds the ceramic particles.",
+  "of": "b24be732c85c"
+ },
+ {
+  "n": 24,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It explicitly recommends trialing a small rubber or latex additive in the separator, matching the known solution’s core approach.",
+  "of": "fb90ad9ed59d"
+ },
+ {
+  "n": 25,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It includes engineering grain boundaries with electronically insulating, ion-permeable phases to limit lithium penetration, matching the boundary-blocking direction of the known solution.",
+  "of": "28269d0f05a5"
+ },
+ {
+  "n": 26,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first approach captures the core cycle: separate solids from the solution, electrolytically reduce dissolved vanadium to more soluble forms, and repeat to dissolve more V₂O₅.",
+  "of": "2163a38940f7"
+ },
+ {
+  "n": 27,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It includes motorized rocking/rotation to mix the acid, matching the known solution’s core idea.",
+  "of": "85b47b9caee9"
+ },
+ {
+  "n": 28,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It proposes using the metal enclosure or a feeder as an RF guide and shielding interference, but it omits the known solution’s aligned antennas and grooved metal cover.",
+  "of": "f0063d60f6f8"
+ },
+ {
+  "n": 29,
+  "version": "Q",
+  "match": "partly",
+  "reason": "The first option uses nested mounting geometry to fit both packs in one compact volume, but it does not describe two independent pairs of guide rails with the narrower pair between the wider pair.",
+  "of": "4fe7f6201674"
+ },
+ {
+  "n": 30,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The answer includes the core solution: make the charger’s ground contact connect first using a longer, spring-loaded contact, and enable power only after seating.",
+  "of": "437036f15604"
+ },
+ {
+  "n": 1,
+  "version": "M",
+  "match": "yes",
+  "reason": "Directions 2 and 3 propose diverting the failing module’s stored energy into a resistive load and dissipating it through the pack’s existing heat-spreading structure, matching the core solution.",
+  "of": "3d712da37792"
+ },
+ {
+  "n": 2,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 3 uses the existing coolant manifold and a triggered valve to route coolant to the overheating module, capturing the core idea of diverting the existing loop for emergency cooling.",
+  "of": "4ed2106276c4"
+ },
+ {
+  "n": 3,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea of one central member between the rows that cools the cells, routes vent gas, and structurally joins the module covers.",
+  "of": "e8c4c4f3f88b"
+ },
+ {
+  "n": 4,
+  "version": "M",
+  "match": "partly",
+  "reason": "The answer proposes thin barriers that seal or block inter-cell gaps without increasing spacing, but it does not extend the spacers to the enclosure wall and seal them into closed compartments.",
+  "of": "118d87ccad66"
+ },
+ {
+  "n": 5,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes fuse-based isolation, microcapsule sealing, and subdivided cells, but does not use the known solution’s conductive-particle-and-binder protective coatings on the foils.",
+  "of": "e57d134a4a1c"
+ },
+ {
+  "n": 6,
+  "version": "M",
+  "match": "partly",
+  "reason": "The microencapsulated-particle option shares the idea of protecting heat-sensitive material from processing damage, but the answer does not use the known solution’s inorganic filler mixed into the conductive polymer layer.",
+  "of": "1487b8aa494c"
+ },
+ {
+  "n": 7,
+  "version": "M",
+  "match": "partly",
+  "reason": "It describes progressively increasing thermal contact as temperature rises, but not the core mechanism of squeezing a compressible graphene foam to smoothly vary its conductivity.",
+  "of": "a1b7d8df3f0f"
+ },
+ {
+  "n": 8,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 3 captures the core idea of a plate that flexes to accommodate swelling while structural supports limit coolant-channel collapse, though it does not specify slanted ribs.",
+  "of": "32248a80f5e0"
+ },
+ {
+  "n": 9,
+  "version": "M",
+  "match": "partly",
+  "reason": "It partly captures the integrated cooling plate locating and retaining the cells without separate frames, but it does not give the core solution of bonding the cells directly to the cooling plate with heat-conducting adhesive and using raised features and grooves to locate the cells and retain adhesive.",
+  "of": "a3787281dae3"
+ },
+ {
+  "n": 10,
+  "version": "M",
+  "match": "partly",
+  "reason": "It proposes using battery/powertrain coolant heat as an additional heat-pump source, but does not describe heating the battery with its own current and using it through a shared compressor and condenser.",
+  "of": "b605013d0f0c"
+ },
+ {
+  "n": 11,
+  "version": "M",
+  "match": "yes",
+  "reason": "It captures the core idea of splitting the pack and driving the halves with opposing currents so their voltage swings cancel, though it describes a different circuit topology than the midpoint inductors in the known solution.",
+  "of": "ddcc8e6267c2"
+ },
+ {
+  "n": 12,
+  "version": "M",
+  "match": "yes",
+  "reason": "Direction 2 proposes using engine waste heat through a coolant-to-battery heat exchanger to warm the battery, matching the known solution.",
+  "of": "f19fa061e891"
+ },
+ {
+  "n": 13,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes passive thermal-management and battery-hybrid ideas, but it omits the core solution of series-switching battery modules to build output voltage and transferring switch heat into the battery cells.",
+  "of": "d6eb89a077dd"
+ },
+ {
+  "n": 14,
+  "version": "M",
+  "match": "yes",
+  "reason": "The first proposal directly fills the central hollow with a curable liquid that sets into a compliant supporting core, matching the known solution’s gel-column approach.",
+  "of": "9752ef41e5c2"
+ },
+ {
+  "n": 15,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes encapsulating or deploying the bare foil, but does not end the electrodes within the outermost curved bend to shorten the exposed foil and keep burrs off the flat faces.",
+  "of": "25c8f234d2f1"
+ },
+ {
+  "n": 16,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer offers alternative ways to reduce tape wrinkling, but it does not give the known solution: extending the tape across the neighboring bend into the next flat section so its edge lies outside the bend.",
+  "of": "9b013dfb1fc7"
+ },
+ {
+  "n": 17,
+  "version": "M",
+  "match": "yes",
+  "reason": "The answer proposes spatially graded seal properties, with a strong moisture-resistant region transitioning to a more ductile fold region, which captures the core idea of tailoring properties across the seal.",
+  "of": "3c2d1b10b92c"
+ },
+ {
+  "n": 18,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 2 proposes creases, slits, or notches in the bare foil to define bends away from the coated area, matching the known groove/score-line solution.",
+  "of": "3af81a4b611b"
+ },
+ {
+  "n": 19,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes separate panels, vibration-assisted placement, or pre-bending, but not leaving an unbonded edge strip to fold aside and lay flat after applying the neighboring film.",
+  "of": "bdae3b3b3fb4"
+ },
+ {
+  "n": 20,
+  "version": "M",
+  "match": "partly",
+  "reason": "It follows the broad sequence of improving flow during coating and then immobilizing the layers, but it uses ultrasonic treatment rather than heating the slurry and cooling the coated layers to thicken them.",
+  "of": "c4b4e6bf0d98"
+ },
+ {
+  "n": 21,
+  "version": "M",
+  "match": "partly",
+  "reason": "It shares the goal of supplying lithium from within the finished cell without a separate deposition step, but it does not use the specified non-overlapping lithium-foil frame touching only the anode tab.",
+  "of": "dddb89c45a28"
+ },
+ {
+  "n": 22,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 2 provides a waiting second roll with a pre-tabbed leading edge and automatically splices it onto the moving web as the first roll runs out.",
+  "of": "084b826d199d"
+ },
+ {
+  "n": 23,
+  "version": "M",
+  "match": "partly",
+  "reason": "It recognizes that adhesion should be concentrated at a porous interface to limit resistance, but it does not give the known two-layer design with a film-forming ceramic binder and a particulate electrode-facing polymer.",
+  "of": "cffe83bdffa7"
+ },
+ {
+  "n": 24,
+  "version": "M",
+  "match": "partly",
+  "reason": "It mentions adding an elastomer to the separator, but the main approach is metal scavenging rather than using a small amount of rubber to improve oxidation resistance.",
+  "of": "1a50796629d7"
+ },
+ {
+  "n": 25,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes interfacial trapping, 3D scaffolds, and tortuous layers, but does not address blocking lithium at ceramic grain boundaries or eliminating those boundaries with a single crystal.",
+  "of": "2bcdff5607f1"
+ },
+ {
+  "n": 26,
+  "version": "M",
+  "match": "partly",
+  "reason": "It includes the core idea of electrochemically reducing vanadium in the electrolyte, but omits the key sequence of separating undissolved solids, sending only clear solution to the electrolytic tank, and redissolving the solids in further cycles.",
+  "of": "4a50b2b8bde4"
+ },
+ {
+  "n": 27,
+  "version": "M",
+  "match": "partly",
+  "reason": "It includes electrical pulses as a way to promote electrolyte mixing, but it omits the known solution’s central method of rotating the whole battery.",
+  "of": "c1c1aa9c89d8"
+ },
+ {
+  "n": 28,
+  "version": "M",
+  "match": "partly",
+  "reason": "It proposes guiding the RF signal through the pack’s metal structure, capturing the signal-guidance idea, but does not specify antennas aligned beneath a grooved metal cover that also blocks interference.",
+  "of": "5f10ce761ced"
+ },
+ {
+  "n": 29,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer discusses guide rails and shared interfaces, but it does not describe nesting the narrower rail pair between the wider pair in one mount.",
+  "of": "58e2fcd58976"
+ },
+ {
+  "n": 30,
+  "version": "M",
+  "match": "partly",
+  "reason": "It proposes staged contact sequencing in the charger, but does not specify that ground connects first via a raised, movable contact that yields as the other contact closes.",
+  "of": "bc02ac4b0535"
+ },
+ {
+  "n": 1,
+  "version": "N",
+  "match": "yes",
+  "reason": "Option 2 directly proposes routing the failing module’s remaining energy through an integrated dump path and dissipating it via existing heat-sinking hardware.",
+  "of": "1c90b43691b1"
+ },
+ {
+  "n": 1,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes thermal barriers, fault-triggered isolation, and venting, but it does not drain the failing module’s stored electricity through an internal load and dissipate that energy through the housing or a heat sink.",
+  "of": "4d1c3e9a3beb"
+ },
+ {
+  "n": 2,
+  "version": "N",
+  "match": "yes",
+  "reason": "The first proposal uses the existing coolant loop and sensor-triggered valves to redirect coolant for emergency cooling, matching the known solution’s core idea, though it routes coolant through a cold plate rather than spray heads.",
+  "of": "5a4f75909c5d"
+ },
+ {
+  "n": 2,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Option 1 repurposes the existing coolant loop and uses a temperature-triggered valve to direct coolant onto the overheating module, matching the core approach.",
+  "of": "154a48f14dc3"
+ },
+ {
+  "n": 3,
+  "version": "N",
+  "match": "yes",
+  "reason": "The first direction captures the core idea: a central member between the cell rows combines cooling, gas venting, and structural support, though it adds details not in the known solution.",
+  "of": "f05a23f087ca"
+ },
+ {
+  "n": 3,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It captures the central inter-row duct that also serves as a structural load path, but does not provide the known solution’s cooling function or its role joining the front and rear covers.",
+  "of": "c24cff407d33"
+ },
+ {
+  "n": 4,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer proposes barriers that seal or redirect the inter-cell path, but it does not give the key step of extending the spacers to the enclosure wall to create a closed compartment around each cell.",
+  "of": "abf6a0f988ac"
+ },
+ {
+  "n": 4,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes barriers and gas routing to limit cross-cell propagation, but does not extend and seal the spacers to the enclosure wall to create closed compartments.",
+  "of": "4b07bcee3d31"
+ },
+ {
+  "n": 5,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer proposes fuse islands, crush-activated separator material, and mechanical disconnects, rather than coating the foils with a conductive-particle/binder protective layer and adding coated foils outside the stack.",
+  "of": "aae0ec09b48b"
+ },
+ {
+  "n": 5,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes micro-fuses, compliant separators, and rupture-seal layers, but does not describe the known solution’s conductive-particle-and-binder coating on the current collectors, including the coated foils at the stack’s exterior.",
+  "of": "b88d357c4093"
+ },
+ {
+  "n": 6,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer recognizes the need to protect the heat-sensitive function during manufacturing, but it does not use the known solution of mixing an inorganic filler into the conductive polymer to prevent solvent damage and squeeze-out.",
+  "of": "3634e5f0bfcf"
+ },
+ {
+  "n": 6,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes alternative ways to avoid or withstand pressing damage, but it does not mix an inorganic filler into the conductive polymer layer to protect it from solvent and compaction.",
+  "of": "a56ba3042620"
+ },
+ {
+  "n": 7,
+  "version": "N",
+  "match": "partly",
+  "reason": "The first option shares the key idea of smoothly increasing heat flow by increasing mechanical contact pressure, but it does not use the specified compressible graphene foam whose squeeze controls conductance.",
+  "of": "f6cf0e0e8d7c"
+ },
+ {
+  "n": 7,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Option 3 varies thermal conductance smoothly by squeezing a compliant interface pad, matching the known solution’s adjustable compression approach.",
+  "of": "e9bfdd2edd96"
+ },
+ {
+  "n": 8,
+  "version": "N",
+  "match": "partly",
+  "reason": "It captures the idea of a plate that flexes to follow swelling while preserving coolant channels, but it does not use the known solution’s slanted ribs to support the plate walls.",
+  "of": "ab0c9767080c"
+ },
+ {
+  "n": 8,
+  "version": "N2",
+  "match": "partly",
+  "reason": "The answer captures the general idea of a compliant plate that follows cell swelling while preventing channel collapse, but it does not propose supporting the plate walls with slanted ribs.",
+  "of": "cad6d870f080"
+ },
+ {
+  "n": 9,
+  "version": "N",
+  "match": "yes",
+  "reason": "Option 1 proposes adhesively coupling the cells to the cooling plate with thermally conductive material and eliminating frames, which captures the core idea.",
+  "of": "8dda01c76d3b"
+ },
+ {
+  "n": 9,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Option 3 captures the core approach of bonding cells directly to the cooling plate with thermally conductive material to provide retention and heat transfer without frames.",
+  "of": "0449b2d5181a"
+ },
+ {
+  "n": 10,
+  "version": "N",
+  "match": "partly",
+  "reason": "It includes the battery among heat sources routed to the heat pump, but misses the key idea of deliberately heating the battery with its own current and using it as a second source through the shared compressor and condenser.",
+  "of": "ec1c3d35e357"
+ },
+ {
+  "n": 10,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes using battery heat as a heat-pump source, but does not include the key step of heating the battery with its own current or the shared compressor-and-condenser arrangement.",
+  "of": "8f5a0495b2c3"
+ },
+ {
+  "n": 11,
+  "version": "N",
+  "match": "yes",
+  "reason": "The first approach captures the core idea by splitting the pack and circulating current between sections with phase-shifted heating, using inductors to smooth ripple so terminal voltage stays nearly constant.",
+  "of": "6daa2622b17d"
+ },
+ {
+  "n": 11,
+  "version": "N2",
+  "match": "partly",
+  "reason": "Option 3 captures the goal of cancelling heating-induced ripple to keep the bus voltage steady, but it does not describe the known solution’s split-pack, midpoint-inductor current transfer.",
+  "of": "30f034eac556"
+ },
+ {
+  "n": 12,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 3 proposes using engine coolant through a heat exchanger to warm a battery boost module, which contains the known solution’s core idea.",
+  "of": "a9bb2be26d7f"
+ },
+ {
+  "n": 12,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Option 2 proposes using engine coolant or exhaust waste heat through a heat exchanger to warm the battery, matching the known solution.",
+  "of": "0f44dce8734e"
+ },
+ {
+  "n": 13,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer proposes alternative passive cooling and carrying schemes, but it omits the core approach of switching battery modules in series to replace the inverter and routing switch heat into the battery cells.",
+  "of": "5d6adbe7ecc7"
+ },
+ {
+  "n": 13,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It discusses passive cooling and integrating heat spreaders with the battery, but omits building output voltage by switching battery modules in series and does not clearly route switch heat into the cells.",
+  "of": "11a902375b81"
+ },
+ {
+  "n": 14,
+  "version": "N",
+  "match": "partly",
+  "reason": "It recognizes that internal support can prevent the winding from collapsing, but it proposes mechanical inserts or mandrels rather than filling the hollow with a liquid that sets into a gel column.",
+  "of": "ddcb9957b37e"
+ },
+ {
+  "n": 14,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It includes a swellable gel as one possible support, but does not propose filling the hollow with a liquid that sets into a supporting gel column.",
+  "of": "e75e948d7efd"
+ },
+ {
+  "n": 15,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer shares the goal of keeping bare-foil burrs away from flat faces and reducing unused volume, but it does not use the known solution’s key geometry of ending both electrodes within the outermost curved bend.",
+  "of": "044fecf905e2"
+ },
+ {
+  "n": 15,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes tucking, coating, or spacing the foil edge, but does not implement the key solution of ending both electrodes within the outermost curved bend rather than on the flat side.",
+  "of": "358445059298"
+ },
+ {
+  "n": 16,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer proposes compliant or tapered tape to reduce wrinkling, but it does not give the key placement: extending the tape across the bend into the next flat section so its edge is away from the bend.",
+  "of": "b9be81f06ca5"
+ },
+ {
+  "n": 16,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes ways to reduce wrinkling while preserving puncture protection, but it does not place the tape edge beyond the bend and into the next flat section.",
+  "of": "84a241f2c135"
+ },
+ {
+  "n": 17,
+  "version": "N",
+  "match": "partly",
+  "reason": "It proposes spatially varying stiffness with strong, barrier-focused regions and compliant fold zones, but does not use the known solution’s high-outer/low-inner crystallinity gradient.",
+  "of": "11408c81b933"
+ },
+ {
+  "n": 17,
+  "version": "N2",
+  "match": "partly",
+  "reason": "The answer captures the general idea of separating strength/barrier performance from fold flexibility through locally graded material properties, but it does not specify the known solution’s high-to-low crystallinity gradient across the seal.",
+  "of": "8c7dae4a08a4"
+ },
+ {
+  "n": 18,
+  "version": "N",
+  "match": "yes",
+  "reason": "The first proposal creates a crease or hinge in the bare tab away from the coating so bending concentrates there, matching the known solution’s core idea.",
+  "of": "9b029a6db7f6"
+ },
+ {
+  "n": 18,
+  "version": "N2",
+  "match": "yes",
+  "reason": "The answer proposes a deliberate crease or locally thinned band in the bare foil away from the coating to make the bend occur there, matching the known groove/score-line solution.",
+  "of": "4ed7747354af"
+ },
+ {
+  "n": 19,
+  "version": "N",
+  "match": "partly",
+  "reason": "It proposes pre-folded corner tabs and sequencing that avoid blocking the neighboring film, but it does not use the key adhesive-free edge strip that can be folded aside and laid flat afterward.",
+  "of": "1fb21caa3975"
+ },
+ {
+  "n": 19,
+  "version": "N2",
+  "match": "yes",
+  "reason": "The answer includes the core idea of folding corner tabs away while applying neighboring film and laying them flat afterward, though it adds unrelated methods.",
+  "of": "6d1a8193e5c5"
+ },
+ {
+  "n": 20,
+  "version": "N",
+  "match": "partly",
+  "reason": "It shares the general idea of immobilizing binder before drying, especially via pre-gelation, but misses the known solution’s key heat-for-coating then cool-to-thicken approach.",
+  "of": "d4d5ea1f32b4"
+ },
+ {
+  "n": 20,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It shares the idea of thickening or immobilizing the binder after coating to limit migration, but it does not use the known solution’s sequence of heating the slurry for coating and cooling the coated layers before drying.",
+  "of": "e1bacd94a08f"
+ },
+ {
+  "n": 21,
+  "version": "N",
+  "match": "partly",
+  "reason": "The third approach shares the broad idea of an in-cell lithium source that transfers lithium to the anode during formation, but it does not give the specific non-overlapping foil frame that contacts only the anode tab.",
+  "of": "a239a8eb4da3"
+ },
+ {
+  "n": 21,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes slurry additives, calender transfer, or electrolyte-based prelithiation, rather than placing a non-overlapping lithium-foil frame that touches the anode tab and transfers lithium inside the finished cell.",
+  "of": "f7eb2db7057b"
+ },
+ {
+  "n": 22,
+  "version": "N",
+  "match": "yes",
+  "reason": "The flying-splice option stages a second roll with its leading edge pre-taped and automatically joins it to the running web at runout, matching the known solution.",
+  "of": "0e494f7e7f44"
+ },
+ {
+  "n": 22,
+  "version": "N2",
+  "match": "yes",
+  "reason": "The turret-unwind proposal stages a second roll with its leading edge prepared and automatically splices it to the running web, matching the core solution.",
+  "of": "e4bab4342fb4"
+ },
+ {
+  "n": 23,
+  "version": "N",
+  "match": "partly",
+  "reason": "It captures the general idea of localizing adhesion at the surface while keeping pores open, but it does not give the known solution’s two distinct polymer layers and their respective roles.",
+  "of": "3a80bbd2e034"
+ },
+ {
+  "n": 23,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It addresses adhesion with porous, localized adhesive structures that preserve ionic pathways, but it does not give the known solution’s two-layer structure with distinct ceramic-binding and electrode-adhering polymers.",
+  "of": "b8df5505905e"
+ },
+ {
+  "n": 24,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer focuses on impurity capture and barrier layers; its brief mention of elastomer is for flexibility, not adding rubber to resist oxidation.",
+  "of": "7c53a911eb86"
+ },
+ {
+  "n": 24,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes modifying the separator with localized stabilizers to resist oxidation, but it does not include the known solution’s key measure of adding a small amount of rubber.",
+  "of": "80962edcadfb"
+ },
+ {
+  "n": 25,
+  "version": "N",
+  "match": "partly",
+  "reason": "It proposes blocking lithium growth at ceramic-layer interfaces with interlayers, but it does not specifically target grain boundaries or eliminate them with a single crystal.",
+  "of": "77251915d7cf"
+ },
+ {
+  "n": 25,
+  "version": "N2",
+  "match": "yes",
+  "reason": "It directly proposes decorating ceramic grain boundaries with a lithiophobic phase to block lithium propagation, matching the known solution’s grain-boundary approach.",
+  "of": "9786e23c083c"
+ },
+ {
+  "n": 26,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 1 uses electrochemical reduction to convert V(V) into more soluble forms, matching the known solution’s core idea, though it applies the current directly to the slurry rather than first separating the clear solution.",
+  "of": "ab46dc75826c"
+ },
+ {
+  "n": 26,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It includes electrochemical reduction to make vanadium more soluble, but omits the key sequence of separating the undissolved solid, electrolyzing only the clear solution, and repeating the cycle on the solid.",
+  "of": "9fd862abdf27"
+ },
+ {
+  "n": 27,
+  "version": "N",
+  "match": "yes",
+  "reason": "The answer’s methods all aim to remix the stratified acid inside the sealed battery, which is the core idea of the known solution, though they do not rotate the battery.",
+  "of": "6455c1d44d92"
+ },
+ {
+  "n": 27,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It mentions electrical pulses as an optional aid, but omits the known solution’s core method of rotating the whole battery to mix the acid.",
+  "of": "a191487674b4"
+ },
+ {
+  "n": 28,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 1 uses a metal enclosure channel to guide the RF link between boards while shielding it from outside interference, matching the known solution’s core idea.",
+  "of": "344980c0d0e6"
+ },
+ {
+  "n": 28,
+  "version": "N2",
+  "match": "partly",
+  "reason": "Option 2 captures the idea of using metal to guide the RF signal and reduce outside interference, but it omits the aligned antennas and grooved metal cover that define the known solution.",
+  "of": "b765e3599833"
+ },
+ {
+  "n": 29,
+  "version": "N",
+  "match": "partly",
+  "reason": "It proposes nested small- and large-pack interfaces within one bay, but it does not use the key solution of two independent guide-rail pairs with the narrower pair between the wider pair.",
+  "of": "127552895db6"
+ },
+ {
+  "n": 29,
+  "version": "N2",
+  "match": "partly",
+  "reason": "Option 2 uses a compact shared mount with a stowed insert, but it does not describe the known solution’s two independent rail pairs nested with the narrower pair between the wider pair.",
+  "of": "3d2531920990"
+ },
+ {
+  "n": 30,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer proposes staged contact engagement to smooth connection, but it does not implement the key ground-first movable contact arrangement.",
+  "of": "5a78a158d029"
+ },
+ {
+  "n": 30,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer discusses limiting charging transients but misses the known solution’s core idea: ensuring ground connects first using a raised, movable ground contact that yields as the other contact closes.",
+  "of": "9906079b5b96"
+ }
+]

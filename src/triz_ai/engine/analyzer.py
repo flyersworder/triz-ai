@@ -60,6 +60,7 @@ def analyze_contradiction(
     llm_client: LLMClient,
     store: PatentRepository | None = None,
     research_tools: list | None = None,
+    check: bool = True,
 ) -> AnalysisResult:
     """Technical contradiction analysis pipeline.
 
@@ -69,7 +70,8 @@ def analyze_contradiction(
     3. Looks up contradiction matrix for recommended principles
     4. Searches patent store for examples (search-stage research tools run here)
     5. Generates solution directions
-    6. Runs enrichment-stage research tools
+    6. Checks them: repairs or replaces ideas that would not work (unless `check` is off)
+    7. Runs enrichment-stage research tools
     """
     # Step 1: Extract contradiction
     contradiction = llm_client.extract_contradiction(problem_text)
@@ -120,6 +122,7 @@ def analyze_contradiction(
     # Step 5: Generate solution directions
     solution_directions = []
     suggestions_error = None
+    ideas_checked = None
     if recommended_principles:
         try:
             directions = llm_client.generate_solution_directions(
@@ -135,6 +138,17 @@ def analyze_contradiction(
             logger.warning(
                 "Solution direction generation failed, continuing without", exc_info=True
             )
+
+    # Step 6: The principles lead to unusual ideas, which often would not work as they are
+    if check and solution_directions:
+        ideas_checked = False
+        try:
+            checked = llm_client.check_ideas(problem_text, directions.directions)
+            if checked.directions:
+                solution_directions = [d.model_dump() for d in checked.directions]
+                ideas_checked = True
+        except Exception as error:
+            logger.warning("The ideas could not be checked, keeping them as they are: %s", error)
 
     improving_dict = {"id": improving.id, "name": improving.name}
     worsening_dict = {"id": worsening.id, "name": worsening.name}
@@ -162,6 +176,7 @@ def analyze_contradiction(
             "contradiction_confidence": contradiction.confidence,
             "recommended_principles": recommended_principles,
             "common_principles": filled_up,
+            "ideas_checked": ideas_checked,
             "ai_written_entry": is_ai_written(
                 contradiction.improving_param, contradiction.worsening_param
             ),

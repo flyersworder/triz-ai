@@ -105,6 +105,19 @@ triz-ai consolidate
 triz-ai matrix stats
 ```
 
+## What to expect from `analyze`
+
+**Use it to find unusual ideas worth exploring, not the most practical solution.** We compared its TRIZ route for technical contradictions with a plain prompt to the same model, on problems about batteries and power electronics:
+
+| Which answer won? (three AI judges) | `analyze` | Plain prompt | Tie |
+|---|---|---|---|
+| More novel | 24 | 2 | 4 |
+| More useful | 3 | 17 | 10 |
+
+`analyze` first lets TRIZ lead to ideas. A second step then checks whether they can work, and repairs or replaces those that cannot. With this step, the suggestions were more useful than without it for all 30 problems.
+
+A stronger model also helps a lot: with `--model openrouter/anthropic/claude-sonnet-5.6`, suggestions were better for 59 of 60 problems, at about 1 cent per answer (tested before the second step was added). `--deep` takes minutes and showed no benefit. The judges were not tested on novelty, and the other five methods were not compared. See the [data, scripts and limits](https://github.com/flyersworder/triz-ai/tree/main/experiments/method-test).
+
 ## Do I need a patent database?
 
 **No, not for `analyze`.** We compared answers on 60 problems about batteries and power electronics, with 2,000 patents per field. Three AI judges picked the more useful answer with mentions of the sources removed:

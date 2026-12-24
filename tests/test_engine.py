@@ -53,6 +53,7 @@ def mock_llm():
             )
         ]
     )
+    client.check_ideas.side_effect = lambda _, ideas: SolutionDirectionBatch(directions=ideas)
     client.generate_solution_directions.return_value = SolutionDirectionBatch(
         directions=[
             SolutionDirection(

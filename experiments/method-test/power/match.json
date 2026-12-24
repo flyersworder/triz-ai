@@ -1,0 +1,1682 @@
+[
+ {
+  "n": 1,
+  "version": "P",
+  "match": "yes",
+  "reason": "It explicitly describes using the existing DC-DC converter in reverse from the 12V auxiliary battery, with current-limited precharge while contactors are open, independent of traction-battery charge.",
+  "of": "0972710ee174"
+ },
+ {
+  "n": 2,
+  "version": "P",
+  "match": "yes",
+  "reason": "The first approach continuously limits cross-feed to the healthy converter’s spare capacity, while allowing the orphaned side’s battery to cover any remaining demand.",
+  "of": "a1e552f231ec"
+ },
+ {
+  "n": 3,
+  "version": "P",
+  "match": "partly",
+  "reason": "It proposes an independent HV-side energy reservoir to keep the circuitry alive after traction-battery loss, but does not give the known solution’s small auxiliary battery inside the HV area as the power source.",
+  "of": "4795855c27c6"
+ },
+ {
+  "n": 4,
+  "version": "P",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea: place the backside power module in a direct, short connection to the processor package, bypassing the board planes and solder-ball path.",
+  "of": "25a3782c5dec"
+ },
+ {
+  "n": 5,
+  "version": "P",
+  "match": "yes",
+  "reason": "Direction 2 matches the core solution: shunt the load with a normally closed switch in standby to bypass leakage, then open it before enabling the breaker.",
+  "of": "c59f2523d446"
+ },
+ {
+  "n": 6,
+  "version": "P",
+  "match": "yes",
+  "reason": "It reuses existing per-pack bidirectional DC/DC channels to transfer energy from high-SOC packs through the common DC bus into low-SOC packs rather than dissipating it.",
+  "of": "747d6cd08e76"
+ },
+ {
+  "n": 7,
+  "version": "P",
+  "match": "yes",
+  "reason": "The first approach ramps the healthy pole down to match the capability-limited pole, capturing the core idea of making both poles operate at substantially the same power to keep neutral current near zero.",
+  "of": "3502fc5ae10b"
+ },
+ {
+  "n": 8,
+  "version": "P",
+  "match": "partly",
+  "reason": "The micro-charge-packet test uses a known current and measures voltage change over time to estimate capacitance, but it does not use the startup charging interval between voltage thresholds as in the known solution.",
+  "of": "41b17c887b3a"
+ },
+ {
+  "n": 9,
+  "version": "P",
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of making the electronics a plug-in, replaceable module while keeping the panel’s permanent wiring undisturbed.",
+  "of": "9e5f2822a850"
+ },
+ {
+  "n": 10,
+  "version": "P",
+  "match": "partly",
+  "reason": "It recognizes body-diode conduction and uses its forward-voltage level with temperature adjustment, but it does not adapt the existing overcurrent threshold using a replica transistor as the known solution does.",
+  "of": "0b9aa89186f2"
+ },
+ {
+  "n": 11,
+  "version": "P",
+  "match": "partly",
+  "reason": "It proposes coupled magnetic structures and parallel secondary/current-sharing concepts, but omits the key series-primary, parallel-secondary full-bridge topology and its core-side switch placement.",
+  "of": "1c2183c9098e"
+ },
+ {
+  "n": 12,
+  "version": "P",
+  "match": "yes",
+  "reason": "The first approach uses negative inductor current to offset the positive current from minimum-on-time pulses, matching the known solution’s core charge-cancellation idea.",
+  "of": "eff7b7a1b89a"
+ },
+ {
+  "n": 13,
+  "version": "P",
+  "match": "no",
+  "reason": "The answer proposes capacitor reconfiguration, charge balancing, and a clamp rather than timing input-side series switches to block the capacitor-to-input path during surge-prone intervals.",
+  "of": "7cd17a3c71ac"
+ },
+ {
+  "n": 14,
+  "version": "P",
+  "match": "partly",
+  "reason": "It captures stage-count control with bypassing and protection to prevent LV-device overstress, but it does not preserve the known solution’s key arrangement of an always-active LV first stage followed by stoppable HV stages.",
+  "of": "5f2a33da2933"
+ },
+ {
+  "n": 15,
+  "version": "P",
+  "match": "partly",
+  "reason": "It captures asymmetric gate control and using existing transformer current to discharge switch capacitances, but omits the specific both-low-side/both-SR freewheeling interval and sequenced turn-offs that define the known solution.",
+  "of": "6c5e8f3f0ccd"
+ },
+ {
+  "n": 16,
+  "version": "P",
+  "match": "yes",
+  "reason": "It detects excessive input/bulk voltage, inhibits switching, and actively discharges the bulk capacitor, though it uses different sensing and discharge paths than the known solution.",
+  "of": "10e1b4ac9f3a"
+ },
+ {
+  "n": 17,
+  "version": "P",
+  "match": "partly",
+  "reason": "It includes a conditional low-side refresh pulse that recharges the bootstrap capacitor, but triggers it from low VBS rather than elapsed low-side off-time, and the other proposals use alternative supplies.",
+  "of": "e07a519d3172"
+ },
+ {
+  "n": 18,
+  "version": "P",
+  "match": "no",
+  "reason": "The answer proposes isolating or bypassing the fault and diverting energy, but it does not use the key solution of turning on switches in both arms to share generator current.",
+  "of": "b1b2526c5488"
+ },
+ {
+  "n": 19,
+  "version": "P",
+  "match": "partly",
+  "reason": "It captures the broad idea of controlling charge delivery to limit current during a fast voltage rise, but omits the key method of tracking a programmable ramp by adjusting transfer-phase duty cycle based on a flying-capacitor voltage comparison.",
+  "of": "78afa2c395cb"
+ },
+ {
+  "n": 20,
+  "version": "P",
+  "match": "partly",
+  "reason": "It discusses bumpless mode changes and briefly mentions valley-current ripple regulation, but it misses the key method of clamping current demand to at least half the inductor ripple and offsetting the comparator threshold by that amount.",
+  "of": "924fd5c742c8"
+ },
+ {
+  "n": 21,
+  "version": "P",
+  "match": "partly",
+  "reason": "It proposes shared, time-slotted signaling to reduce per-phase connections, but does not combine the interleaved PWM pulses into one signal and split them back out at a power-stage module.",
+  "of": "f046770fea49"
+ },
+ {
+  "n": 22,
+  "version": "P",
+  "match": "partly",
+  "reason": "The answer recognizes that the body-diode return path must be bypassed or avoided to replenish floating supplies while the output stack is off, but it does not give the specific reference-charging circuit with an output-voltage-selected active clamp.",
+  "of": "f7d29f9ca920"
+ },
+ {
+  "n": 23,
+  "version": "P",
+  "match": "no",
+  "reason": "The answer proposes ripple buffering, feedforward/filtering, or active compensation rather than adapting the voltage-loop error gain to load changes as specified in the known solution.",
+  "of": "86bd164eae1f"
+ },
+ {
+  "n": 24,
+  "version": "P",
+  "match": "partly",
+  "reason": "Direction 2 captures the key idea of latching a trigger and deferring it rather than dropping it, but it does not specify waiting for the high-side switch to turn off and the minimum off time to expire.",
+  "of": "4e594c1480b8"
+ },
+ {
+  "n": 25,
+  "version": "P",
+  "match": "partly",
+  "reason": "The first approach addresses propagation-delay mismatch and corrects the error near the mode boundary, but none of the approaches adaptively shrink the switching-signal delay as the error voltage rises above the reference.",
+  "of": "814367ffeb90"
+ },
+ {
+  "n": 26,
+  "version": "P",
+  "match": "partly",
+  "reason": "It includes current-domain serial signaling, but does not use the key mechanism: drawing pulses from OUT and sensing them through a mirror of the pass-device current while the regulator supplies them.",
+  "of": "a0994c23bd62"
+ },
+ {
+  "n": 27,
+  "version": "P",
+  "match": "yes",
+  "reason": "The second approach embeds a core in a board slot and forms turns around it, decoupling turn count from board layers, which captures the known solution’s core idea.",
+  "of": "1ea1c71ccde0"
+ },
+ {
+  "n": 28,
+  "version": "P",
+  "match": "partly",
+  "reason": "It includes trickle-charging the bootstrap capacitor, but uses power from the DC bus rather than the specified floating charge pump that draws charge from the switching node.",
+  "of": "fd1cedb4395b"
+ },
+ {
+  "n": 29,
+  "version": "P",
+  "match": "no",
+  "reason": "The answer proposes bus-gain changes, secondary reconfiguration, and load shedding, but omits the key technique of briefly turning on another phase’s secondary rectifiers during primary dead time to store and release extra resonant-tank energy.",
+  "of": "31e471f9d48d"
+ },
+ {
+  "n": 30,
+  "version": "P",
+  "match": "yes",
+  "reason": "The first approach adds a primary-side freewheel path that carries resonant current during zero intervals, bypassing the main bridge—the core idea of the known solution.",
+  "of": "3bba8052c78d"
+ },
+ {
+  "n": 1,
+  "version": "S",
+  "match": "yes",
+  "reason": "It includes the core approach: reverse the existing DC-DC converter with the high-voltage contactor open and use the auxiliary battery to ramp the bus voltage with current limiting.",
+  "of": "45eff416925f"
+ },
+ {
+  "n": 2,
+  "version": "S",
+  "match": "yes",
+  "reason": "It gives the core solution: dynamically limit cross-domain transfer to the healthy converter’s spare capacity, with the orphaned side’s battery supplying the remainder.",
+  "of": "6dd610138780"
+ },
+ {
+  "n": 3,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes backup power paths that keep discharge-critical high-voltage circuits operating, but none uses the known solution’s small auxiliary battery inside the high-voltage area.",
+  "of": "994111b798ca"
+ },
+ {
+  "n": 4,
+  "version": "S",
+  "match": "partly",
+  "reason": "The answer recognizes the goal of reducing board-path impedance and proposes package-level or vertical power delivery, but it does not give the key solution: a through-board opening that seats the module directly against the processor substrate.",
+  "of": "b50d6b6d254a"
+ },
+ {
+  "n": 5,
+  "version": "S",
+  "match": "yes",
+  "reason": "The standby bleeder in direction 1 provides a conducting shunt across the load to divert leakage, matching the core idea, though it limits rather than necessarily minimizes the load voltage.",
+  "of": "af0ad06e6b53"
+ },
+ {
+  "n": 6,
+  "version": "S",
+  "match": "no",
+  "reason": "It proposes auxiliary-load shifting, pack bypassing, and SOC estimation, but omits the known solution’s core method of transferring charge between packs through their existing bidirectional converters and common DC bus.",
+  "of": "753b0853a461"
+ },
+ {
+  "n": 7,
+  "version": "S",
+  "match": "yes",
+  "reason": "The weakest-pole current-matching approach limits both poles to what the weaker pole can carry and ramps them back together, reflecting the known solution’s core of making both poles operate alike.",
+  "of": "2a9348028e2e"
+ },
+ {
+  "n": 8,
+  "version": "S",
+  "match": "yes",
+  "reason": "It uses a known current and measures the capacitor’s voltage change over time to calculate capacitance, which is the core measurement idea, though it proposes testing by discharge rather than during startup charging.",
+  "of": "bde0f3f1e79d"
+ },
+ {
+  "n": 9,
+  "version": "S",
+  "match": "partly",
+  "reason": "It captures the plug-in, replaceable-electronics idea and avoids disturbing field wiring, but does not use the separate enclosure mounted as a lift-off-hinged panel door.",
+  "of": "4ecfcac8c1e3"
+ },
+ {
+  "n": 10,
+  "version": "S",
+  "match": "partly",
+  "reason": "It recognizes temperature-dependent threshold adjustment and the body-diode clamp, but does not use a replica diode’s forward voltage to make the threshold track that clamp.",
+  "of": "f3a1ec18ade2"
+ },
+ {
+  "n": 11,
+  "version": "S",
+  "match": "no",
+  "reason": "The answer proposes unrelated cooling, LLC/multiphase, and vertical-delivery approaches, but does not give the known series-primary/parallel-secondary full-bridge topology or its shared-core, switch-placement arrangement.",
+  "of": "8a08c5f2bfd2"
+ },
+ {
+  "n": 12,
+  "version": "S",
+  "match": "yes",
+  "reason": "It proposes allowing inductor current to go negative after the minimum-on-time pulse so reverse current cancels the excess positive charge, which captures the known solution’s core idea.",
+  "of": "3639fbcd9224"
+ },
+ {
+  "n": 13,
+  "version": "S",
+  "match": "yes",
+  "reason": "It proposes a back-to-back input-path switch that blocks charging when the storage-capacitor voltage sum approaches the input voltage, capturing the core reverse-current prevention idea.",
+  "of": "d854bd2a5418"
+ },
+ {
+  "n": 14,
+  "version": "S",
+  "match": "partly",
+  "reason": "It recognizes voltage-dependent stage selection and protecting low-voltage devices, but it does not preserve the key arrangement of always keeping the first low-voltage stage active while bypassing only later high-voltage stages.",
+  "of": "4b0b9918ee57"
+ },
+ {
+  "n": 15,
+  "version": "S",
+  "match": "partly",
+  "reason": "The answer proposes timing existing switches and currents to achieve ZVS without added inductors, but it does not give the key both-low-side-and-both-rectifier freewheeling interval and sequenced turn-offs that short the transformer and discharge switch capacitances.",
+  "of": "f5229f943ca6"
+ },
+ {
+  "n": 16,
+  "version": "S",
+  "match": "partly",
+  "reason": "It includes threshold-based overvoltage detection and stopping gate drive, plus ways to discharge the bulk capacitor, but it omits the known solution’s switch-node averaging and its primary-winding/current-limited transistor discharge path.",
+  "of": "2f7bb9511130"
+ },
+ {
+  "n": 17,
+  "version": "S",
+  "match": "yes",
+  "reason": "It includes a maximum-off-time timer that triggers a low-side refresh pulse, which captures the core of the known solution, even though it does not explicitly say to OR the pulse into the PWM signal.",
+  "of": "c73863d5bbc2"
+ },
+ {
+  "n": 18,
+  "version": "S",
+  "match": "partly",
+  "reason": "It recognizes active short-circuiting the generator for protection, but it does not turn on both arms to share current and instead explicitly avoids the opposite side.",
+  "of": "3511fd246b89"
+ },
+ {
+  "n": 19,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes ramping the output with duty-modulated charge packets and comparator-based throttling, but does not use the specified flying-capacitor-voltage comparison to control transfer-phase duty cycle.",
+  "of": "012184c1fd74"
+ },
+ {
+  "n": 20,
+  "version": "S",
+  "match": "partly",
+  "reason": "It includes an adaptive minimum peak-current value based on Vin and Vout, but omits the key method of calculating half the inductor ripple, clamping current demand to that minimum, and adding or subtracting it to set the comparator threshold.",
+  "of": "0b5d5fe23fea"
+ },
+ {
+  "n": 21,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes sharing a PWM line among grouped phases and locally distributing pulses, but it does not describe combining distinct time-shifted phase PWMs into one mixed signal and splitting them back out.",
+  "of": "e669f0655f1d"
+ },
+ {
+  "n": 22,
+  "version": "S",
+  "match": "yes",
+  "reason": "The auxiliary switch in direction 1 provides an active return path around the blocking body diode while the main FETs are off, matching the core clamp idea.",
+  "of": "179375ee46dd"
+ },
+ {
+  "n": 23,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes raising voltage-loop gain during transients and keeping it low in steady state, but does not give the key load-dependent rule of reducing gain as load increases.",
+  "of": "09b17fb4c08f"
+ },
+ {
+  "n": 24,
+  "version": "S",
+  "match": "yes",
+  "reason": "The first approach directly matches the known solution: each secondary latches an early trigger and executes it once its blocking conditions, including minimum off-time, clear, without feedback.",
+  "of": "a323655fc233"
+ },
+ {
+  "n": 25,
+  "version": "S",
+  "match": "partly",
+  "reason": "It captures the idea of applying full correction near the mode transition and easing it as higher duty is needed, but it does not use the specified error-dependent switching-signal delay.",
+  "of": "02b960b291a5"
+ },
+ {
+  "n": 26,
+  "version": "S",
+  "match": "yes",
+  "reason": "The first method sends data as switched output-load current pulses and senses them through a pass-device current mirror, matching the known solution’s core idea.",
+  "of": "9370d6b067f7"
+ },
+ {
+  "n": 27,
+  "version": "S",
+  "match": "partly",
+  "reason": "The embedded cavity coil partly achieves turns independent of PCB layers and footprint, but it does not use the key approach of wrapping wire around a magnetic body embedded in the board.",
+  "of": "f071ce2ff76b"
+ },
+ {
+  "n": 28,
+  "version": "S",
+  "match": "partly",
+  "reason": "It proposes a trickle charge pump to replenish the bootstrap capacitor, but sources it from VCC rather than using the known floating pump that draws charge from the switching node and needs no high-voltage-rail connection.",
+  "of": "9c06d460ae23"
+ },
+ {
+  "n": 29,
+  "version": "S",
+  "match": "yes",
+  "reason": "The first option captures the known solution: during power-down, phase-stagger secondary synchronous-rectifier conduction in another phase’s primary dead time to store resonant-tank energy and extend hold-up.",
+  "of": "ada446f33a27"
+ },
+ {
+  "n": 30,
+  "version": "S",
+  "match": "yes",
+  "reason": "It includes a back-to-back MOSFET freewheeling clamp that bypasses the bridge during zero intervals, matching the known solution’s central idea, though it differs on control details.",
+  "of": "fb90e75117bc"
+ },
+ {
+  "n": 1,
+  "version": "D",
+  "match": "yes",
+  "reason": "Direction 1 gives the known solution: reverse the existing DC-DC converter from the auxiliary battery with the contactor open, ramping and limiting current to pre-charge the HV bus independently of traction-battery charge.",
+  "of": "482aa4bf3830"
+ },
+ {
+  "n": 2,
+  "version": "D",
+  "match": "yes",
+  "reason": "The first approach continuously calculates the healthy side’s available headroom and limits cross-feed to that budget, matching the core solution, though it does not explicitly say the failed side’s battery supplies the remainder.",
+  "of": "5eca296b8264"
+ },
+ {
+  "n": 3,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes powering discharge circuitry from residual DC-link energy, not from an auxiliary battery that independently feeds the gate-driver supply after traction-battery loss.",
+  "of": "4e1fafc18467"
+ },
+ {
+  "n": 4,
+  "version": "D",
+  "match": "partly",
+  "reason": "It captures the goal of creating a short, low-impedance high-current path, but it does not give the key solution of cutting through the motherboard and seating the power module directly on the processor substrate.",
+  "of": "9149fe032ef2"
+ },
+ {
+  "n": 5,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes an auxiliary switch that connects a path across the load, but uses it to discharge stored energy rather than to shunt ongoing standby leakage from one supply leg to the other.",
+  "of": "1b7100d73510"
+ },
+ {
+  "n": 6,
+  "version": "D",
+  "match": "yes",
+  "reason": "Option 3a captures the core idea of reusing existing bidirectional power electronics to move energy from a high-SOC pack through a shared DC link to a low-SOC pack, though it describes sequential switching rather than the known solution’s per-pack converters regulating the bus and charging concurrently.",
+  "of": "be7b05b9df28"
+ },
+ {
+  "n": 7,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes return-path isolation, switching, and current cancellation rather than commanding both pole converters to deliver the same active power.",
+  "of": "d29fbc225e67"
+ },
+ {
+  "n": 8,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes low-interference capacitance estimation using naturally occurring electrical activity, but omits the known solution’s key method of timing a known-current startup charge between voltage thresholds.",
+  "of": "f1723aa5d332"
+ },
+ {
+  "n": 9,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes a replaceable converter module with a separable plug-in connection, preserving permanent panel wiring, but it does not use the known solution’s hinged enclosure-as-door design.",
+  "of": "181fb823bb65"
+ },
+ {
+  "n": 10,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes a matched replica body diode and temperature compensation, but does not clearly adapt the overcurrent threshold using the replica’s forward voltage as in the known solution.",
+  "of": "c2c689cc3dcb"
+ },
+ {
+  "n": 11,
+  "version": "D",
+  "match": "partly",
+  "reason": "It mentions coupled planar magnetics sharing one core to reduce volume, but omits the series-primary/parallel-output-bridge topology and the switch placement that are central to the known solution.",
+  "of": "32b104e4f507"
+ },
+ {
+  "n": 12,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes compensating unavoidable positive charge with reverse charge, but omits the key mechanism: an adaptive discharge delay after inductor current reaches zero to create negative inductor current.",
+  "of": "60341152be3a"
+ },
+ {
+  "n": 13,
+  "version": "D",
+  "match": "yes",
+  "reason": "The answer’s active reverse-current-blocking switch captures the known solution’s core idea of inserting a controlled series switch to prevent surge-prone reverse current.",
+  "of": "16be6bf30203"
+ },
+ {
+  "n": 14,
+  "version": "D",
+  "match": "partly",
+  "reason": "It retains voltage-dependent stage-count selection and bypasses inactive stages, but replaces the known scheme’s always-on low-voltage first stage and stoppable high-voltage later stages with configurable low-voltage stacks and stress-management circuitry.",
+  "of": "09ed1a949a25"
+ },
+ {
+  "n": 15,
+  "version": "D",
+  "match": "partly",
+  "reason": "It recognizes using existing transformer/leakage current to discharge switch capacitance before turn-on, but omits the key asymmetric freewheeling interval with both low-side switches and synchronous rectifiers on, followed by sequenced turn-offs.",
+  "of": "1d29de3b735a"
+ },
+ {
+  "n": 16,
+  "version": "D",
+  "match": "partly",
+  "reason": "It shares the broad idea of detecting residual overvoltage and stopping the switch, but omits the known solution’s switch-node averaging and its controlled discharge of the bulk capacitor through the primary winding.",
+  "of": "aa9a22edc3be"
+ },
+ {
+  "n": 17,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer discusses blade design, contact decoupling, and oxidation, and does not describe monitoring low-side off-time or adding a bootstrap-refresh pulse to the PWM drive.",
+  "of": "379ffd1b6b76"
+ },
+ {
+  "n": 18,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes turning healthy switches off and using clamps or crowbars, rather than turning on both converter arms so current is shared among the switches.",
+  "of": "8fee07090019"
+ },
+ {
+  "n": 19,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes gate-feedback, distributed-channel, and resonant-transfer schemes, but does not use the known solution’s comparator-gated adjustment of transfer-phase duty cycle to follow a programmable output ramp.",
+  "of": "a9da0c99c5a9"
+ },
+ {
+  "n": 20,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes a valley-current expression using half the inductor ripple, but it does not state the key step of clamping the loop’s current demand to at least half the ripple before setting the comparator threshold.",
+  "of": "f0776145be00"
+ },
+ {
+  "n": 21,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes sharing one line through time-division multiplexing, but describes addressed command/report frames rather than combining interleaved PWM pulses and splitting them back into phase signals at the power-stage module.",
+  "of": "215a9883ec0d"
+ },
+ {
+  "n": 22,
+  "version": "D",
+  "match": "partly",
+  "reason": "It proposes alternate or isolated return paths to avoid the body-diode limitation, but it does not include the known solution’s output-voltage-selected active clamp that enables full charging while the output stack remains off.",
+  "of": "08135b175c68"
+ },
+ {
+  "n": 23,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes load-change-triggered fast response and a narrowband steady-state path to reduce harmonics, but omits the key load-adaptive voltage-loop gain strategy—high gain after load changes and reduced gain as load increases and stabilizes.",
+  "of": "9f11c2f7dce6"
+ },
+ {
+  "n": 24,
+  "version": "D",
+  "match": "yes",
+  "reason": "It describes latching each pulse as pending and firing locally when the receiver is ready, matching the core solution of delaying an early trigger until switching is permitted.",
+  "of": "c3ac6d249d6f"
+ },
+ {
+  "n": 25,
+  "version": "D",
+  "match": "partly",
+  "reason": "It includes timing alignment through replica delay matching, but does not describe shrinking the switching-control delay as the error voltage rises above the reference.",
+  "of": "dccf08ae675b"
+ },
+ {
+  "n": 26,
+  "version": "D",
+  "match": "yes",
+  "reason": "Direction 2 uses load-current modulation at the output to carry serial data, matching the known solution’s core current-domain signaling idea, though its sensing details differ.",
+  "of": "ea5bd38a14cc"
+ },
+ {
+  "n": 27,
+  "version": "D",
+  "match": "partly",
+  "reason": "It mentions embedding a magnetic medium in the winding volume, but misses the key solution: wrapping a round or flat copper wire coil around an embedded section to decouple turns from PCB layers and reduce footprint.",
+  "of": "c554bbbae1a4"
+ },
+ {
+  "n": 28,
+  "version": "D",
+  "match": "yes",
+  "reason": "The first proposal describes an on-chip floating charge pump referenced to SW that tops up BST during continuous high-side conduction, matching the known trickle-charge approach without external components or an HV-rail connection.",
+  "of": "95906dc2a6b2"
+ },
+ {
+  "n": 29,
+  "version": "D",
+  "match": "no",
+  "reason": "The answer proposes other energy-storage and conversion strategies, but it does not describe phase-staggered secondary-rectifier turn-on during primary dead time to store and release resonant-tank energy.",
+  "of": "08bff5f93d6a"
+ },
+ {
+  "n": 30,
+  "version": "D",
+  "match": "yes",
+  "reason": "It proposes a dedicated transformer-side bidirectional clamp branch to create the zero-voltage state and divert current from the main bridge, matching the core idea.",
+  "of": "ebc4f199854d"
+ },
+ {
+  "n": 1,
+  "version": "F",
+  "match": "yes",
+  "reason": "It proposes using the existing DC-DC converter in reverse from the low-voltage auxiliary battery, with a controlled ramp, matching the core solution.",
+  "of": "4c34bbfcb7bc"
+ },
+ {
+  "n": 2,
+  "version": "F",
+  "match": "yes",
+  "reason": "It includes the core approach of limiting cross-feed to healthy-converter headroom and letting the orphaned side’s battery supply the remainder.",
+  "of": "947dd69dbf24"
+ },
+ {
+  "n": 3,
+  "version": "F",
+  "match": "partly",
+  "reason": "It partly overlaps by proposing a redundant auxiliary source for local gate-driver supplies, but it does not give the known solution of a small battery inside the high-voltage area powering them when the traction battery is unavailable.",
+  "of": "e0d1b5921017"
+ },
+ {
+  "n": 4,
+  "version": "F",
+  "match": "yes",
+  "reason": "The first proposal places regulators directly beneath the processor package and uses short vertical connections to bypass much of the board-level power path, matching the known solution’s core idea.",
+  "of": "642f2ca3d443"
+ },
+ {
+  "n": 5,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 2 proposes a normally closed contact that shorts the output in standby and opens for normal operation, matching the known shunt-bypass approach.",
+  "of": "0ce7638957b4"
+ },
+ {
+  "n": 6,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea of reusing existing bidirectional power electronics to transfer energy from higher-SOC packs to lower-SOC packs instead of dissipating it.",
+  "of": "3a3caefb61e5"
+ },
+ {
+  "n": 7,
+  "version": "F",
+  "match": "yes",
+  "reason": "The first proposal captures the core idea by running back the healthy pole to match the limited pole and keep the bipole balanced.",
+  "of": "49c1b8903356"
+ },
+ {
+  "n": 8,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes separate impedance, field-coupled, and optical tests rather than timing a known-current startup charge between voltage thresholds to reuse required charging.",
+  "of": "d1336bc91f08"
+ },
+ {
+  "n": 9,
+  "version": "F",
+  "match": "partly",
+  "reason": "It captures the modular, plug-in replacement concept without rewiring, but not the key door-mounted enclosure on lift-off hinges connected by a plug-in harness.",
+  "of": "5d0e05d76534"
+ },
+ {
+  "n": 10,
+  "version": "F",
+  "match": "partly",
+  "reason": "It captures temperature- and diode-aware adjustment of OCP in option 3, but does not specifically use a replica transistor’s body-diode forward voltage to set the threshold.",
+  "of": "2e7a2103dd78"
+ },
+ {
+  "n": 11,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer focuses on cooling, thermal buffering, and liquid-metal interconnects, but omits the series-primary/parallel-output bridge topology and coupled-core, short-current-path arrangement central to the known solution.",
+  "of": "9c404037d891"
+ },
+ {
+  "n": 12,
+  "version": "F",
+  "match": "yes",
+  "reason": "The first approach uses a reverse-current interval to cancel the charge from the minimum-on pulse, which captures the known solution’s core idea of negative current offsetting the positive average current.",
+  "of": "ec4c745e21e8"
+ },
+ {
+  "n": 13,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes feedback control, capacitor-bank reconfiguration, and an active clamp, but none uses the added input-side series switches timed to block the capacitor-to-input path during surge-prone intervals.",
+  "of": "b89229ce4cdd"
+ },
+ {
+  "n": 14,
+  "version": "F",
+  "match": "partly",
+  "reason": "It captures adaptive stage reduction with bypassing and protection of unused low-voltage stages, but misses the key arrangement: keep the first low-voltage stage always active and make only later high-voltage stages stoppable.",
+  "of": "73da41e8c218"
+ },
+ {
+  "n": 15,
+  "version": "F",
+  "match": "partly",
+  "reason": "The answer captures ZVS using existing transformer current and MOSFET capacitances, including SR-assisted commutation, but it omits the key asymmetric freewheeling interval with both low-side switches and synchronous rectifiers on and the sequenced turn-offs.",
+  "of": "3940a741e428"
+ },
+ {
+  "n": 16,
+  "version": "F",
+  "match": "partly",
+  "reason": "It detects bulk overvoltage, inhibits switching, and discharges the capacitor, but it does not use the specified switch-node-voltage averaging or discharge path through the primary winding and a current-limited transistor.",
+  "of": "158fcdaa8109"
+ },
+ {
+  "n": 17,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea: track the time since low-side conduction and insert a low-side refresh pulse when needed to recharge the bootstrap capacitor.",
+  "of": "4371b9ea7146"
+ },
+ {
+  "n": 18,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer does not give the key solution of turning on switches in both upper and lower arms to share generator current; its isolation and diversion proposals are different approaches.",
+  "of": "8058f9c216f1"
+ },
+ {
+  "n": 19,
+  "version": "F",
+  "match": "partly",
+  "reason": "The first approach captures controlled charge delivery along a ramp to limit inrush and overshoot, but it does not use the specified flying-capacitor comparison to adjust transfer-phase duty cycle.",
+  "of": "4b9b384ef443"
+ },
+ {
+  "n": 20,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes state blending, boundary-current emulation, and ripple cancellation, but omits clamping the current demand to half the inductor ripple and using that value to adjust the peak/valley comparator threshold.",
+  "of": "09ef3392bded"
+ },
+ {
+  "n": 21,
+  "version": "F",
+  "match": "partly",
+  "reason": "The third approach uses time-slot multiplexing on a shared line, echoing the time-sharing idea, but it does not combine phase PWM pulses into one mixed signal and split them back out at a power-stage module.",
+  "of": "3ef80f4a87b0"
+ },
+ {
+  "n": 22,
+  "version": "F",
+  "match": "yes",
+  "reason": "Option 1 captures the core solution: provide an active low-drop path around the blocking body diode during refresh so the floating supplies can charge to full voltage.",
+  "of": "ddcd4a376256"
+ },
+ {
+  "n": 23,
+  "version": "F",
+  "match": "no",
+  "reason": "The answer proposes interleaving, auxiliary harmonic cancellation, and DC-link decoupling, but omits the known solution’s load-dependent adjustment of voltage-loop error gain.",
+  "of": "7cd79ba1d8cc"
+ },
+ {
+  "n": 24,
+  "version": "F",
+  "match": "yes",
+  "reason": "It gives the core solution: latch each trigger locally and delay switching until the secondary’s readiness conditions, including minimum off-time, are satisfied.",
+  "of": "b9443f0f5dac"
+ },
+ {
+  "n": 25,
+  "version": "F",
+  "match": "yes",
+  "reason": "Direction 2 captures the key idea of full compensation near the transition and reducing or bypassing it at high duty, though it adjusts an error-node correction rather than shrinking the switching-control delay.",
+  "of": "a93b4dc78d96"
+ },
+ {
+  "n": 26,
+  "version": "F",
+  "match": "yes",
+  "reason": "The first approach matches the known solution: it encodes data as output-terminal current pulses and senses them with a mirror of the pass-device current, avoiding imposed voltage signals on the regulated output.",
+  "of": "8f575578a37e"
+ },
+ {
+  "n": 27,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes 3D windings to add turns without more PCB layers or narrower traces, but omits the key solution of embedding a magnetic body and wrapping a copper-wire coil around it.",
+  "of": "fce9252fde7e"
+ },
+ {
+  "n": 28,
+  "version": "F",
+  "match": "partly",
+  "reason": "It proposes internal charge-pump refresh to keep the high side on, but misses the key idea of a floating pump powered from the switching node itself and operating only while that node is high.",
+  "of": "0e28a391b35c"
+ },
+ {
+  "n": 29,
+  "version": "F",
+  "match": "partly",
+  "reason": "It mentions using resonant-tank energy and gain extension to improve hold-up, but omits the key phase-staggered secondary-rectifier short-circuiting during primary dead time.",
+  "of": "1da808ed4a7f"
+ },
+ {
+  "n": 30,
+  "version": "F",
+  "match": "partly",
+  "reason": "It captures the core idea of routing zero-state resonant current through a dedicated switch instead of the main bridge, but describes a clamp to a midpoint or capacitor rather than a bidirectional switch directly across the transformer winding.",
+  "of": "c399134f332f"
+ },
+ {
+  "n": 1,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It describes using the existing DC-DC converter in reverse to ramp and current-limit the HV bus from the auxiliary battery, independent of traction-battery charge.",
+  "of": "a7b50a051325"
+ },
+ {
+  "n": 2,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It captures the core solution by dynamically limiting cross-rail support to the healthy converter’s available headroom, while using the failed side’s battery to cover demand beyond that support.",
+  "of": "7dea7513828b"
+ },
+ {
+  "n": 3,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It proposes backup power and local energy storage for the gate-driver circuitry, but does not give the known solution of an auxiliary battery located in the high-voltage area and feeding the supply when the traction battery is lost.",
+  "of": "4dbbe4aa1849"
+ },
+ {
+  "n": 4,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Direction 3 matches the core solution: create a motherboard window so the power module connects directly to the processor package, bypassing board planes and most solder balls.",
+  "of": "c2cc93688b04"
+ },
+ {
+  "n": 5,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The switched bleeder is connected across the load and enabled in standby, providing a shunt path for leakage, though it uses a resistor rather than the known solution’s low-resistance bypass switch.",
+  "of": "9552cd384327"
+ },
+ {
+  "n": 6,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It mentions using per-pack DC/DC converters to control power sharing, but does not describe transferring energy from a high-SOC pack through the common bus to charge a low-SOC pack.",
+  "of": "b8e3485b42a0"
+ },
+ {
+  "n": 7,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first approach applies the weaker pole’s limit to both poles, making the healthy pole derate so their power and currents remain balanced, which captures the known solution’s core idea.",
+  "of": "0bbfa98138f8"
+ },
+ {
+  "n": 8,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Option 3 measures capacitance during startup or top-off by timing the voltage rise under known current, reusing charging that must occur anyway to minimize interference.",
+  "of": "be3aaf520f5b"
+ },
+ {
+  "n": 9,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It proposes replaceable converter modules and a swappable enclosure with minimal panel reconnection, but does not use the key lift-off door enclosure and plug-in harness approach.",
+  "of": "dc6ff037f873"
+ },
+ {
+  "n": 10,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It recognizes that the body-diode knee varies with temperature and suggests temperature-compensating the threshold, but it does not use a replica diode to adapt the trip point to the sensed-signal clamp level.",
+  "of": "80f60ebda69b"
+ },
+ {
+  "n": 11,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It includes the series-primary, parallel-output topology, but omits the shared-core winding arrangement and switch placement that reduce volume and current-path resistance.",
+  "of": "e5c2bf2bce64"
+ },
+ {
+  "n": 12,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first approach deliberately creates negative inductor current to offset the positive current caused by minimum on-time, matching the known solution’s core idea.",
+  "of": "907340b4b9e4"
+ },
+ {
+  "n": 13,
+  "version": "Q",
+  "match": "yes",
+  "reason": "It includes the core solution: add a back-to-back input-side switch and time it to block the capacitor-to-input reverse-current path during surge-prone intervals above the duty threshold.",
+  "of": "1c374565c5b9"
+ },
+ {
+  "n": 14,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It recognizes adaptive stage disabling and bypassing, but does not preserve an always-active low-voltage first stage; its proposed approaches instead bypass input-side stages, isolate floating groups, or reconfigure stages in parallel.",
+  "of": "54c1a33c6618"
+ },
+ {
+  "n": 15,
+  "version": "Q",
+  "match": "partly",
+  "reason": "The first approach shares the key mechanism of using existing transformer current and switch timing to discharge incoming switches’ capacitances, but it does not describe the specified asymmetric freewheeling interval and sequenced turn-offs.",
+  "of": "24f9cd8c06c6"
+ },
+ {
+  "n": 16,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It correctly detects excessive bulk voltage and inhibits switching, but it omits the known solution’s key discharge path through the primary winding and a current-limited transistor to ground, instead proposing other approaches.",
+  "of": "e56463109005"
+ },
+ {
+  "n": 17,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The demand-driven refresh approach monitors bootstrap voltage or off-time and forces a low-side refresh pulse only when needed, matching the known solution.",
+  "of": "5dcb0052b7ca"
+ },
+ {
+  "n": 18,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It recognizes shorting the generator phases as the protective action, but does not use the key solution of turning on switches in both arms to share current and reduce per-switch heating.",
+  "of": "ef07adaaaccc"
+ },
+ {
+  "n": 19,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It includes the programmable output-ramp idea, but it does not use the key mechanism of adjusting transfer-phase duty cycle based on a flying-capacitor-voltage comparison; its other proposals use different approaches.",
+  "of": "67cddc93fc51"
+ },
+ {
+  "n": 20,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It recognizes the half-ripple offset in converting average current to a peak threshold, but does not give the key rule to clamp current demand to at least half the ripple and apply the corresponding peak/valley threshold adjustment.",
+  "of": "6ac772945f0a"
+ },
+ {
+  "n": 21,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first approach carries multiple phase commands as time-slotted pulses on one shared line and reconstructs each phase’s signal at the power stages, matching the known solution’s core idea.",
+  "of": "9d5b54d73d84"
+ },
+ {
+  "n": 22,
+  "version": "Q",
+  "match": "partly",
+  "reason": "Option 2 includes an active transistor path that bypasses the body diode during refresh, but it does not clearly specify selecting the clamp according to output voltage as in the known solution.",
+  "of": "5c8f56acd643"
+ },
+ {
+  "n": 23,
+  "version": "Q",
+  "match": "no",
+  "reason": "The answer proposes ripple filtering, power feedforward, and battery support, but it does not use the known solution’s load-dependent voltage-loop gain adaptation.",
+  "of": "cf14abdf705a"
+ },
+ {
+  "n": 24,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The answer includes the core solution: latch each trigger and hold it pending until the secondary’s blocking conditions clear, delaying rather than losing the cycle.",
+  "of": "dffabf0671eb"
+ },
+ {
+  "n": 25,
+  "version": "Q",
+  "match": "partly",
+  "reason": "The answer shares the goal of keeping the loop near equilibrium at the mode transition while preserving full duty range, but it does not use the known solution’s error-dependent switching-signal delay.",
+  "of": "6b174335f857"
+ },
+ {
+  "n": 26,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first approach sends data as output load-current pulses sensed by a replica pass transistor, matching the known solution’s core idea.",
+  "of": "dabaa1516821"
+ },
+ {
+  "n": 27,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Direction 2 proposes replacing etched PCB turns with a formed copper coil in a board cavity or core window, capturing the core idea of a separate coil connected to the board to avoid layer-count and resistance limits.",
+  "of": "298f03852f97"
+ },
+ {
+  "n": 28,
+  "version": "Q",
+  "match": "partly",
+  "reason": "It proposes a small pump to top up the bootstrap supply for indefinite high-side operation, but it does not use the key mechanism of a floating pump powered from the switching node when that node is high.",
+  "of": "a4054b4e4fe6"
+ },
+ {
+  "n": 29,
+  "version": "Q",
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of briefly using synchronous rectifiers to short the resonant path, store tank energy, and release it for extra gain during hold-up, though it omits the specific cross-phase dead-time timing.",
+  "of": "7ea5e8f52597"
+ },
+ {
+  "n": 30,
+  "version": "Q",
+  "match": "yes",
+  "reason": "The first approach uses a bidirectional auxiliary clamp to create the zero state and route freewheeling current away from the bridge, matching the known solution’s core idea.",
+  "of": "9682062f9369"
+ },
+ {
+  "n": 1,
+  "version": "M",
+  "match": "yes",
+  "reason": "Direction 2 proposes powering the HV bus from the auxiliary battery through existing power electronics before contactor closure, capturing the core idea, though it does not specifically identify reverse operation of the existing DC-DC converter.",
+  "of": "9b027e269a00"
+ },
+ {
+  "n": 2,
+  "version": "M",
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea by limiting cross-domain transfer to the healthy side’s available margin rather than imposing a fixed maximum current.",
+  "of": "c5a478b3967f"
+ },
+ {
+  "n": 3,
+  "version": "M",
+  "match": "partly",
+  "reason": "It includes local hold-up or supercapacitor backup for an emergency safety circuit, but it does not give the known solution of an auxiliary battery in the high-voltage area powering the gate-driver supply; its main proposal instead harvests energy from the DC link.",
+  "of": "e48db4ca206d"
+ },
+ {
+  "n": 4,
+  "version": "M",
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of placing the final power stage in a board cavity directly beneath the processor to shorten the high-current path, though it adds other design details.",
+  "of": "18f090e064ae"
+ },
+ {
+  "n": 5,
+  "version": "M",
+  "match": "partly",
+  "reason": "It addresses standby leakage by diverting or discharging it so the load does not remain energized, but it does not use the specified low-resistance shunt across the load that is closed in standby and opened before breaker turn-on.",
+  "of": "179af2dd9869"
+ },
+ {
+  "n": 6,
+  "version": "M",
+  "match": "partly",
+  "reason": "It proposes reusing existing power electronics for active charge transfer, but does not use the pack-linked bidirectional converters and shared-bus transfer that define the known solution.",
+  "of": "49d4fad16401"
+ },
+ {
+  "n": 7,
+  "version": "M",
+  "match": "partly",
+  "reason": "It recognizes the need to balance pole currents and keep neutral current near zero, but does not use the known solution of commanding both converters to the lower active-power reference.",
+  "of": "8b002acd81b1"
+ },
+ {
+  "n": 8,
+  "version": "M",
+  "match": "partly",
+  "reason": "The segmented-bank option includes a known-current charge measurement, but it does not use the startup charge between voltage thresholds that the known solution reuses to avoid a separate test.",
+  "of": "c46bb2b43a3e"
+ },
+ {
+  "n": 9,
+  "version": "M",
+  "match": "partly",
+  "reason": "It captures the idea of separating short-life electronics into replaceable modules with plug-in connections, but misses the key solution of mounting their enclosure as a lift-off panel door connected by a plug-in harness.",
+  "of": "ca61c71989e1"
+ },
+ {
+  "n": 10,
+  "version": "M",
+  "match": "partly",
+  "reason": "It includes a matched replica transistor that senses body-diode current, but it does not adapt the overcurrent threshold using the replica diode’s forward voltage above a set temperature.",
+  "of": "52d54437a1d2"
+ },
+ {
+  "n": 11,
+  "version": "M",
+  "match": "partly",
+  "reason": "It shares the general goals of distributing output current and shortening high-current paths, but it does not describe the series-connected full-bridge primaries, parallel low-voltage bridges, or their coupled-core layout.",
+  "of": "f1236432a8aa"
+ },
+ {
+  "n": 12,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 1 captures the core idea: extend the discharge interval so the inductor current reverses and cancels the excess charge from the minimum-on-time pulse.",
+  "of": "6557f8d097fc"
+ },
+ {
+  "n": 13,
+  "version": "M",
+  "match": "partly",
+  "reason": "The answer addresses reverse-current surges with clamps and mode changes, but it omits the key solution: timed back-to-back series switches at each leg’s input to block the capacitor-to-input path.",
+  "of": "f6c9fa2ba387"
+ },
+ {
+  "n": 14,
+  "version": "M",
+  "match": "partly",
+  "reason": "It captures adaptive stage-count control with bypassing and voltage protection, but misses the key arrangement of an always-connected low-voltage first stage and stoppable later high-voltage stages.",
+  "of": "3db0994845fa"
+ },
+ {
+  "n": 15,
+  "version": "M",
+  "match": "partly",
+  "reason": "The third approach captures the key idea of using synchronous-rectifier-assisted current circulation during a freewheel interval to discharge bridge-switch capacitances, but it does not specify the known solution’s asymmetric gating sequence that shorts the transformer and sequences turn-offs.",
+  "of": "d2394a0e5c39"
+ },
+ {
+  "n": 16,
+  "version": "M",
+  "match": "yes",
+  "reason": "Option 1 captures the core approach of detecting excessive bulk voltage, inhibiting switching, and discharging the stored overvoltage, though it uses a bleed resistor rather than the specified primary-winding path.",
+  "of": "38020e7256ca"
+ },
+ {
+  "n": 17,
+  "version": "M",
+  "match": "partly",
+  "reason": "It includes the core idea of injecting low-side refresh pulses when needed, but replaces the specified low-side-off-time threshold and PWM-OR mechanism with voltage sensing or scheduled precharge.",
+  "of": "9dd30df52061"
+ },
+ {
+  "n": 18,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes bypasses, reactance, and thermal-management measures rather than turning on switches in both arms to share the generator current and reduce per-switch conduction losses.",
+  "of": "a1114b61106f"
+ },
+ {
+  "n": 19,
+  "version": "M",
+  "match": "partly",
+  "reason": "The answer proposes controlled current and slew-rate scheduling to limit inrush, but it omits the key method of shaping a programmable output ramp through transfer-phase duty cycle gated by a flying-capacitor/reference comparison.",
+  "of": "053d78a29b2c"
+ },
+ {
+  "n": 20,
+  "version": "M",
+  "match": "partly",
+  "reason": "The answer proposes compensating offsets around the mode transition, but it omits the key method of calculating half the inductor ripple current and using it to clamp the current demand and adjust the comparator threshold.",
+  "of": "697ed72c8bd2"
+ },
+ {
+  "n": 21,
+  "version": "M",
+  "match": "partly",
+  "reason": "It proposes time-multiplexing phase-related signals over a shared line, but multiplexes current feedback rather than combining phase-shifted PWM commands and splitting them back out at the power-stage module.",
+  "of": "a980ee7c5df4"
+ },
+ {
+  "n": 22,
+  "version": "M",
+  "match": "partly",
+  "reason": "It includes an active alternative return path around the body diode, but does not capture the key approach of using a reference circuit and an output-voltage-selected clamp while keeping the output stack off.",
+  "of": "5caff2a2b9e1"
+ },
+ {
+  "n": 23,
+  "version": "M",
+  "match": "partly",
+  "reason": "The answer recognizes that reducing the PFC voltage-loop bandwidth can suppress harmonics, but it does not include the known solution’s load-adaptive gain adjustment for fast response after load changes and lower gain at stable higher loads.",
+  "of": "3d8fdaec2164"
+ },
+ {
+  "n": 24,
+  "version": "M",
+  "match": "yes",
+  "reason": "The first approach captures the trigger locally and delays switching until the secondary is ready, preserving one-way signaling without losing the conversion cycle.",
+  "of": "c3f2cf8c0feb"
+ },
+ {
+  "n": 25,
+  "version": "M",
+  "match": "partly",
+  "reason": "The second approach compensates propagation skew and reduces compensation near maximum duty, but it does not use the key adaptive switching-signal delay that shrinks as the error voltage rises above the reference.",
+  "of": "af20c4fddd2c"
+ },
+ {
+  "n": 26,
+  "version": "M",
+  "match": "no",
+  "reason": "The answer proposes magnetic, optical, and thermal programming instead of sending current pulses through the output and sensing them with a pass-device current mirror.",
+  "of": "7f721bc638fc"
+ },
+ {
+  "n": 27,
+  "version": "M",
+  "match": "partly",
+  "reason": "The via-in-slot winding captures the idea of routing turns around a core independently of the planar layer count, but it does not use the specified wire coil wrapped around a magnetic body embedded in the board; the other proposals do not match that solution.",
+  "of": "6ad55f065129"
+ },
+ {
+  "n": 28,
+  "version": "M",
+  "match": "partly",
+  "reason": "The answer recognizes that an internal charge-transfer pump can refresh the floating gate supply without external components, but it does not capture the key idea of powering a trickle pump from the switching node itself when that node is high.",
+  "of": "c67aa42bdcbc"
+ },
+ {
+  "n": 29,
+  "version": "M",
+  "match": "partly",
+  "reason": "It shares the broad idea of changing the resonant tank’s behavior to improve hold-up gain, but it misses the key technique: briefly turning on another phase’s secondary rectifiers during primary dead time to store and release extra tank energy.",
+  "of": "17550b0ff006"
+ },
+ {
+  "n": 30,
+  "version": "M",
+  "match": "yes",
+  "reason": "It proposes a controlled bidirectional bypass across the transformer primary that carries circulating current during zero-voltage intervals, matching the known solution’s core idea.",
+  "of": "c95fe242fafa"
+ },
+ {
+  "n": 1,
+  "version": "N",
+  "match": "partly",
+  "reason": "It mentions charging the HV buses from the 12 V auxiliary system through the DC-DC converter, but misses the key use of the existing converter in reverse with controlled current and adds extra hardware.",
+  "of": "2ff814899a6b"
+ },
+ {
+  "n": 1,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Direction 2 includes using an existing DC-DC stage in reverse to inject current from the auxiliary battery and ramp the buses with current limiting, including when the traction battery is dead.",
+  "of": "f5959a536bab"
+ },
+ {
+  "n": 2,
+  "version": "N",
+  "match": "yes",
+  "reason": "It captures the core idea by dynamically limiting cross-feed to the healthy side’s spare capacity and keeping the failed side’s battery in service for its loads.",
+  "of": "3469ea36561b"
+ },
+ {
+  "n": 2,
+  "version": "N2",
+  "match": "yes",
+  "reason": "The answer captures the core solution by dynamically limiting cross-feed to the healthy converter’s measured spare-current margin while the failed-side battery supplies or buffers the remainder.",
+  "of": "df315cc74155"
+ },
+ {
+  "n": 3,
+  "version": "N",
+  "match": "partly",
+  "reason": "It proposes a local HV-side energy reserve that can support discharge after the main battery is lost, but it does not give the known solution of an auxiliary battery powering the gate-driver supply.",
+  "of": "99d02c702127"
+ },
+ {
+  "n": 3,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes local backup energy to keep the gate drive or safety circuitry operating after battery loss, but uses capacitors or DC-link power rather than the known solution’s auxiliary battery.",
+  "of": "43b619b54b3d"
+ },
+ {
+  "n": 4,
+  "version": "N",
+  "match": "partly",
+  "reason": "The embedded-VRM proposal places power delivery in a cavity beneath the die and connects it directly to the package, but it does not specify a through-hole with the module seated against the processor substrate.",
+  "of": "e1cc829f7c20"
+ },
+ {
+  "n": 4,
+  "version": "N2",
+  "match": "partly",
+  "reason": "The on-package regulator proposal shares the goal of bypassing high-current board paths, but none of the options gives the known solution of seating the power module through a motherboard hole and attaching it directly to the processor substrate.",
+  "of": "b46214a67d7d"
+ },
+ {
+  "n": 5,
+  "version": "N",
+  "match": "yes",
+  "reason": "Option 1 includes a standby shunt across the load that is enabled when the breaker is off, matching the core bypass-shunt idea.",
+  "of": "68e82aee9559"
+ },
+ {
+  "n": 5,
+  "version": "N2",
+  "match": "yes",
+  "reason": "The normally-closed path across the load provides the key standby shunt that diverts leakage, and it opens when the breaker is turned on.",
+  "of": "36bee40ab59d"
+ },
+ {
+  "n": 6,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 1 reuses existing bidirectional converter stages to transfer energy from high-SOC packs to low-SOC packs through a shared DC link rather than dissipating it.",
+  "of": "78c6af8012d2"
+ },
+ {
+  "n": 6,
+  "version": "N2",
+  "match": "partly",
+  "reason": "Direction 1 shares the key idea of transferring charge between packs through a common bus using existing power electronics, but it does not reuse the isolated bidirectional DC-DC converters as specified.",
+  "of": "05515833b758"
+ },
+ {
+  "n": 7,
+  "version": "N",
+  "match": "yes",
+  "reason": "The first approach explicitly ramps the healthy pole down to the faulted pole’s sustainable power, matching both poles’ active power to keep the imbalance and neutral current near zero.",
+  "of": "b02929067535"
+ },
+ {
+  "n": 7,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It includes trimming the healthy pole’s current order to balance pole currents, but mainly relies on choppers, neutral compensation, and hardware rather than commanding both converters to deliver substantially the same active power.",
+  "of": "9e18bd0c289f"
+ },
+ {
+  "n": 8,
+  "version": "N",
+  "match": "partly",
+  "reason": "It captures the key idea of measuring capacitance during the normal recharge window to minimize interference, but does not give the known constant-current voltage-rise measurement between two thresholds.",
+  "of": "e57527299531"
+ },
+ {
+  "n": 8,
+  "version": "N2",
+  "match": "partly",
+  "reason": "The answer shares the goal of minimizing interference and proposes passive monitoring, but it does not use the known startup constant-current charge and threshold-timing method to estimate capacitance.",
+  "of": "c7916ef8921c"
+ },
+ {
+  "n": 9,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of making the electronics a replaceable plug-in module that can be swapped without disturbing household wiring, though it does not specify the lift-off-hinged door enclosure.",
+  "of": "efbc1a4feccc"
+ },
+ {
+  "n": 9,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes removable plug-in electronics, but places them in backplane slots rather than in a separate enclosure that hangs as the panel door on lift-off hinges.",
+  "of": "a83739e37c7a"
+ },
+ {
+  "n": 10,
+  "version": "N",
+  "match": "partly",
+  "reason": "It recognizes body-diode forward-voltage sensing as a way to preserve overcurrent protection, but does not implement the known solution’s replica-transistor-based adaptive threshold.",
+  "of": "cc04f8b529c8"
+ },
+ {
+  "n": 10,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It recognizes body-diode conduction and uses its temperature-dependent forward voltage in an alternate OCP method, but it does not adapt the detection threshold using a replica transistor’s diode voltage as in the known solution.",
+  "of": "8f5248dbb34c"
+ },
+ {
+  "n": 11,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer discusses cooling and alternative converter architectures but omits the series-connected full-bridge primaries, parallel low-voltage bridges, and shared-core winding and switch arrangement.",
+  "of": "0823c0f005ab"
+ },
+ {
+  "n": 11,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes shortening the high-current path with a folded busbar, echoing part of the known solution’s effort to reduce resistive loss and volume, but omits its series-primary/parallel-secondary topology and coupled-core layout.",
+  "of": "4bb880cd1579"
+ },
+ {
+  "n": 12,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 1 uses negative inductor current to cancel the positive charge from the minimum-on pulse, which is the known solution’s core idea.",
+  "of": "63ba17d5cace"
+ },
+ {
+  "n": 12,
+  "version": "N2",
+  "match": "partly",
+  "reason": "Option 1 uses negative inductor current to cancel the excess charge, but it does not use the specified adaptive delay after current reaches zero, set from on-time and input/output voltages.",
+  "of": "1a529d707aeb"
+ },
+ {
+  "n": 13,
+  "version": "N",
+  "match": "partly",
+  "reason": "It includes back-to-back switches and threshold-based reverse-current prevention, but its main approaches reconfigure or clamp the capacitor bank rather than timing an input-side series switch in each leg to block the surge-prone path.",
+  "of": "091fbbbc3ab7"
+ },
+ {
+  "n": 13,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Option 3 proposes a bidirectional-blocking switch that prevents reverse current during surge-prone conditions, capturing the core protective-switch idea.",
+  "of": "eacf90e8b9c7"
+ },
+ {
+  "n": 14,
+  "version": "N",
+  "match": "partly",
+  "reason": "It addresses adapting the active stage count while protecting low-voltage devices from high voltage, but it does not use the key arrangement of an always-connected low-voltage first stage followed by stoppable, bypassable high-voltage stages.",
+  "of": "28d20ea5c281"
+ },
+ {
+  "n": 14,
+  "version": "N2",
+  "match": "partly",
+  "reason": "The answer includes input-voltage-controlled stage enabling and bypassing to avoid stressing low-voltage devices, but it misses the key arrangement of keeping the first low-voltage stage permanently in the chain and making only later high-voltage stages stoppable.",
+  "of": "f968cd6b5455"
+ },
+ {
+  "n": 15,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 2 captures the core idea: use an SR-enabled freewheeling interval to maintain transformer current that discharges the incoming primary switch’s output capacitance for ZVS, though it omits the specific asymmetric switch sequencing.",
+  "of": "602c3fb24c9b"
+ },
+ {
+  "n": 15,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Direction 2 captures the core idea of using the existing synchronous rectifiers to create a transformer-short/freewheeling interval so existing current can commutate the bridge-node capacitances for ZVS.",
+  "of": "a6f87fd06878"
+ },
+ {
+  "n": 16,
+  "version": "N",
+  "match": "partly",
+  "reason": "It detects bulk overvoltage and blocks switching, and proposes discharging the capacitor, but it does not use the specified switch-node averaging and primary-winding discharge path.",
+  "of": "aa8e8ff59d3c"
+ },
+ {
+  "n": 16,
+  "version": "N2",
+  "match": "yes",
+  "reason": "It detects bulk overvoltage, inhibits switching, and actively discharges the capacitor, matching the central protection idea even though it uses a separate bleed path instead of the primary-winding path.",
+  "of": "47921cf0cba3"
+ },
+ {
+  "n": 17,
+  "version": "N",
+  "match": "yes",
+  "reason": "It proposes inserting a low-side refresh pulse when bootstrap voltage is low or during a long pause, which captures the known solution’s conditional refresh pulse.",
+  "of": "3fe73a09ae32"
+ },
+ {
+  "n": 17,
+  "version": "N2",
+  "match": "yes",
+  "reason": "The first approach monitors bootstrap droop and inserts a forced low-side refresh pulse when needed, matching the core of the known solution.",
+  "of": "484c10b7fbcd"
+ },
+ {
+  "n": 18,
+  "version": "N",
+  "match": "partly",
+  "reason": "Direction 2 captures the idea of sharing fault current among switches in an active short circuit to reduce individual device heating, but it does not specify turning on switches in both arms as the known solution does.",
+  "of": "d30852208dfe"
+ },
+ {
+  "n": 18,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes bypasses, crowbars, and fuses while blocking healthy switches; it does not use the known solution of turning on both arms to share generator current among the switches.",
+  "of": "f5fe2e32dea8"
+ },
+ {
+  "n": 19,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer proposes segmentation, resonance, and adaptive gate drive, but does not use the known solution’s transfer-phase duty-cycle control gated by a flying-capacitor/reference comparison.",
+  "of": "7dd1c2a627e8"
+ },
+ {
+  "n": 19,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It captures the goal of ramping the output while limiting current, especially in option 1, but omits the specified flying-capacitor comparison and transfer-phase duty-cycle control.",
+  "of": "161500fb8927"
+ },
+ {
+  "n": 20,
+  "version": "N",
+  "match": "partly",
+  "reason": "It recognizes adapting the control operating point across modes to keep the output centered, but omits the key method of clamping current demand to half the inductor ripple and applying that offset to the peak/valley comparator threshold.",
+  "of": "b1701c7cfda4"
+ },
+ {
+  "n": 20,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer discusses alternative techniques for smoothing CCM/DCM transitions but omits the known solution’s key mechanism: clamp current demand to at least half the inductor ripple and adjust the comparator threshold by adding or subtracting it.",
+  "of": "3c31fbfd1055"
+ },
+ {
+  "n": 21,
+  "version": "N",
+  "match": "yes",
+  "reason": "The daisy-chain proposal carries multiple time-slotted phase commands on a shared PWM stream and has modules extract their assigned signals, matching the core combine-and-split idea.",
+  "of": "b0047208028a"
+ },
+ {
+  "n": 21,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes reducing connections with a shared PWM/clock link, but does not combine the interleaved PWM signals on one line and demultiplex them at the power-stage module.",
+  "of": "6f17264fe562"
+ },
+ {
+  "n": 22,
+  "version": "N",
+  "match": "partly",
+  "reason": "It proposes keeping each floating supply charged and avoiding the body-diode voltage limit, but it omits the known solution’s key mechanism: a reference-charged supply with an output-voltage-selected active clamp providing the return path while the output stack remains off.",
+  "of": "deb0b22a0169"
+ },
+ {
+  "n": 22,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Direction 2 uses a switched return-bypass path to avoid the body-diode-limited charging loop, matching the known solution’s active-clamp idea.",
+  "of": "6123366a83b1"
+ },
+ {
+  "n": 23,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer proposes auxiliary ripple-cancellation hardware and control rather than adapting the voltage-loop error gain to load changes as the known solution does.",
+  "of": "b5462fa3d4dc"
+ },
+ {
+  "n": 23,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes interleaving, power decoupling, and harmonic compensation, but omits the known solution’s load-adaptive voltage-loop error gain strategy.",
+  "of": "0e0234d63467"
+ },
+ {
+  "n": 24,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer recognizes that a secondary must wait until it is ready, but proposes pre-arming or repeated trigger opportunities rather than latching an early trigger and holding it pending until the switch’s minimum off-time has expired.",
+  "of": "22c82e4fc5f1"
+ },
+ {
+  "n": 24,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Direction 2 includes the core solution: latch each trigger locally and hold it pending until the secondary’s switching conditions are met, rather than dropping the cycle.",
+  "of": "ca6afe6c31c2"
+ },
+ {
+  "n": 25,
+  "version": "N",
+  "match": "partly",
+  "reason": "It preserves full correction near the mode transition and reduces or bypasses it at high duty, but it does not use the known solution’s error-dependent switching-signal delay.",
+  "of": "381a7aeca622"
+ },
+ {
+  "n": 25,
+  "version": "N2",
+  "match": "partly",
+  "reason": "The answer proposes adaptive compensation and controlled release during mode transitions, but it does not capture the key mechanism of delaying the switching control signal and shrinking that delay as the error voltage rises above the reference.",
+  "of": "3c8c3163ec05"
+ },
+ {
+  "n": 26,
+  "version": "N",
+  "match": "yes",
+  "reason": "The first approach sends serial bits as current pulses on the output and senses them via a pass-device current mirror, matching the known solution’s core idea.",
+  "of": "c684ae7f9a05"
+ },
+ {
+  "n": 26,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Option 2 matches the known solution: serial data is sent as output-current pulses and decoded using a sensed copy of the regulator’s pass-device current.",
+  "of": "2889165e38be"
+ },
+ {
+  "n": 27,
+  "version": "N",
+  "match": "partly",
+  "reason": "The answer proposes embedded magnetic material to increase inductance per turn, but it does not use a wire coil wrapped around an embedded magnetic body to decouple turn count from board layers.",
+  "of": "942810625eae"
+ },
+ {
+  "n": 27,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes porous-core, liquid-metal, and folded windings rather than embedding a magnetic body in the board and wrapping a separate wire coil around it.",
+  "of": "b10f22b8178a"
+ },
+ {
+  "n": 28,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer proposes bootstrap refresh pulses, leakage reduction, or alternative switch devices, but not the floating trickle charge pump powered from the switching node that automatically tops up the bootstrap capacitor.",
+  "of": "747b11e9a2a6"
+ },
+ {
+  "n": 28,
+  "version": "N2",
+  "match": "partly",
+  "reason": "It proposes periodic charge-pump refresh, but does not use the key mechanism of drawing charge from the switching node itself when it is high.",
+  "of": "b1f933d708f8"
+ },
+ {
+  "n": 29,
+  "version": "N",
+  "match": "no",
+  "reason": "The answer proposes winding reconfiguration, capacitor reconfiguration, or load shedding, but omits the known method of phase-staggered secondary-rectifier turn-on during primary dead time to store and release resonant-tank energy.",
+  "of": "c417c7b72f16"
+ },
+ {
+  "n": 29,
+  "version": "N2",
+  "match": "no",
+  "reason": "The answer proposes tank reconfiguration, load management, and an auxiliary energy buffer, but omits the known solution’s phase-staggered secondary-rectifier short-circuiting during primary dead time to store energy in the resonant tank.",
+  "of": "84835a4f2e04"
+ },
+ {
+  "n": 30,
+  "version": "N",
+  "match": "yes",
+  "reason": "Direction 1 adds a controlled auxiliary freewheel path to divert zero-state resonant current away from the bridge, matching the known solution’s core idea.",
+  "of": "716d9b570fe2"
+ },
+ {
+  "n": 30,
+  "version": "N2",
+  "match": "yes",
+  "reason": "Direction 1 captures the core solution: a bidirectional auxiliary switch across the transformer path conducts during zero-voltage intervals to bypass the bridge.",
+  "of": "f3b79b6449ac"
+ }
+]

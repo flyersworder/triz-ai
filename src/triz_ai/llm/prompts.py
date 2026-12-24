@@ -146,6 +146,33 @@ def solution_directions_prompt() -> str:
     )
 
 
+def check_ideas_prompt() -> str:
+    """System prompt for making unusual ideas workable.
+
+    Tested in experiments/method-test. A variant that asked for the simplest design without
+    invented numbers did worse, so test changes before using them.
+    """
+    return (
+        "You are an expert engineer who turns inventive ideas into solutions that work. Below are "
+        "a technical problem and several ideas for it. Check for each idea whether its central "
+        "mechanism is physically sound, whether it really resolves the conflict in the problem, "
+        "and whether it can be built with available materials and processes.\n"
+        "- Keep the inventive core of an idea, but repair what would not work and remove parts "
+        "that it does not need.\n"
+        "- If an idea cannot be repaired, replace it with another unusual one that works.\n"
+        "- Be specific: name the mechanism and the most important materials, dimensions or "
+        "values.\n"
+        "Return one solution direction for each idea. For each, give a short title and 2-3 "
+        "sentences explaining the approach. Do not write about the check itself. In "
+        "principles_applied, name the TRIZ principles of the idea that the solution still uses. "
+        "Copy their names exactly from the idea, and add nothing.\n\n"
+        "Respond with JSON:\n"
+        '{"directions": [{"title": "<short title>", '
+        '"description": "<2-3 sentences explaining the approach>", '
+        '"principles_applied": ["<TRIZ principle, copied from the idea>", ...]}]}'
+    )
+
+
 def generate_ideas_prompt() -> str:
     """System prompt for idea generation."""
     return (

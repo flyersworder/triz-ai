@@ -1,0 +1,2162 @@
+[
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 2,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "b7d4f5c36283"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 2,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "b7d4f5c36283"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 2,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "23b3685c7fc3"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 2,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "23b3685c7fc3"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 2,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "d93156fdab5d"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 2,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "d93156fdab5d"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 4,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "f61b36fb8bc8"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 4,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "f61b36fb8bc8"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 4,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "65be484f388a"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 4,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "65be484f388a"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 4,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "0ad00b9f3126"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 4,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "0ad00b9f3126"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 6,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "12c08316abdb"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 6,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "12c08316abdb"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 6,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "a0b396121660"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 6,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "a0b396121660"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 6,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "84c879c1bf11"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 6,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "84c879c1bf11"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 8,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "1bf68c9920f7"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 8,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "1bf68c9920f7"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 8,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "0ae46ef2ce50"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 8,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "0ae46ef2ce50"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 8,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "6914fbcabef1"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 8,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "6914fbcabef1"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 10,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "043c6ba6fe90"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 10,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "043c6ba6fe90"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 10,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "08f109fb8c8a"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 10,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "08f109fb8c8a"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 10,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "e820ae9de8f3"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 10,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "e820ae9de8f3"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 12,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "2fde90e8c323"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 12,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "2fde90e8c323"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 12,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "aa5bee4d8fc8"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 12,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "aa5bee4d8fc8"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 12,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "45e467ebdc93"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 12,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "45e467ebdc93"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 14,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "d0d8109ddeb9"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 14,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "d0d8109ddeb9"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 14,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "44371c8d9fa1"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 14,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "44371c8d9fa1"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 14,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "650b85d2d9ab"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 14,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "650b85d2d9ab"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 16,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "41ca64456840"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 16,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "41ca64456840"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 16,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "a73cea4f91d7"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 16,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "a73cea4f91d7"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 16,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "ff448528bc55"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 16,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "ff448528bc55"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 18,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "5a5a77c8ec69"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 18,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "5a5a77c8ec69"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 18,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "1e2ff738a871"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 18,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "1e2ff738a871"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 18,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "6807e8974339"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 18,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "6807e8974339"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 20,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "6a6e6da26922"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 20,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "6a6e6da26922"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 20,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "49ab5ba1c143"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 20,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "49ab5ba1c143"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 20,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "b07e00174b98"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 20,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "b07e00174b98"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 22,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "77cc5f993594"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 22,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "77cc5f993594"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 22,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "e3949530a7e1"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 22,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "e3949530a7e1"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 22,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "afb65968bb70"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 22,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "afb65968bb70"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 24,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "0ca975bf37df"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 24,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "0ca975bf37df"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 24,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "855831c80a46"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 24,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "855831c80a46"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 24,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "63573f834c16"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 24,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "63573f834c16"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 26,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "cf071984e2de"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 26,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "cf071984e2de"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 26,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "c6e5360505f7"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 26,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "c6e5360505f7"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 26,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "0ab8b15a2b2d"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 26,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "0ab8b15a2b2d"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 28,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "a24b27c0d17a"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 28,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "a24b27c0d17a"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 28,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "ce5fb4942a73"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 28,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "ce5fb4942a73"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 28,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "37749ab83cbe"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 28,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "37749ab83cbe"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 30,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "522e0519d149"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 30,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "522e0519d149"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 30,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "30ae0b5cce86"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 30,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "30ae0b5cce86"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 30,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "1c625ec63b2f"
+ },
+ {
+  "model": "qwen/qwen3.8-flash",
+  "n": 30,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "1c625ec63b2f"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 2,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "31934ae7f8dc"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 2,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "31934ae7f8dc"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 2,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "23b3685c7fc3"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 2,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "23b3685c7fc3"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 2,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "2a4cb7647195"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 2,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "2a4cb7647195"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 4,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "d68cb2d2a0d3"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 4,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "d68cb2d2a0d3"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 4,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "65be484f388a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 4,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "65be484f388a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 4,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "28ec1ea10a1e"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 4,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "28ec1ea10a1e"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 6,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "7222bfc56268"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 6,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "7222bfc56268"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 6,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "a0b396121660"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 6,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "a0b396121660"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 6,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "526637eff257"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 6,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "526637eff257"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 8,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "1d878f86dc8c"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 8,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "1d878f86dc8c"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 8,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "0ae46ef2ce50"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 8,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "0ae46ef2ce50"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 8,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "e64878927bde"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 8,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "e64878927bde"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 10,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "ecca06334177"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 10,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "ecca06334177"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 10,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "08f109fb8c8a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 10,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "08f109fb8c8a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 10,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "fd794e385278"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 10,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "fd794e385278"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 12,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "91b3c64bb279"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 12,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "91b3c64bb279"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 12,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "aa5bee4d8fc8"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 12,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "aa5bee4d8fc8"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 12,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "662be260743a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 12,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "662be260743a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 14,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "3bcce1674fed"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 14,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "3bcce1674fed"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 14,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "44371c8d9fa1"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 14,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "44371c8d9fa1"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 14,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "99fcd3d7bb09"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 14,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "99fcd3d7bb09"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 16,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "a49ad078d94e"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 16,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "a49ad078d94e"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 16,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "a73cea4f91d7"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 16,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "a73cea4f91d7"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 16,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "b1aeffcd1b0a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 16,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "b1aeffcd1b0a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 18,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "c63adff3e00c"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 18,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "c63adff3e00c"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 18,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "1e2ff738a871"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 18,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "1e2ff738a871"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 18,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "d14639f8e8b9"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 18,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "d14639f8e8b9"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 20,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "ee1f49f84b3c"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 20,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "ee1f49f84b3c"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 20,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "49ab5ba1c143"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 20,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "49ab5ba1c143"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 20,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "2d625529e5da"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 20,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "2d625529e5da"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 22,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "a22b2b0fe3d5"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 22,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "a22b2b0fe3d5"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 22,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "e3949530a7e1"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 22,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "e3949530a7e1"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 22,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "2227bf69c10b"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 22,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "2227bf69c10b"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 24,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "30e9a060674d"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 24,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "30e9a060674d"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 24,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "855831c80a46"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 24,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "855831c80a46"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 24,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "c4cd7bacc854"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 24,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "c4cd7bacc854"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 26,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "c8e0cf8c539a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 26,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "c8e0cf8c539a"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 26,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "c6e5360505f7"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 26,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "c6e5360505f7"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 26,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "d718ee314651"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 26,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "d718ee314651"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 28,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "93d2f34b5f7b"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 28,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "93d2f34b5f7b"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 28,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "ce5fb4942a73"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 28,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "ce5fb4942a73"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 28,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "c517ed80e5bb"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 28,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "c517ed80e5bb"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 30,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "3881acf76a8e"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 30,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "3881acf76a8e"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 30,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "30ae0b5cce86"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 30,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "30ae0b5cce86"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 30,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "b730244b4591"
+ },
+ {
+  "model": "google/gemini-decision-2",
+  "n": 30,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "b730244b4591"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 2,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "b7d4f5c36283"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 2,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "b7d4f5c36283"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 2,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "23b3685c7fc3"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 2,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "right",
+  "of": "23b3685c7fc3"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 2,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "right",
+  "of": "d93156fdab5d"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 2,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "d93156fdab5d"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 4,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "f61b36fb8bc8"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 4,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "f61b36fb8bc8"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 4,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "65be484f388a"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 4,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "65be484f388a"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 4,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "0ad00b9f3126"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 4,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "0ad00b9f3126"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 6,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "12c08316abdb"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 6,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "12c08316abdb"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 6,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "a0b396121660"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 6,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "a0b396121660"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 6,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "84c879c1bf11"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 6,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "84c879c1bf11"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 8,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "1bf68c9920f7"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 8,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "1bf68c9920f7"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 8,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "0ae46ef2ce50"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 8,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "0ae46ef2ce50"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 8,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "6914fbcabef1"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 8,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "6914fbcabef1"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 10,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "043c6ba6fe90"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 10,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "043c6ba6fe90"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 10,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "08f109fb8c8a"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 10,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "08f109fb8c8a"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 10,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "e820ae9de8f3"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 10,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "e820ae9de8f3"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 12,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "2fde90e8c323"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 12,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "2fde90e8c323"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 12,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "aa5bee4d8fc8"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 12,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "aa5bee4d8fc8"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 12,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "45e467ebdc93"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 12,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "45e467ebdc93"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 14,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "d0d8109ddeb9"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 14,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "d0d8109ddeb9"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 14,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "44371c8d9fa1"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 14,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "44371c8d9fa1"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 14,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "650b85d2d9ab"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 14,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "650b85d2d9ab"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 16,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "41ca64456840"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 16,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "41ca64456840"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 16,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "a73cea4f91d7"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 16,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "a73cea4f91d7"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 16,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "ff448528bc55"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 16,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "ff448528bc55"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 18,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "5a5a77c8ec69"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 18,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "5a5a77c8ec69"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 18,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "1e2ff738a871"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 18,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "1e2ff738a871"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 18,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "6807e8974339"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 18,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "6807e8974339"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 20,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "6a6e6da26922"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 20,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "6a6e6da26922"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 20,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "49ab5ba1c143"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 20,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "49ab5ba1c143"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 20,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "b07e00174b98"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 20,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "b07e00174b98"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 22,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "77cc5f993594"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 22,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "77cc5f993594"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 22,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "e3949530a7e1"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 22,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "e3949530a7e1"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 22,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "afb65968bb70"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 22,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "afb65968bb70"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 24,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "0ca975bf37df"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 24,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "left",
+  "of": "0ca975bf37df"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 24,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "right",
+  "of": "855831c80a46"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 24,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "855831c80a46"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 24,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "right",
+  "of": "63573f834c16"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 24,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "right",
+  "of": "63573f834c16"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 26,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "cf071984e2de"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 26,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "cf071984e2de"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 26,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "c6e5360505f7"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 26,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "c6e5360505f7"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 26,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "0ab8b15a2b2d"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 26,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "0ab8b15a2b2d"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 28,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "right",
+  "of": "a24b27c0d17a"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 28,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "a24b27c0d17a"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 28,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "ce5fb4942a73"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 28,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "left",
+  "of": "ce5fb4942a73"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 28,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "37749ab83cbe"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 28,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "37749ab83cbe"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 30,
+  "pair": "W-P",
+  "swapped": false,
+  "won": "left",
+  "of": "522e0519d149"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 30,
+  "pair": "W-P",
+  "swapped": true,
+  "won": "right",
+  "of": "522e0519d149"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 30,
+  "pair": "W-P novelty",
+  "swapped": false,
+  "won": "left",
+  "of": "30ae0b5cce86"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 30,
+  "pair": "W-P novelty",
+  "swapped": true,
+  "won": "equal",
+  "of": "30ae0b5cce86"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 30,
+  "pair": "W-M",
+  "swapped": false,
+  "won": "left",
+  "of": "1c625ec63b2f"
+ },
+ {
+  "model": "openai/gpt-6-luna",
+  "n": 30,
+  "pair": "W-M",
+  "swapped": true,
+  "won": "left",
+  "of": "1c625ec63b2f"
+ }
+]
