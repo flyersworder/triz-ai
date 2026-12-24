@@ -134,8 +134,34 @@ def test_a_principle_with_an_explanation_keeps_its_name(replies):
     assert batch.directions[0].principles_applied == ["Flexible shells and thin films"]
 
 
+@pytest.mark.parametrize(
+    ("used", "returned"),
+    [
+        ("Nested doll/Nesting", "Nested doll"),
+        ("Nested doll/Nesting", "nesting"),
+        ("Segmentation", "1. Segmentation"),
+        ("Segmentation", "Principle 1: Segmentation"),
+        ("Segmentation: split the cell", "Segmentation"),
+        ("Taking out/Extraction", "Extraction (of the heat)"),
+    ],
+)
+def test_other_spellings_of_a_principle_are_recognized(replies, used, returned):
+    idea = IDEA.model_copy(update={"principles_applied": [used, "Dynamics"]})
+    replies.queue = [{"directions": [CHECKED.model_dump() | {"principles_applied": [returned]}]}]
+    assert LLMClient().check_ideas("p", [idea]).directions[0].principles_applied == [used]
+
+
+def test_a_check_that_loses_ideas_is_repeated(replies):
+    one = {"directions": [CHECKED.model_dump()]}
+    replies.queue = [one, {"directions": [CHECKED.model_dump()] * 2}]
+    assert len(LLMClient().check_ideas("p", [IDEA, IDEA]).directions) == 2
+    replies.queue = [one, one]
+    with pytest.raises(TrizAIError):  # analyze then keeps the ideas it had
+        LLMClient().check_ideas("p", [IDEA, IDEA])
+
+
 def test_checked_ideas_without_a_description_are_an_error(replies):
     empty = CHECKED.model_dump() | {"description": "..."}
-    replies.queue = [{"directions": [empty]}]
+    replies.queue = [{"directions": [empty]}] * 2
     with pytest.raises(TrizAIError):
         LLMClient().check_ideas("p", [IDEA])

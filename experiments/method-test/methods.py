@@ -14,8 +14,11 @@ from pathlib import Path
 HERE = Path(__file__).parent
 EARLIER = HERE.parent / "evidence-test"
 FOLDER = sys.argv[1]
-(HERE / FOLDER).mkdir(exist_ok=True)
-os.environ["EVIDENCE_FOLDER"] = f"../method-test/{FOLDER}"  # decides where files are and the field
+# A run with fewer questions has its own folder, or it would drop the results of the others
+OUT = f"{FOLDER}-first-{sys.argv[2]}" if sys.argv[2:] and sys.argv[2].isdigit() else FOLDER
+(HERE / OUT).mkdir(exist_ok=True)
+os.environ["EVIDENCE_FIELD"] = {"battery": "battery", "power": "power electronics"}[FOLDER]
+os.environ["EVIDENCE_FOLDER"] = f"../method-test/{OUT}"  # decides where files are and the field
 sys.path.insert(0, str(EARLIER))
 
 import json  # noqa: E402
@@ -79,7 +82,7 @@ PAIRS = {
 MATCHER = "openrouter/openai/gpt-6-luna"  # compares answers with the patents' solutions
 
 lock = threading.Lock()
-ledger = HERE / FOLDER / "cost.json"
+ledger = HERE / OUT / "cost.json"
 spent = json.loads(ledger.read_text()) if ledger.exists() else {}
 complete = litellm.completion
 

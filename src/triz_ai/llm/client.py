@@ -407,6 +407,13 @@ def _with_text[S: (SolutionDirection, SynthesizedSolution)](solutions: list[S]) 
     return kept
 
 
+def _principle_parts(name: str) -> set[str]:
+    """The names in a principle: "7. Nested doll/Nesting (of cells)" -> nested doll, nesting."""
+    name = re.sub(r"^\W*(principle)?\W*\d*\W*", "", name.casefold())
+    name = re.split(r"\s*[(:,;]|\s[-–—]\s", name)[0]
+    return {part.strip() for part in name.split("/") if part.strip()}
+
+
 def _is_retryable(e: Exception) -> bool:
     """Check if an error is worth retrying with a stricter prompt.
 
@@ -897,19 +904,22 @@ class LLMClient:
             f"TRIZ principles: {', '.join(idea.principles_applied) or 'none'}"
             for i, idea in enumerate(ideas, 1)
         )
-        batch = self._complete(
-            check_ideas_prompt(),
-            f"Problem: {problem_text}\n\nIdeas:\n{listed}",
-            SolutionDirectionBatch,
-        )
-        batch.directions = _with_text(batch.directions)
-        if not batch.directions:
-            raise TrizAIError(f"{self.model} returned no usable suggestions for the check.")
+        for _ in range(2):
+            batch = self._complete(
+                check_ideas_prompt(),
+                f"Problem: {problem_text}\n\nIdeas:\n{listed}",
+                SolutionDirectionBatch,
+            )
+            batch.directions = _with_text(batch.directions)
+            if batch.directions and len(batch.directions) >= len(ideas):
+                break
+        else:
+            raise TrizAIError(f"{self.model} lost ideas in the check twice.")
         for direction in batch.directions:
-            # Models add explanations to a name, or invent one
-            named = [p.casefold() for p in direction.principles_applied]
+            # Models shorten names, number them, explain them, or invent some
+            named = [_principle_parts(p) for p in direction.principles_applied]
             direction.principles_applied = [
-                k for k in known if any(name.startswith(k.casefold()) for name in named)
+                k for k in known if any(_principle_parts(k) & parts for parts in named)
             ]
         return batch
 

@@ -166,6 +166,8 @@ def route(
         except Exception as error:
             if triz_error:
                 raise triz_error from None
+            if not result.solution_directions:
+                raise
             logger.warning("Practical ideas could not be written: %s", error)
             result.practical_error = str(error)
             batch = None

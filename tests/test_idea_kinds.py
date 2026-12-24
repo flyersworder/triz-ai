@@ -144,6 +144,15 @@ def test_nothing_left_is_an_error(llm, triz, ideas):
         route("p", llm, ideas=ideas)
 
 
+def test_no_ideas_from_either_side_is_an_error(llm, triz):
+    """Pipelines catch a failure while writing ideas, and report it in the result."""
+    triz.side_effect = None
+    triz.return_value = AnalysisResult(problem="p", suggestions_error="limit reached")
+    llm.practical_directions.side_effect = ProviderUnavailableError("down")
+    with pytest.raises(ProviderUnavailableError):
+        route("p", llm)
+
+
 def test_an_interrupt_does_not_wait_for_the_practical_ideas(llm, triz):
     """Ctrl-C must work, although the other call can take minutes."""
     release = threading.Event()
