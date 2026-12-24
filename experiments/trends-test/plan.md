@@ -31,3 +31,22 @@ The versions are in `trends-*.json`. The texts are our own.
 - **Flow trend:** added only if it clearly wins in usefulness or novelty (p < 0.05) and does not clearly lose in the other. Otherwise it is left out.
 - 20 pairs show only large differences, such as 15 to 5. How often the flow trend was chosen is reported too, because it cannot help otherwise.
 - **Limit:** $1 for everything.
+
+## Results
+
+20 problems, majority of three judges. p is from a two-sided sign test.
+
+| Comparison | Measure | First won | Second won | Ties | p |
+|---|---|---|---|---|---|
+| stages vs old | Usefulness | 9 | 6 | 5 | 0.61 |
+| stages vs old | Novelty | 8 | 5 | 7 | 0.58 |
+| flow vs stages | Usefulness | 6 | 6 | 8 | 1.00 |
+| flow vs stages | Novelty | 5 | 14 | 1 | 0.06 |
+
+- **Stages: used.** They did not clearly lose. The small lead can be chance.
+- **Flow trend: left out.** It did not clearly win. All three judges found the ideas less novel with it, although that can still be chance.
+- The flow trend was chosen for 4 of 20 problems (11, 14, 18 and 20). For the others, the two versions differ only by the longer prompt and by chance, so most of the difference in novelty does not come from using the trend.
+- With the old stages, dynamism was chosen for 10 of 20 problems, with the new ones for 4. The choice also varies between runs, and there was only one run per version.
+- The time did not clearly change (median 68, 72 and 80 seconds). All judges are AI models.
+
+**Cost:** $0.62, with the new problems.

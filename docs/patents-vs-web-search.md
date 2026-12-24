@@ -8,6 +8,8 @@ The [scripts and data](https://github.com/flyersworder/triz-ai/tree/main/experim
 
 > **Correction:** the first version of this page (0.22.1) said that web search made suggestions more useful. It relied on one judge and 30 battery problems. Three other judges and a second field did not confirm it.
 
+> **Not repeated since:** these numbers are for triz-ai 0.22. Since then, the contradiction matrix and the TRIZ texts were corrected. `analyze` now also gives practical ideas, which do not use the evidence, and checks the inventive ideas in a second step, which can rewrite or replace them. We expect evidence to matter less now, but have not measured it.
+
 ## Method
 
 - **Problems:** 30 on batteries and 30 on power electronics, each written from a real patent, without giving away its solution.
