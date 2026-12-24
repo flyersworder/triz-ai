@@ -81,7 +81,7 @@ The system learns from web search results encountered during `analyze` calls. Wh
 - **Hybrid patent search** — `analyze` (technical contradiction) uses `search_patents_hybrid()` which combines vector similarity with principle overlap bonus (0.3/principle, cap 0.6) and contradiction match bonus (0.4 exact, 0.2 partial). Other methods use vector-only search. Both drop patents beyond `embeddings.max_distance`; if unset, `PatentStore.default_max_distance` applies (0.96, measured for the default model with sqlite-vec; none for other models or vector stores). `evaluate()` ignores the cutoff, because it needs the distance of far patents.
 - **No DB migrations** — schema changes require `triz-ai init --force`
 - **Token budget** — only inject relevant matrix rows/principles into prompts, not full dataset. Parameters include descriptions for disambiguation.
-- **TRIZ knowledge data** — `separation_principles.json` (4 categories), `standard_solutions.json` (76 solutions, 5 classes), `evolution_trends.json` (8 trends with stages)
+- **TRIZ knowledge data** — `separation_principles.json` (4 categories), `standard_solutions.json` (the published 76 with their numbers, in our own words: do not renumber or add any, `tests/test_standard_solutions.py` pins them; up to 0.23.0, 32 of 55 had the wrong number), `evolution_trends.json` (8 trends with stages)
 
 ## Release Workflow
 

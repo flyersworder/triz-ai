@@ -11,7 +11,7 @@ Engineers use triz-ai to resolve technical contradictions encountered during chi
 **Example:** "Increase SiC MOSFET switching speed without increasing EMI"
 
 ```bash
-triz-ai analyze "Increase SiC MOSFET switching speed without increasing EMI" --deep
+triz-ai analyze "Increase SiC MOSFET switching speed without increasing EMI"
 ```
 
 **Value:** Structured problem decomposition with patent-backed solution directions, rather than trial-and-error iteration.
@@ -62,7 +62,7 @@ FAEs are the front line between the company and design-in customers. When a cust
 
 **Example workflow:**
 1. Customer: "We're seeing thermal runaway in parallel IGBT modules under high di/dt conditions"
-2. FAE runs: `triz-ai analyze "Prevent thermal runaway in parallel IGBT modules under high di/dt" --deep`
+2. FAE runs: `triz-ai analyze "Prevent thermal runaway in parallel IGBT modules under high di/dt"`
 3. Gets: contradiction analysis, IFR, patent examples from competitors and peers, concrete solution directions
 4. Discusses solutions with customer in the same meeting
 
@@ -94,7 +94,7 @@ Technical marketing teams produce content explaining how to solve design problem
 **Example:** Writing an app note on EMI mitigation in power converters:
 
 ```bash
-triz-ai analyze "Reduce conducted EMI in high-frequency power converters without adding filter stages" --deep
+triz-ai analyze "Reduce conducted EMI in high-frequency power converters without adding filter stages"
 ```
 
 **Value:** Content grounded in patent evidence and structured TRIZ methodology, not generic claims. More credible and technically rigorous than typical marketing material.
@@ -292,7 +292,7 @@ Engineers writing app notes, reference designs, and evaluation board documentati
 
 - **Profile:** Deep technical specialists, produce content consumed by customers and FAEs
 - **Pain point:** Researching state-of-art before writing an app note is manual and time-consuming
-- **How they'd use it:** `--deep` mode to get a comprehensive analysis with web-enriched context before starting a document; use the contradiction framing and solution directions as the app note structure
+- **How they'd use it:** `analyze` with web-enriched context before starting a document; use the contradiction framing and solution directions as the app note structure
 - **Success metric:** Faster app note production cycle, higher technical quality
 
 #### Tertiary: Technical Marketing Managers
@@ -312,7 +312,7 @@ The primary daily-use scenario. An FAE receives a customer question and gets a s
 
 **Workflow:**
 1. Customer emails: "We're seeing ringing on the gate drive signal at turn-on, causing shoot-through in our half-bridge"
-2. FAE runs: `triz-ai analyze "Eliminate gate drive ringing at turn-on without slowing switching speed in half-bridge topology" --deep`
+2. FAE runs: `triz-ai analyze "Eliminate gate drive ringing at turn-on without slowing switching speed in half-bridge topology"`
 3. Web search tool pulls: relevant TI/Infineon/STMicro app notes, EEVblog forum threads, recent IEEE papers
 4. triz-ai outputs: contradiction analysis (speed vs. ringing = Principle 21: Rushing Through, Principle 28: Mechanics Substitution), IFR, solution directions grounded in web results
 5. FAE responds to customer with structured analysis and recommended approach — same day
@@ -344,7 +344,7 @@ Application engineers use triz-ai output as a starting structure for technical d
 
 **Workflow:**
 1. Assignment: Write an app note on "EMI mitigation techniques for high-frequency DC-DC converters"
-2. Run: `triz-ai analyze "Reduce conducted EMI in high-frequency DC-DC converters without adding filter stages or reducing switching frequency" --deep`
+2. Run: `triz-ai analyze "Reduce conducted EMI in high-frequency DC-DC converters without adding filter stages or reducing switching frequency"`
 3. Output provides: problem framing (contradiction), state-of-art (web search), IFR, solution directions
 4. Engineer uses this as the skeleton of the app note, adding measurement data and specific product recommendations
 
@@ -395,7 +395,7 @@ Recommendation: **"TRIZ Copilot"** for the tool itself, with the tagline **"Thin
 A proven sequence for internal demos:
 
 1. **Hook (30s):** "Last week, [FAE name] spent 3 days getting an answer for a customer about [problem]. Let me show you how long it takes now."
-2. **Live run (90s):** Type the problem, run `--deep`, show output streaming
+2. **Live run (90s):** Type the problem, run `analyze`, show the practical and inventive ideas
 3. **Walk through output (120s):** Point out: contradiction identified, IFR formulated, web results pulled in, solution directions with specific techniques
 4. **Compare (30s):** "Here's what we actually recommended to the customer — triz-ai got to the same answer, plus two alternatives we didn't consider"
 5. **Call to action (30s):** "Try it on your next customer problem. Here's the setup guide."
