@@ -4,6 +4,8 @@ Tested on 2026-12-23 and 2026-12-24 with the default models of triz-ai 0.22. The
 
 **Result:** no. On 60 problems from two fields, a database of 2,000 patents did not make the suggestions more useful, either on its own or added to web search. Web search won more often than patents and than no evidence, but not clearly enough to rule out chance.
 
+The [scripts and data](https://github.com/flyersworder/triz-ai/tree/main/experiments/evidence-test) are in this repository. One command recomputes every number on this page.
+
 > **Correction:** the first version of this page (0.22.1) said that web search made suggestions more useful. It relied on one judge and 30 battery problems. Three other judges and a second field did not confirm it.
 
 ## Method

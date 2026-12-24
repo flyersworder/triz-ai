@@ -1,0 +1,272 @@
+[
+ {
+  "n": 1,
+  "topic": "Fire safety",
+  "question": "When one module in a battery pack overheats and starts to fail, it still holds a lot of energy, which drives the failure and spreads it to neighbouring modules. How can we stop the spread without making the pack much larger or heavier?",
+  "solution": "Drain the failing module's own stored electricity through a load inside the pack, and shed that energy as heat through the pack housing or a heat sink.",
+  "patent": "US-2025055113-A1",
+  "title": "Battery pack and vehicle including same",
+  "url": "https://patents.google.com/patent/US20250055113A1/en"
+ },
+ {
+  "n": 2,
+  "topic": "Fire safety",
+  "question": "A car battery pack needs a way to cool a burning module very quickly, but a separate emergency system adds cost. How can we get fast emergency cooling without a dedicated system?",
+  "solution": "Use the existing coolant loop: when a sensor detects thermal runaway, a multi-way valve diverts its coolant to spray heads over the modules.",
+  "patent": "US-2025055072-A1",
+  "title": "Battery pack cooling system capable of preventing propagation of thermal runaway of battery pack and working method thereof",
+  "url": "https://patents.google.com/patent/US20250055072A1/en"
+ },
+ {
+  "n": 3,
+  "topic": "Fire safety",
+  "question": "A battery module with two rows of cells must release hot gas safely, stay cool and survive impacts, but there is little room and weight to spare. How can we meet all three needs in a compact module?",
+  "solution": "One central cooling member between the two rows does all three jobs: it cools the cells, has a built-in duct for vented gas, and acts as a structural spine joining the front and rear covers.",
+  "patent": "US-2025046909-A1",
+  "title": "Battery module including cooling member, and battery pack and energy storage system including the same",
+  "url": "https://patents.google.com/patent/US20250046909A1/en"
+ },
+ {
+  "n": 4,
+  "topic": "Fire safety",
+  "question": "Cells in a battery module have insulating spacers between them, yet when one cell fails, hot gas and particles still reach the other cells. How can we stop this without spacing the cells further apart?",
+  "solution": "Extend the spacers to the inner wall of the enclosure and seal them against it, so that each cell sits in its own closed compartment.",
+  "patent": "US-2025055078-A1",
+  "title": "Devices, systems, and methods for controlling vent gases and ejecta from thermal runaway events in energy storage systems",
+  "url": "https://patents.google.com/patent/US20250055078A1/en"
+ },
+ {
+  "n": 5,
+  "topic": "Fire safety",
+  "question": "When a stacked lithium-ion cell is crushed or pierced, the metal foils and electrodes touch and cause a severe internal short circuit. How can we make the cell survive this without hurting its normal performance?",
+  "solution": "Coat the foil under the active material with a protective layer of conductive particles and binder, and add similarly coated foils on the outside of the stack.",
+  "patent": "US-2025054991-A1",
+  "title": "Laminated battery cell and lithium-ion battery",
+  "url": "https://patents.google.com/patent/US20250054991A1/en"
+ },
+ {
+  "n": 6,
+  "topic": "Fire safety",
+  "question": "A heat-sensitive layer in a battery electrode should cut the current when the cell gets too hot. In practice, the layer is damaged when the electrode is coated and pressed, so it no longer reacts reliably. How can we keep it working without adding much resistance in normal use?",
+  "solution": "Mix an inorganic filler into the conductive polymer layer. It keeps the layer from being dissolved by the coating solvent or squeezed out during pressing.",
+  "patent": "US-2025054989-A1",
+  "title": "Positive electrode plate and electrochemical device",
+  "url": "https://patents.google.com/patent/US20250054989A1/en"
+ },
+ {
+  "n": 7,
+  "topic": "Temperature control",
+  "question": "A battery should lose heat quickly when it is hot but keep its heat when it is cold. Insulation helps in one case and hurts in the other, and simple on/off thermal switches are too coarse. How can we adjust the heat flow smoothly?",
+  "solution": "Put a compressible graphene foam between the battery and the heat sink, and vary how much it is squeezed. More compression conducts more heat.",
+  "patent": "US-2025055064-A1",
+  "title": "Variable thermal resistors, systems, and methods for modulating heat transport",
+  "url": "https://patents.google.com/patent/US20250055064A1/en"
+ },
+ {
+  "n": 8,
+  "topic": "Temperature control",
+  "question": "A liquid-cooled plate touches the battery cells. The cells swell as they age, which spoils the contact and can crush the plate. A stiffer plate resists crushing but fits the cells worse. How can we keep good cooling over the battery's life?",
+  "solution": "Support the two walls of the plate with slanted ribs, so that the plate can compress slightly and follow the swelling without its channels collapsing.",
+  "patent": "US-2025055069-A1",
+  "title": "Thermal management component, battery, and electric apparatus",
+  "url": "https://patents.google.com/patent/US20250055069A1/en"
+ },
+ {
+  "n": 9,
+  "topic": "Temperature control",
+  "question": "Soft pouch cells need frames to hold them in place in a module, but the frames add cost and assembly work and get in the way of cooling. How can we hold the cells firmly and cool them well with fewer parts?",
+  "solution": "Glue the cells directly to the cooling plate with heat-conducting adhesive. Raised parts of the plate guide the cells into position and grooves hold the adhesive, so no frames are needed.",
+  "patent": "US-2025055055-A1",
+  "title": "Battery apparatus",
+  "url": "https://patents.google.com/patent/US20250055055A1/en"
+ },
+ {
+  "n": 10,
+  "topic": "Heating in the cold",
+  "question": "In very cold weather, an electric car's heat pump finds little heat in the outside air, so the cabin warms up slowly. An extra heater takes up space and adds cost. How can we warm the cabin faster without one?",
+  "solution": "Let the battery heat itself with its own current, and use it as a second heat source for the heat pump through a shared compressor and condenser.",
+  "patent": "US-2025042220-A1",
+  "title": "Vehicle air conditioning system, heat management system and control method therefor, and vehicle",
+  "url": "https://patents.google.com/patent/US20250042220A1/en"
+ },
+ {
+  "n": 11,
+  "topic": "Heating in the cold",
+  "question": "A cold battery pack can be warmed by pulsing current through it, but the pulses make the pack's voltage swing. This disturbs the loads and any charger connected to it. How can we heat the pack this way and keep the output voltage steady?",
+  "solution": "Split the pack into two halves and pass current back and forth between them through inductors connected to the midpoint, so that the total voltage stays nearly constant.",
+  "patent": "US-2025046904-A1",
+  "title": "Battery heating system and electric vehicle",
+  "url": "https://patents.google.com/patent/US20250046904A1/en"
+ },
+ {
+  "n": 12,
+  "topic": "Heating in the cold",
+  "question": "A snowmobile with a combustion engine also has an electric motor for extra power. In the cold, its battery cannot supply full current. How can the motor give full power soon after a cold start without draining the battery?",
+  "solution": "Send hot coolant from the combustion engine through a heat exchanger on the battery.",
+  "patent": "US-2025050973-A1",
+  "title": "Endless track conveyance machines having a torque assist system for enhancing performance and a battery temperaure assist",
+  "url": "https://patents.google.com/patent/US20250050973A1/en"
+ },
+ {
+  "n": 13,
+  "topic": "Portable power",
+  "question": "A portable battery supply for power tools and site equipment must deliver more than 2.5 kW, yet one person must be able to carry it. The power electronics need cooling, which adds weight and moving parts that wear out. How can we make it light and reliable?",
+  "solution": "Build the output voltage by switching battery modules in series, which replaces the conventional inverter, and pass the heat from the switches into the battery cells instead of using fans or heat sinks.",
+  "patent": "US-2025055048-A1",
+  "title": "Mobile Energy Supply System With Battery Modules, Battery Module and Method for Operating a Mobile Energy Supply System",
+  "url": "https://patents.google.com/patent/US20250055048A1/en"
+ },
+ {
+  "n": 14,
+  "topic": "Cell construction",
+  "question": "Winding the electrodes of a cylindrical battery cell leaves a hollow in the middle. Over time the winding collapses into it, which shortens the cell's life. How can we prevent this without damaging the electrodes or making assembly harder?",
+  "solution": "Fill the hollow with a liquid that sets into a gel column and supports the winding from inside.",
+  "patent": "US-2025038166-A1",
+  "title": "Battery cell, battery, and electrical device",
+  "url": "https://patents.google.com/patent/US20250038166A1/en"
+ },
+ {
+  "n": 15,
+  "topic": "Cell construction",
+  "question": "At the outer end of a wound flat battery cell, bare metal foil is left uncovered for safety. It adds no capacity, and its burrs can pierce the separator. How can we keep the safety benefit without losing energy density?",
+  "solution": "End both electrodes within the outermost curved bend of the winding rather than on the flat side, which shortens the bare foil and keeps its burrs off the flat faces.",
+  "patent": "US-2025046853-A1",
+  "title": "Jelly roll and battery",
+  "url": "https://patents.google.com/patent/US20250046853A1/en"
+ },
+ {
+  "n": 16,
+  "topic": "Cell construction",
+  "question": "Protective tape covers the welded tab on a battery electrode so that burrs cannot pierce the separator. When the electrode is wound, the tape wrinkles. The cell is then uneven, and lithium builds up near the tab. How can we keep the protection and a flat cell?",
+  "solution": "Extend the tape across the neighbouring bend and into the next flat section, so that its edge does not lie where the electrode bends.",
+  "patent": "US-2025054995-A1",
+  "title": "Electrode plate and battery",
+  "url": "https://patents.google.com/patent/US20250054995A1/en"
+ },
+ {
+  "n": 17,
+  "topic": "Cell construction",
+  "question": "The heat-sealed edge of a pouch battery must be strong and keep moisture out, but it must also be folded without cracking. Making the seal stronger makes it more brittle. How can we get both?",
+  "solution": "Vary the crystallinity across the seal: high on the outer side for strength and moisture resistance, low on the inner side for flexibility when folded.",
+  "patent": "US-2025046918-A1",
+  "title": "Battery and method for preparing the same",
+  "url": "https://patents.google.com/patent/US20250046918A1/en"
+ },
+ {
+  "n": 18,
+  "topic": "Cell construction",
+  "question": "The bare foil tabs of a battery electrode are bent and pressed during assembly. The stress reaches the coated area, and the coating cracks or comes off. How can we protect the coating without changing how the tabs are assembled?",
+  "solution": "Cut a groove or score line in the tab, away from the coating, so that the foil bends there and the stress does not reach the coating.",
+  "patent": "US-2025055156-A1",
+  "title": "Electrode plate, electrode assembly, battery cell, battery, and electrical apparatus",
+  "url": "https://patents.google.com/patent/US20250055156A1/en"
+ },
+ {
+  "n": 19,
+  "topic": "Cell construction",
+  "question": "Several pieces of film are stuck to the sides of a soft battery cell. At the edges where two sides meet, a piece that is already in place blocks the next one, which slows assembly and leaves poor corners. How can we make this faster and neater?",
+  "solution": "Leave a strip without adhesive along the edge of one film, so that it can be folded out of the way while the neighbouring film is applied and laid flat afterwards.",
+  "patent": "US-2025055080-A1",
+  "title": "Battery",
+  "url": "https://patents.google.com/patent/US20250055080A1/en"
+ },
+ {
+  "n": 20,
+  "topic": "Manufacturing",
+  "question": "Two wet electrode layers are coated on top of each other and then dried. During drying, the binder drifts and the layers mix, so the electrode sticks poorly to the metal foil. Thicker slurry reduces the mixing but is hard to spread evenly. How can we get even coating and separate layers?",
+  "solution": "Heat the slurry so that it flows well during coating, then cool the coated layers before drying so that they thicken and the binder stays in place.",
+  "patent": "US-2025038169-A1",
+  "title": "Multilayer electrode for secondary battery and fabrication method thereof",
+  "url": "https://patents.google.com/patent/US20250038169A1/en"
+ },
+ {
+  "n": 21,
+  "topic": "Manufacturing",
+  "question": "Silicon battery anodes permanently trap some lithium in the first charge. Adding extra lithium beforehand makes up for it, but the usual way, depositing it on the anode, needs expensive equipment and slows production. How can we add the lithium without a separate process step?",
+  "solution": "Place a frame of lithium foil around the anode without overlapping it, touching only its tab. The lithium then moves into the anode inside the finished cell.",
+  "patent": "US-2025055039-A1",
+  "title": "Method of preparing lithium secondary battery",
+  "url": "https://patents.google.com/patent/US20250055039A1/en"
+ },
+ {
+  "n": 22,
+  "topic": "Manufacturing",
+  "question": "An electrode line stops whenever a roll of material runs out, because an operator has to bring a new roll and attach it by hand. How can we cut this downtime?",
+  "solution": "Keep a second roll waiting beside the first, with tape already on its leading end, and join it automatically to the end of the first roll.",
+  "patent": "US-2025042683-A1",
+  "title": "Automatic replacement apparatus and method for feed material",
+  "url": "https://patents.google.com/patent/US20250042683A1/en"
+ },
+ {
+  "n": 23,
+  "topic": "Materials",
+  "question": "A ceramic coating stops a battery separator from shrinking in heat, but the coated separator sticks poorly to the electrodes. Adding more glue improves the bond and increases the resistance. How can we get good adhesion and low resistance?",
+  "solution": "Use two layers with different polymers: a soft, film-forming one that binds the ceramic particles, and on top of it a particulate one that sticks to the electrode without blocking the pores.",
+  "patent": "US-2025055134-A1",
+  "title": "Separator for secondary battery, manufacturing method thereof, method for manufacturing secondary battery comprising the separator and secondary battery manufactured by the method",
+  "url": "https://patents.google.com/patent/US20250055134A1/en"
+ },
+ {
+  "n": 24,
+  "topic": "Materials",
+  "question": "Metal impurities in the water or acid of a lead-acid battery attack its plastic separator, which turns brittle and fails early. Pure water and acid cannot be guaranteed in use. How can we make the separator last longer at low cost?",
+  "solution": "Add a small amount of rubber, such as latex or tyre crumb (up to about 12%), to the separator to make it resist oxidation.",
+  "patent": "US-2025046881-A1",
+  "title": "Oxidation protected separator",
+  "url": "https://patents.google.com/patent/US20250046881A1/en"
+ },
+ {
+  "n": 25,
+  "topic": "Materials",
+  "question": "In solid-state batteries, lithium metal grows through the ceramic electrolyte during charging and short-circuits the cell, even though the ceramic is relatively hard. How can we stop this and still let lithium ions through easily?",
+  "solution": "Control the boundaries between the ceramic grains, where the metal spreads: fill them with a phase that blocks it, or remove them by using a single crystal.",
+  "patent": "US-2025046865-A1",
+  "title": "Method for Suppressing Metal Propagation in Solid Electrolytes",
+  "url": "https://patents.google.com/patent/US20250046865A1/en"
+ },
+ {
+  "n": 26,
+  "topic": "Materials",
+  "question": "The electrolyte for vanadium flow batteries is made from vanadium pentoxide, which barely dissolves in sulfuric acid. Chemical additives are normally used to help it dissolve. How can we make the electrolyte without them?",
+  "solution": "Separate the undissolved solid and send only the clear solution to an electrolytic tank, where current reduces the vanadium to more soluble forms. The solid is dissolved again in further cycles.",
+  "patent": "US-2025046846-A1",
+  "title": "Electrolytic reduction system and method of vanadium electrolyte",
+  "url": "https://patents.google.com/patent/US20250046846A1/en"
+ },
+ {
+  "n": 27,
+  "topic": "Materials",
+  "question": "In sealed lead-acid batteries, the acid slowly separates, with stronger acid at the bottom, and capacity falls. The battery cannot be opened to stir it. How can we restore the capacity?",
+  "solution": "Rotate the whole battery with a motor to mix the acid inside until it is even again. Electrical pulses can be added to improve the result.",
+  "patent": "US-2025047228-A1",
+  "title": "Method and device for restoration of a battery&#39;s energy parameters",
+  "url": "https://patents.google.com/patent/US20250047228A1/en"
+ },
+ {
+  "n": 28,
+  "topic": "Electronics",
+  "question": "A battery management system uses radio instead of wires between its boards. Inside the pack, the narrow metal space weakens the signal, and outside signals interfere. How can we make the link reliable without going back to cables?",
+  "solution": "Place the antennas in a straight line and cover them with a metal part that has a groove along that line, so that it guides the signal and keeps outside interference away.",
+  "patent": "US-2025046887-A1",
+  "title": "Battery management system",
+  "url": "https://patents.google.com/patent/US20250046887A1/en"
+ },
+ {
+  "n": 29,
+  "topic": "Mechanical interfaces",
+  "question": "A power tool should accept both small and large battery packs, which have different connectors. An adapter or a second mount would make the tool bulkier. How can one tool take both and stay compact?",
+  "solution": "Nest two independent pairs of guide rails in one mount: the narrower pair for one pack sits between the wider pair for the other.",
+  "patent": "US-2025046936-A1",
+  "title": "Electrical device, electrical system, and battery pack",
+  "url": "https://patents.google.com/patent/US20250046936A1/en"
+ },
+ {
+  "n": 30,
+  "topic": "Mechanical interfaces",
+  "question": "A tiny hearing device is charged through two small metal contacts when the user places it in its charger. At the moment of connection, the electronics can see voltage spikes and uneven current surges. How can we prevent this without adding bulk to the device?",
+  "solution": "Make sure that the ground contacts always connect first: the charger's ground contact is movable and stands above the other one, and gives way as the second contact closes.",
+  "patent": "US-2025048012-A1",
+  "title": "System for charging an ear-worn electronic device",
+  "url": "https://patents.google.com/patent/US20250048012A1/en"
+ }
+]

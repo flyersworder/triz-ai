@@ -1,0 +1,90 @@
+"""Check added after the first round: patents against web without source mentions, two judges.
+
+Known fault, kept as it ran: `kept` counts publication numbers as technical values, so nine answers
+whose patent numbers were removed were wrongly rejected. panel.py has the corrected check.
+"""
+
+import collections
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import run
+from panel import SOURCE
+from pydantic import BaseModel
+
+from triz_ai.llm.client import LLMClient
+
+
+class Cleaned(BaseModel):
+    answer: str
+
+
+CLEAN = (
+    "Copy the engineering answer, but remove every mention of where an idea comes from: patents, "
+    "papers, studies, authors, companies, product names, publication numbers and phrases such as "
+    "'as reported' or 'similar to the cited work'. Keep every technical detail, number, title and "
+    "the numbering exactly as they are. Do not add, shorten or improve anything else."
+)
+client = LLMClient()
+answers = {(a["n"], a["version"], a["run"]): a["answer"] for a in run.load("answers.json")}
+keys = [k for k in answers if k[1] in "BC" and k[2] < 2]
+
+
+def clean(key):
+    text = answers[key]
+    for _ in range(4):
+        try:
+            out = client._complete(CLEAN, text, Cleaned, max_tokens=8192).answer.strip()
+        except Exception as error:
+            print("retry", key, str(error)[:80])
+            continue
+        numbers = lambda t: set(re.findall(r"\d+(?:\.\d+)?", t))  # noqa: E731
+        kept = len(numbers(out) & numbers(text)) / max(len(numbers(text)), 1)
+        if 0.75 < len(out) / len(text) < 1.05 and kept > 0.7 and not SOURCE.search(out):
+            return out
+    return None
+
+
+with ThreadPoolExecutor(30) as pool:
+    cleaned = dict(zip(keys, pool.map(clean, keys), strict=True))
+failed = [k for k, t in cleaned.items() if t is None]
+print("could not be cleaned:", failed)
+ratio = {
+    v: sum(len(cleaned[k]) for k in keys if k[1] == v and cleaned[k])
+    / sum(len(answers[k]) for k in keys if k[1] == v and cleaned[k])
+    for v in "BC"
+}
+print("length kept:", {k: round(r, 3) for k, r in ratio.items()})
+rows = [{"n": n, "version": v, "run": r, "answer": t} for (n, v, r), t in cleaned.items() if t]
+run.save("recheck-answers.json", rows)
+run.PAIRS = [("B", "C")]
+real_ask = run.ask
+result = {}
+for judge in sys.argv[1:]:
+    run.JUDGE = judge
+    run.cost.clear()
+    run.ask = lambda s, u, schema: (
+        run.Match(reason="", match="no") if schema is run.Match else real_ask(s, u, schema)
+    )
+    out = [v for v in run.judge(rows) if v["kind"] == "pair"]
+    result[judge] = out
+    votes = collections.defaultdict(collections.Counter)
+    for v in out:
+        votes[v["n"]][v["won"]] += 1
+    left = sum(c["left"] > c["right"] for c in votes.values())
+    right = sum(c["right"] > c["left"] for c in votes.values())
+    from score import sign_test
+
+    print(
+        judge,
+        "patents",
+        left,
+        "web",
+        right,
+        "tie",
+        len(votes) - left - right,
+        "p=%.3f" % sign_test(left, right),
+        dict(sum(votes.values(), collections.Counter())),
+    )
+run.save("recheck.json", result)

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 
 - **Correction:** 0.22.1 said that web search made suggestions more useful. A larger test, with 60 problems from two fields and three judges, did not confirm this. It did confirm that `analyze` needs no patent database. The README and `docs/patents-vs-web-search.md` have the new results.
+- The scripts and data of the test are in `experiments/evidence-test`. They are not part of the PyPI package.
 
 ## [0.22.1] - 2026-12-23
 
