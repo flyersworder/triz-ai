@@ -1,49 +1,68 @@
-# Patents or web search: which evidence helps `analyze`?
+# Does `analyze` need a patent database?
 
-Tested on 2026-12-23 with triz-ai 0.22.0 and its default models. The versions, measures and decision rule were written down before the full run.
+Tested on 2026-12-23 and 2026-12-24 with the default models of triz-ai 0.22. The versions, measures and decision rule were written down before the first full run. The three judges and the second field were added after the first results, with their rules written down before those answers were judged.
 
-**Result:** web search made the suggestions more useful. A database of 2,000 patents did not, either on its own or added to web search.
+**Result:** no. On 60 problems from two fields, a database of 2,000 patents did not make the suggestions more useful, either on its own or added to web search. Web search won more often than patents and than no evidence, but not clearly enough to rule out chance.
+
+> **Correction:** the first version of this page (0.22.1) said that web search made suggestions more useful. It relied on one judge and 30 battery problems. Three other judges and a second field did not confirm it.
 
 ## Method
 
-- **Problems:** 30 battery problems, each written from a real patent, without giving away its solution.
+- **Problems:** 30 on batteries and 30 on power electronics, each written from a real patent, without giving away its solution.
 - **Versions:** the same contradiction, TRIZ principles, prompt and model for every version. Only the evidence changed: none, patents, web search, or half of each. Two answers per version.
-- **Patents:** 2,000 random US battery patents filed 2005-2023, found with triz-ai's own search.
+- **Patents:** for each field, 2,000 random US patents filed 2005-2023, found with triz-ai's own search.
 - **Web search:** Parallel, through OpenRouter.
 - **Equal amounts:** up to four items per answer, up to 700 characters each.
-- **No giveaways:** the patent behind each problem and its family were left out of the database. Web results that showed it were removed, for 6 of the 30 problems.
-- **Judging:** a model from another company (Gemini 4 Hydrogen) picked the more useful answer without being told the source. Every pair was judged in both orders.
+- **No giveaways:** the patent behind each problem and its family were left out of the database. Web results that showed it were removed.
+- **Judging:** three judges from three companies picked the more useful answer, in both orders. The majority decides. Mentions of patents, papers and websites were removed from the answers first, so that they would not reveal the source.
+
+## Were the judges any good?
+
+No engineer has checked the judges. Instead, we tested 20 models on pairs where the better answer is known: 30 copies with one planted error each, either subtle or dressed up with impressive numbers, and 15 copies padded with extra words. Each pair was judged in both orders. Scores ranged from 24 to 60 of 60.
+
+| Judge | Correct, of 60 | Preferred the padded copy, of 30 |
+|---|---|---|
+| GPT-6 Luna | 58 | 0 |
+| Gemini Decision 2 | 57 | 2 |
+| Qwen 3.8 Flash | 53 | 1 |
+
+These errors are easier to judge than two different, sensible answers. The test shows that the judges notice errors and are not fooled by length. It does not show that engineers would agree with them.
 
 ## Results
 
-Problems won, out of 30. p is from a two-sided sign test.
+Problems won. p is from a two-sided sign test; below 0.05 is usually read as unlikely to be chance.
 
-| Comparison | First won | Second won | Tie | p |
+| Comparison (60 problems) | First won | Second won | Tie | p |
 |---|---|---|---|---|
-| Patents vs web search | 4 | **18** | 8 | 0.004 |
-| Both vs web search | 9 | 13 | 8 | 0.52 |
-| No evidence vs patents | 10 | 9 | 11 | 1.00 |
-| No evidence vs web search | 3 | **19** | 8 | 0.001 |
-| No evidence vs both | 8 | 14 | 8 | 0.29 |
-| Web search vs web search (noise check) | 10 | 7 | 13 | 0.63 |
+| Patents vs web search | 13 | 21 | 26 | 0.23 |
+| Both vs web search* | 19 | 20 | 20 | 1.00 |
+| No evidence vs patents | 24 | 13 | 23 | 0.10 |
+| No evidence vs web search | 11 | 22 | 27 | 0.08 |
+| No evidence vs both* | 19 | 22 | 18 | 0.76 |
+| Web search vs web search (noise check) | 16 | 22 | 22 | 0.42 |
 
-The judge also checked whether an answer contained the core idea of the real patent. All versions did about equally well: 13 of 60 answers without evidence, 14 with patents, 16 with web search, 13 with both.
+\* 59 problems: source mentions could not be removed reliably from the answers to one.
 
-### Check without source mentions
+| By field | Batteries | Power electronics |
+|---|---|---|
+| Patents vs web search | 5-13 | 8-8 |
+| Both vs web search | 12-10 | 7-10 |
+| No evidence vs patents | 12-4 | 12-9 |
+| No evidence vs web search | 5-10 | 6-12 |
+| No evidence vs both | 8-14 | 11-8 |
+| Web search vs web search (noise check) | 11-8 | 5-14 |
 
-Many answers mentioned their sources, so the judge could sometimes tell them apart. We removed these mentions and judged patents against web search again. This check was added after the first result. It covers 26 problems, because some answers could not be cleaned reliably.
+In power electronics, two sets of web search answers differed by 5-14, although they were made in the same way. Differences of that size can come from chance alone.
 
-| Judge | Patents won | Web search won | Tie | p |
-|---|---|---|---|---|
-| Gemini 4 Hydrogen | 4 | 16 | 6 | 0.012 |
-| GPT-6.2 Sol | 5 | 11 | 10 | 0.21 |
+**Real solutions:** another judge checked whether an answer contained the core idea of the real patent. Of 120 answers per version, 27 did without evidence, 29 with patents, 30 with web search and 24 with both.
 
-The second judge leaned the same way, but its result could be chance.
+### The first judge
+
+The first version of this page used Gemini 4 Hydrogen on the battery problems, with source mentions still in the answers. It preferred web search over patents 18-4 and over no evidence 19-3. Without source mentions, it still preferred web search over patents 16-4 on the 26 problems checked. It also got 60 of 60 in the test above, so web search may help a little with batteries. But the three judges of the panel saw a smaller difference, and no difference between patents and web search in power electronics.
 
 ## Limits
 
-- Battery problems only. Other fields may differ.
-- 2,000 patents are a small part of the roughly 115,000 that match, and only abstracts were used.
-- The judges were AI models. No person has checked their choices yet.
-- "More useful" is the judges' opinion, not a measured engineering outcome.
+- A small effect would not show up with 60 problems.
+- 2,000 patents are a small part of those that match (about 115,000 and 54,000), and only abstracts were used.
+- The problems come from patents and contain a clear conflict. Everyday problems may differ.
 - Only the technical contradiction method was tested. Not tested: `--deep`, novelty checks with `evaluate()`, `discover`, `evolve`, and the effect of patents on the contradiction matrix.
