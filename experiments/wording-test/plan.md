@@ -26,3 +26,5 @@ The numbers and names did not change. New are: the descriptions of the 40 princi
 **Cost:** $0.49.
 
 `wording.py compare` recomputes the tables from the saved files. `wording.py write old` needs the code of commit 5066034.
+
+After this test, one phrase in principle 35 was corrected ("thickness" to "consistency"). The comparison was not repeated.
