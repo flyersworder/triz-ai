@@ -8,7 +8,7 @@ import pytest
 from triz_ai.config import EmbeddingsConfig, Settings
 from triz_ai.engine.analyzer import AnalysisResult, run_enrichment_tools, search_patents
 from triz_ai.evolution.self_evolve import collect_search_observations
-from triz_ai.llm.client import LLMClient
+from triz_ai.llm.client import LLMClient, SolutionDirection, SolutionDirectionBatch
 from triz_ai.llm.prompts import solution_directions_prompt
 from triz_ai.patents.store import Classification, Patent, PatentStore
 from triz_ai.tools import ResearchTool, add_context
@@ -31,13 +31,22 @@ def _results(n, source="web_search"):
 @pytest.fixture
 def prompt_for(monkeypatch):
     client = LLMClient()
-    monkeypatch.setattr(client, "_complete", lambda system, user, schema: user)
+    prompts = []
+
+    def complete(system, user, schema):
+        prompts.append(user)
+        text = "Split the part so that heat can leave between the pieces."
+        direction = SolutionDirection(title="T", description=text, principles_applied=[])
+        return SolutionDirectionBatch(directions=[direction])
+
+    monkeypatch.setattr(client, "_complete", complete)
 
     def build(examples):
         principles = [{"name": "Segmentation", "description": "Divide an object"}]
-        return client.generate_solution_directions(
+        client.generate_solution_directions(
             "It overheats", "Speed", "Temperature", principles, examples
         )
+        return prompts[-1]
 
     return build
 
