@@ -70,3 +70,10 @@ def test_descriptions_contain_the_sub_principles():
     """The step that writes the ideas only gets the description."""
     for p in load_principles():
         assert all(s in p.description for s in p.sub_principles), p.id
+
+
+def test_principle_35_means_consistency_not_a_dimension():
+    principle = get_principle(35)
+    assert principle is not None
+    assert "consistency" in principle.description
+    assert "thickness" not in principle.description

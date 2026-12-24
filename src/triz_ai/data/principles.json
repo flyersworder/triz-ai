@@ -495,10 +495,10 @@
   {
     "id": 35,
     "name": "Parameter changes",
-    "description": "Change a physical or chemical property of the object, such as its state, concentration, flexibility or temperature. Use the substance as a solid, a liquid or a gas, whichever works best. Change its concentration or thickness. Make it more flexible or more rigid. Change its temperature, pressure or volume.",
+    "description": "Change a physical or chemical property of the object, such as its state, concentration, flexibility or temperature. Use the substance as a solid, a liquid or a gas, whichever works best. Change its concentration or consistency, such as how easily it flows. Make it more flexible or more rigid. Change its temperature, pressure or volume.",
     "sub_principles": [
       "Use the substance as a solid, a liquid or a gas, whichever works best",
-      "Change its concentration or thickness",
+      "Change its concentration or consistency, such as how easily it flows",
       "Make it more flexible or more rigid",
       "Change its temperature, pressure or volume"
     ],
