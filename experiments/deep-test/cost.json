@@ -1,0 +1,6 @@
+{
+ "openrouter/deepseek/deepseek-v4.1-flash-1214": 0.33997652716500015,
+ "openrouter/google/gemini-3.8-flash": 0.15512235749999997,
+ "google/gemini-decision-2": 0.0144775,
+ "openrouter/openai/gpt-6-luna": 0.020916621
+}
