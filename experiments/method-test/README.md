@@ -45,7 +45,7 @@ uv run python experiments/method-test/report.py
 | M | normal `analyze` with the right matrix ("TRIZ" above) |
 | P | plain prompt without TRIZ |
 | S, Q | Claude Sonnet 5.6 with and without TRIZ |
-| D | `--deep` |
+| D | `--deep`, which was removed after 0.23.0 |
 | W | M with the check |
 | V | W with a prompt for simpler designs, which did worse |
 | B | two practical solutions and one inventive idea in one step |

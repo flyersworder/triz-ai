@@ -70,4 +70,4 @@ The first version of this page used Gemini 4 Hydrogen on the battery problems, w
 - A small effect would not show up with 60 problems.
 - 2,000 patents are a small part of those that match (about 115,000 and 54,000), and only abstracts were used.
 - The problems come from patents and contain a clear conflict. Everyday problems may differ.
-- Only the technical contradiction method was tested. Not tested: `--deep`, novelty checks with `evaluate()`, `discover`, `evolve`, and the effect of patents on the contradiction matrix.
+- Only the technical contradiction method was tested. Not tested: novelty checks with `evaluate()`, `discover`, `evolve`, and the effect of patents on the contradiction matrix.

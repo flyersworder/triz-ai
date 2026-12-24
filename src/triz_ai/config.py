@@ -117,30 +117,15 @@ class LLMConfig(BaseModel):
     default_model: str = "openrouter/deepseek/deepseek-v4.1-flash-1214"
     classify_model: str = "openrouter/deepseek/deepseek-v4.1-flash-1214"
     router_model: str | None = None  # Defaults to classify_model
-    deep_model: str | None = None  # Model for ARIZ deep passes 1 & 3 (defaults to default_model)
-    reasoning_effort: str | None = None  # low/medium/high for reasoning models in deep mode
     api_base: str | None = None  # Custom API base URL (e.g., litellm proxy)
     api_key: str | None = None  # Custom API key (overrides env var)
     ssl_verify: bool = True  # Set to false for corporate proxies with internal CA certs
     # Per-attempt wall-clock limit for a single completion. Without this litellm
     # applies its own default of 6000s (100 minutes), so an unresponsive provider
-    # hangs the CLI instead of failing. Kept generous because a deep-mode pass on a
+    # hangs the CLI instead of failing. Kept generous because a call to a
     # reasoning model can legitimately run long; lower it if you would rather fail
     # fast than wait out a slow provider.
     request_timeout: float = 120.0
-    # Per-attempt limit for ARIZ deep-mode passes 1 & 3, which are much heavier than
-    # a normal completion: pass 3 verifies every candidate from every method in one
-    # call. Measured at 52s and 115s on a simple problem with the free default model,
-    # so the ordinary 120s bound would cut off legitimate work.
-    deep_request_timeout: float = 600.0
-    # Output budget for ARIZ pass 3 (verify + synthesize), the largest generation in
-    # the system: it judges every candidate from every method in one response.
-    # Measured at 8.5k-10.5k completion tokens on a simple problem, so the previous
-    # hard-coded 6144 truncated it -- and a model that reasons in the content field
-    # spends the whole budget before emitting any JSON, so truncation surfaced as a
-    # parse error at character 0 rather than as anything mentioning a limit.
-    # deepseek-v4.1-flash used 2.8k-7.4k tokens in pass 1 and 6k-17k in pass 3.
-    deep_max_output_tokens: int = 32768
     # Provider-level retries. Applies to completions AND to the openai-fallback
     # embedding path, so raising it widens the embedding bound too. The timeout is
     # PER ATTEMPT, so the worst case for one call is

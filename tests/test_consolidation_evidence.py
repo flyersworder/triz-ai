@@ -301,14 +301,6 @@ def test_answer_limit_leaves_room_for_reasoning(client, calls):
     assert [kwargs["max_tokens"] for _, kwargs in calls] == [8192] * 3
 
 
-def test_deep_reformulation_uses_the_deep_budget(client, calls):
-    """At 4,096 tokens the default model failed 5 of 6 deep analyses in the first pass."""
-    client.deep_max_output_tokens = 12_345
-    client.deep_reformulate("text")
-    ((_, kwargs),) = calls
-    assert kwargs["max_tokens"] == 12_345
-
-
 @pytest.mark.parametrize(
     "name",
     ["validate_observations", "cluster_patents", "propose_candidate_principle"]

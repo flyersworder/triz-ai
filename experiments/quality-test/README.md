@@ -21,4 +21,4 @@ uv run --all-extras python experiments/quality-test/quality.py report before   #
 
 ## Run it again
 
-It needs `OPENROUTER_API_KEY` in `.env`, and a database with patents as `patents.db` in this folder, which is not included. Saved rows are kept, so remove the files of a step to run it again. The steps are listed at the top of `quality.py`. `before` needs the code before commit e7cb34d.
+It needs `OPENROUTER_API_KEY` in `.env`, and a database with patents as `patents.db` in this folder, which is not included. Saved rows are kept, so remove the files of a step to run it again. The steps are listed at the top of `quality.py`. `before` needs the code before commit e7cb34d. `deep` needs triz-ai 0.23.0, because `--deep` was removed after it.

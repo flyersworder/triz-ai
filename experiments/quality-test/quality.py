@@ -19,9 +19,10 @@ import time
 from pathlib import Path
 from typing import Literal
 
-HERE = Path(__file__).parent
+# deep-test uses the steps of this script with its own folder
+HERE = Path(__file__).parent.parent / os.environ.get("QUALITY_FOLDER", "quality-test")
 sys.path.insert(0, str(HERE.parent / "evidence-test"))
-os.environ["EVIDENCE_FOLDER"] = "../quality-test"
+os.environ["EVIDENCE_FOLDER"] = f"../{HERE.name}"
 os.environ["EVIDENCE_FIELD"] = "technical"
 
 import probe  # noqa: E402
@@ -408,7 +409,7 @@ def deep_problems():
 
 
 def write_deep():
-    from triz_ai.engine.ariz import orchestrate_deep
+    from triz_ai.engine.ariz import orchestrate_deep  # needs triz-ai 0.23.0 or earlier
 
     def one(p):
         for attempt in range(3):
@@ -434,8 +435,7 @@ def write_deep():
     print("seconds: median", sorted(r["seconds"] for r in rows)[len(rows) // 2])
 
 
-def compare(name):
-    left, right = {"fix": ("after1", "before"), "deep": ("deep", "final")}[name]
+def compare(name, left, right):
     sides = {s: {a["id"]: a for a in run.load(f"answers-{s}.json")} for s in (left, right)}
     ids = [i for i in sides[left] if i in sides[right]]
 
@@ -506,7 +506,8 @@ def main():
     elif step == "deep":
         write_deep()
     elif step == "compare":
-        compare(sys.argv[2])
+        name = sys.argv[2]
+        compare(name, *{"fix": ("after1", "before"), "deep": ("deep", "final")}[name])
     elif step == "report":
         report(sys.argv[2])
     print("done", round(sum(spent.values()), 3))

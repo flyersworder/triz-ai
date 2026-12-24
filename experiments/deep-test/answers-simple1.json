@@ -1,0 +1,809 @@
+[
+ {
+  "id": "technical_contradiction-6",
+  "method": "technical_contradiction",
+  "problem": "The concrete for our thick bridge pier footing needs high early strength so we can strip forms and keep the schedule, but the mixes that achieve it run so hot in the core that we get thermal cracking. Low-heat mixes avoid cracks and cost us days on every pour.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Wax-prilled thermostatic retarder that caps core heat",
+    "description": "Use one high-early mix throughout (Type III or C3S-rich cement plus 1–2% calcium nitrate) dosed with 0.3–0.8% by binder mass of 0.3–1 mm spray-chilled prills made of 20–30% sodium gluconate or sucrose dispersed in paraffin/polyethylene wax melting at 45–48 °C. The lightly insulated outer 200–300 mm stays below ~40 °C, so the wax stays solid and the shell hydrates at full speed to 12–15 MPa in 12–24 h; the core, as it approaches 48 °C, melts the prills and releases retarder locally, throttling hydration and pinning the core near 50 °C so the heat itself becomes the control signal. Keep the released retarder below ~0.1% of binder and use a retarder that gradually degrades in the alkaline pore solution, so the core resumes hardening after the peak and still reaches design strength.",
+    "principles_applied": [
+     "Parameter changes",
+     "Blessing in disguise/Turn lemons into lemonade"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resistive-heated form liner to accelerate only the surface skin",
+    "description": "Use a single low-heat mix (about 55% Type I/II, 35–40% slag, 5% silica fume, w/cm ≤ 0.34, 1–2% nano-C-S-H seeding) throughout, and generate the stripping strength only in the outer 150–250 mm by heating the forms: a carbon-fibre heating veil or 0.5 mm nichrome wire mesh laminated behind the plywood face at 80–150 W/m², 24–48 V, backed by 50 mm mineral wool, plus electric curing blankets on the top, thermostatted to hold the surface at 45–50 °C for 18–24 h. The warm skin expands against the cooler core, reversing the usual surface-tension gradient, and reaches 12–15 MPa for stripping while the core is still below ~35 °C. After stripping, switch off the heaters and cover with plain insulation so the core's lower heat of hydration dissipates slowly without a steep gradient.",
+    "principles_applied": [
+     "Parameter changes"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Two-mix graded binder: accelerated shell, diluted dormant core",
+    "description": "Place the footing continuously as a 200–300 mm form-facing shell (and 300 mm top) of warm-water, calcium-nitrate-accelerated C3S-rich concrete, followed immediately by a core of 40–50% slag/fly ash, 15–20% limestone filler and only 0.05–0.15% sucrose (or 0.1–0.2% citric acid) by binder mass, vibrating the core into the still-plastic shell within 30–60 min so the interface bonds without a cold joint. Cap the core retarder so it delays initial set by roughly 24–36 h rather than killing strength, and keep the shell mix's total heat low because the C3S-rich shell is thin enough to lose heat to the forms. Blanket the shell (R-10) so shell-to-core differential stays under ~20 °C, and strip when pull-out or maturity sensors confirm 12–15 MPa in the shell while the core's diluted, slow heat release is still largely ahead of it.",
+    "principles_applied": [
+     "Parameter changes"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 163
+ },
+ {
+  "id": "technical_contradiction-7",
+  "method": "technical_contradiction",
+  "problem": "Our retort cycle for pouched vegetable ready meals reliably kills spores at the cold spot, but the outer portions turn mushy and lose color. Shortening or cooling the cycle is not acceptable because we lose the required lethality.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Single-use film thermosiphon loop inside the pouch",
+    "description": "Replace the open 3–5 mm tube with a heat-sealed U-shaped two-leg thermosiphon loop made from 100–150 µm food-contact high-temperature polymer film (e.g., PP/PA laminate), with the hot leg bonded against the pouch face and the cold leg running through the geometric cold spot; rack pouches vertically so natural circulation of the pouch brine carries heat from the face into the core. The loop is open to the product at its top ends, so the sauce/brine itself is the working fluid and no internal steam headspace is relied on; it is a cheap single-use insert that collapses with the pouch. This cuts core thermal lag enough to shorten the hold while the cold spot still reaches the required F0.",
+    "principles_applied": [
+     "The other way round/Inversion",
+     "Cheap short-living objects",
+     "Flexible shells and thin films"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Passive erythritol thermal battery at the cold spot",
+    "description": "Place a sealed food-grade erythritol capsule (m.p. ~118 °C, ~340 kJ/kg; 10–20 g in a heat-sealed PP sachet) at the geometric cold spot instead of a wall-adjacent layer. It melts during the shortened 121 °C hold and freezes at ~118 °C during the cooling switch, releasing latent heat directly into the cold spot so it holds ~118–120 °C (F0 rate ~0.5–0.8 min/min) for the last 1–3 F0 minutes while the wall is quenched.",
+    "principles_applied": [
+     "Place the conflicting properties in different spatial zones (sterilizing-exposure zone at the core, sub-damaging zone at the near-surface tissue)",
+     "Move the contradictory requirement to an adjacent system (internal energy source inside the pouch, external field only supplies energy)",
+     "Use nested or layered structures with different properties per layer",
+     "Place the conflicting properties in different spatial zones (clustered core versus buffered periphery)",
+     "Use a gradient of properties across the object (conductive spine versus low-conductivity gel and vapour gap)",
+     "Move the contradictory requirement to an adjacent system (sauce layer, headspace, and laminate layers as the thermal shield)",
+     "Place the conflicting properties in different spatial zones (residence-time difference between cold spot and surface)",
+     "Use a gradient of properties across the object (steep temperature–time gradient removed at the core, truncated at the shell)",
+     "Move the contradictory requirement to an adjacent system (headspace bubble as agitator; phase-change layer as a thermal buffer at the wall)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dual-compartment pouch with sacrificial steam-jacket shell",
+    "description": "Re-architect the pouch as a thin inner vegetable compartment (10–15 mm maximum) behind a flexible divider film and a 3–5 mm outer sacrificial brine/sauce jacket that is allowed to overcook; a small N2/CO2 blanket in the vegetable side excludes oxygen, while a controlled water charge and small headspace in the outer jacket boil and condense on the divider to act as an internal steam jacket. The outer jacket is the disposable thermal buffer and the divider is a cheap single-use film, so the vegetable bed has a shorter conduction path to its cold spot and sees a moderated surface temperature. This lets the cold spot reach the required lethality without extending the cycle.",
+    "principles_applied": [
+     "The other way round/Inversion",
+     "Cheap short-living objects",
+     "Flexible shells and thin films",
+     "Inert atmosphere"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 228
+ },
+ {
+  "id": "technical_contradiction-8",
+  "method": "technical_contradiction",
+  "problem": "Thickening the acoustic liner in our small turbofan nacelle reduces fan noise at the low frequencies we must hit for certification, but the added depth increases nacelle diameter, drag and weight. We cannot give up fuel burn to meet the noise limit.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Compliant-backsheet cells: spring in the backwall, not in the depth",
+    "description": "Use a uniform shallow core of 10-15 mm cells whose neck is the microperforated facesheet and whose back wall is a tensioned fluorosilicone or metallised-PET membrane (or sealed gas bladder) supported on a coarse perforated grid; the membrane's structural spring adds acoustic compliance so a 12-15 mm cell behaves like a 30-45 mm air cavity, with no depth variation around the nacelle. Set membrane tension and cell radius at build (for example 5-10 mm radius cells at 50-100 N/m tension) to place resonance on the certification fan-tone frequency, and rely on the facesheet perforations to vent static pressure so the membrane carries only acoustic load and cannot be collapsed by duct static. Bond the membrane core as a roll-formed or thermoformed cassette behind the facesheet, keeping mass low and the outer mould line unchanged.",
+    "principles_applied": [
+     "Separate conflicting properties in different spatial zones",
+     "Distribution of many small compliant elements around the annular space"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Axial quarter-wave side-branch array in the existing wall",
+    "description": "Replace the folded-cavity concept with straight axial quarter-wave side-branch channels: laser-cut or additively built 30–100 mm long channels run along the nacelle axis inside the existing 15–25 mm radial layer, each closed at one end and coupled to the duct through a 1–2 mm radial neck under a micro-perforated cap. Stagger the mouths and size the channel length for quarter-wave resonance at the low fan tone (roughly 1–3 kHz), using the nacelle’s existing axial length instead of extra radial depth. Make the core from PEKK/PEI or aluminium and embed it during liner layup/cure so the outer mold line and wetted area remain fixed.",
+    "principles_applied": [
+     "Prediction 7 – embed in design/layup/cure time resource"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Fan-speed-switched deep backing in unused frame bays",
+    "description": "Keep an additively manufactured PEKK/PEI graded core in the existing 25–40 mm liner envelope, with 0.2–1.0 mm cells and 20–60% porosity to broaden the low-frequency impedance tail, and use sealed non-load-bearing frame pockets behind it as a 40–80 mm deep backing volume. Replace per-cell valves or continuous bias flow with two to four FADEC-scheduled proportional valves on a common manifold that open the deep pockets at takeoff and approach and isolate them at cruise, so the liner is acoustically deep only when the noise limits bind and no steady bleed penalty is carried. Keep the frame webs intact and place the core only in closed pockets so structural stiffness is unchanged.",
+    "principles_applied": [
+     "Prediction 3 – multi-DOF stack covering BPF, 2×BPF and approach tone",
+     "Prediction 2 – additive graded porosity/tortuosity using unused internal bays",
+     "Prediction 4 – dynamism: bias-flow/valved adjustable backing detuned with fan speed",
+     "Prediction 3 – graded multi-DOF broadband response"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 113
+ },
+ {
+  "id": "technical_contradiction-9",
+  "method": "technical_contradiction",
+  "problem": "We thinned the diaphragm of our MEMS pressure sensor to get better sensitivity at low pressure, and now it fails the overpressure burst test and has become nonlinear. Going back to the thicker diaphragm buries the signal in noise.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Graded-thickness filleted thin-center diaphragm",
+    "description": "Keep a 0.5–1 µm central sensing disc and ramp continuously through a 10–20% radius fillet to the full 10–20 µm SOI device-layer thickness at the clamped rim, using grayscale lithography plus DRIE or marker-stopped multi-step partial etches. Size the ramp by FEA so the fillet removes the edge stress singularity and peak burst stress stays below ~1 GPa, while the thick rim acts as a tension ring; design the linear range to remain in small-deflection bending (w/t ≤ ~0.2) and let large-deflection membrane tension provide an overpressure stiffening reserve. Place the piezoresistors at the fillet/rim transition or use a capacitive electrode so the electrical signal is read in the bending-dominated zone rather than in the nonlinear membrane regime.",
+    "principles_applied": [
+     "Use structures with controllable properties",
+     "Modify S1 or S2 to eliminate harm",
+     "Self-service"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Two-gap electrostatic force-feedback clamp",
+    "description": "Keep the thinned membrane and sealed vacuum sense gap, but add a perforated, passivated counter-electrode on the pressure side so its electrostatic force pulls the membrane back against the applied pressure; an electrode inside the sealed cavity would pull in the same direction and cannot oppose it. Drive that pressure-side electrode through a series capacitor (charge-limited, 1-2 µm effective gap, 100-300 V) from a feedback loop whose bandwidth is above the membrane resonance, clamping deflection at a fixed fraction of the sense gap and using the full-area or central electrode rather than a rim ring. When overpressure ends, the loop removes the charge and the same thin membrane returns to full low-pressure compliance without contact or hysteresis.",
+    "principles_applied": [
+     "Mechanics substitution (electric field replaces mechanical stop)",
+     "Universality",
+     "Mechanics substitution (optical/sensory means replace mechanical deflection amplitude)",
+     "Mechanics substitution (field-activated particles / fluid field instead of solid stop)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Two-volume gas-spring cavity with channel-occlusion threshold",
+    "description": "Replace distributed contact stopping with a sealed reference cavity split into a large gas reservoir and a small compression pocket joined by a 1–3 µm microchannel; at low pressure the gas moves freely between the volumes, preserving diaphragm compliance and signal. Near the top of the linear range the diaphragm closes the channel against a narrow valve ridge, trapping the small gas pocket so further overpressure compresses that gas and raises backside pressure to support the diaphragm without contact; release reopens the channel and restores zero.",
+    "principles_applied": [
+     "Prediction 6: threshold matched to top of linear range",
+     "Prediction 7: membrane-plus-cavity supersystem integration",
+     "Prediction 6: switch-on threshold matched to linear range",
+     "Prediction 6: elastic-return and threshold validation"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 135
+ },
+ {
+  "id": "physical_contradiction-6",
+  "method": "physical_contradiction",
+  "problem": "The concrete for a congested, heavily reinforced transfer slab must flow freely around the bars during placement but not push out the formwork or segregate over a 2 m depth. Adding superplasticizer gets it through the steel, but the aggregate settles and form pressure goes near full hydrostatic.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Density-matched SAP-stabilized lightweight SCC",
+    "description": "Use 6–10 mm expanded-glass or sintered-fly-ash coarse aggregate with particle density matched to a limestone-filler paste (about 1.6 g/cm3) by adjusting hollow-glass microsphere and filler content, so the aggregate is neutrally buoyant and cannot settle in the 2 m pour. Add 0.1–0.2% by binder of wax-coated superabsorbent polymer that survives pumping and dissolves in alkaline pore water 5–10 min after placement, absorbing bleed water and forming a gel network that further suspends aggregate. The resulting concrete density of about 1,800 kg/m3 lowers the 2 m hydrostatic head to roughly 35 kPa, and 600–650 mm slump flow with L-box ≥0.8 keeps it flowable through the cage.",
+    "principles_applied": [
+     "Perform the conflicting actions at different time intervals",
+     "Use post-action",
+     "Dynamics"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Vacuum-dewatered boundary skin with rebar-gap grout lubrication",
+    "description": "Line the form face with a 0.3–0.5 mm pore filter fabric over drainage channels and apply 20–40 kPa vacuum in 500 mm vertical zones after each placement increment, removing 1–2% water from a 30–50 mm boundary layer so it stiffens into a pressure-bearing skin while the bulk SCC remains flowable. In the congested rebar bays, inject a low-viscosity limestone-filler grout (w/cm about 0.35, 1–2 mm fines) through a 25 mm sleeve just ahead of the concrete to lubricate the cage; the grout merges into the matrix. This spatially separates the lubricated rebar-gap zone from the dewatered form-face zone and lets the form skin carry part of the fresh-concrete pressure.",
+    "principles_applied": [
+     "Perform the conflicting actions at different time intervals",
+     "Use post-action",
+     "Segmentation",
+     "Composite materials"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Shear-recovery SCC with hydration-heat-triggered thixotropy",
+    "description": "Use a shear-thinning associative network of 0.05–0.15 wt% nanoclay and 0.02–0.05 wt% welan gum (by cement) to keep the paste at low yield stress under pumping shear and rebuild static yield stress within 5–15 min after shear stops, suspending coarse aggregate and allowing the fresh mix to arch against the form. Add a salt-tolerant thermoresponsive associative copolymer with a cloud point of 45–50 °C in cement pore solution, kept dormant by limiting discharge temperature to ≤32 °C, so it associates only as hydration heat accumulates in the 2 m section and adds a secondary long-term yield-stress increase. A single PCE superplasticizer with a retarder tuned to the placement window keeps the paste dispersed through the rebar, avoiding staged-release complexity.",
+    "principles_applied": [
+     "Parameter changes"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 224
+ },
+ {
+  "id": "physical_contradiction-7",
+  "method": "physical_contradiction",
+  "problem": "The blade on our bakery slicer has to be very sharp to cut warm, sticky bread cleanly, but operators and cleaning staff keep getting cut on it during changeovers. Duller blades tear the loaf and gum up within an hour, and guards trap dough and fail hygiene inspection.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Fail-safe field-recessed edge leaf in open flush shoulder",
+    "description": "Use a 0.15 mm 17-7PH or 430 stainless edge leaf sliding in an open-ended radial slot along the blade perimeter, spring-biased fully below a 0.8 mm radiused shoulder so a stopped, unlatched or cleaning blade presents only a blunt shoulder. A sealed, interlocked electromagnet in the arbor, fed through a rotary transformer, pulls the leaf proud only while the drive is enabled; the slot sidewalls and land carry the cutting shear, and the open-ended slot is CIP-flush with no undercut or closed pocket.",
+    "principles_applied": [
+     "Mechanics substitution",
+     "Preliminary anti-action",
+     "Beforehand cushioning"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Centrifugal self-retracting flexure edge",
+    "description": "Micro-machine the edge as a continuous 0.3 mm 440C ribbon bonded to a 10–15 g stainless carrier ring that slides on 0.1 mm 301 stainless leaf flexures in a closed radial slot and backs against a hardened anvil shoulder. Calibrate retraction springs at about 50–80 N so 1500–3000 rpm centrifugal force seats the ribbon rigidly for slicing, while at standstill or low jog speed the springs pull it 0.5–1 mm behind a radiused flush lip. The anvil shoulder takes cutting loads, and the closed slot and lip leave no dough-trapping cavity.",
+    "principles_applied": [
+     "Transition to a double Su-Field",
+     "Replace uncontrolled field with controllable one",
+     "Dynamize",
+     "Create a self-regulating system",
+     "Use structures with controllable properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Slack-on-release tensioned wire cutter",
+    "description": "Use a 0.1–0.2 mm food-grade 316L or NiTi monofilament stretched between sealed end posts and tensioned by a pneumatic or spring actuator only while the slicer is running. The taut wire provides a small, low-force cutting line through warm crumb, and a short reciprocating stroke breaks dough adhesion. Releasing tension for changeover or cleaning leaves the wire limp so it cannot lacerate, removing the guard, guard cavities and detail brushes and allowing the slack wire to be wiped in place.",
+    "principles_applied": [
+     "Trim Blade guard / cover — edge self-shielding (Rule C)",
+     "Trim Guard quick-release hardware (Rule A)",
+     "Trim Guard cavities and crevices (Rule A)",
+     "Trim Cleaning brushes / detail tools for guard crevices (Rule A)"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 158
+ },
+ {
+  "id": "physical_contradiction-8",
+  "method": "physical_contradiction",
+  "problem": "The hinge boom on our small satellite must be floppy enough to roll tightly around the bus for launch, then rigid enough after deployment to hold the antenna within 1 mm. Thicker composite gives us the stiffness but cracks fibers when stowed.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Rollable slit-tube spine with self-locking overlap lips",
+    "description": "Replace the bistable strips with a thin-walled 0.1–0.2 mm carbon/glass slit tube manufactured as a nearly closed C-section with a 2–3 mm longitudinal overlap; flatten and spool it around the bus, storing circumferential bending energy. On release, the shell springs back to a closed tube and one-way serrated thermoplastic lips or a zip strip along the overlap engage to carry longitudinal shear, so deployed stiffness comes from the closed-section second moment of area rather than laminate thickness.",
+    "principles_applied": [
+     "Parameter changes",
+     "Another dimension"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Payout-nip bonded veil interlayer",
+    "description": "Replace the resin-rich interlaminar zone with a 15–25 µm non-tacky B-staged epoxy/latent-curing veil between continuous carbon/epoxy plies, tacked only at the edges so adjacent plies can slide while the boom is coiled. As the boom pays out, it passes through a small heated nip-roller pair at the root (about 120–160 °C and 0.5–1 MPa) that melts and cures the veil progressively into a shear-transferring bond; a one-time cartridge heater supplies the heat. Deployed EI is then set by the continuous fibers, and the stowed laminate never has to carry shear through a bonded interlayer.",
+    "principles_applied": [
+     "Modify S1 or S2 to eliminate harm",
+     "Introduce F2 to counteract harmful F1",
+     "Use phase transitions for dual properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Deployment-tensioned braid clamp",
+    "description": "Use a 50–100 µm dry aramid/hook-asperity interlayer between continuous carbon/glass plies, surrounded by a flattened 0.2–0.4 mm braided aramid sleeve. The sleeve is slack in stow and co-rolls without locking the plies; at full deployment a one-way ratchet/tether pulled by the extending tip stretches the braid 3–5% axially, and its Chinese-finger-trap radial contraction clamps the ply stack, engaging the asperities and raising interlaminar shear transfer. The ratchet holds the clamp mechanically after deployment.",
+    "principles_applied": [
+     "Modify S1 or S2 to eliminate harm",
+     "Self-service: make the system serve itself",
+     "Use structures with controllable properties"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 145
+ },
+ {
+  "id": "physical_contradiction-9",
+  "method": "physical_contradiction",
+  "problem": "The diaphragm in our pressure transducer needs to be thin and compliant to resolve 10 Pa, yet survive accidental 5 bar overpressure spikes during line purging. Thickening it saves the part but buries our low-end signal in noise.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Remote stroke-limited oil capsule as volume budget",
+    "description": "Fill the reference side of the diaphragm with degassed 10 cSt silicone oil (≈25 µm film, ~0.3 µL) and connect it by a wide port to a remote, thick-walled, stroke-limited capsule (3 mm rolled diaphragm or micro-bellows with a <2 N/m spring) that accepts only 1.5–2× the oil volume swept at 10 Pa full scale (≈3–5 µm travel, 0.05–0.1 µL). Below full scale the capsule moves with <1 Pa back-pressure so the thin diaphragm deflects normally and the capsule also swallows oil thermal expansion; once the capsule seats on its own rigid stop the oil is trapped, the 5 bar surge raises the oil pressure to match the process pressure (oil compresses 5e5/1.5e9 ≈ 0.03%, adding <10 nm of diaphragm motion) and the load is carried into the housing through the thick remote stop instead of the diaphragm.",
+    "principles_applied": [
+     "Modify S1 or S2 to eliminate harm",
+     "Use structures with controllable properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Buckling-Strut Overload Clutch",
+    "description": "Let a rugged 25–50 µm stainless-steel or silicon process piston receive the purge pressure and push a slender preloaded silicon or steel strut—about 10–20 µm diameter and 2–5 mm long—that is axially stiff below roughly 50 Pa equivalent force and transmits displacement to the thin sensing membrane. Above that force the strut buckles elastically and the process piston bottoms on a housing seat, unloading the sensing membrane; a return flexure straightens the strut after the spike. This is a dry mechanical force limiter, using a separate load-bearing element rather than a backstop on the sensing diaphragm.",
+    "principles_applied": [
+     "Local Quality",
+     "Segmentation",
+     "Reduce stress concentration"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Conformal progressive-contact stiffening stop",
+    "description": "Etch a continuous shallow dome or aspheric contour into a silicon/borosilicate back wafer so the gap is large at rest and contact begins only near 50 Pa; as deflection increases the contact front spreads radially, continuously increasing support area and stiffness instead of relying on a single-gap stop or discrete posts. A DLC/PTFE low-stiction coating and radial vent grooves prevent sticking and trapped-gas stiffening, distributing the 5 bar load over the full pad and keeping peak diaphragm stress below yield.",
+    "principles_applied": [
+     "Mechanics substitution",
+     "Universality"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 313
+ },
+ {
+  "id": "su_field-6",
+  "method": "su_field",
+  "problem": "Thin pieces of soft plastic from liners and gloves occasionally end up in our ground meat. Our metal detector and X-ray system miss them because their density is so close to the product, and visual inspection only sees what is on the surface.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Ratiometric impedance bridge on one ribbon",
+    "description": "Do not split the meat into separate streams; form one deaerated 5–15 mm ribbon and pass it over two matched adjacent four-electrode cells separated by 5–10 mm, driven at 10–100 kHz and read as a ratiometric bridge. A film in either cell unbalances the bridge while common moisture, fat, temperature, and residual-air changes affect both cells; cells in series with rotated electrode axes catch random film orientation, and a diverter rejects the slug.",
+    "principles_applied": [
+     "Separation in Space",
+     "Separation in Space: Place the conflicting properties in different spatial zones",
+     "Separation in Space: Move the contradictory requirement to an adjacent system",
+     "Separation in Space: Use nested or layered structures with different properties per layer",
+     "Separation in Space: Use a gradient of properties across the object"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Flow-oriented ultrasonic specular-reflection cell",
+    "description": "Drop the passive elastography readout, which is swamped by the viscoelastic meat and the tiny film size, and instead use an active 10–20 MHz multi-angle pulse-echo array across a 5–10 mm de-aerated slab. A contracting–expanding channel and flow pulses tumble flat film fragments so they present a broad face; the film then gives a moving specular echo that appears only at particular beam angles, while meat and fat give diffuse speckle. Requiring angle-coincident specular echoes over a multi-detector pass supplies dwell without stopping the line.",
+    "principles_applied": [
+     "Restructure orientation: shaped channel or flow-induced vibration rotates flat film fragments to present maximum cross-section",
+     "Enhance insufficient dwell via narrower channel and multi-pass/multi-detector arrays rather than stopping the line",
+     "Counteract air voids by controlled compression and vacuum de-aeration in the pump/grinder"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "X-ray phase-contrast dual channel",
+    "description": "Because THz/NIR/ultrasound cannot penetrate wet meat, use a transmission X-ray phase-contrast/scatter grating at 30–50 kVp as the second channel alongside attenuation. Compare each voxel's phase/scatter step against a local 2–3 mm meat neighborhood, require coincidence with the attenuation flag, and repeat the confirm in a downstream zone before rejecting. This preserves the two-channel differential mechanism while making the second field volumetric and polymer-interface sensitive.",
+    "principles_applied": [
+     "Transition to a double Su-Field",
+     "Add a field",
+     "Replace uncontrolled field with controllable one",
+     "Use differential measurement",
+     "Convert measurement to sequence of detections"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 124
+ },
+ {
+  "id": "su_field-7",
+  "method": "su_field",
+  "problem": "Our electroadhesive gripper for capturing defunct satellites holds too weakly on their crinkled multilayer insulation blankets to survive the detumbling loads. Raising the voltage causes arcing risk, and we can't use anything that punctures the surface and creates debris.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Granular-jamming conformal electroadhesive pad",
+    "description": "Use a sealed 2–3 mm silicone membrane filled with 50–200 µm dielectric glass microspheres over flexible electrodes; low mechanical preload lets the loose granule bed conform to MLI crinkles without sharp contact, then tendon tension compacts the bed into a rigid conformal cast that carries detumbling shear. After capacitance confirms gap closure, only a low-voltage electroadhesive field is ramped to add normal preload, so arcing-critical high fields are avoided and no material punctures or sheds.",
+    "principles_applied": [
+     "Separation in Time — Pre-action / staged ramping",
+     "Separation in Time — Time multiplexing of electrode zones with pulsed/alternating excitation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Buried guard-steered field-shaping pad",
+    "description": "Recess each rounded high-voltage electrode at least 50–100 µm below a continuous fluorosilicone or polyimide dielectric face, with locally thicker dielectric (e.g., 150–250 µm) molded over likely crinkle peaks and seams and thinner 50–75 µm dielectric in compliant contact zones. Surround each electrode with buried guard/standoff conductors held at an intermediate fraction (e.g., 50–70%) of electrode potential by resistive dividers so fringing fields terminate on the guards below the surface instead of projecting to asperities or contaminant sites, and close gaps by electrostatic attraction plus compliance rather than heavy preload. Omit the high-permittivity contact-patch layer; the field geometry and dielectric thickness control do the grading, with no exposed conductors or puncturing elements.",
+    "principles_applied": [
+     "Local quality / field grading",
+     "Reduced mechanical preload",
+     "Guard and standoff electrodes with rounded/recessed/buried edges",
+     "Field redistribution rather than voltage increase",
+     "Shielding of contaminant/asperity sites"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resistively ballasted self-quenching pad",
+    "description": "Replace metal electrodes with a patterned resistive film (carbon-loaded silicone or PEDOT:PSS, 10^6–10^8 Ω/sq) on a 100–200 µm silicone/TiO2 dielectric backed by closed-cell silicone foam, so the pad conforms to MLI crinkles without sharp features. Each local electrode zone is fed through distributed series ballast of 1–100 MΩ per ~1 cm², which starves any incipient air-gap discharge of current and quenches it locally while contacting regions charge fully and develop electrostatic pressure at 1–3 kV. The encapsulated pad is non-puncturing and sheds no debris.",
+    "principles_applied": [
+     "Preliminary anti-action",
+     "Mechanics substitution"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 134
+ },
+ {
+  "id": "su_field-8",
+  "method": "su_field",
+  "problem": "Our silicone suction mount for phones holds well on glass but falls off textured car dashboards within an hour, especially when hot. Sticky adhesives leave residue and customers want to reposition it freely.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Isolated-cell perimeter seal on a rigid moment ring",
+    "description": "Keep the split between a rigid glass-filled PEEK (or 60–80 Shore A) backing ring that carries the phone's peel moment and a thin (10–25 Shore A, 0.5–1.5 mm) platinum-cured, low-compression-set silicone sealing skirt, but delete the linking micro-channels: each 2–5 mm dia. × 0.3–0.8 mm deep cell must be walled off from its neighbours so a leak at one vinyl/leather texture peak costs only that cell, not the whole annulus, giving graceful 80–90% hold retention on grainy dashboards. Also size the footprint (100–120 mm diameter, low profile) to cut peel stress and specify phenyl-stabilised silicone rated for 90–120 °C so the skirt keeps sealing force after heat soak.",
+    "principles_applied": [
+     "Separation in space (dual-zone interface)",
+     "Segmentation (micro-suction cell array)",
+     "Heat-stable low-compression-set silicone",
+     "Mechanical counteraction of peel moment (enlarged footprint, low profile)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Reusable cup with a consumable vacuum-getter cartridge",
+    "description": "A replaceable 10–15 g cartridge of vacuum-regenerated zeolite 13X/activated carbon, foil-sealed until snapped onto the mount, connects to the cup cavity through a silicone umbrella check valve, so air leaking in across a textured hot dashboard is adsorbed instead of raising cavity pressure — the cartridge behaves as a passive vacuum battery that keeps the cup seated for many hours without improving the seal itself. A soft 40-shore silicone lip seals the first minutes, a pull tab vents the cup for marking-free repositioning, and a use-count or pressure-loss indicator tells the user when to unscrew and swap the cheap spent cartridge.",
+    "principles_applied": [
+     "Cheap short-living objects",
+     "Another dimension"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Crosslinked gel skin with heat shield and wiper land",
+    "description": "Use a lightly crosslinked, non-migrating, phenyl-stabilised PDMS gel skin (Shore 00 10–20, 0.2–0.8 mm) over a thin closed-cell silicone-foam or aluminised aero-gel thermal barrier (1–2 mm, ~0.02 W/mK) plus a reflective foil so the gel stays below its creep temperature during 90–120 °C soak and releases with zero transfer while recovering in seconds. Shape the sealing band as a stepped wiper lip with a dust/oil relief groove that sweeps contamination out of the sealing path on press-down, and finish the outer land with a non-tacky fluorosilicone or anti-fouling coating so the pad stays water-washable and clean-handling.",
+    "principles_applied": [
+     "Cohesive crosslinked non-migrating silicone gel skin",
+     "Thermal shielding / heat-flow redistribution (air gap or reflector)",
+     "Contamination management via stepped wiper geometry and anti-fouling treatment",
+     "Local compliance vs. elastic recovery (low compression set silicone)"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 101
+ },
+ {
+  "id": "function_analysis-6",
+  "method": "function_analysis",
+  "problem": "On our steel road bridge, the welded stiffeners under the orthotropic deck are initiating fatigue cracks in the deck plate under truck wheel loads. Adding a much thicker plate or more stiffeners puts too much dead load on the existing girders.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Selective compliant stiffener-toe slots",
+    "description": "After mapping the highest-stress stiffener toes, flame- or plasma-cut a row of horizontal 6–8 mm high by 80–120 mm long slots in the stiffener web 15–20 mm above the weld, with 6 mm rounded stop holes and 20–30 mm ligaments left between slots. This locally reduces the web’s rotational restraint on the deck plate, lowering the weld-toe hot-spot stress while the remaining ligaments carry shear and no mass is added; treat only the critical toes identified by DIC/ACFM.",
+    "principles_applied": [
+     "Local quality",
+     "Anti-weight/Counterweight"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Lift-out load-bypass sandwich cassette over stiffener lines",
+    "description": "In the heaviest wheel-path bays, replace the surfacing with 25–35 mm thick steel sandwich cassettes made from 2 mm high-strength face sheets and a corrugated or truss core, seated on 8–10 mm elastomer bearing strips directly over the existing stiffener webs. Seal the edges and cover with 30–40 mm asphalt so wheel loads are carried by the cassette directly into the stiffener lines, leaving the deck plate between stiffeners and the weld toe lightly stressed. The cassettes add about 20–30 kg/m² against 180–230 kg/m² of removed asphalt, require no adhesive or weld to the deck, and are lift-out inspectable and replaceable.",
+    "principles_applied": [
+     "Modify S1 or S2 to eliminate harm",
+     "Transition to a chain Su-Field",
+     "Use excess or waste resources",
+     "Introduce a sacrificial substance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Fe-SMA strip compressive prestress at weld toe",
+    "description": "After removing surfacing locally, bond and end-clamp 1.0 mm × 60 mm iron-based shape-memory alloy strips along both sides of each stiffener-to-deck weld, using high-temperature structural epoxy and mechanical end anchors. Resistively heat the strips to about 180 °C so the restrained austenitic transformation generates 200–350 MPa of compressive stress in the deck surface at the weld toe, counteracting the welding tensile field and wheel-load stress range. Added mass is only about 2–4 kg per metre of treated weld, with no new weld and no change to the girder load envelope.",
+    "principles_applied": [
+     "Introduce F2 to counteract harmful F1",
+     "Transition to micro-level",
+     "Assign opposite properties to whole and parts"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 171
+ },
+ {
+  "id": "function_analysis-7",
+  "method": "function_analysis",
+  "problem": "The scraper blades in our scraped-surface heat exchanger wear the barrel wall and shed fine metal into the fruit puree. Reducing blade pressure leaves a burnt film on the wall that ruins heat transfer and flavor.",
+  "pool": 10,
+  "ideas": [
+   {
+    "title": "Self-regulating hydrodynamic pocket blade",
+    "description": "Use a stiff 316L stainless holder with a replaceable PEEK/UHMW-PE face machined with a converging wedge and recessed pressure pocket, fed through a calibrated restrictor from the inter-blade channel; springs or shims set a retracted zero-speed gap. Rotation of the shear-thinning puree generates film pressure that balances the spring and holds a 50–200 µm product-filled clearance, so high shear renews the wall boundary layer without running blade-wall contact. The restrictor/pressure tap makes lift self-regulate with rotor speed and viscosity, eliminating metal-to-metal wear and metal shedding.",
+    "principles_applied": [
+     "Move the contradictory requirement to an adjacent system",
+     "Use nested or layered structures with different properties per layer",
+     "Place the conflicting properties in different spatial zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ultrasonic squeeze-film scraper with heat-flux-modulated amplitude",
+    "description": "Drive each scraper holder at 20–40 kHz through an encapsulated piezo or magnetostrictive flexure so the edge oscillates normal to the barrel with 5–20 µm amplitude, generating squeeze-film pressure in the puree that holds the metal edge off the wall while acoustic streaming disrupts incipient burnt film at low spring preload. Modulate oscillation amplitude from jacket heat flux and rotor torque, increasing it only when wall temperature or torque indicates film buildup, so the non-contact gap is maintained without raising static blade pressure. A compliant PEEK edge cap catches accidental contact so no metal can touch the barrel.",
+    "principles_applied": [
+     "Prediction 5 — Passive/active gap control from heat flux, torque, vibration, or burnt-film tell-tale",
+     "TRIZ Feedback — closed-loop control of gap/preload"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Rolling-element non-shedding wiper",
+    "description": "Replace the sliding scraper edge with a row of food-grade PEEK rollers, about 6–10 mm diameter, carried in a 316L stainless cage and lightly spring-loaded against the barrel so they roll rather than slide along the wall. Rolling line contact gives local wiping pressure with much lower tangential wear, while the puree film lubricates the contact and the spring accommodates barrel runout without metal-to-metal scraping. Use a wear indicator and a fine downstream capture filter so any polymer wear debris is predictable and food-safe rather than a metal contamination route.",
+    "principles_applied": [
+     "Move the contradictory requirement to an adjacent system",
+     "Place the conflicting properties in different spatial zones"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 132
+ },
+ {
+  "id": "function_analysis-8",
+  "method": "function_analysis",
+  "problem": "A hydraulic line clamp on our aircraft wing spar chafes through the tube's surface under flight vibration, and we find wear grooves at C-check. Tightening the clamp restricts thermal movement and has led to cracked fittings.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Axial-flexure clamp with no-slip collar",
+    "description": "Grip the tube in a split collar with an elastomer damping pad so the tube/collar interface has no relative motion and therefore no chafe, and carry the collar on thin radial titanium flexure blades (e.g., 0.5 mm thick, 10–15 mm long) that are stiff radially but bend axially. The flexures absorb the local thermal stroke of each clamp bay at low axial force, so bolt torque is set only for radial contact and damping and does not preload the fittings.",
+    "principles_applied": [
+     "Separation in space",
+     "Avoid increasing clamp preload"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Yield-stress magnetorheological shear collar",
+    "description": "Seat a 1–2 mm sealed collar of magnetorheological fluid or MR elastomer (ferromagnetic particles in silicone) in the annular gap, with its field-set yield stress above the shear stress of micron-scale flight vibration but below the stress generated by millimetre-scale thermal stroke, so vibration micro-motion is locked while thermal drift yields and slips before significant load reaches the fittings. A small permanent-magnet or coil collar sets the threshold, and the sealed elastomer/hydrostatic fluid carries radial clamp load while axial release occurs at the MR yield stress (e.g. 5–50 kPa).",
+    "principles_applied": [
+     "Dynamize (axially compliant interface)",
+     "Use rheological fluids",
+     "Use dual-state physical phenomena",
+     "Use structures with controllable properties",
+     "Dynamize"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Anisotropic axial-spline clamp liner",
+    "description": "Replace uniform bore contact with a molded polyimide/PEEK liner whose axial ribs run along the tube axis; the rib tips are PTFE/MoS2-coated low-shear lands for axial thermal slip, while the compliant elastomer backing and rib flanks resist circumferential and radial micro-motion across the ribs. Bond the liner to the clamp bore, leave its inner face unbonded to the tube, locate the clamp at the thermal-neutral point, and set axial travel so slip stays below the fitting-cracking shear threshold. Validate axial breakaway force and radial fretting amplitude on a thermal-vibration rig.",
+    "principles_applied": [
+     "Parameter changes",
+     "Preliminary action"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 119
+ },
+ {
+  "id": "trimming-6",
+  "method": "trimming",
+  "problem": "The steel beam-to-column connection on our modular parking structure needs two end plates, four stiffeners and 24 preloaded bolts, and site erection time is eating our margin. Using fewer bolts or dropping the stiffeners fails the fatigue and rotational stiffness checks.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Self-centering Hirth-serrated faces with torque-free preloaded cartridges",
+    "description": "Machine concentric conical Hirth-style serrations into both mating plate faces so the joint self-centres during the crane stab and carries shear and moment by tooth-flank bearing (grit-blast friction and loose shear pins are dropped, since their clearance would fret and slip under cyclic load); all 24 bolts are kept but preloaded without any torque or hydraulic bridge by shop-set Belleville disc stacks compressed under twist-off shear nuts that shear at calibrated load, giving a recorded, repeatable preload in one wrench pass. The serrations also make the separate tapered guide pins unnecessary.",
+    "principles_applied": [
+     "Trim Grout/adhesive/shim pack",
+     "Trim Sacrificial alignment hardware"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Preloaded tooth-and-rib end plate with breakaway spacers",
+    "description": "Replace welded stiffeners with hot-formed integral ribs on a thickened S355 end plate (about 40 mm) and machine/induction-harden a coarse tooth-and-socket face so shear is carried by geometry rather than friction alone; shot-blasted faying surfaces supplement it. Ship 24 bolt cartridges pre-compressed in the beam plate with 50CrV4 Belleville stacks held by calibrated breakaway spacers and captive threaded inserts. When the beam seats, a shoulder on the column plate trips the shear collars, transferring stored spring compression into clamp preload at hook release without site torque, while the teeth and integral ribs control prying and slip.",
+    "principles_applied": [
+     "Perform the conflicting actions at different time intervals",
+     "Use pre-action"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "One-shot induction thermal preload with common nut ring",
+    "description": "Keep the four stiffeners and all 24 high-strength 10.9 bolts, but replace hydraulic bolt tensioning with controlled thermal elongation: a single annular induction coil heats the whole bolt group to about 180–200°C for a short excursion while a floating 24-socket planetary ring runs all nuts or bolt heads to a hardened stop in one drive. On cooling, the restrained contraction develops uniform preload across the group; mechanical anti-backout collars retain it. The common ring removes the 24-step torque sequence without changing the bolt count or connection geometry.",
+    "principles_applied": [
+     "Preliminary action"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 182
+ },
+ {
+  "id": "trimming-7",
+  "method": "trimming",
+  "problem": "Our rotary filler for yogurt has a separate piston, valve, drip catcher and actuator on each of 16 heads, over 600 wetted and moving parts that take three hours to strip, clean and reassemble. A plain gravity nozzle is far simpler but drips, smears the seal rim and cannot hold the fill weight with fruit pieces in the product.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Frame-cam large-bore peristaltic dose sleeve",
+    "description": "Make each head a plain 316L tube ending in a large-bore food-grade silicone dose sleeve (≈40 mm ID × 100 mm long, ≈120 mL) that is normally empty; a stationary port plate connects the sleeve to product only during its fill arc and vents displaced air, while two fixed cam platens on the frame, spaced ≈95 mm, flatten the sleeve ends as the rotor carries the head past. The cam phase closes the downstream platen during fill so no product reaches the container early, closes the upstream platen to isolate the cup-volume slug, then releases downstream first so the slug drains by gravity while upstream stays pinched; upstream releases last to reset. Dose is fixed by platen spacing/sleeve length and trimmed with platen shims, 8–10 mm fruit passes the 40 mm bore, and the empty sleeve is a tool-free wear part that drains open for CIP.",
+    "principles_applied": [
+     "Trim Metering piston (16x) — metering reassigned to head pressure + nozzle geometry (Rule B)",
+     "Trim Shut-off valve (16x) — flow start/stop and cut-off performed by self-actuating nozzle-rim geometry (Rule B)",
+     "Trim Actuator (16x) — actuation comes from product head pressure, no per-head drive (Rule A)",
+     "Trim Elastomer seals and gaskets — dynamic piston/valve seals replaced by one static clamp seal (Rule A)",
+     "Trim Actuator (16x) — actuation relocated to stationary frame cams driven by existing rotor motion (Rule A)",
+     "Trim Shut-off valve (16x) — positive cut-off by external occlusion of an integral pinch sleeve (Rule B)",
+     "Trim Metering piston (16x) — fixed volume between occlusion points replaces the metering piston (Rule B)",
+     "Trim Elastomer seals and gaskets — elastomer becomes the wetted tube wall, not a dynamic seal interface (Rule A)",
+     "Time resource: fill cycle and rotor index angle set dose timing",
+     "Trim Metering piston (16x) — captive-volume geometry + dwell-time fill replaces positive displacement (Rule B)",
+     "Trim Shut-off valve (16x) — knife-edge rim necking and surface-tension detachment perform cut-off (Rule B)",
+     "Trim Actuator (16x) — valve timing reduced to rotor/gravity/head-pressure timing (Rule A)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "One-piece pocket heads with a shared stationary port plate",
+    "description": "Machine a fixed-volume pocket (e.g. 100 mL, 40–50 mm diameter, all internal radii >8 mm) into a one-piece 316L head above a straight, tapered, crevice-free bore, and fill it by gravity from a manifold overflow weir while a PEEK doctor blade wipes it level, so the full dose is pre-formed before the head reaches the drop zone. A single spring-loaded, lapped PEEK/316L port plate is the only valve for all 16 heads: it covers the bore until the head's rotation sweeps the bore over the plate's one aperture, where the plate edge shears the fruit-laden stream cleanly. Lift the plate 10–15 mm for pull-through CIP and add one fixed sterile-air knife at the aperture to clear the short port volume, leaving no per-head piston, actuator, needle or seal in the flow path.",
+    "principles_applied": [
+     "Preliminary action",
+     "The other way round/Inversion",
+     "Taking out/Extraction"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Fixed siphon-dose cup with knife-edge rim shedding",
+    "description": "Use a fixed large-bore dose cup in each head (≈50 mm ID × 60 mm tall, ≈120 mL) with a 35–40 mm bell-siphon downcomer and a 30–45° fluoropolymer-lined knife-edge rim; fill it from a stationary spout while the siphon is unprimed, then trigger the siphon at the discharge station through a stationary air vent/prime port so the cup empties as a fixed slug and the air break stops flow without a valve. The knife-edge rim only detaches the trailing filament after the break, while rotor centrifugal force plus a short air/steam puff throws residual droplets into an integral self-draining return groove. The cup, downcomer and rim CIP in place with no piston, valve, actuator or drip catcher.",
+    "principles_applied": [
+     "Trim Metering piston (16x) — metering reassigned to head pressure + nozzle geometry (Rule B)",
+     "Trim Shut-off valve (16x) — flow start/stop and cut-off performed by self-actuating nozzle-rim geometry (Rule B)",
+     "Trim Actuator (16x) — actuation comes from product head pressure, no per-head drive (Rule A)",
+     "Trim Drip catcher (16x) — rim pinch leaves no residual drip to capture (Rule A)",
+     "Trim Actuator (16x) — actuation relocated to stationary frame cams driven by existing rotor motion (Rule A)",
+     "Trim Shut-off valve (16x) — positive cut-off by external occlusion of an integral pinch sleeve (Rule B)",
+     "Trim Metering piston (16x) — fixed volume between occlusion points replaces the metering piston (Rule B)",
+     "Trim Metering piston (16x) — captive-volume geometry + dwell-time fill replaces positive displacement (Rule B)",
+     "Trim Shut-off valve (16x) — knife-edge rim necking and surface-tension detachment perform cut-off (Rule B)",
+     "Trim Drip catcher (16x) — centrifugal/air-puff rejection into an integral self-draining return eliminates capture hardware (Rule A)",
+     "Trim Actuator (16x) — valve timing reduced to rotor/gravity/head-pressure timing (Rule A)",
+     "Available fields: surface tension at rim, rotor centrifugal field, air/steam puff, CIP thermal-chemical field"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 251
+ },
+ {
+  "id": "trimming-8",
+  "method": "trimming",
+  "problem": "The deployment mechanism for a CubeSat solar panel uses a hinge, two torsion springs, a damper, a burn-wire release and a latch switch, and each unit needs hand adjustment and costs too much for a 200-satellite order. Removing the damper makes the panel slam open and disturb attitude control, and it has cracked cells in test.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Integral wrap-spring brake section on the hinge pin",
+    "description": "Make one end of the drive torsion spring a short, normally free wrap-spring brake section separated by loose turns or a low-friction shoulder; in the final 15–25° a fixed cam lifts its leg so the short coil tightens onto a hardened, DLC-coated hinge pin. This creates self-energizing Coulomb wrap friction that rises with end-of-travel torque rather than velocity, with damping set by coil diameter, number of turns and pin finish instead of a separate damper or manual adjustment. The drive coil stays mechanically independent so deployment torque is unchanged.",
+    "principles_applied": [
+     "Parameter changes",
+     "Segmentation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ramp-engaged hinge-knuckle shoe brake",
+    "description": "A captive PEEK-bronze shoe in the hinge knuckle is held clear of the pin by a machined clearance land and is ramped into contact only over the last 15–20° of panel travel, so the hinge pin and torsion-spring coils remain free during deployment. A formed disc-spring stack behind the shoe sets the normal force through the ramp’s self-energizing wedge rather than shims, giving a nearly constant braking torque that removes most of the panel’s kinetic energy before the hard stop. A coined detent holds the shoe engaged at full deployment and releases it for ground reset, with no per-unit hand adjustment.",
+    "principles_applied": [
+     "Separation in Time — activate dissipation only in the end-of-travel interval",
+     "Separation in Space — confine dissipation to the hinge end-stop interface",
+     "Separation Upon Condition — engagement triggered by angular position",
+     "Separation in Space — move dissipation to the panel-to-stop contact surface",
+     "Separation in Time — pre-action built into the stop before flight",
+     "Separation in Time — dissipative only during the short impact interval",
+     "Separation Upon Condition — velocity/impact-triggered friction",
+     "Separation in Space — dissipation located at the stop rather than hinge/spring coils",
+     "Separation in Time — lossless during deployment, dissipative at end-of-travel impact"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Progressive coil-contact torsion spring with integral knuckle stop",
+    "description": "Replace the damper with matched helical torsion springs wound with variable pitch so the final two to three turns close to a controlled inter-coil interference of about 0.05–0.1 mm and rub only over the last 10–15° of deployment, adding hysteresis and a rising second rate while the main stroke stays low-friction. Machine the end-stop datum and spring seats directly into a 7075-T6 or 17-4PH hinge knuckle and panel-root lug in one CNC setup, and batch-match springs by torque at 0°, 90° and 180° so no per-unit shims or hand adjustment remain.",
+    "principles_applied": [
+     "Trim separate damper (Rule B — dissipation reassigned to torsion-spring coil hysteresis and progressive rate)",
+     "Trim manual adjustment/shims (Rule B — function carried by batch-matched spring geometry and machined knuckle datum)",
+     "Trim separate panel stop (Rule B — stop integrated into hinge knuckle / panel root)",
+     "Trim separate damper (Rule B — energy absorption reassigned to existing torsion springs)"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 94
+ },
+ {
+  "id": "trends-6",
+  "method": "trends",
+  "problem": "What might the next generation of highway bridge expansion joints look like? Ours leak and wear out within about ten years, letting salt water onto the bearings, and tougher seals still fail under traffic impact while each replacement means lane closures.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Cast-in nosing with end-threaded continuous seal",
+    "description": "Cast the deck-edge nosing as reinforced UHPC with a PTFE-lined stainless liner forming a continuous re-entrant groove, with deck reinforcement looped directly into the nosing so no bolted housing, anchor studs or leveling grout remain. The seal is a continuous extruded EPDM/polyurethane multi-lobe bellows with two T-feet that is winched lengthwise through the paired grooves from the curb or barrier end and renewed the same way, while a shallow cast-in stainless wear shoe takes wheel impact at the surface. Replacement needs only end access, not lane-width excavation or top-swap cassettes.",
+    "principles_applied": [
+     "Trimming (Rule B): transfer sealing/compliance from the separate gland into the edge-beam/armor geometry",
+     "Trimming (Rule B): transfer retention, anchoring and seating into the edge beam and deck concrete",
+     "Trimming (Rule B): remove housing/pocket, anchor studs and grout as separate components",
+     "Prior action / pre-casting: set geometry and level in the cast-in profile before service",
+     "Composite/consolidation: structural and sealing functions combined in one cast-in member",
+     "Trimming (Rule A): leak collection is only needed because the joint leaks; a continuous barrier removes the drainage channel and outfall"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Rate-damped pressure-actuated diaphragm seal",
+    "description": "Anchor a slack U-fold polyurethane/EPDM diaphragm to the edge beams and back it with a sealed gel reservoir feeding elastomer sealing lips; a floating stainless load plate compresses the reservoir through a 1–2 mm orifice under wheel impact, briefly raising lip pressure, while slow thermal movement bypasses the orifice to a reservoir and does not pressurize the lips. Hold a slight positive gel counter-pressure and add a gravity stainless sump under the diaphragm with a check valve to the outfall, so seepage drains away but cannot be pumped back toward the bearings.",
+    "principles_applied": [
+     "The other way round/Inversion",
+     "Parameter changes",
+     "Intermediary/Mediator",
+     "Anti-weight/Counterweight"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Reinforced-skin cellular relief gland",
+    "description": "Form the gland from a 0.5–1 mm fiber-reinforced TPU or neoprene skin bonded over a closed-cell microcellular silicone/EVA core (0.2–1 mm cells) with 5–10 mm relief chambers connected by 0.5–1 mm orifices to a sealed dry-gas accumulator, so wheel-load compression moves internal air into the accumulator instead of pumping chloride water past the contact line. Make the outer skin a sacrificial wear ply over the structural skin and keep all chambers sealed from the outside, so wear-through exposes only solid elastomer rather than a leak path.",
+    "principles_applied": [
+     "Composite material with different properties at different scales",
+     "Micro-scale porosity or voids while maintaining macro-scale solidity"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 126
+ },
+ {
+  "id": "trends-7",
+  "method": "trends",
+  "problem": "We want ideas for the next generation of our continuous fryer for potato chips that cuts oil content by a third without losing crunch. Lower frying temperature or thicker slices change the texture and throughput too much.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Self-steam vapor-lock entry with shallow oil film",
+    "description": "Replace full immersion at the fryer entry with a 1–2 s enclosed pulse using 850–950 nm near-IR emitters and 105–110 °C steam-laden air to rapidly heat the outer 0.5–1 mm of the slice so its own moisture drives an outward steam flux from the pore mouths. Immediately transfer the slice onto a 3–5 mm deep, 1.5–2 m/s high-shear oil film for 2–3 s before the main bath, establishing the outward vapor flow before any hydrostatic oil head can force oil inward; the slice then finishes in the main fry zone.",
+    "principles_applied": [
+     "Introduce a sacrificial substance",
+     "Transition to a chain Su-Field",
+     "Use a field already present in the system",
+     "Add a field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "In-situ starch/pectin pore-mouth setting",
+    "description": "Before oil contact, give each slice a 2–4 s humid 70–85 °C steam pulse to gelatinize only the outermost 50–100 µm of native surface starch and pectin, then a 1–2 s 90–110 °C dry-air pulse to case-harden and retract that layer, forming localized pore-mouth plugs rather than a continuous added coating. This shrinks the effective capillary radius and raises capillary entry pressure above the oil-bath hydrodynamic pressure while leaving bulk moisture, slice thickness, and line speed unchanged, so the oil still heats the surface film but deep penetration is suppressed.",
+    "principles_applied": [
+     "Modify S1 or S2 to eliminate harm",
+     "Introduce substances under special conditions",
+     "Eliminate harmful interaction by introducing S3"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Cross-cell slicing plus blanch-and-retrograde starch skin",
+    "description": "Cut across the elongated potato-cell axis with sharp, low-compression blades to leave fewer severed cells and shorter capillaries, then use the existing pre-fry interval for 95–100 °C saturated-steam blanching for 30–60 s to gelatinize only a 50–150 µm surface starch layer. Follow with 20–30 s of 20–30 °C air cooling in the same interval so the surface starch retrogrades into a denser, less oil-permeable skin; no foreign coating or oil-viscosity change is needed, and frying temperature and residence stay unchanged.",
+    "principles_applied": [
+     "Counteract capillary suction",
+     "Use available time resources"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 163
+ },
+ {
+  "id": "trends-8",
+  "method": "trends",
+  "problem": "What could the next generation of wing ice protection look like for a small electric regional aircraft? There is no engine bleed air, electrothermal mats draw more power than we can spare, and pneumatic boots leave residual ice and disturb the laminar profile we need.",
+  "pool": 12,
+  "ideas": [
+   {
+    "title": "Passive capillary-fed liquid-infused leading edge",
+    "description": "Replace the outer leading-edge ply with a 0.1–0.2 mm laser-drilled titanium or PEEK microporous skin (2–10 µm pores, ~20% open area) over a sealed plenum and sintered wick filled with a nonvolatile fluorinated lubricant such as PFPE. Size the pores so capillary retention exceeds leading-edge dynamic pressure (for example, 5 µm pores give roughly 10–15 kPa capillary pressure versus ~6 kPa at 100 m/s), and use a pressure-equalized reservoir with a ground fill/inspection port. The result is a flush, passive low-adhesion surface with capillary replenishment and no continuous power.",
+    "principles_applied": [
+     "Porous materials",
+     "Beforehand cushioning"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Shape-memory-alloy micro-wire shear pulses",
+    "description": "Embed sparse 50–100 µm NiTi shape-memory wires in a thin polyimide or elastomer interlayer directly beneath a 0.1–0.3 mm metallic or CFRP face sheet; short Joule-heated pulses transform the wires to austenite and contract them, applying in-plane shear and tensile strain at the ice–skin interface to crack the ice bond while the outer mold line remains smooth. An elastomer bias layer resets the wires after each pulse, and ice-detected zoning keeps pulse duty and average power low; a low-adhesion topcoat limits residual refreeze after shedding.",
+    "principles_applied": [
+     "Layered coating and substrate system",
+     "Micro-scale ice-shedding elements with macro-scale smoothness"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Waste-heat thermosyphon with phase-change leading-edge buffer",
+    "description": "Use the battery/avionics coolant loop as a low-grade heat source and a variable-conductance heat pipe or thermosyphon to carry that heat into a thin aluminum heat spreader under the leading-edge skin, with aerogel insulation limiting cavity losses. A compact phase-change buffer (salt hydrate or paraffin melting near 5–10°C) is charged during ground turnaround, fast-charge, and low-demand cruise, then releases heat only when fiber-optic ice sensors identify critical zones. The skin stays flush and the heat spreader is zoned; the objective is to weaken ice adhesion rather than evaporate all impinging water.",
+    "principles_applied": [
+     "Passive-first hybrid architecture",
+     "Use of waste heat",
+     "Phase transitions",
+     "Zoned protection",
+     "Exploit time resources"
+    ],
+    "kind": "inventive"
+   }
+  ],
+  "seconds": 137
+ }
+]
