@@ -1,0 +1,272 @@
+[
+ {
+  "n": 1,
+  "topic": "EV bus pre-charging",
+  "question": "In an electric vehicle, the high-voltage and onboard charger buses must be brought up to voltage before contactors close, to avoid inrush current and arcing. Dedicated resistor-based pre-charge parts and bypass relays add cost, and a completely drained traction battery cannot supply the pre-charge. How can we pre-charge these buses safely without that extra hardware, even when the traction battery is dead?",
+  "solution": "With the high-voltage contactor open, use the existing DC-DC converter in reverse to pre-charge the buses from the low-voltage auxiliary battery, ramping and limiting its current draw. This removes dedicated pre-charge hardware and works independently of the traction battery's charge.",
+  "patent": "US-2026264548-A1",
+  "title": "High voltage battery capacitor bank and mid-bus pre-charging using a lower voltage battery",
+  "url": "https://patents.google.com/patent/US20260264548A1/en"
+ },
+ {
+  "n": 2,
+  "topic": "redundant power supply",
+  "question": "An autonomous electric vehicle has separate 12 V and 24 V supplies, each with its own DC-DC converter and backup battery. If one converter fails, the other side must help feed the orphaned loads, but supporting them at a fixed maximum current can overburden the healthy side and drain its battery, ending autonomous driving. How can we keep the failed side powered without compromising the healthy side?",
+  "solution": "Continuously determine the healthy converter's spare current (its maximum available output minus its own load consumption) and limit the cross-domain power transfer through a bidirectional converter to that margin, with the failed side's battery supplying the remainder. The healthy domain is thus never overdrawn.",
+  "patent": "US-2026061849-A1",
+  "title": "Redundancy Power Control System and Method for Controlling the Same",
+  "url": "https://patents.google.com/patent/US20260061849A1/en"
+ },
+ {
+  "n": 3,
+  "topic": "Inverter auxiliary supply",
+  "question": "In an EV traction inverter, the isolated gate driver circuitry is powered from the high-voltage traction battery. In a crash or fault, that battery may fail or be disconnected, yet the DC-link capacitor must still be discharged quickly to a safe voltage. How can we keep the high-voltage-side circuits operating when the traction battery is unavailable?",
+  "solution": "Place a small auxiliary battery inside the high-voltage area of the inverter, feeding the gate driver power supply when the main battery is lost. The high-voltage-side circuits thus stay powered, without depending on the traction battery, for safety actions such as DC bus discharge.",
+  "patent": "US-2026131671-A1",
+  "title": "Systems for auxiliary battery for inverter for electric vehicle",
+  "url": "https://patents.google.com/patent/US20260131671A1/en"
+ },
+ {
+  "n": 4,
+  "topic": "Processor power delivery",
+  "question": "A high-performance processor sits on a motherboard, and its voltage regulator module is mounted on the backside directly beneath it. The supply current must still travel through the board's power planes and the processor's solder-ball connections, adding impedance, losses and poorer transient response as current demand grows. How can we deliver this high current to the processor more efficiently?",
+  "solution": "Cut a hole completely through the motherboard and seat the power module in it, attached directly to the processor substrate. Current then bypasses the board layers and solder balls, shortening the path and reducing impedance, while the processor remains mounted on the motherboard.",
+  "patent": "US-2026107552-A1",
+  "title": "Through-hole z-axis power delivery module",
+  "url": "https://patents.google.com/patent/US20260107552A1/en"
+ },
+ {
+  "n": 5,
+  "topic": "Solid-state circuit breakers",
+  "question": "A DC solid-state circuit breaker is in standby with its power semiconductors turned off. They and their surrounding circuitry still pass a small leakage current, so the connected load, especially a capacitive one, can charge and remain energized, creating shock and fire hazards. How can we keep the load safe in this state?",
+  "solution": "In standby, close a shunt switch in parallel with the load, providing a low-resistance path that carries leakage current from one supply leg back to the other, bypassing the load. Open it before turning the breaker on, so normal power delivery is unaffected.",
+  "patent": "US-2026149267-A1",
+  "title": "Leakage current mitigator",
+  "url": "https://patents.google.com/patent/US20260149267A1/en"
+ },
+ {
+  "n": 6,
+  "topic": "Battery balancing",
+  "question": "Series-connected battery packs in an energy storage system drift apart in state of charge, and the weakest pack limits usable capacity. Bleeding off excess charge wastes energy, causes thermal problems and balances only weakly, yet adding dedicated balancing hardware raises cost. How can we balance the packs strongly and efficiently without that added cost?",
+  "solution": "Reuse the isolated bidirectional DC-DC converters already linking each pack to a common DC bus: discharge a high pack to regulate the bus voltage while another converter draws from the bus to charge a low pack with regulated current, moving charge instead of dissipating it.",
+  "patent": "US-2026155662-A1",
+  "title": "Method and system for active battery pack balancing",
+  "url": "https://patents.google.com/patent/US20260155662A1/en"
+ },
+ {
+  "n": 7,
+  "topic": "Bipole HVDC control",
+  "question": "In a bipole HVDC link without an available metallic return, a disturbance in the onshore AC grid can affect the two poles' converters differently. One pole may keep exporting power while the other cannot, causing unbalanced DC current, ground current, neutral overvoltage or tripping. How can we ride through such disturbances without these consequences?",
+  "solution": "On detecting the AC disturbance, make both onshore pole converters deliver substantially the same active power, for example by giving both the lower of their two references. Pole currents and DC voltages then move together, so neutral current stays near zero and both braking systems act alike.",
+  "patent": "US-2026269622-A1",
+  "title": "Relating to the control of bipole power transmission networks",
+  "url": "https://patents.google.com/patent/US20260269622A1/en"
+ },
+ {
+  "n": 8,
+  "topic": "Backup capacitor monitoring",
+  "question": "A solid-state drive's power rail relies on a capacitor to supply backup energy during sudden power loss. As this capacitor ages, its capacitance and stored energy fall until backup may fail, but checking its health can disturb normal circuit operation. How can we reliably monitor its capacitance while minimizing that interference?",
+  "solution": "During startup, charge the capacitor with a known constant current and time its voltage rise between two thresholds, giving C = I·Δt/ΔV. The measurement reuses the charging that must happen anyway, so normal operation is not disturbed.",
+  "patent": "US-2026128611-A1",
+  "title": "Integrated circuit with power loss protection function",
+  "url": "https://patents.google.com/patent/US20260128611A1/en"
+ },
+ {
+  "n": 9,
+  "topic": "Residential power electronics",
+  "question": "Homes adding EV charging, batteries and solar need converters that often appear as several extra wall boxes beside the main electrical panel. Building them into the panel saves space, but panels can serve over 50 years, far longer than the electronics. How can we integrate them compactly without rewiring the panel at every replacement or upgrade?",
+  "solution": "House the power electronics in their own enclosure that hangs on lift-off hinges as the panel's door and connects through a plug-in wire harness. It adds no separate box, yet can be swapped without opening the panel interior or disconnecting household circuits.",
+  "patent": "US-2026074488-A1",
+  "title": "Power electronics enclosures",
+  "url": "https://patents.google.com/patent/US20260074488A1/en"
+ },
+ {
+  "n": 10,
+  "topic": "Overcurrent protection",
+  "question": "A buck converter senses inductor current through its low-side MOSFET, which has a relatively high on-resistance. At high load, especially when hot, the body diode also conducts and carries part of the current. The sensed signal then understates the real current, and overcurrent protection may never trip. How can we keep the current limit working?",
+  "solution": "Above a set temperature, adapt the overcurrent detection threshold using a replica transistor's body-diode forward voltage. The threshold then tracks the level at which the real diode clamps the sensed signal, so the comparator still trips despite current bypassing the MOSFET channel.",
+  "patent": "US-2026213646-A1",
+  "title": "Output current protection controller using detection threshold voltage adaptively adjusted according to temperature variation and associated method",
+  "url": "https://patents.google.com/patent/US20260213646A1/en"
+ },
+ {
+  "n": 11,
+  "topic": "DC-DC converters",
+  "question": "A server power converter must step a high input voltage down to a low-voltage, high-current output for AI processors. Switching at high frequency helps keep it compact, but raises switching losses, while high power and long current paths add volume and resistive losses. How can we deliver high power with high efficiency in a smaller converter?",
+  "solution": "Connect two full-bridge primaries in series and their low-voltage bridges in parallel, halving primary voltage stress while sharing output current. Couple all windings on one core, with each bridge's switches placed beside its winding ends on separate core sides, reducing volume and current-path resistance.",
+  "patent": "US-2026135462-A1",
+  "title": "High-power power conversion device",
+  "url": "https://patents.google.com/patent/US20260135462A1/en"
+ },
+ {
+  "n": 12,
+  "topic": "Buck converter control",
+  "question": "A current-mode buck converter must conduct for at least a minimum on-time in every charge cycle. In low-power mode, this leaves a positive average output current even when the target is zero or nearly zero. How can we keep the average output current at its target despite the minimum on-time, while the converter continues to regulate its output voltage?",
+  "solution": "After the sensed inductor current falls to zero, extend the discharge phase by an adaptive delay, set from the on-time and input and output voltages, before starting the next charge cycle. The resulting negative current offsets the positive current, bringing the average to the target.",
+  "patent": "US-2026149361-A1",
+  "title": "Power converter with delay period",
+  "url": "https://patents.google.com/patent/US20260149361A1/en"
+ },
+ {
+  "n": 13,
+  "topic": "Hybrid buck converters",
+  "question": "A two-phase buck converter uses energy-storage capacitors to achieve efficient 54 V to 12 V conversion. Holding 12 V at low input voltages requires duty ratios above 50%, but then the combined capacitor voltage can exceed the input capacitor voltage, causing reverse current surges, heating and lower efficiency. How can we regulate over a wide input range without these surges?",
+  "solution": "Place an extra back-to-back series switch at the input side of each switch leg, keep it on at low duty ratios, and above the threshold time it to block the path between the capacitors and the input capacitor during surge-prone intervals, preventing reverse current while allowing wider duty-ratio regulation.",
+  "patent": "US-2026189143-A1",
+  "title": "Power converter and control method thereof",
+  "url": "https://patents.google.com/patent/US20260189143A1/en"
+ },
+ {
+  "n": 14,
+  "topic": "Charge pumps",
+  "question": "A multistage charge pump on an IC draws more current with every active stage, so it should use only as many stages as the input voltage requires. Low-voltage devices would save area and current, but the known stage-reduction scheme prevents their use because high voltage can appear where they would sit. How can we adapt the stage count and still benefit from low-voltage devices?",
+  "solution": "Build the first stage with low-voltage devices and always keep it in the chain; make only the later high-voltage stages, including the final one, stoppable and bypassable according to the detected input voltage. The low-voltage stage thus never sees high voltage, while unnecessary stages draw no current.",
+  "patent": "US-2026246378-A1",
+  "title": "Charge pump circuit",
+  "url": "https://patents.google.com/patent/US20260246378A1/en"
+ },
+ {
+  "n": 15,
+  "topic": "Full-bridge soft switching",
+  "question": "An isolated full-bridge DC-DC converter with synchronous rectification is hard-switched, which limits its switching frequency and power density. LLC topologies can soften switching but cover a narrow input and output range, while phase-shifted full bridges need extra inductors that add losses and rectifier voltage stress. How can we achieve zero-voltage switching without adding components?",
+  "solution": "Control the four primary switches asymmetrically, inserting a freewheeling interval with both low-side switches and both synchronous rectifiers on, which shorts the transformer. Sequenced turn-offs then let the existing transformer current discharge each incoming switch's output capacitance to zero before it turns on.",
+  "patent": "US-2026100633-A1",
+  "title": "Converting device and controlling method thereof",
+  "url": "https://patents.google.com/patent/US20260100633A1/en"
+ },
+ {
+  "n": 16,
+  "topic": "Flyback surge protection",
+  "question": "In a flyback converter, an input power surge raises the rectified input voltage and the stress on the main switch, which can damage it. The bulk capacitor, needed to hold up the input, can stay charged above nominal even after the surge has ended. How can we detect this condition and protect the main transistor from overvoltage?",
+  "solution": "Average the switch-node voltage, which equals the input voltage, and compare it with a threshold. When exceeded, stop switching and discharge the bulk capacitor through the primary winding and a current-limited transistor path to ground, removing the stored overvoltage.",
+  "patent": "US-2026246388-A1",
+  "title": "Input Overvoltage Protection in a Power Converter",
+  "url": "https://patents.google.com/patent/US20260246388A1/en"
+ },
+ {
+  "n": 17,
+  "topic": "Bootstrap gate drive",
+  "question": "A buck converter powers its high-side driver from a bootstrap capacitor that recharges only while the low-side switch conducts. Some control methods change the switching frequency or pause switching, leaving the low side off so long that the high-side gate drive supply collapses. How can we keep the high-side driver reliably powered while still allowing such control methods?",
+  "solution": "Monitor how long the low-side switch has been off and, once this exceeds a threshold, OR a refresh pulse into its PWM drive signal. This recharges the bootstrap capacitor only when needed, without otherwise disturbing the normal control method.",
+  "patent": "US-2026149373-A1",
+  "title": "Bootstrap Capacitor Refresh Control Apparatus and Method",
+  "url": "https://patents.google.com/patent/US20260149373A1/en"
+ },
+ {
+  "n": 18,
+  "topic": "Converter fault protection",
+  "question": "A three-phase converter rectifies a generator's output to DC. When one of its semiconductor switches fails short, the generator can overheat and demagnetize. The usual protective response limits this, but pushes healthy switches to high temperatures. How can we protect the generator after such a failure while limiting the temperature rise of the switches?",
+  "solution": "Turn on all switches in both upper and lower arms, not just the faulty side, so the generator current is shared between both arms. This keeps the generator phases shorted for protection while reducing conduction losses and temperature rise in each switch.",
+  "patent": "US-2026180464-A1",
+  "title": "Electrical power supply system",
+  "url": "https://patents.google.com/patent/US20260180464A1/en"
+ },
+ {
+  "n": 19,
+  "topic": "Charge pump inrush",
+  "question": "A battery-powered charge pump supplies an amplifier and must step up its output voltage quickly to track the signal envelope. Fast transitions draw large inrush current, causing supply droop, overshoot and EMI, while segmenting the power FETs or limiting their gate drive adds complexity or thermal problems. How can we raise the output quickly while keeping the current under control?",
+  "solution": "During gain-up, make the output follow a programmable voltage ramp by adjusting the transfer-phase duty cycle, gated by comparing the flying capacitor voltage with a reference. This meters charge delivery, holding current steady and avoiding overshoot without relying on FET resistance to limit it.",
+  "patent": "US-2026135476-A1",
+  "title": "Optimal inrush current control for envelope tracking charge pump",
+  "url": "https://patents.google.com/patent/US20260135476A1/en"
+ },
+ {
+  "n": 20,
+  "topic": "Mode transition ripple",
+  "question": "A current-mode switching converter uses continuous conduction at heavy load and discontinuous conduction at light load to save efficiency. The two modes have different operating points, so mode changes, triggered by load or input voltage conditions, cause large output voltage ripple. How can we keep the output voltage centred consistently across these transitions?",
+  "solution": "Calculate half the inductor ripple current from input and output voltages, and clamp the loop's current demand to at least this value. Then add it (peak control) or subtract it (valley control) to set the comparator threshold, so the loop's operating point adapts and stays consistent across modes.",
+  "patent": "US-2026221879-A1",
+  "title": "Control circuit and control method for switched-mode power supply, and chip",
+  "url": "https://patents.google.com/patent/US20260221879A1/en"
+ },
+ {
+  "n": 21,
+  "topic": "Multiphase buck converters",
+  "question": "A processor supply uses a central controller driving many interleaved buck phases to deliver high current with low ripple. Each added phase brings its own control and current-feedback connections between controller and power stages, crowding the board layout and risking degraded performance. How can we keep a high phase count while reducing the number of signal connections?",
+  "solution": "Combine the time-shifted PWM signals of a group of phases into one mixed signal on a single line, then split it back into individual phase signals at a multi-phase power stage module. Because interleaved pulses occupy different time slots, one path can carry several commands.",
+  "patent": "US-2026269730-A1",
+  "title": "Multiphase Power Conversion System and Method",
+  "url": "https://patents.google.com/patent/US20260269730A1/en"
+ },
+ {
+  "n": 22,
+  "topic": "Multilevel gate drive",
+  "question": "A stacked multilevel buck converter switches only occasionally at light load to save power. Its floating gate-driver supply capacitors, normally refreshed by switching, then droop. Charging them from a separate source falls short because, with the output transistors off, return current flows through a body diode and limits the capacitor voltage. How can we keep these supplies at adequate voltage during pulsed operation?",
+  "solution": "Charge the floating supplies from a reference circuit and, in low-power mode, turn on an active clamp that gives the driver return current an alternative path around the blocking body diode. The clamp is selected according to output voltage, so the supplies reach full level while the output stack stays off.",
+  "patent": "US-2026238113-A1",
+  "title": "Stacked output driver switching power supply with active clamping and selective bypass of pre-charge circuits",
+  "url": "https://patents.google.com/patent/US20260238113A1/en"
+ },
+ {
+  "n": 23,
+  "topic": "PFC voltage-loop control",
+  "question": "In a UPS running in constant-voltage, constant-frequency mode, the differing input and output frequencies put low-frequency components, and thus harmonics, into the PFC input current. Lowering the PFC voltage-loop bandwidth reduces these harmonics, but the switching transistors then face high current stress, shortening their life or raising cost. How can we achieve low input harmonics without oversizing or overstressing the switches?",
+  "solution": "Adapt the voltage-loop error gain to the load: when the load changes significantly, reset it to a high initial value for fast response; when the load is stable, reduce it as load increases, lowering effective bandwidth and suppressing harmonics.",
+  "patent": "US-2026246394-A1",
+  "title": "Control method for ac-dc conversion circuit of electrical equipment and electrical equipment",
+  "url": "https://patents.google.com/patent/US20260246394A1/en"
+ },
+ {
+  "n": 24,
+  "topic": "Stackable converters",
+  "question": "In a stacked switch-mode converter, a primary triggers secondary converters over a single one-way signal to save IC pins and shrink the package. Without any feedback, a trigger may arrive when a secondary cannot yet switch on, so it skips a cycle and the output voltage can drop. How can we keep one-way signaling without losing conversion cycles?",
+  "solution": "Each secondary latches its received trigger and holds it pending until its high-side switch is off and its minimum off time has expired, then turns on. A trigger arriving too early is thus delayed rather than lost, with no feedback to the primary.",
+  "patent": "US-2026106548-A1",
+  "title": "Stackable switch-mode converter",
+  "url": "https://patents.google.com/patent/US20260106548A1/en"
+ },
+ {
+  "n": 25,
+  "topic": "Buck converter control",
+  "question": "A buck converter switches between PWM and PFM depending on load. Signal propagation in the control loop separates the error voltage from the reference, causing large output fluctuations at mode changes. A known correction narrows this gap but restricts the maximum PWM duty cycle. How can we achieve smooth mode transitions without sacrificing duty-cycle range?",
+  "solution": "Delay the switching control signal so the loop's error voltage settles near the reference, but shrink this delay as the error voltage rises above the reference. Full compensation remains near the transition point, while high duty-cycle demands are no longer limited by the delay.",
+  "patent": "US-2026074608-A1",
+  "title": "Buck type switched-mode power supply",
+  "url": "https://patents.google.com/patent/US20260074608A1/en"
+ },
+ {
+  "n": 26,
+  "topic": "LDO programming",
+  "question": "A packaged low-dropout regulator has only input, output and ground terminals, yet its internal settings must be programmed from outside. The input is heavily capacitive, the output is actively regulated and fights imposed voltages, and disturbing ground upsets operation. How can we send serial data into the regulator without adding a terminal?",
+  "solution": "An external device sends bits by drawing current pulses from the output terminal; the regulator senses them through a mirror of its pass-device current and stores the resulting digital word. Signalling in the current domain works with the low-impedance output, since the regulator naturally supplies the current instead of opposing it.",
+  "patent": "US-2026142549-A1",
+  "title": "Current sinking serial communication",
+  "url": "https://patents.google.com/patent/US20260142549A1/en"
+ },
+ {
+  "n": 27,
+  "topic": "PCB-integrated magnetics",
+  "question": "An inductor in a compact power converter uses planar windings in a multilayer circuit board, and the space for the windings is fixed. Reaching the required number of turns demands more board layers, while fitting more turns on each layer of a limited stack-up sharply increases DC resistance. How can we obtain the needed turns without this resistance penalty or a larger footprint?",
+  "solution": "Embed the magnetic body in a section of the board and wrap a round or flat copper wire coil around that section, connected to board pads. The turn count and copper cross-section then no longer depend on the number of board layers, and the horizontal footprint can shrink.",
+  "patent": "US-2026246374-A1",
+  "title": "Magnetic component and power conversion module",
+  "url": "https://patents.google.com/patent/US20260246374A1/en"
+ },
+ {
+  "n": 28,
+  "topic": "Gate drivers",
+  "question": "A half-bridge gate driver uses a bootstrap supply for its high-side transistor. It is simple, but the output must periodically go low, ruling out 100% duty cycle. The usual charge-pump alternative allows this but adds IC pads, external components, size and cost. How can we keep the high side on indefinitely without that added complexity?",
+  "solution": "Power a small floating trickle charge pump between the switching node and ground, which draws charge from the switching node itself to top up the bootstrap capacitor. It runs only when that node is high, turning on and off automatically, and needs no connection to the high-voltage rail.",
+  "patent": "US-2026163480-A1",
+  "title": "Floating trickle charge pump with auto turn-off and auto turn-on",
+  "url": "https://patents.google.com/patent/US20260163480A1/en"
+ },
+ {
+  "n": 29,
+  "topic": "LLC hold-up time",
+  "question": "A high-power-density server supply uses a three-phase interleaved LLC converter. When input power is lost, the bus capacitor discharges and the output soon drops once the resonant stage runs out of gain. A larger capacitor or an added boost circuit would take too much space. How can we extend output hold-up time without them?",
+  "solution": "During power-down, after lowering the switching frequency to its limit, briefly turn on another phase's secondary synchronous rectifiers during a phase's primary dead time. This phase-staggered short-circuiting stores extra energy in the resonant tank, which is then released to raise gain and prolong hold-up using existing hardware.",
+  "patent": "US-2026204999-A1",
+  "title": "Method for improving performance of power supply by polyphase interleaved circuit",
+  "url": "https://patents.google.com/patent/US20260204999A1/en"
+ },
+ {
+  "n": 30,
+  "topic": "Resonant converters",
+  "question": "A resonant solar microinverter needs positive, negative and zero voltage levels at its transformer to regulate power while keeping soft switching. However, during the zero-voltage intervals, resonant current keeps circulating through the main bridge transistors, raising their RMS current, losses and temperature. How can we keep three-level voltage control without this extra stress on the bridge?",
+  "solution": "Connect a bidirectional switch directly across the transformer winding and turn it on to create the zero-voltage state, so freewheeling current bypasses the bridge transistors. The bridge then uses simple duty-cycle control instead of phase shifting, and one bridge leg can even be replaced by capacitors.",
+  "patent": "US-2026246385-A1",
+  "title": "Resonant power converter",
+  "url": "https://patents.google.com/patent/US20260246385A1/en"
+ }
+]

@@ -1,0 +1,1842 @@
+{
+ "openrouter/google/gemini-4-hydrogen": [
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers offer physically sound, actionable concepts, but Answer 2 is slightly more useful because it includes variable-conductance heat pipes—a proven, passive method for smooth thermal modulation—and consistently targets the cell-to-heat-sink path."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides more practical, physically grounded, and immediately actionable solutions, such as a time-slotted frequency-hopping 2.4-GHz mesh with channel blacklisting and dual-edge antennas. Answer 2 relies on more speculative and less specific concepts, like using cell cans as switchable parasitic elements and achieving mode-selective terminations on complex pack metalwork."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more actionable because it provides concrete process parameters—such as 20–100 µm patterned islands at 5–15% area fraction, 60–80 °C hot-pressing, and 1–3 g/m² primer loading—along with scalable coating methods. Answer 1 is more generic and relies on a less practical sacrificial-template washing step."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more practical and physically sound because it preserves a continuous moisture barrier while decoupling the fold zone using specific polymer-processing methods (controlling PP crystallinity via quenching, elastomer-modified sealants, and warm compression-loaded folding). Answer 1's proposal of intermittent welds with unwelded bridges risks compromising hermeticity and moisture exclusion."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "equal",
+   "reason": "Both answers propose the exact same three physically sound concepts—an ultracapacitor buffer, localized engine-heat battery warming with generator assist, and a flywheel buffer—at a nearly identical level of specificity and actionability."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 provides physically sound, specific, and actionable engineering solutions (such as integrating a two-phase cold plate into the structural base and using a 45-55 C PCM-graphite composite for transients). Answer 1 is undermined by physically nonsensical and hazardous suggestions, notably using oxygen-enriched or ionized air to 'use accelerated oxidation' for cooling."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides standard, actionable electrical solutions (0201/0402 snubber/TVS clamping and inrush blanking/soft-start) that directly suppress hot-plug voltage spikes and current surges with negligible volume. Answer 2 relies on less durable mechanical concepts for the charger cradle, such as conductive foam caps and micro-contact arrays, which are prone to wear and inconsistent contact resistance."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides more physically realistic and actionable designs, such as Al-foam/PCM ribs for combined impact and thermal bridging and a stainless/intumescent top hood with concrete sizing parameters. Answer 2 relies on fragile, jam-prone mechanisms like telescoping vent sleeves, gas-filled bellows, and a composite tension band doubling as a hot-gas manifold, which would likely fail under real thermal runaway heat and ejecta."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides physically sound, actionable topologies that confine the AC heating currents locally or cancel them at the bus (local resonant tanks with bus chokes, N-phase interleaving with active anti-ripple, and a flying-capacitor ring). Answer 2 is vaguer on implementation details (such as how two half-packs are wired for anti-phase pulsing) and drifts from internal pulse heating by introducing external heating resistors."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more physically sound and actionable, correctly using low-airflow recirculation across the condenser and pairing it with waste-heat recovery and radiant surfaces. Answer 2 contains a physical flaw in its second point by proposing to route recirculated cabin air to the heat pump evaporator, which would extract heat from the cabin rather than warm it."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers offer solid, actionable approaches like two-spindle turrets and web accumulators, but Answer 2 is more practical for heavy electrode rolls by using AMR staging and standard splicing rather than Answer 1's questionable offline roll-train and hot-melt tape concepts."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides specific, actionable engineering solutions (such as 0.3–1 mm mica/aerogel with intumescent and using existing structural plates as heat sinks) that are physically sound. Answer 2 is vaguer and proposes physically risky concepts, such as flooding a high-voltage module enclosure from the coolant loop without specifying a dielectric fluid."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides physically sound, standard web-handling solutions for heavy electrode rolls (AMR delivery, two-spindle turret, and properly sized accumulators). Answer 2 suggests impractical concepts like offline pre-spliced roll trains in a cassette and assumes a 30-60 second manual roll change."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 is more useful because it includes controlled motor/inverter losses (d-axis heating) to actively generate heat on a cold start using existing hardware, whereas Answer 2 relies on passive drivetrain waste heat that is unavailable when the vehicle is initially cold."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more physically sound because all three of its methods properly use electrochemical reduction to convert V(V) to soluble V(IV), whereas Answer 1's second and third methods erroneously claim vanadyl sulfate forms without any chemical or electrochemical reductant."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is slightly better because its core-shell microsphere monolayer is a physically sound, practical solution for maintaining pore spacing during hot pressing, whereas Answer 2's third option of confining adhesive to recesses would prevent it from contacting the electrode."
+  },
+  {
+   "kind": "pair",
+   "n": 4,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 proposes more physically plausible mechanisms for the tight inter-cell space, such as intumescent/ceramic-forming liners, rupture-flap vent routing, and phase-change fluid bladders. Answer 2 relies on mechanically unrealistic concepts for a thin spacer gap, such as telescoping vent chimneys and micro-channel inert-gas jets."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides physically sound, actionable mechanisms—such as slitted/segmented current collectors with fusible micro-necks and a thin thermoresponsive safety film—that directly limit fault current in the active area during piercing without severely degrading normal performance. Answer 1 relies on less practical approaches like 50–300 µm elastomer pads between electrodes, which would hurt energy density and are unlikely to prevent metal-to-metal contact during a nail penetration."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides physically sound, actionable solutions (intumescent/ceramic barriers with directed venting, cell/module electrical isolation, and structural heat sinking) that minimize mass and volume. Answer 2 proposes dumping coolant directly into a failing module—which risks severe short-circuiting and steam/gas generation—and bleeding electrical energy as heat into the pack structure during an active thermal runaway."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1's pre-slitted island electrode concept is a physically sound and actionable way to limit internal short-circuit current during both crush and piercing. Answer 2 relies on edge-only separator overhangs and a pressure-activated external cutoff (CID), which cannot stop an internal short circuit once the electrodes touch."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides physically sound, actionable battery manufacturing solutions such as zoned thermal sealing with rapid quenching to control PP crystallinity at the fold line, offsetting the barrier weld from a controlled-radius bend, and warm folding above Tg. Answer 2 suggests intermittent welds that risk moisture ingress and folding at full sealing temperature, which risks squeezing out molten sealant and damaging the pouch barrier."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides physically sound, actionable solutions like replacing the thick bare foil with a thin metallized polymer film and using a 180-degree hemmed edge to trap slitting burrs, directly addressing both energy density and puncture safety. Answer 1 is less useful because it confuses the inner winding core with the outer end of the cell and its separator envelope does not actually recover the lost energy density."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 strictly avoids adding space or cost by relying solely on existing HVAC dampers, the existing chiller, and grid preconditioning. Answer 2 introduces a new phase-change-material thermal store and radiant panels, which add volume and cost, even though its d-axis motor heating idea is strong."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides three physically consistent ways to avoid calendering damage while keeping normal resistance low, whereas Answer 2's first suggestion—transfer-laminating a PTC film onto the current collector after electrode coating and calendering—is physically impossible once the active material is already on the foil."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides more specific, physically grounded, and actionable engineering details—such as 0.3–1 mm mica/aerogel laminates with intumescent coatings, a perforated steel structural spine for gas venting, and maximizing cell-to-cold-plate heat rejection while increasing cell-to-cell thermal resistance. Answer 1's proposal to flood the module enclosure from the existing coolant loop risks compromising cooling to healthy modules, and its reliance on fibre-optic/acoustic sensors with solid-state switches adds unnecessary complexity."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides physically sound, actionable solutions (such as replacing the bare foil with a thinner metallized polymer film or hemming the foil edge) that directly address burr puncture and energy density at the outer wrap. Answer 2 contains a geometric contradiction in its first idea (tucking the outer winding end into the winding core) and misidentifies the safety mechanism in its third idea by substituting a terminal CID."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more practical and actionable for battery manufacturing because it directly uses viscosity-stepped, binder-split dual-layer slot-die coating and controlled flash-off to balance leveling and adhesion. Answer 1 relies on less practical approaches like inserting a 1–5 µm ceramic barrier interlayer (which increases impedance and process steps) or adding crosslinkable/dry-film layers."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 strictly respects the constraint of not changing the tab assembly process across all three options, whereas Answer 2's second option explicitly requires modifying the assembly tooling by adding a hold-down clamp or vacuum chuck during tab bending and pressing."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more useful because its first concept specifies realistic battery-grade materials (PP/polyimide, 0.1–0.3 mm) and accounts for critical cylindrical cell constraints like electrolyte wetting and gas-escape paths. Answer 1 suggests materials that are problematic inside a cell, such as silicone (which swells/degrades in electrolyte) and uninsulated spring steel."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more physically sound and practical because it accounts for maintaining a central gas and electrolyte vent path in the foam option and proposes winding directly onto a permanent thin-wall support tube. Answer 1's second option of retracting a collapsible mandrel with higher outer winding tension would actually worsen inward radial crushing rather than prevent core collapse."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides more physically sound and actionable mechanical designs, such as a floating pressure-limited platen and segmented rigid tiles, whereas Answer 2 relies on a compliant silicone/elastomer cold plate with internal liquid channels that would suffer from poor thermal conductivity and structural/sealing risks under coolant pressure."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides three mechanically clear, physically sound, and actionable concepts—particularly the floating tiles with hard stops and the pressure-regulated bladder—that directly resolve the contact-versus-crushing trade-off. Answer 2 is also strong, but its first concept relies on a less practical and poorly defined TPMS lattice with integrated coolant microchannels."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more cohesive and immediately actionable for a wireless BMS, specifying 2.4-GHz time-slotted frequency hopping, PER/spectrum sensing, and adaptive power/slot mapping, whereas Answer 1's suggestions to cut slots in busbars or switch to ultrasonic transducers are mechanically intrusive and less practical."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more specific and actionable, providing concrete parameters such as melting temperatures (~120–150 °C), material choices, and integration details with existing cold plates, vent paths, and BMS signals. Answer 1 relies on less standard assumptions like an existing PCM-capsule heat sink and offers more generic valve-manifold concepts."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers propose the same three viable concepts, but Answer 2 is slightly more actionable by specifying a DC/DC converter mediator for the heated boost module and avoiding Answer 1's odd claim that the engine does not contribute to traction during acceleration."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides a much more actionable and physically grounded electrical pulsing strategy with impedance/relaxation feedback, whereas Answer 2 relies on physically implausible external MHD mixing in low-conductivity acid and thermal convection that cannot easily overcome density gradients or immobilized VRLA electrolytes."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more practical and avoids introducing foreign ions, whereas Answer 1's second method relies on NaOH to form a vanadate intermediate, which effectively uses a chemical reagent and risks sodium contamination. Answer 2 also provides better electrochemical engineering details, such as using a divided cell with a cation-exchange membrane and controlled current density to limit hydrogen evolution."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides more concrete, physically practical solutions—such as a 2.4-GHz time-slotted frequency-hopping mesh with dual-edge antennas, a slot-array in a structural rail, and optical light guides molded into cell spacers—that directly address both metal attenuation and external interference. Answer 1 relies on less actionable or more problematic concepts, like using cell cans as switchable parasitic radiators and running PLC over noisy, low-impedance high-current busbars."
+  },
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides more physically grounded and actionable mechanisms, such as Knudsen-effect pressure modulation in microporous silica/aerogel and a standard passive noncondensable-gas variable-conductance heat pipe. Answer 2 is vaguer and mixes passive concepts with less practical active controls like adjustable two-phase fluid charges and liquid-metal/paraffin composites."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 proposes physically sound, industry-proven approaches like intumescent barriers with directed venting, cell-level fusible links, and structural heat sinking. Answer 1 suggests dangerous or counterproductive ideas, such as dumping a failing module's electrical energy as heat back into the pack during thermal runaway and injecting coolant into the vent plenum."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers propose similar physically sound concepts like segmented tapes and porous cushions, but Answer 2 is more actionable for manufacturing by specifying die-cut asymmetric patches, a continuous ultra-thin carrier for the segmented pads, and restricting porosity strictly to the adhesive layer. Answer 1's preformed heat-sealed envelope is less practical for high-speed winding."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Both answers offer physically plausible strategies to block lithium filaments while maintaining ion transport, but Answer 1 is more specific and actionable with concrete material chemistries (e.g., converting Li2CO3 on LLZTO into a PEGMA-based brush interphase) and operating parameters. Answer 2 relies on more generic material descriptions and introduces manufacturing complexities like patterning isolated conjugated-polymer micro-islands."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides a much more practical and physically sound approach with its impedance-steered pulse-mixing cycle, which directly addresses VRLA dry-out and recombination limits. Answer 1 relies on MHD and thermal convection, both of which are physically ineffective in low-conductivity, immobilized VRLA electrolytes."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides physically sound, actionable mechanical solutions such as stiffening the coating edge to force bending into the bare foil and using local foil annealing. Answer 2 suggests pre-bending and crimping the tabs before coating, which is impractical for standard flat-web electrode coating and calendering processes."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is slightly more actionable and physically grounded, providing specific manufacturing steps like controlled quench/cooling for the hinge band and folding over a compliant roller/mandrel to control the bend radius."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more specific and actionable for a battery engineer, providing concrete materials (spiky-Ni, epoxy-carbon, ionomer binders), thicknesses (2-5 um), and process steps (conductive tie layers, low-temperature contact anneal, IR reflow). While Answer 2's third option only protects the tab/edge rather than internal shorts, its first two solutions are more immediately implementable than Answer 1's more general concepts."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 proposes more manufacturable concepts like hemming the foil edge and using a heat-sealed separator sleeve to trap burrs, even though its CID suggestion addresses a different safety mode. Answer 2 relies on physically implausible ideas, such as routing the outer-end foil into the inner hollow mandrel and placing a gel- or fluid-filled pouch inside the cell."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 provides a more specific and actionable industry-standard solution in its first point—detailing a dual-spindle unwinder, sizing the dancer accumulator by line speed and splice time, and placing the splice table before the curl corrector—whereas Answer 1 is more generic and relies on an expensive AMR system."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides physically sound, specific, and ruggedized solutions (structural vapor chamber, PCM-graphite transient buffering, and modular/wheeled carry), whereas Answer 2 proposes an open porous chassis unsuitable for dirty job sites and a physically nonsensical, hazardous oxygen-enriched/accelerated-oxidation cooling scheme."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides more physically sound and actionable solutions, particularly the passive fusible-link/wax-bulb sprinkler branch off the existing coolant loop and the software-only emergency mode. Answer 2 has significant practical and safety flaws, such as relying on low-melting polymer films to hold pressurized coolant long-term, spraying potentially flammable HVAC refrigerant onto a burning module, and proposing an internal color-changing barrier that adds dedicated coolant."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides much more specific, actionable materials and process details (such as converting Li2CO3 to brushlike PEG, using multi-H-bond PEG-acrylate, tape-cast LLZTO/LLZO with sacrificial LiF/Li3N/Li2O-forming interlayers, and MHz-pulse charging) that are physically sound. Answer 2 relies on vague material descriptions and includes questionable parameter ranges, such as a mixed-conducting interlayer up to 500 µm thick or as low as 10^-8 S/cm."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more actionable and physically accurate, specifying practical mechanisms like using calendering pressure to rupture encapsulated anode additives and charging above ~4.4 V to activate cathode additives. Answer 1 includes questionable chemistry, such as putting lithium oxalate (a high-voltage cathode additive) into the anode slurry and relying on lithiated binders as a significant sacrificial lithium source."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides specific, actionable engineering parameters (melting points, thermal conductivities, loss budgets, and mass estimates) for its PCM/graphite-foam and two-phase/evaporative cooling concepts, even though its metal-air suggestion is impractical for high-power loads. Answer 2 is less physically sound, suggesting potting PCM around the cells to buffer inverter peaks and relying on vague additively manufactured lattice heat exchangers."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more actionable, providing specific material choices, layer thicknesses (2–5 µm), and process steps like post-press annealing and conductive tie layers. Answer 2 is less specific and its recessed-island concept risks poor electrical contact if the inert ribs hold the adjacent layer away from the PTC material."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 proposes physically sound, actionable manufacturing solutions like folding the foil edge into a U-shaped hem so burrs face inward and enclosing it in a heat-sealed separator sleeve. Answer 1 suggests physically impossible or impractical ideas, such as folding the outer end of a wound cell into the central mandrel cavity and inserting a fluid-filled cushion."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Both answers propose the same three core concepts, but Answer 1 provides slightly more actionable geometric details, such as orienting the steeper chamfer toward the winding nip and using transverse slits rather than petals that might peel apart and expose burrs."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is physically sound across all three methods because it consistently uses electrochemical reduction to convert V(V) to soluble V(IV) without chemical additives. Answer 2's second and third methods erroneously claim to form vanadyl sulfate (V(IV)) solely through ultrasound, microwave, or water removal without any reducing agent or electrochemical reduction."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers cover standard flying-splice accumulators and buffered roll magazines, but Answer 2 pairs them with a practical AMR delivery system, whereas Answer 1 suggests a thermally actuated core chuck that would be too slow and thermally undesirable for rapid roll changes."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides more physically sound, specific, and actionable architectures—such as module-local LC resonant loops with bus chokes, N-phase interleaved strings with active anti-ripple injection, and a flying-capacitor ring—that all keep the heating current internal to the cells while isolating the DC bus. Answer 1 is less precise and drifts into external resistive heating in its third option."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 is more physically sound and actionable, notably addressing the critical battery-specific need to preserve central gas venting and electrolyte paths when using a core filler or permanent tube. Answer 2's second concept confuses the mechanics of a collapsible mandrel and winding tension, which would actually worsen inward collapse."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers offer physically sound approaches, but Answer 2 provides more specific, immediately actionable solutions—such as converting the Li2CO3 layer on LLZTO into a PEGMA brush interphase and using MHz pulse charging—whereas Answer 1 relies on more complex, less specified fabrication concepts like offset ceramic tiles and patterned micro-islands."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more specific, actionable, and physically grounded in real solid-state battery chemistry (e.g., tape-cast LLZO/LLZTO, Li2CO3 surface conversion, in-situ LiF/Li3N/Li2O formation, and multi-H-bond PEG-acrylate self-healing). Answer 1 is vaguer and includes a risky recommendation for a thick mixed-conducting interlayer that could cause internal shorting rather than preventing it."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more practical and physically sound for a tiny hearing device, as it offloads soft-start, bounce blanking, and compliant contact inserts to the charger while using realistic device-side measures like ground-first contact geometry and chip-scale TVS clamping. Answer 1 proposes impractical device-side features for a wearable, such as gel-loaded porous foam and bistable domes on tiny external contacts."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides three physically sound electrical approaches—local resonant loops, interleaved d-axis motor injection, and active ripple cancellation—that directly keep AC heating current off the DC bus. Answer 1 is weaker because it includes an unrelated ultrasonic heating method and a vague phase-interleaved resistor approach that does not clearly explain how series-connected cell groups would be independently pulsed."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "equal",
+   "reason": "Both answers provide very similar, physically sound, and actionable concepts (segmented/feathered tapes and a porous cushion under a nonporous barrier) that directly address burr protection without inducing winding wrinkles."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more actionable because it provides concrete, physically sound sizing numbers for the passive PCM and two-phase cooling system (melt temperatures, thermal conductivity, loss rates, and mass budgets), whereas Answer 1 relies on more generic concepts and an expensive additively manufactured lattice enclosure. Although Answer 2's metal-air hybrid suggestion is less practical for high-power tools, its core thermal and mechanical split-pack solutions are much better quantified."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Both answers offer physically sound ways to decouple adhesion from ionic resistance, but Answer 1 is slightly more actionable because it provides concrete process targets (20–50% area coverage, 1–5 µm thickness) and a practical dual-layer ceramic/porous-adhesive architecture."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides a physically sound, zero-hardware control strategy in its first point (recirculation-first, low-airflow warm-up with defog purge), whereas Answer 1's second point contains a thermodynamic flaw by suggesting pulling heat from the cabin air into the evaporator to heat the cabin."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides physically sound, additive-free electrochemical and thermal/acoustic dissolution processes with practical details like using a divided cell and adjusting the final V(IV)/V(V) ratio. Answer 2 is weaker because its second option introduces NaOH (a chemical reagent that risks Na+ contamination), and its first option suggests periodic polarity reversal, which would counterproductively re-oxidize the dissolved vanadium."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more actionable and physically sound for battery manufacturing, as it keeps the primary moisture-barrier weld wide and fully fused while specifying concrete process controls like controlled quench/cooling, roller/mandrel folding, and tortuous-path geometry."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "equal",
+   "reason": "Both answers propose the exact same three physically viable concepts (an engine-charged ultracapacitor buffer, localized engine-heat battery warming, and a flywheel inertia buffer) at an identical level of technical specificity and actionability."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Both answers propose similar mechanisms (protective overcoat/tape, segmented coating edges, and shifting the bend into the bare foil), but Answer 1 is slightly more practical and actionable for battery manufacturing. Specifically, Answer 1's use of standard PET/PP termination tape and adjusted binder/calendering at the coating edge avoids the potential electrochemical compatibility risks of Answer 2's silicone/polyurethane fillets and the mechanical/electrical risks of thinning the foil tab."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 respects the constraint that the sealed battery cannot be opened by proposing strictly external or electrical methods, including pulsed micro-equalization which is practically viable. Answer 1 repeatedly violates the constraint by proposing internal magnetic impellers, drop-in mixing inserts, and side-loop plumbing."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 offers more physically realistic and actionable solutions, such as an aluminum-foam/PCM cold plate with integrated vent channels and a simple shear-web exhaust manifold with blow-off flaps. Answer 1 relies on overly complex or failure-prone mechanisms like pressure-deployed telescoping nozzles and a quench mesh that would likely clog with cell ejecta."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides directly actionable, physically sound battery manufacturing solutions—particularly viscosity-stepped, binder-split dual-layer slot-die coating and intermediate flash-off—that resolve the spreading-versus-mixing conflict without introducing electronic barriers. Answer 2 includes less practical or counterproductive ideas, such as inserting a 1–5 µm ceramic/solid-electrolyte barrier between electrode layers that would impede electronic conductivity."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 strictly keeps all added circuitry and mechanical complexity on the charger side, with its two-stage precharge and MOSFET bypass being a standard, actionable solution. Answer 2 adds components to the tiny hearing device and proposes porous device-side contacts, which would trap earwax and sweat and cause corrosion."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is physically consistent across all three options, whereas Answer 1's third option gets winding mechanics backwards (increasing tension on outer turns increases inward compressive stress on the core rather than supporting it outward). Answer 2 also provides practical, actionable mechanical solutions that integrate into existing winding processes."
+  },
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "equal",
+   "reason": "Both answers provide three physically sound, actionable mechanisms that smoothly modulate thermal conductance across the operating temperature range. While Answer 1 leans on passive approaches like variable-conductance heat pipes and graded micro-gap arrays and Answer 2 includes an active pressure-modulated vacuum jacket alongside phase-change and compliant-bridge interfaces, both are equally useful and specific."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more specific and actionable, providing concrete loading ranges, voltages, particle sizes, and process constraints like gas management and dry solvent selection. Additionally, its SLMP-in-slurry approach genuinely avoids adding a separate coating step, whereas Answer 1's separator/current-collector coating still implies an extra coating operation."
+  },
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 provides more physically sound and actionable mechanisms, particularly the pressure-modulated microporous insulation and the passive noncondensable-gas variable-conductance heat pipe. Answer 1 is slightly less clear and mixes passive and active approaches in ways that are harder to implement."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Both answers cover the same core strategies (cathode sacrificial additives and encapsulated anode slurry powders), but Answer 1 is slightly more actionable because it specifies key engineering parameters like the activation voltage (~4.4 V), mechanical shell rupture via calendering, and dosage tuning per gram of silicon."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 proposes physically viable, actionable mechanisms like slitted current-collector islands and micro-fuse necks that directly limit mid-stack short-circuit energy without majorly degrading normal performance. Answer 2 relies on 50–300 µm elastomer pads between electrode pairs—which would severely hurt energy density and ionic transport—and edge-focused separator bags that do not protect against mid-stack piercing."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides more practical, process-compatible solutions for wet-on-wet coating—such as dual-cavity slot-die grading, localized yield-stress additives, and flash-off with in-line verification—while preserving low-viscosity spreadability. Answer 2 relies on less practical approaches for thick dark slurries, such as UV skin-curing, inserting a resistive ceramic interlayer inside the electrode, or abandoning wet coating entirely for dry processing."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more useful because it adds spatial/polarization diversity to the mesh in point 1 and offers a genuinely distinct physical alternative (busbar-guided ultrasonic or inductive coupling) in point 3 that completely avoids both metal-cavity RF attenuation and external RF interference. Answer 1's third point is largely a protocol elaboration of its first point."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides three physically sound, actionable electrical topologies (local resonant loops, d-axis motor HF injection with interleaving, and active ripple cancellation) that all pulse current through the cells while keeping the DC bus steady. Answer 2 is weaker because its second option isolates the pack from the pulses (defeating the pulsed-current heating) and its third option abandons current-pulse heating altogether for ultrasonic vibration."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 provides more specific, actionable engineering details (such as 120–150 °C PE/paraffin films and pre-flooded refrigerant branches) grounded in standard EV pack hardware, whereas Answer 2 relies on less standard assumptions like an existing PCM-capsule heat sink and vaguer valve-manifold concepts."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 provides slightly more practical and manufacturable mechanical designs (such as spring-loaded floating tiles, a pressure-regulated bladder, and spring-steel flexures with explicit crush stops) compared to Answer 1's more exotic TPMS silicone microchannels and thick compliant interface."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers much more practical and physically sound solutions for a tiny hearing device, such as charger-side soft-start with contact-bounce blanking and ground-first staggered contacts. Answer 2 relies on ideas that are poorly suited to a tiny wearable, including wiping contacts over a thin-film resistor, open contacts loaded with gel/paste, and adding a bistable snap-action dome to the device."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides more actionable engineering specifics—such as additive weight percentages, particle sizes, voltage windows, gas-evolution management, and dry-solvent constraints for SLMP—making it much easier to implement. Answer 2 also includes a flawed suggestion to add lithium oxalate to the anode slurry or electrolyte, where it is either insoluble or cannot electrochemically oxidize to release lithium."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 respects the constraint that the sealed battery cannot be opened in all three approaches, and its pulsed micro-equalization is a practical, actionable method for VRLA maintenance. Answer 2 proposes internal magnetic impellers and drop-in polymer inserts, which require opening or redesigning the cell and therefore fail the stated constraint."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides much more specific, actionable engineering parameters (e.g., 20-100 um printed dots at 5-15% area fraction, 60-80 C lamination, 1-3 g/m2 primer) and practical roll-to-roll approaches. Answer 2 lacks quantitative targets and includes a less practical sacrificial-template washing step."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2's segmented island electrodes with micro-fuse necks and voltage-triggered resistive interlayer directly address local internal shorts within the stack, whereas Answer 1's tab fuses only isolate entire layers and its pressure-activated CID cannot stop an internal short."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers more physically sound and manufacturable multifunctional designs, such as using the central vent manifold as a structural shear web and integrating vent channels into an aluminum-foam/PCM cold plate. Answer 2 relies on fragile or self-defeating mechanisms, such as telescoping nozzles prone to jamming with thermal-runaway debris and end crush zones that could seal off the axial vent channels upon impact."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Both answers propose the same three physical concepts, but Answer 2 provides more actionable engineering details such as tapering over several millimetres, orienting the chamfer relative to the winding nip, and matching compressed tape thickness to the coated electrode."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 provides more physically realistic and actionable solutions, such as using passive thermal valves calibrated to 120-150 °C with orifice sizing to redirect existing loop flow, and a zero-hardware software mode to maximize existing pump and chiller capacity. Answer 1 relies on impractical concepts like polymer-film-sealed holes holding pressurized coolant over a vehicle's lifetime and an internal color-changing barrier for the driver to see inside a sealed pack."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 provides more physically sound and practical thermal solutions, whereas Answer 1 relies on a silicone/elastomer cold plate (which has poor thermal conductivity) and line-contact rollers (which have high thermal contact resistance)."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides physically realistic and manufacturable solutions, such as stiffening the coating edge to localize bending in the bare foil and using crack-arresting score lines. In contrast, Answer 1's primary suggestion to pre-bend the tabs before coating is unworkable for standard roll-to-roll coating and calendering processes."
+  },
+  {
+   "kind": "pair",
+   "n": 4,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 offers more physically viable and actionable concepts—such as intumescent/ceramic-forming liners, pressure-triggered vent flaps, and phase-change fluid bladders—whereas Answer 1 relies on mechanically impractical ideas like a telescoping chimney stored flat in a thin inter-cell gap and a miniature pressurized gas jet inside the spacer."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides more actionable, battery-manufacturing-specific solutions—such as dual-cavity slot-die viscosity grading with concrete thickness and binder targets, a localized yield-stress additive, and wet-on-gel flash-off with in-line tracer feedback—whereas Answer 1 suggests an electronically insulating ceramic interlayer between electrode layers and pivoting to dry processing."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 provides more concrete, physically grounded engineering solutions—such as cast half-shells with burst membranes, Al-foam/PCM ribs, and a gas-actuated louver—along with specific sizing parameters. Answer 1 relies on overly complex, jam-prone mechanisms like pressure-deployed telescoping sleeves and bellows-actuated latches that are less practical in a compact module."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more practical because moving the PTC layer to the current-collector tab after calendering is actually manufacturable, whereas Answer 1's first idea of laminating a PTC film onto the current collector after electrode coating and calendering is physically impossible."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "equal",
+   "reason": "Both answers propose nearly identical solutions—an engine-charged ultracapacitor buffer, a locally heated high-rate module, and a flywheel/pulsed-assist buffer—with comparable levels of engineering detail and minor phrasing flaws in each."
+  }
+ ],
+ "openrouter/openai/gpt-6.2-sol": [
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives the strongest passive design: a variable-conductance heat pipe uses rising vapor pressure to progressively expose more condenser area, increasing heat rejection without a binary switch. The gas charge and reservoir size can be tuned to the desired temperature band, though residual heat leakage through the pipe wall and mounts must be checked against the cold-state requirement."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 gives the most actionable cable-free design: short hops and antenna diversity address metal shadowing, while scheduled frequency hopping, acknowledgements, and channel blacklisting address interference and packet loss. Its guided-RF alternative still needs RF validation, but it avoids Answer 2’s unsupported assumption that existing busbars or cell cans will inherently guide and confine the signal."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives the most actionable starting point: print discrete adhesive pads over the intact ceramic layer to create bonds while leaving most of the surface open for ion transport. Its pad dimensions and coverage are useful trial settings, but the lamination temperature must be matched to the adhesive and the result verified with electrolyte-wet peel and ionic resistance measurements."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 more clearly separates the functions: keep a continuous, fully fused moisture seal outside the bend and form the compliant band over a controlled-radius mandrel. Its PP quench recipe would need validation, but Answer 1’s intermittent-weld option risks leaving ingress paths that a longer diffusion path cannot reliably compensate for."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more actionable because it adds a direct generator-to-inverter path while the battery warms, with the ultracapacitor covering shortfalls in generator power. Its claim of immediate peak power is overstated: full boost requires sufficient capacitor charge and appropriately rated hardware, and cold-battery charging must stay within temperature-dependent BMS limits."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 offers a more credible way to reduce weight and eliminate cooling wear parts: use the enclosure as both structure and heat sink, with phase-change material buffering only short peaks. Size the fins for continuous inverter losses and verify cooling in expected operating orientations and cell temperatures before relying on the design."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2’s charger-side precharge best resolves the size constraint: limit current during contact bounce and enable the MOSFET bypass only after the device input has charged close to the supply voltage and contact is stable. Its contact-material ideas are less predictable, but the precharge is more actionable than Answer 1’s device-side additions and unspecified blanking scheme."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more actionable because it identifies a cooling path, crash load paths, and an exhaust outlet sized from cell vent tests. Its shared coolant/exhaust plenum is a serious flaw that calls for separate sealed passages, but Answer 2 relies more heavily on unverified pressure-actuated hardware and quench holes that ejecta could clog."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 more directly separates the cell-heating current from the shared bus and offers active cancellation for residual ripple. Its filter still needs to be sized from the actual ripple current and allowable voltage swing, but that is a sounder starting point than Answer 2’s anti-phase series half-packs, which require independent current paths to pulse as described."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more useful for an unplugged cold start: it proposes recirculating air on the cabin heating side and addresses fogging, whereas Answer 2 treats cabin air as a heat source for heating that same cabin and assumes warm coolant may be available after a cold soak. Answer 1 still overstates the benefit of minimum airflow, and its radiant panels and thermal buffer would add hardware."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 offers a practical first step—stage and prep the next roll so the line stops only for the splice—and sizes the accumulator from line speed and measured changeover time rather than an assumed 30–60 seconds. Neither answer fully explains how to synchronize the fresh roll with the moving web for a reliable flying splice."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more actionable because it combines thin barriers, directed venting, and reuse of existing structure for heat absorption, whereas Answer 2 leaves the suppressant and delivery requirements unspecified. Neither answer shows that electrical isolation stops internal runaway, and Answer 1’s shunt should not be relied on without demonstrating that it can remove energy fast enough without overloading the cooling system."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers the more actionable approach: stage the replacement roll while the line runs, then size the accumulator from line speed and measured changeover time rather than assuming 30–60 seconds will suffice. Neither answer fully specifies a workable flying splice, but Answer 2 also relies on unverified machine space and leaves the payout of its pre-spliced roll train unexplained."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives a more actionable design using existing hardware: route available coolant heat through the chiller, precondition while plugged in, and limit recirculation to preserve visibility. Waste heat will be scarce after a cold soak and lower blower flow does not inherently improve efficiency, but Answer 1 adds storage or emitter hardware in some variants and assumes a prewarmed evaporator can sustain useful heat output."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives the more workable route: a divided electrochemical cell supplies the electrons needed to convert V(V) to soluble V(IV), while solids recycle lets undissolved oxide make another pass. Answer 1 incorrectly assumes that heating or concentrating sulfuric acid alone can produce vanadyl sulfate, and neither answer establishes that anodic pulses improve dissolution."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives a more actionable starting point: keep the ceramic continuous and trial patterned adhesive with specified coverage and thickness, checking that lamination leaves open ionic pathways. Its porous adhesive top layer is also a more practical fallback than Answer 1’s removable or dissolvable carrier, whose removal and residue control are unspecified."
+  },
+  {
+   "kind": "pair",
+   "n": 4,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 better resolves the conflict by pairing a thin gap seal with a dedicated exhaust manifold, so blocking flow toward neighboring cells does not also block the failing cell’s vent. Its seals and valves still need testing for response time and backpressure, but the design is more physically credible than relying on a stowed duct to deploy during rupture or a small inert-gas jet to redirect the runaway plume."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 better addresses the key failure mode: once a puncture bridges the electrodes, isolating the damaged region can limit how much of the cell feeds the short without adding a full-area barrier to ion transport. The design still needs testing to show that the bridges open reliably without excessive normal resistance, and the proposed switching film cannot be counted on to interrupt direct metal-to-metal contact."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more actionable because it combines thin barriers and directed venting with electrical isolation that cuts off energy from neighboring cells, without assuming it can stop runaway inside the failing cell. Answer 2’s discharge path may act too slowly to matter and adds heat during the event, while injecting coolant from the shared loop could compromise cooling elsewhere."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more useful because it segments the collector itself: if the fuse necks open, they can isolate a damaged zone, whereas parallel tab fuses on a continuous foil and a terminal cutoff leave internal short paths intact. Its claims of isolation before puncture and unchanged performance are unproven; the design needs testing for normal resistance and reliable isolation under both crush and penetration."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 gives the most physically credible design: keep a continuous, fully fused moisture seal outside the bend and control the fold radius with a mandrel. Answer 2 also proposes separating the seal from the hinge, but its intermittent-weld option can leave a direct ingress path, and folding at sealing temperature risks disturbing the molten joint."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s separator pocket is the most practical option: it retains the original bare foil and isolates its burrs, with little volume penalty if the pocket fits within the existing overhang. Answer 2’s hem could also shield burrs, but it creates a local thickness buildup, and its fuse substitutes assume a safety function the problem does not establish."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 better respects the no-extra-heater constraint: it uses existing HVAC controls for immediate localized comfort and makes waste-heat recovery and plugged-in preconditioning conditional on available heat and hardware. Answer 2 adds packaging for thermal storage, and its promise of an already-warm evaporator is not reliable after a cold soak."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s post-calendering tab laminate is the most actionable option: put it in series with no conductive bypass, and use a thin, wide PTC element to limit normal voltage drop. Answer 2’s suggested filler loading lacks a basis for ensuring conductivity, and a several-fold resistance increase does not establish that the device will cut current sufficiently."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 is more useful because it combines lightweight barriers, localized suppression, venting, and electrical isolation without relying on a shunt to dump a failing module’s charge into the pack’s cooling structure. Electrical isolation can prevent external backfeed but cannot stop internal runaway, so the barrier and vent path still need validation under full-charge runaway conditions."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more useful because its separator pocket keeps the bare collector electrically continuous and uses existing overhang space to shield the separator from burrs, rather than assuming a fuse can replace the foil’s safety function. It still needs validation that the pocket fits without increasing cell thickness and withstands winding pressure without puncture or separator damage."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 more directly separates the two requirements: a binder-rich foil-side coat supports adhesion, a controlled flash-off limits intermixing, and a more fluid top coat can still level. The viscosity order alone does not guarantee a stable interface, and the unspecified 0.5 wt% additive is not an actionable recommendation."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 better preserves the existing bend-and-press operation by building the strain relief into the electrode; its bare-foil flexure directly addresses stress transfer and can be qualified by checking bend location and coating adhesion. Answer 2’s added clamp changes the assembly operation, and a weak tape bridge does not reliably isolate the coating from strain transmitted through the foil."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1’s retained polymer supports provide a direct load path against inward collapse and can be installed during winding without a separate filling or curing operation. Answer 2’s segmented insert is promising, but its reverse-tension proposal is physically unconvincing: tighter outer wraps increase inward pressure rather than reliably stabilizing the hollow."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives a more actionable way to balance low insertion force with lasting radial support: a compliant sleeve with slight preload, or a thin permanent core that eliminates the insertion step and preserves a central flow path. Answer 1’s retracting mandrel may reduce the initial void, but it leaves no support to resist collapse during cycling."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 more clearly separates cooling contact from structural loads and calls for adequate preload from the start, with travel stops beyond expected end-of-life swelling. Answer 2 sets its stops at the expected swelling limit, where further expansion or manufacturing tolerances could drive cell loads sharply upward, and its roller line contacts sacrifice heat-transfer area."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 more directly separates coolant-channel stiffness from cell-contact compliance: guided, spring-preloaded tiles can follow local swelling without relying on a thick thermal interface or an unvalidated lattice. Its hard stops still need to sit beyond the expected swelling travel or divert overload into the frame; otherwise, bottoming out restores the crushing load path."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 combines short hops and frequency hopping with antenna diversity and redundant routes, addressing both persistent dead spots and external interference. Its unconventional alternatives still need pack-level validation, but it avoids Answer 2’s misleading suggestion that using the housing material for a dielectric window prevents detuning."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s passive coolant dump is the more credible way to get rapid, localized cooling without a separate pump or tank, though the existing loop’s available pressure, coolant volume, and discharge rate must be verified. Answer 2 offers more detail, but its film seals would need substantial durability validation, and refrigerant spray cannot be relied on to block flames or stop cell-internal thermal runaway."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 more clearly keeps boost and heater loads off the cold battery: the engine charges a supercapacitor that supplies peak inverter current for short bursts. Answer 2 adds the misleading claim that generator torque assists the engine while generating, when generation actually loads the engine."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more useful because external acoustic streaming is a more plausible retrofit for mobile electrolyte than inducing useful flow with external coils or small temperature gradients. Neither answer demonstrates recovery in AGM or gel cells, where the electrolyte is immobilized, and neither provides a validated charging protocol that avoids venting and dry-out."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives a more actionable additive-free route: reduce V(V) to soluble V(IV) in a divided flow cell, then filter and recycle undissolved solids. Its finishing step is wrong for the usual +3.5 starting electrolyte, which requires further reduction to a V(III)/V(IV) mixture, not partial oxidation."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives a more actionable wireless design: short hops and antenna diversity address metal shadowing, while channel hopping, blacklisting, and per-hop acknowledgments address interference and packet loss. Its optical fallback avoids RF interference without a separate harness, whereas Answer 1’s busbar option replaces the wireless link with a conducted one and its shielding claim is too absolute."
+  },
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 gives a more physically grounded design: noncondensable gas blankets the heat-pipe condenser when cold, and rising vapor pressure progressively exposes more condenser area as the battery warms. Its graded contact bridge also gives a concrete way to smooth the conductance change rather than assuming a phase-change composite will respond gradually."
+  },
+  {
+   "kind": "pair",
+   "n": 1,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 better addresses propagation within the existing pack envelope by pairing thermal barriers with directed venting and isolating external fault current. Isolation cannot remove energy already stored in the failing cell, but Answer 1’s proposed bleed path is unlikely to drain that energy on the runaway timescale and adds heat where cooling is already overwhelmed."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives the more actionable first trial: localize the thicker protection over the weld and feather the winding-direction edges to reduce the thickness step without exposing burrs. Its segmented option also retains a continuous barrier, whereas Answer 1 leaves slit placement relative to burrs unspecified and adds corrugations that could worsen local buildup if they do not flatten."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more useful because its thin, ion-conducting interphases target defect-driven fracture without requiring electronic conduction near the ceramic. Neither compliance nor MHz pulsing guarantees filament arrest, but Answer 2 has a more fundamental flaw: electronically isolated islands cannot sustain the current they are supposed to spread."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is marginally more useful because clamp-on acoustic streaming is a more plausible noninvasive experiment than the proposed magnetic or mild thermal mixing, although it is not a validated recovery procedure, especially for AGM or gel cells. Its internal redesign cannot help an existing battery, and neither answer establishes that charge pulses can safely mix the electrolyte without venting or drying out the cell."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1’s wider bare-foil margin is the most practical way to keep the existing bend away from the coating without changing the assembly operation; segmentation can also limit crack propagation, though it does not isolate the coating from foil strain. Answer 2’s preforming proposal moves the very operation that must remain unchanged and does not eliminate stress from subsequent pressing."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 better separates the two functions: it keeps a wide, continuous, fully fused inner seal for strength and moisture resistance, and puts the fold in a separate compliant band. A roller or mandrel gives a practical way to control bend strain without relying on the thin inner weld and lightly fused ligaments proposed in Answer 2."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more actionable: its tab-bridge design can avoid calendering and keep normal resistance low, provided every current path to the tab passes through the bridges and they heat up quickly enough during a fault. Answer 1’s separator transfer would not interrupt the electronic current path, and its recessed islands do not clearly rule out a conductive bypass."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 offers the more physically plausible option: tuck the bare foil into an existing outer-wrap pocket and shield its cut edge, provided the pocket has room for the fold without displacing active material. Answer 2 does not show how the outer foil can reach the winding core without consuming space or creating new burrs, and neither answer establishes that a substitute preserves the original safety function."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives a more actionable solution: preload the next roll on a second spindle and size the accumulator from line speed and splice duration rather than assuming a few meters will suffice. Its thermal chuck is an unnecessary complication, but the dual-spindle layout addresses both roll staging and splice downtime without it."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 provides a credible fanless heat path to external fins, limits phase-change buffering to transient loads, and makes the pack easier to carry by splitting it into modules; the fins still need to be sized for continuous inverter losses, and each module needs a verified carry weight. Answer 2 leaves steady-state heat rejection unresolved and proposes ozone or oxygen enrichment without a credible cooling benefit, adding material-degradation or fire risks."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s passive branch valve is a more actionable way to direct the existing coolant supply at the affected module without adding a separate pump or tank; Answer 2’s melt-through seals leave pressure durability and discharge control unresolved. Before relying on it, verify that the pump remains powered and can deliver enough coolant for long enough to limit propagation, rather than assuming that flooding will stop thermal runaway."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more useful because its dense ceramic skin and compliant, ion-conducting interphase address crack propagation and uneven plating without deliberately carrying electrons into the electrolyte, as Answer 2’s mixed-conducting layer does. Its laminate is worth testing, but filament arrest is not guaranteed, and the claimed carbonate-to-PEG conversion is not a credible fabrication instruction as written."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 makes the most viable option actionable: blend a sacrificial lithium source into the existing cathode slurry and size the dose to the measured first-cycle loss. Its blanket 4.4 V activation and dry-room claims are unreliable, but Answer 1 also proposes lithiated binders without showing how they would supply net cyclable lithium."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 better resolves the weight–reliability tradeoff by using the enclosure to reject heat, reserving phase-change material for brief peaks, and splitting the load into separately liftable modules. Its design still needs worst-case thermal testing and a properly rated DC battery connector, but it avoids Answer 1’s unsupported near-zero weight claim and reliance on consumable cooling or an unproven high-power metal-air cartridge."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers the more actionable design: route all collector current through parallel PTC bridges in an uncalendered tab zone, with no metal bypass, to keep normal resistance low while preserving thermal cutoff. Answer 2’s surface or separator lamination does not explain how the PTC film interrupts the electrode’s electronic current path."
+  },
+  {
+   "kind": "pair",
+   "n": 15,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 offers the more credible space-neutral option: tuck a hem with its burrs facing inward into the existing outer separator overhang, rather than trying to route the outer winding end back to the core. It still needs verification that the hem preserves the original safety margin without increasing compressed stack thickness; a pressure CID does not replace local protection against an internal short."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives the more workable segmented design: overlapping strips can relieve winding strain without leaving a gap through which a burr could reach the separator, as Answer 1’s slits or separated strips might. The overlap still needs to be checked for a local thickness bump and continuous burr coverage after winding."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 gives a workable additive-free route: a divided electrolysis cell reduces dissolved V(V) to soluble V(IV), drawing more V₂O₅ into solution, while solids recycle handles undissolved feed. Answer 2 includes electroreduction, but its other two routes provide no electron source for converting V(V) to vanadyl sulfate (V(IV))."
+  },
+  {
+   "kind": "pair",
+   "n": 22,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 gives a more actionable no-stop changeover: preload the next roll on a second spindle and size the usable accumulator reserve from line speed and splice duration rather than assuming a few meters will suffice. The thermal chuck is unnecessary, but the core proposal addresses both roll handling and the splice interruption."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 better separates the heating-current path from the load and charger bus: module-local loops with series isolation limit ripple at its source, and controlled interleaving with active compensation can suppress residual ripple. The first answer’s directly series-connected halves cannot carry independent anti-phase currents without separate current paths, and Answer 2’s filter still needs to be sized for the actual ripple and bus impedance."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 offers the clearest low-disruption fix: a compliant sleeve that compresses during insertion and then lightly supports the innermost wrap, with a hollow permanent tube as an alternative that preserves an axial flow path. Answer 2’s claim that retracting the mandrel compacts the inner wraps inward is unsupported and, even if compaction occurs, leaves no lasting support against collapse."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 better explains why ceramic hardness alone fails: lithium deposited in flaws can generate enough pressure to fracture the ceramic. Its thin ion-conducting laminate is a more credible starting point than Answer 1’s electrically isolated current-spreading islands, though filament arrest and the claimed benefit of MHz pulsing both need cell-specific validation."
+  },
+  {
+   "kind": "pair",
+   "n": 25,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2’s dense ceramic skin backed by a compliant, ion-conducting composite is the more credible starting point: it preserves ionic contact without deliberately providing a soft path or an electronically conducting network where lithium can plate. Its claims of guaranteed filament arrest and MHz pulse benefits are not reliable design assumptions."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives the more reliable approach: debounce the connection and limit inrush in the charger, with an optional chip-scale clamp for residual spikes. Answer 1’s printed precharge track depends on insertion speed for adequate precharge, and ground-first sequencing alone does not eliminate voltage spikes."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 more directly preserves internal battery heating while addressing bus ripple: local LC loops circulate heating current through the cells, and a bidirectional buffer can absorb the residual ripple if sized for the pulse current and energy. Answer 1’s buffered heating bus leaves unclear how the pulses still pass through the cells, and ultrasonic heating abandons current-pulse heating altogether."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 gives the most practical first trial: localize the thick protection over the burr and taper the surrounding patch to reduce the step that drives wrinkling. Its continuous carrier also avoids the potential gaps of through-slits, while Answer 2’s corrugated envelope may add thickness where flatness is needed."
+  },
+  {
+   "kind": "pair",
+   "n": 13,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 offers the more credible architecture: a wicked passive loop moves inverter heat to the enclosure, and removable battery modules reduce the weight of each lift without introducing unproven power sources or consumable cooling. Its proposed weight savings still need validation: size the enclosure for sustained losses at worst-case ambient and use phase-change material only to buffer peaks."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 gives a more actionable starting point for patterned adhesion by specifying adhesive coverage and thickness while keeping the ceramic coating continuous and leaving open paths for ion transport. Its porous adhesive topcoat is also a more credible fallback than Answer 2’s removable or dissolvable web, which does not explain how the bond persists after removal."
+  },
+  {
+   "kind": "pair",
+   "n": 10,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 offers the clearest no-new-heater option: run the existing heat pump before departure while the car is plugged in, so the cabin is already warm at entry. Its waste-heat proposal overstates what is available at a cold start, but Answer 2 adds heating hardware and incorrectly assumes minimum blower speed maximizes cabin heating."
+  },
+  {
+   "kind": "pair",
+   "n": 26,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 gives the more credible additive-free route: use a divided flow cell to reduce V(V) to soluble V(IV), then filter and recycle unreacted solids. Answer 2’s sodium vanadate route introduces sodium that mother-liquor recycle alone cannot keep out of the acidified product, and polarity reversal risks reoxidizing the V(IV) just produced."
+  },
+  {
+   "kind": "pair",
+   "n": 17,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives the most actionable solution: keep a wide, continuous weld separate from the compliant hinge, then use a roller or mandrel to control bend radius rather than creasing the weld. Its segmented option is less reliable: a tortuous path cannot substitute for an uninterrupted seal, and the vent suggestion is unrelated to the problem."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 more directly resolves the cold-start power shortfall by feeding the inverter from the engine-driven generator and using a supercapacitor for peaks beyond the generator’s output. Full-power boost is still limited by the capacitor’s stored energy, and battery charging must stay within its temperature-dependent charge limits."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 more directly preserves the existing fold-and-press operation by moving the bend into bare foil through an electrode-side design change, and it calls for testing the hinge location and bend radius. Answer 1’s clamp changes the tooling, and its compliant tape can shield the coating from direct pressure but does not reliably isolate it from strain carried through the continuous foil."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 better respects the no-opening constraint: all its interventions are external, whereas Answer 1’s impeller and gas-lift retrofit require internal access. Neither gives a validated recovery procedure for AGM or gel batteries, and pulsed overcharge should not be attempted without explicit manufacturer approval because it can cause venting and permanent water loss."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s central spine gives all three functions concrete paths: coolant channels in the walls, a dedicated gas plenum, and a structural load path. Its telescoping nozzle and quench mesh need validation for backpressure and debris blockage, but Answer 2’s PCM buffers heat without providing a sustained heat-rejection path."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers the more practical starting point: use a binder-rich foil-side coat for adhesion and a more flowable top coat for leveling, with a controlled intercoat flash-off if the wet layers still mix. Answer 2 shares the useful flash-off idea, but its tracer does not directly establish binder immobilization, and its added barrier could increase electrode resistance."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s charger-side precharge is the most actionable way to limit inrush without adding device bulk: keep the bypass off until the contacts are stable and the device input has charged near the supply voltage. Neither answer’s textured contacts reliably limit surge, and if measured ringing still exceeds the device’s input rating, Answer 1 needs a separate clamp or damping network."
+  },
+  {
+   "kind": "pair",
+   "n": 14,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 offers the more actionable design: a compliant spring core deployed with the existing mandrel can support the inner turns without a separate dispensing and curing operation. Its contact pressure and material compatibility still need validation, but Answer 1 relies more heavily on unproven assumptions about gel stiffness and outward preload after mandrel removal."
+  },
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1’s variable-conductance heat pipe offers a physically established way to increase heat flow smoothly: rising vapor pressure progressively exposes more condenser area. Answer 2’s compliant bridge is plausible, but its vacuum jacket may still conduct too little heat when backfilled, and melting a composite does not reliably create conductive paths."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives the more actionable route: blend a sacrificial lithium donor into the existing cathode slurry and activate it during normal formation, checking the voltage window and gas evolution. Its loading range is only a starting point—size the dose from the anode’s measured first-cycle lithium loss and the donor’s usable capacity—and the radical-complex and lithium-powder alternatives are less credible as drop-in changes."
+  },
+  {
+   "kind": "pair",
+   "n": 7,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives a more physically grounded, actionable design: as the battery warms, vapor pressure pushes noncondensable gas back into a reservoir, progressively exposing more condenser area. This explains how the same heat path can limit cold-state losses and smoothly increase hot-state cooling, whereas Answer 1 leaves the heat-pipe mechanism and interlayer response less clearly specified."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 leads with the most actionable route: blend a sacrificial lithium source into the existing cathode slurry and size its loading to the measured first-cycle loss. The activation voltage and moisture controls must be validated for the chosen additive, but this route is more credible than Answer 2’s suggestion that an ordinary lithiated binder can supply net cyclable lithium merely by releasing Li⁺."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 more directly addresses a nail bridging both electrodes: distributed segmentation and fusing can limit how much of the stack feeds the short, whereas Answer 2’s buffers and separator rims may help during crush but cannot reliably stop a conductive nail. Answer 1 still needs validation that the bridges open before a sustained short forms and that intact bridges preserve rate capability; unchanged open-circuit voltage proves neither."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers the most actionable wet-coating route: meter the layers separately, use a controlled flash-off to set the first layer before recoating, and verify separation with cross-sectional tracer imaging. Its viscosity ordering and drying-rate claims need validation, but Answer 2’s thin skin and composite barrier may not survive rewetting, and dry-film lamination replaces rather than improves the wet-coating process."
+  },
+  {
+   "kind": "pair",
+   "n": 28,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 offers the more robust radio design: short hops improve the link budget, while antenna diversity, redundant routes, and retries address fades and blocked hops that scheduling and frequency hopping alone cannot fix. Its cavity and busbar alternatives would need pack-specific validation, but the first proposal is actionable without relying on them."
+  },
+  {
+   "kind": "pair",
+   "n": 11,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1’s active ripple-cancellation branch is the most direct way to preserve heating current through the cells while stabilizing the load and charger bus, provided the branch is sized for the ripple current and energy swing. Answer 2’s buffered bus does not explain how its pulses pass through the cells, and ultrasonic heating replaces rather than preserves current-pulse heating."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 offers the more credible way to reuse the normal cooling system: a local thermal fuse releases stored coolant directly onto the affected module without waiting for pump startup. It still needs validation of usable coolant volume, discharge rate, and venting; Answer 1’s refrigerant spray cannot reliably block flames or stop an internal runaway reaction by displacing oxygen."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 more clearly separates coolant containment from contact compliance: rigid, liquid-fed tiles resist crushing while guided springs let each tile follow swelling and maintain preload. Its hard-stop advice needs one correction: size the working travel for worst-case swelling plus tolerances and route any stop load away from the cells and coolant channels, since bottoming out can otherwise increase crushing loads."
+  },
+  {
+   "kind": "pair",
+   "n": 30,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 gives the most reliable low-bulk design: handle contact bounce and limit inrush in the charger, with a chip-scale clamp at the device contacts to catch residual spikes. Answer 2’s resistive wipe depends on insertion speed for precharge time, and neither ground-first sequencing nor snap closure alone prevents inrush."
+  },
+  {
+   "kind": "pair",
+   "n": 21,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 gives the strongest actionable route: blend a sacrificial lithium donor into the existing cathode slurry and activate it during formation, checking that its oxidation voltage fits the cell’s voltage window and managing any gas evolution. Answer 2’s oxalate proposal is less credible because lithium oxalate needs an electronically connected positive electrode to oxidize reliably, not simply placement in the electrolyte or anode slurry."
+  },
+  {
+   "kind": "pair",
+   "n": 27,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 is more useful because its methods can be attempted without opening the battery, whereas Answer 2’s impeller and gas-lift insert require internal access. Neither establishes a reliable recovery procedure: acoustic or thermal mixing may be ineffective in immobilized electrolyte, and deliberate gassing can cause irreversible water loss in a sealed battery."
+  },
+  {
+   "kind": "pair",
+   "n": 23,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1’s printed adhesive islands offer the clearest first experiment: retain the continuous porous ceramic layer for shrink resistance and screen 5–15% adhesive coverage for peel strength and electrolyte-wetted ionic resistance. The press temperature needs to be matched to the adhesive, but printing the gaps directly is simpler than engineering core–shell particles or extracting a sacrificial template."
+  },
+  {
+   "kind": "pair",
+   "n": 5,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 is more useful because fault-current-triggered fuse links and separator edge overhang offer plausible protection without assuming the foil tears before a nail punctures the separator, as Answer 2 does. The fuse links would need to isolate actual collector segments rather than merely subdivide a common tab, and a terminal cutoff alone cannot stop an internal short."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "right",
+   "reason": "Answer 1 offers the more buildable starting point: a structural vent manifold and a shared cold-plate assembly save space without relying on hot gas to deploy a telescoping nozzle or on crushed end structures to remain open for venting. Its PCM can only buffer transient heat, so the design still needs a steady-state heat-rejection path and verification that the vent stays open after impact."
+  },
+  {
+   "kind": "pair",
+   "n": 16,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "left",
+   "reason": "Answer 1 better preserves puncture protection by specifying overlapping segments and a continuous barrier over the burr; Answer 2’s slits or gaps could expose the separator. Both offer a plausible tapered patch, but neither establishes that flattening the stack will eliminate lithium plating."
+  },
+  {
+   "kind": "pair",
+   "n": 2,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 is more actionable because it specifies a passive per-module valve and a flow path that uses the existing pump to deliver coolant directly, rather than relying on a film melting and the local pipe inventory draining effectively. The design still needs to demonstrate sufficient coolant flow and duration under runaway conditions, including if the pump loses power."
+  },
+  {
+   "kind": "pair",
+   "n": 8,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 better separates the structural load path from cooling and gives a more useful preload criterion: maintain adequate contact pressure from the start and leave enough travel for expected end-of-life swelling. Its segmented tiles with thin compliant pads are the strongest option; neither answer should rely on roller line contact for good heat transfer or assume that a hard stop alone limits cell force."
+  },
+  {
+   "kind": "pair",
+   "n": 18,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 better preserves the existing bend-and-press operation: a stiffener at the coating edge can shift curvature into the bare foil if the bend line stays within the existing tooling footprint. Answer 1’s preforming proposal moves the forming operation upstream rather than leaving it unchanged, while Answer 2’s suggestion to thicken the foil should be disregarded because it increases bending stiffness rather than softening the bend zone."
+  },
+  {
+   "kind": "pair",
+   "n": 4,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more useful because it pairs a barrier in the existing spacer envelope with a defined exhaust route through the module frame, rather than relying on runaway pressure to deploy a chimney or on a small inert-gas jet to redirect the discharge. Its valve timing, manifold backpressure, and resistance to particle clogging still need validation under representative cell failures."
+  },
+  {
+   "kind": "pair",
+   "n": 20,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 gives the most actionable way to keep both slurries coatable: flash-set the first layer before applying the second, then use cross-sectional tracer imaging to tune the process. Verify that the second slurry does not rewet the first and that foil peel strength improves; the proposed viscosity ordering and drying-rate gains are not general design rules."
+  },
+  {
+   "kind": "pair",
+   "n": 3,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": false,
+   "won": "right",
+   "reason": "Answer 2 is more actionable because its third concept identifies a cooling path, an impact load path, and a lightweight heat barrier, whereas Answer 1 relies on unvalidated moving parts or a strap that must also serve as a duct. I would keep the exhaust physically separate from the coolant and validate vent backpressure with ejecta present, crush performance, and thermal resistance rather than crediting the claimed cooling savings."
+  },
+  {
+   "kind": "pair",
+   "n": 6,
+   "pair": "B-C",
+   "run": 0,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 gives the more practical route: install a thin, large-area PTC laminate at the tab after calendering, where it can carry the full cell current without disturbing the coated electrode. The laminate must be wired in series with no foil or weld bypass, and the proposed fusible bridges are less reliable because they can shunt the PTC unless they open as intended."
+  },
+  {
+   "kind": "pair",
+   "n": 12,
+   "pair": "B-C",
+   "run": 1,
+   "swapped": true,
+   "won": "left",
+   "reason": "Answer 2 more clearly explains the workable power split: the engine charges a supercapacitor, the capacitor supplies full motor current for short bursts, and the cold battery sees only light loads. Answer 1 incorrectly suggests that a generator under charging load assists the engine; it actually consumes engine torque."
+  }
+ ]
+}

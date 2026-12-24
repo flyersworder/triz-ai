@@ -1,6 +1,6 @@
 [project]
 name = "triz-ai"
-version = "0.22.1"
+version = "0.22.2"
 description = "AI-Powered TRIZ Innovation Engine — combines TRIZ methodology with AI and real patent data"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -67,6 +67,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/triz_ai"]
 
+[tool.hatch.build.targets.sdist]
+# .claude has private settings, which a local build would include
+exclude = ["/experiments", "/.claude"]
+
 [dependency-groups]
 dev = [
     "pytest>=8.0",
@@ -83,6 +87,13 @@ line-length = 99
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Kept as they ran: long prompts and quick-script style
+"experiments/**" = ["E501", "E731", "E741", "B007", "B905", "F841", "UP031"]
+
+[tool.ty.src]
+exclude = ["experiments"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

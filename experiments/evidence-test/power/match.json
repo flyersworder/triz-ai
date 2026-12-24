@@ -1,0 +1,1922 @@
+[
+ {
+  "n": 1,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 mentions pre-charging from the 12 V auxiliary system through the DC-DC converter when the traction battery is drained, but it relies on adding an extra pre-charge energy buffer rather than simply running the existing DC-DC converter in reverse.",
+  "of": "e8ef49852d9a"
+ },
+ {
+  "n": 1,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 2 includes the core idea of the known solution by proposing to use the existing 12V-to-HV DC-DC path in reverse with current limiting before the contactors close.",
+  "of": "9783bf7a4a39"
+ },
+ {
+  "n": 1,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 explicitly proposes using the existing bidirectional DC-DC converter in current-limited mode to ramp up the HV and OBC bus voltages from the low-voltage battery before the contactors close, which is the core idea of the known solution.",
+  "of": "1793e71bc1b6"
+ },
+ {
+  "n": 1,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 2 mentions using the low-voltage auxiliary battery and existing DC-DC stages under current limit to pre-charge the buses, but it frames this as an OBC-first nested approach rather than specifically operating the existing HV-to-LV DC-DC converter in reverse.",
+  "of": "41b7b66cba92"
+ },
+ {
+  "n": 1,
+  "version": "C",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer suggests using the 12 V auxiliary battery and existing onboard charger power electronics to ramp and limit pre-charge current without dedicated HV pre-charge hardware, but it does not propose running the existing DC-DC converter in reverse.",
+  "of": "ad7114a7853a"
+ },
+ {
+  "n": 1,
+  "version": "C",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 2 proposes using the 12 V auxiliary battery and existing DC-DC/converter magnetics to boost and pre-charge the HV bus before closing the main contactors, which captures the core idea of the known solution.",
+  "of": "21ba100d7dec"
+ },
+ {
+  "n": 1,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 briefly mentions using an existing bidirectional auxiliary DC-DC converter when the traction battery is depleted, but the answer primarily relies on the AC-fed OBC rather than detailing reverse operation from the low-voltage auxiliary battery with ramped current limiting.",
+  "of": "bc3c56b0eebd"
+ },
+ {
+  "n": 1,
+  "version": "D",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 3 explicitly proposes using the existing DC-DC converter in reverse from the 12 V auxiliary battery in current-limited operation to pre-charge the buses before the battery contactor closes.",
+  "of": "b4d557f7d949"
+ },
+ {
+  "n": 2,
+  "version": "A",
+  "run": 0,
+  "match": "yes",
+  "reason": "Directions 1 and 3 capture the core idea of dynamically limiting bidirectional cross-domain transfer to the healthy converter's spare headroom while letting the failed side's battery supply the remaining load.",
+  "of": "3469ea36561b"
+ },
+ {
+  "n": 2,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Directions 1 and 2 capture the core idea of dynamically estimating the healthy converter's spare current margin and limiting bidirectional cross-domain power transfer to that margin while the failed side's battery covers the remaining load.",
+  "of": "df315cc74155"
+ },
+ {
+  "n": 2,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer includes limiting cross-domain power transfer based on healthy converter headroom and using the failed side's battery to handle the remaining load, but it does not explicitly determine the limit by continuously subtracting the healthy side's own load consumption from its maximum converter output.",
+  "of": "1533749ffa0c"
+ },
+ {
+  "n": 2,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 (and 3) captures the core idea by continuously computing a dynamic cross-feed current limit based on the healthy converter's native load and remaining capacity, while using the failed side's backup battery to cover the remaining load.",
+  "of": "4597e71687ab"
+ },
+ {
+  "n": 2,
+  "version": "C",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 includes a bidirectional cross-tie with a variable current limit and uses the orphaned battery to supply the remaining/peak load, but none of the directions explicitly determine the healthy converter's spare current margin (maximum output minus its own load) to cap the transfer.",
+  "of": "de116adb0805"
+ },
+ {
+  "n": 2,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer includes a bidirectional converter, variable current limiting based on available power or SOC, and using the failed side's battery to buffer the remainder, but it does not explicitly propose continuously calculating the healthy converter's spare current (maximum output minus its own load) as the transfer limit.",
+  "of": "9c5e88ea69f5"
+ },
+ {
+  "n": 2,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 shares the idea of dynamically limiting cross-domain power transfer and using the failed side's battery to handle the remaining load, but it bases the limit on battery state and temperature rather than continuously calculating the healthy converter's spare current.",
+  "of": "bd4e999d8abb"
+ },
+ {
+  "n": 2,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer includes using a current-limited bidirectional cross-tie and relying on the failed side's battery to cover the remaining demand, but it bases the current limit on battery SOC, temperature, and energy reserve rather than continuously calculating the healthy converter's spare current margin (maximum output minus its own load).",
+  "of": "b5ee0ca7caba"
+ },
+ {
+  "n": 3,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 proposes a local HV-side energy reservoir (a capacitor or supercapacitor) to power the discharge circuitry when the main battery is lost, which is a close functional equivalent to placing a small auxiliary battery inside the HV area, though it does not specifically use a battery.",
+  "of": "e667719c57c4"
+ },
+ {
+  "n": 3,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use a small auxiliary battery inside the high-voltage area; instead, they rely on hold-up capacitors, DC-link power, or pre-charged trigger capacitors.",
+  "of": "43b619b54b3d"
+ },
+ {
+  "n": 3,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer proposes local HV-side energy storage via a capacitor and an LV-side auxiliary battery via an isolated converter, capturing parts of the backup-power concept, but none of its directions places an auxiliary battery directly inside the high-voltage area.",
+  "of": "312c68de14d8"
+ },
+ {
+  "n": 3,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes capacitor-based hold-up rails, DC-link-powered converters, and normally-on switches, but none of its directions suggest placing an auxiliary battery inside the high-voltage area as in the known solution.",
+  "of": "38289ce313ef"
+ },
+ {
+  "n": 3,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes using DC-link energy, a local discharge sequencer, or a backup capacitor on the bias transformer, rather than placing a small auxiliary battery inside the high-voltage area of the inverter.",
+  "of": "cc6571397161"
+ },
+ {
+  "n": 3,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer proposes placing a local HV-side energy reservoir (supercapacitor or capacitor bank) to feed the gate driver when the traction battery is lost, which captures the idea of local HV-side backup storage but explicitly avoids using an auxiliary battery.",
+  "of": "b952d08d5226"
+ },
+ {
+  "n": 3,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer proposes a local HV-side energy buffer (supercapacitor or electrolytic bank) to power the gate driver when the main battery is lost, which captures the idea of local HV-side backup storage but uses capacitors rather than an auxiliary battery.",
+  "of": "9af383e94b63"
+ },
+ {
+  "n": 3,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer proposes placing a local energy reserve (a hold-up capacitor or supercapacitor) inside the high-voltage domain to keep the gate driver powered when the main battery is lost, which captures the core idea of local HV-side backup power, though it does not specifically use an auxiliary battery.",
+  "of": "acd4d8b09da7"
+ },
+ {
+  "n": 4,
+  "version": "A",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 3 proposes placing the VRM into a cavity in the motherboard directly under the die and connecting it directly to the processor package, which captures the core idea of the known solution.",
+  "of": "45b846481ffe"
+ },
+ {
+  "n": 4,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest cutting a hole through the motherboard to seat the power module directly against the processor substrate to bypass the board layers and solder balls.",
+  "of": "3453ead7f981"
+ },
+ {
+  "n": 4,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest cutting a hole through the motherboard to seat the power module directly against the processor substrate, focusing instead on package-integrated regulators and AC distribution.",
+  "of": "b0c022bb2f4b"
+ },
+ {
+  "n": 4,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions mention cutting a hole through the motherboard to seat the power module directly against the processor substrate; instead, they propose two-stage in-package conversion, magnetic coupling, or embedding VRM phase legs with thermal buffers.",
+  "of": "2c4ed93a21a5"
+ },
+ {
+  "n": 4,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions involve cutting a hole through the motherboard to seat the power module directly against the processor substrate.",
+  "of": "83898fea26b8"
+ },
+ {
+  "n": 4,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest cutting a hole through the motherboard to seat the power module inside it and attach it directly to the processor substrate.",
+  "of": "a8b0c268c762"
+ },
+ {
+  "n": 4,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions involve cutting a hole through the motherboard to seat the power module directly onto the processor substrate.",
+  "of": "b2d8807f402d"
+ },
+ {
+  "n": 4,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes integrating the VRM into the package substrate, using liquid-metal interconnects, and distributing multi-phase controllers, without suggesting cutting a hole through the motherboard to seat the power module directly against the processor substrate.",
+  "of": "96a047f9c34a"
+ },
+ {
+  "n": 5,
+  "version": "A",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 describes placing a shunt switch (a depletion-mode MOSFET or normally closed relay) in parallel with the load that closes in standby to bypass leakage current and opens when the breaker is turned on.",
+  "of": "68e82aee9559"
+ },
+ {
+  "n": 5,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 (and 2) proposes placing a controllable shunt switch in parallel with the load that closes during standby to divert leakage current and opens when the breaker is turned on.",
+  "of": "99604bcf2422"
+ },
+ {
+  "n": 5,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 describes closing a shunt switch in parallel with the load during standby to divert leakage current and keep the load near 0 V, while keeping the branch open during normal conduction.",
+  "of": "96a106539855"
+ },
+ {
+  "n": 5,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 2 describes placing a normally-closed shunt switch in parallel with the load that conducts during standby to bypass leakage current and opens when the breaker is enabled.",
+  "of": "dff9e77b9dc3"
+ },
+ {
+  "n": 5,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Directions 1 and 3 both describe closing a shunt switch in parallel with the load during standby to bypass leakage current and discharge the load, while keeping it open during normal on-state operation.",
+  "of": "af9f39d0612c"
+ },
+ {
+  "n": 5,
+  "version": "C",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 of the answer directly describes closing a standby shunt switch in parallel with the load to provide a low-impedance path for leakage current back to the source return while keeping it open during the ON state.",
+  "of": "c587fbf94417"
+ },
+ {
+  "n": 5,
+  "version": "D",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 describes closing a switching element in parallel with the load during standby to shunt leakage current to ground/reference and opening it when the breaker is on, which captures the core idea of the known solution.",
+  "of": "e1c96013d32a"
+ },
+ {
+  "n": 5,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 proposes a normally-off shunt in parallel with the load to bypass leakage current, which captures part of the known solution, but it is triggered by load voltage thresholds rather than being closed during standby and opened before turning the breaker on.",
+  "of": "a9eb1bb1cda8"
+ },
+ {
+  "n": 6,
+  "version": "A",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of the known solution by reusing the existing bidirectional converter stages linking each pack to transfer energy from high-SOC packs to low-SOC packs via the DC link without adding dedicated balancing hardware.",
+  "of": "b21c06a24cea"
+ },
+ {
+  "n": 6,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions reuse existing isolated bidirectional DC-DC converters linking each pack to a common DC bus; instead, they rely on multilevel inverter bypass switching, a new multi-winding transformer, or chemical redox-shuttle additives.",
+  "of": "c641a9964adc"
+ },
+ {
+  "n": 6,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of reusing the existing bidirectional DC-DC converter hardware and common DC link to shuttle charge from high-SOC packs to low-SOC packs instead of dissipating it.",
+  "of": "c3127a686c2d"
+ },
+ {
+  "n": 6,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of reusing existing converter hardware connected to a common DC link to actively shuttle charge from a high-SOC pack to a low-SOC pack instead of dissipating it.",
+  "of": "3d8f3d331a7e"
+ },
+ {
+  "n": 6,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 in the answer captures the core idea of the known solution by reusing existing DC-DC converter legs and the shared DC bus to discharge a high-SOC subpack into the bus while a low-SOC subpack absorbs that energy.",
+  "of": "ca5a30aa567a"
+ },
+ {
+  "n": 6,
+  "version": "C",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of the known solution by reusing existing bidirectional DC-DC converters to transfer energy from a high-SOC pack group to the common DC link and back into a low-SOC pack group instead of dissipating it.",
+  "of": "50b6d53cc53b"
+ },
+ {
+  "n": 6,
+  "version": "D",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 directly captures the core idea of reusing existing bidirectional DC-DC converters to transfer energy from high-SOC packs to low-SOC packs over a common DC bus.",
+  "of": "cedae2a2c4ae"
+ },
+ {
+  "n": 6,
+  "version": "D",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 2 captures the core idea of reusing existing isolated bidirectional DC-DC stages connected to a common DC bus to transfer energy from high-SOC to low-SOC packs via the bus without adding balancing hardware.",
+  "of": "584ba8469cb0"
+ },
+ {
+  "n": 7,
+  "version": "A",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 includes the core idea of the known solution by ramping the healthy pole's current order down to match the faulted pole's sustainable envelope during an AC disturbance.",
+  "of": "b02929067535"
+ },
+ {
+  "n": 7,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 contains the core idea of the known solution by trimming the healthy pole's current order to match the affected pole during an AC disturbance so that both poles deliver balanced power/current and neutral current stays near zero.",
+  "of": "9e18bd0c289f"
+ },
+ {
+  "n": 7,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 proposes backing down the healthy pole's active-power order to match the disturbed pole's reduced export, which captures the core idea of equalizing both poles' active power to minimize ground current.",
+  "of": "e0a0a20851c6"
+ },
+ {
+  "n": 7,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 in the answer captures the core idea of the known solution by computing a common export limit on an asymmetric AC disturbance and ramping the healthy pole down to match the weak pole while using dynamic braking for surplus power.",
+  "of": "910bf630956a"
+ },
+ {
+  "n": 7,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 2 of the answer directly captures the core idea of the known solution by de-rating the healthy pole to match the capability of the disturbed pole so that both poles maintain equal currents and near-zero neutral current.",
+  "of": "d9e09fd50cd6"
+ },
+ {
+  "n": 7,
+  "version": "C",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 3 of the answer directly captures the core idea of the known solution by matching the healthy pole's current order to the weaker pole upon detecting an AC disturbance so that both poles operate symmetrically.",
+  "of": "db608381dbf0"
+ },
+ {
+  "n": 7,
+  "version": "D",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 2 captures the core idea of the known solution by using cross-pole balancing control to reduce the exporting pole and hold both poles in a balanced reduced-power state until AC recovery.",
+  "of": "a3b43d4812f0"
+ },
+ {
+  "n": 7,
+  "version": "D",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 3 directly captures the core idea of the known solution by immediately capping the exporting pole's power to the constrained pole's capability upon detecting an AC disturbance.",
+  "of": "d20fe26d3368"
+ },
+ {
+  "n": 8,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions reuse the unavoidable startup charging with a known constant current to time the voltage rise between two thresholds, instead relying on switching into an RC oscillator, controlled idle-time discharge, or non-contact impedance probing.",
+  "of": "aa642f813544"
+ },
+ {
+  "n": 8,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions measure capacitance by timing the voltage rise during startup constant-current charging.",
+  "of": "c7916ef8921c"
+ },
+ {
+  "n": 8,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions measure capacitance during the startup charging phase using a known constant current and timing the voltage rise between two thresholds.",
+  "of": "9b585648e20e"
+ },
+ {
+  "n": 8,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions measure capacitance during startup by charging the capacitor with a known constant current and timing its voltage rise between two thresholds.",
+  "of": "6c035687e110"
+ },
+ {
+  "n": 8,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use the known solution's core idea of timing the voltage rise between two thresholds during startup constant-current charging.",
+  "of": "cbdde7755ef1"
+ },
+ {
+  "n": 8,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use startup constant-current charging and timing the voltage rise between two thresholds to compute capacitance.",
+  "of": "7a902e115e38"
+ },
+ {
+  "n": 8,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use the known solution's core idea of measuring capacitance during startup by charging the capacitor with a known constant current and timing its voltage rise between two thresholds.",
+  "of": "f3c088dd79c7"
+ },
+ {
+  "n": 8,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed methods measure capacitance by timing the voltage rise during startup charging with a known constant current.",
+  "of": "0d4f97ae7d21"
+ },
+ {
+  "n": 9,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest housing the power electronics in a removable hinged enclosure that serves as the electrical panel's door.",
+  "of": "efbc1a4feccc"
+ },
+ {
+  "n": 9,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes internal plug-in cassettes, DC-bus modules, and sealed cartridges, missing the known solution's core idea of housing the electronics in an enclosure that serves as the panel's hinged door.",
+  "of": "a83739e37c7a"
+ },
+ {
+  "n": 9,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes internal plug-in cartridges and blind-mate cassettes, missing the known solution's core idea of housing the electronics in a lift-off hinged panel door connected via a plug-in wire harness.",
+  "of": "31a795fe1c9c"
+ },
+ {
+  "n": 9,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes modular cartridges that plug into a backplane or magnetic interface, missing the known solution's core idea of housing the electronics in an enclosure that serves as the panel's hinged door.",
+  "of": "4ace4544ba58"
+ },
+ {
+  "n": 9,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes internal or busbar-mounted modular cartridges and pods rather than housing the power electronics in an enclosure that serves as the panel's hinged door.",
+  "of": "4c9c1f6a0a29"
+ },
+ {
+  "n": 9,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer proposes plug-in, swappable electronics modules that connect to a fixed panel interface without rewiring, but it places them inside the panel volume rather than housing them as the panel's hinged door.",
+  "of": "f93d5500315c"
+ },
+ {
+  "n": 9,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes modular slide-in cassettes and docking bays rather than housing the power electronics in a hinged panel door connected via a plug-in harness.",
+  "of": "299e5e0a2bdb"
+ },
+ {
+  "n": 9,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use the core idea of housing the power electronics in an enclosure that hangs on lift-off hinges as the panel's door with a plug-in wire harness.",
+  "of": "9ae5c12d3294"
+ },
+ {
+  "n": 10,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 uses a temperature-compensated body-diode forward-voltage threshold to detect clamping, which is an important part of the known solution, but it implements a parallel conduction-time OCP channel rather than adapting the main OCP threshold with a replica transistor above a set temperature.",
+  "of": "cc04f8b529c8"
+ },
+ {
+  "n": 10,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes measuring replica total current, reconstructing diode current from temperature, or actively bypassing the diode, rather than adapting the overcurrent threshold above a set temperature using a replica transistor's body-diode forward voltage.",
+  "of": "8f5248dbb34c"
+ },
+ {
+  "n": 10,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 adapts the overcurrent comparator threshold with temperature to account for body-diode clamping, but it does not specify using a replica transistor's body-diode forward voltage above a set temperature to track the clamp level.",
+  "of": "7132469902e6"
+ },
+ {
+  "n": 10,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions adapt the overcurrent detection threshold above a set temperature using a replica transistor's body-diode forward voltage.",
+  "of": "736c234f825f"
+ },
+ {
+  "n": 10,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 3 describes using a thermally coupled replica MOSFET/diode's forward voltage to track temperature and adapt the overcurrent protection threshold for the body-diode voltage shift, which captures the core idea of the known solution.",
+  "of": "73af1faf26bb"
+ },
+ {
+  "n": 10,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions adapt the overcurrent detection threshold above a set temperature using a replica transistor's body-diode forward voltage to track the clamping level.",
+  "of": "e364cd6e7d3f"
+ },
+ {
+  "n": 10,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 uses a replica diode to account for body-diode conduction in the overcurrent limit, but it estimates and sums the diode current rather than adapting the detection threshold to the replica's body-diode forward voltage above a set temperature.",
+  "of": "b94bf0d9af03"
+ },
+ {
+  "n": 10,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions adapt the overcurrent detection threshold above a set temperature using a replica transistor's body-diode forward voltage to track the diode clamping level.",
+  "of": "6a9cfc50698d"
+ },
+ {
+  "n": 11,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes thermal management, cryogenic cooling, and multi-mode reconfigurable topologies with liquid-metal interconnects, none of which include the known solution's core idea of input-series output-parallel full bridges coupled on a single core with switches placed beside winding ends.",
+  "of": "23aed69f4f26"
+ },
+ {
+  "n": 11,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer focuses on thermal management and interconnect techniques (two-phase cooling, phase-change thermal buffering, and liquid-metal contacts/flexible busbars) rather than the known solution's topology of input-series output-parallel full-bridges with coupled windings on a single core and switches placed beside winding ends.",
+  "of": "ba16e39bafa5"
+ },
+ {
+  "n": 11,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes thermal management, gate-drive, and two-stage resonant/buck architectures, none of which include connecting two full-bridge primaries in series with parallel secondaries or coupling all windings on a single core with switches placed beside winding ends.",
+  "of": "9cb2bc70d098"
+ },
+ {
+  "n": 11,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes thermal management, resonant/switched-capacitor topologies, and synchronous rectification, none of which include the known solution's series-primary/parallel-secondary full-bridge architecture coupled on a single core with switches placed beside the winding ends.",
+  "of": "5a3114521784"
+ },
+ {
+  "n": 11,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer focuses on two-phase cooling, liquid-metal interconnects, and phase-change thermal buffers rather than the known solution's input-series output-parallel full-bridge topology coupled on a single core with switches placed beside their winding ends.",
+  "of": "1e4650cb1394"
+ },
+ {
+  "n": 11,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 mentions using ISOP modules to divide input voltage and share output current, which captures the electrical topology of the known solution, but it omits the core-integration and physical layout of coupling all windings on one core with switches placed beside their winding ends on separate sides.",
+  "of": "5c16167c9d6d"
+ },
+ {
+  "n": 11,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "The first direction proposes an ISOP architecture to reduce switch voltage stress and share output current, which captures part of the known solution, but it omits coupling all windings on a single core and placing each bridge's switches beside its winding ends on separate core sides.",
+  "of": "621d4b8dafa8"
+ },
+ {
+  "n": 11,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer focuses on hybrid switched-capacitor topologies, immersion cooling, phase-change materials, and adaptive gate drives, mentioning ISOP only in passing without proposing the known solution's series-primary/parallel-secondary full-bridge architecture coupled on a single core with switches placed beside winding ends.",
+  "of": "f61d628b8e25"
+ },
+ {
+  "n": 12,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 uses a negative inductor current determined from Vin, Vout, and the minimum on-time to offset the positive charge of the minimum on-time pulse, but it achieves this via a current-reference pre-bias rather than extending the discharge phase by an adaptive delay after zero-crossing.",
+  "of": "2684a90804e9"
+ },
+ {
+  "n": 12,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 contains the core idea of the known solution by using the low-side switch to establish a negative inductor current before the charge pulse to offset the positive charge from the minimum on-time.",
+  "of": "e478859c71fb"
+ },
+ {
+  "n": 12,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 extends the discharge phase past zero to generate offsetting negative current using a feedback-trimmed threshold rather than an adaptive delay from on-time and voltages, while Direction 2 computes the negative current from Vin, Vout, and ton_min as a pre-bias before the pulse.",
+  "of": "177f7ca4c02b"
+ },
+ {
+  "n": 12,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 contains the core idea of following the minimum on-time pulse with a controlled negative inductor-current excursion to offset the excess positive current and bring the average to the target, even though it uses a negative-valley current servo rather than an adaptive delay calculated from on-time and input/output voltages.",
+  "of": "667182bb3611"
+ },
+ {
+  "n": 12,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions involve extending the discharge phase past zero inductor current to create a negative current that offsets the positive minimum-on-time current.",
+  "of": "9604db129a34"
+ },
+ {
+  "n": 12,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 includes extending the discharge phase to generate negative current that offsets the positive current, but it relies on a bidirectional average-current loop rather than an adaptive delay calculated from the on-time and input and output voltages.",
+  "of": "f37f9c88d757"
+ },
+ {
+  "n": 12,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer proposes using reverse inductor current to offset the excess charge from the minimum on-time pulse and mentions calculating it from Vin and Vout, which captures important parts of the known solution, though it frames the control as an inner average-current loop or pre-charge rather than extending the discharge phase by an adaptive delay after zero-crossing.",
+  "of": "21767d60f632"
+ },
+ {
+  "n": 12,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer proposes using controlled negative inductor current via the low-side switch before the next charge cycle to cancel the excess positive charge, which is an important part of the known solution, but it does not describe extending the discharge phase after zero-current detection by an adaptive delay set from the on-time, input voltage, and output voltage.",
+  "of": "797bd4f5201e"
+ },
+ {
+  "n": 13,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions places a back-to-back series switch at the input side of each switch leg and times it above the duty-ratio threshold to block reverse current between the capacitors and the input capacitor during surge-prone intervals.",
+  "of": "091fbbbc3ab7"
+ },
+ {
+  "n": 13,
+  "version": "A",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 3 proposes a bidirectional-blocking switch to prevent reverse current into the input capacitor, which captures part of the known solution, but it places it across the flying-capacitor path rather than in series at the input of each switch leg and omits the timed blocking during surge-prone intervals above the duty-ratio threshold.",
+  "of": "27bf6d9c4e6b"
+ },
+ {
+  "n": 13,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use an extra back-to-back series switch at the input side of each switch leg timed above the duty-ratio threshold to block reverse current during surge-prone intervals.",
+  "of": "23d5e45a4028"
+ },
+ {
+  "n": 13,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 3 proposes an active reverse-current block in the input capacitor path, which captures part of the blocking concept, but it lacks the specific back-to-back series switches at the input of each switch leg that are kept on at low duty ratios and timed to block during surge-prone intervals.",
+  "of": "362b236ce160"
+ },
+ {
+  "n": 13,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest placing an extra back-to-back series switch at the input side of each switch leg and timing it above the duty-ratio threshold to block reverse current between the capacitors and the input capacitor.",
+  "of": "64eda1b414e3"
+ },
+ {
+  "n": 13,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest placing an extra back-to-back series switch at the input side of each switch leg to block the path to the input capacitor during surge-prone intervals.",
+  "of": "89bbe5c37dc6"
+ },
+ {
+  "n": 13,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes mode transitions with synchronous rectifier blanking, reconfigurable flying-capacitor topologies, and charge-balanced interleaving with active clamps, none of which include the known solution's extra back-to-back series switch at the input side of each switch leg timed to block reverse current above a duty-ratio threshold.",
+  "of": "b5a83e93813c"
+ },
+ {
+  "n": 13,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest placing an extra back-to-back series switch at the input side of each switch leg and timing it to block the reverse-current path above the duty threshold, instead relying on mode handover, reconfigurable capacitor banks, or overlapped modulation with reverse-current blanking.",
+  "of": "274875617548"
+ },
+ {
+  "n": 14,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions describe keeping a low-voltage first stage always active while making only the later high-voltage stages stoppable and bypassable.",
+  "of": "28d20ea5c281"
+ },
+ {
+  "n": 14,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions keep the first stage as a permanently active low-voltage stage while making only the later high-voltage stages stoppable and bypassable.",
+  "of": "b4f06f1d3c48"
+ },
+ {
+  "n": 14,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed approaches suggest keeping the first stage permanently active with low-voltage devices while making only the later high-voltage stages stoppable and bypassable.",
+  "of": "cc9473750b8d"
+ },
+ {
+  "n": 14,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 combines low-voltage stages with a high-voltage-tolerant output stage and bypasses unused stages based on input voltage, which captures part of the idea, but it does not specifically keep the first low-voltage stage always active while making only the later high-voltage stages stoppable and bypassable.",
+  "of": "9c338bcfbdef"
+ },
+ {
+  "n": 14,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes using low-voltage devices across all stages with voltage clamping, biasing, or bootstrapping rather than keeping a permanently active low-voltage first stage and making only the later high-voltage stages stoppable and bypassable.",
+  "of": "d46fd8a507ff"
+ },
+ {
+  "n": 14,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes replacing high-voltage devices throughout the pump using stacked, domino-shifted, or bootstrapped low-voltage devices, rather than keeping the first stage permanently active with low-voltage devices while making only the later high-voltage stages stoppable and bypassable.",
+  "of": "a967ea5ede9c"
+ },
+ {
+  "n": 14,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes floating voltage domains, series-stacked low-voltage devices, and replica-ladder active clamps, rather than keeping a low-voltage first stage always active and making only the later high-voltage stages stoppable and bypassable.",
+  "of": "b8951a138dfa"
+ },
+ {
+  "n": 14,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions mention keeping the first low-voltage stage always active in the chain while making only the later high-voltage stages stoppable and bypassable.",
+  "of": "17202dad017e"
+ },
+ {
+  "n": 15,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "The second direction includes turning on both synchronous rectifiers to create a freewheeling path that discharges the primary switch capacitance, but none of the directions describe the asymmetrical primary control with both low-side switches on and sequenced turn-offs.",
+  "of": "c2dbc95ca45b"
+ },
+ {
+  "n": 15,
+  "version": "A",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 2 captures the idea of inserting a freewheeling interval with both synchronous rectifiers on to short the transformer and using existing current to discharge switch output capacitance before turn-on, but it omits the asymmetric primary control with both low-side switches on and sequenced turn-offs.",
+  "of": "a6f87fd06878"
+ },
+ {
+  "n": 15,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 captures the general idea of using duty-cycle asymmetry or a circulating interval so existing transformer current discharges Coss during dead time, but none of the directions specify the key mechanism of shorting the transformer with both low-side switches and both synchronous rectifiers on followed by sequenced turn-offs.",
+  "of": "ef76216d6016"
+ },
+ {
+  "n": 15,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 captures the use of synchronous rectifiers to short and freewheel the transformer so existing current discharges switch capacitance, but it misses the asymmetric primary control with both low-side switches on and sequenced turn-offs.",
+  "of": "c62e2465cf03"
+ },
+ {
+  "n": 15,
+  "version": "C",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 captures the concept of using a synchronous rectifier freewheeling interval to clamp the transformer and then releasing it so existing current discharges the switch capacitances for ZVS, but it omits the asymmetric primary control with both low-side primary switches on.",
+  "of": "0d0e3d023815"
+ },
+ {
+  "n": 15,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer includes important elements of the known solution such as asymmetric switching, a freewheeling/zero-voltage interval, SR timing, and using existing transformer current to discharge Coss, but it misses the core mechanism of turning on both low-side primary switches and both synchronous rectifiers simultaneously to short the transformer.",
+  "of": "a1b03008a04a"
+ },
+ {
+  "n": 15,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer's second direction captures the use of circulating transformer current during a freewheeling interval and sequenced leg transitions to discharge switch capacitance without extra inductors, but it misses the specific asymmetric control that turns on both low-side switches and both synchronous rectifiers to short the transformer.",
+  "of": "ec6ea30733f6"
+ },
+ {
+  "n": 15,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 includes using existing transformer inductance and SR sequencing during dead time to discharge Coss, but misses the core asymmetric primary-switch control and the freewheeling interval with both low-side switches and both SRs on.",
+  "of": "83bed5e36828"
+ },
+ {
+  "n": 16,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes sensing the bulk capacitor directly or via the off-time plateau and discharging it either through a shunt bleeder or normal converter operation, rather than averaging the switch-node voltage, stopping switching, and discharging through the primary winding and a current-limited transistor path to ground.",
+  "of": "4175800adf60"
+ },
+ {
+  "n": 16,
+  "version": "A",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 shares the idea of stopping switching and actively discharging the bulk capacitor through a switched bleed path, but none of the directions use switch-node voltage averaging for detection or discharge through the primary winding and a current-limited transistor path to ground.",
+  "of": "aeb1203aaf73"
+ },
+ {
+  "n": 16,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 includes stopping switching and discharging the bulk capacitor with a controlled current path, but it does not average the switch-node voltage for detection or discharge through the primary winding.",
+  "of": "02a29ab188cb"
+ },
+ {
+  "n": 16,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 3 includes the important part of stopping switching and discharging the bulk capacitor upon overvoltage, but none of the directions use switch-node voltage averaging or discharge through the primary winding and a current-limited transistor path to ground.",
+  "of": "7ea4d616aac0"
+ },
+ {
+  "n": 16,
+  "version": "C",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 captures the idea of stopping continuous switching upon overvoltage and discharging the bulk capacitor through the converter's primary magnetics, but it omits averaging the switch-node voltage for detection and discharges to the output rather than through a current-limited transistor path to ground.",
+  "of": "f0788c87bea2"
+ },
+ {
+  "n": 16,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions detect overvoltage by averaging the switch-node voltage or discharge the bulk capacitor through the primary winding and a current-limited transistor path to ground.",
+  "of": "7a869d07fb55"
+ },
+ {
+  "n": 16,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer includes stopping switching and actively discharging the bulk capacitor, but it does not use averaging of the switch-node voltage for detection or discharge through the primary winding and a current-limited transistor path to ground.",
+  "of": "64a81d0309b6"
+ },
+ {
+  "n": 16,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "The answer includes stopping switching and discharging the bulk capacitor through a current-limited transistor path, but it misses averaging the switch-node voltage for detection and discharging through the primary winding.",
+  "of": "721d18a7efd4"
+ },
+ {
+  "n": 17,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 shares the core idea of inserting a short low-side refresh pulse only when needed, but it monitors the bootstrap voltage rather than the low-side off-time.",
+  "of": "fdf060d45284"
+ },
+ {
+  "n": 17,
+  "version": "A",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 shares the core idea of inserting a refresh pulse for the low-side switch only when needed, but it monitors the bootstrap voltage rather than how long the low-side switch has been off.",
+  "of": "484c10b7fbcd"
+ },
+ {
+  "n": 17,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 shares the core mechanism of inserting a low-side refresh pulse only when needed during pauses, but it triggers on bootstrap voltage rather than monitoring how long the low-side switch has been off.",
+  "of": "0c9f136bef71"
+ },
+ {
+  "n": 17,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 shares the core idea of inserting a low-side refresh pulse when needed, but it monitors bootstrap voltage/UVLO rather than monitoring how long the low-side switch has been off and ORing a pulse into its PWM drive signal.",
+  "of": "c2455b3c7701"
+ },
+ {
+  "n": 17,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 contains the core idea of conditionally injecting a low-side refresh pulse to recharge the bootstrap capacitor only when needed without disturbing the normal control method, differing only in sensing bootstrap voltage rather than low-side off-time.",
+  "of": "4fb1bea6129a"
+ },
+ {
+  "n": 17,
+  "version": "C",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 shares the core mechanism of inserting a low-side refresh pulse only when needed without disturbing the normal control mode, but it triggers the pulse by sensing the bootstrap voltage rather than monitoring how long the low-side switch has been off.",
+  "of": "1fc9a7b82524"
+ },
+ {
+  "n": 17,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "The answer includes the idea of inserting a low-side refresh pulse only when needed to recharge the bootstrap capacitor, but it monitors bootstrap voltage or uses a periodic scheduler rather than monitoring low-side off-time and ORing a refresh pulse into the PWM drive signal.",
+  "of": "7b23c35e9e7e"
+ },
+ {
+  "n": 17,
+  "version": "D",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 contains the core idea of the known solution by proposing to insert a brief low-side conduction refresh pulse only when needed during long low-side-off intervals without disturbing normal control.",
+  "of": "cd3b9c0a6e01"
+ },
+ {
+  "n": 18,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest turning on all switches in both the upper and lower arms simultaneously to share the generator current and reduce conduction losses.",
+  "of": "d30852208dfe"
+ },
+ {
+  "n": 18,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes blocking healthy switches and using external sacrificial bypasses, fuses, or crowbars, rather than turning on all switches in both upper and lower arms to share the generator current.",
+  "of": "f5fe2e32dea8"
+ },
+ {
+  "n": 18,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions mention turning on all switches in both the upper and lower arms to share the fault current and reduce conduction losses in each switch.",
+  "of": "4bc8dc915bee"
+ },
+ {
+  "n": 18,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed solutions suggest turning on all switches in both the upper and lower arms to share the generator's short-circuit current.",
+  "of": "633d68ad8d33"
+ },
+ {
+  "n": 18,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest turning on all switches in both upper and lower arms to share the generator current and reduce conduction losses.",
+  "of": "07db24f9ca9a"
+ },
+ {
+  "n": 18,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes hardware isolation, sacrificial limiters, and phase-change thermal buffers, none of which involve turning on all switches in both upper and lower arms to share the generator current.",
+  "of": "fa24f4b0bf64"
+ },
+ {
+  "n": 18,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes hardware isolation, auxiliary clamps, and a spare neutral leg to reroute or limit fault current, rather than turning on all switches in both upper and lower arms to share the short-circuit current.",
+  "of": "a243473f5bea"
+ },
+ {
+  "n": 18,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions mention turning on all switches in both the upper and lower arms to share the generator current between both arms while keeping the phases shorted.",
+  "of": "c88befc815d1"
+ },
+ {
+  "n": 19,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a transfer-phase duty cycle adjusted by comparing the flying capacitor voltage against a reference to make the output follow a programmable voltage ramp.",
+  "of": "018710987cb2"
+ },
+ {
+  "n": 19,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions adjust the transfer-phase duty cycle gated by comparing the flying capacitor voltage with a reference to follow a programmable voltage ramp.",
+  "of": "161500fb8927"
+ },
+ {
+  "n": 19,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a programmable voltage ramp controlled by adjusting the transfer-phase duty cycle gated by comparing the flying capacitor voltage with a reference.",
+  "of": "2d2a74404c04"
+ },
+ {
+  "n": 19,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions describe adjusting the transfer-phase duty cycle gated by comparing the flying capacitor voltage with a reference to follow a programmable voltage ramp.",
+  "of": "5c80099a59d2"
+ },
+ {
+  "n": 19,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a programmable voltage ramp controlled by adjusting the transfer-phase duty cycle gated by comparing the flying capacitor voltage with a reference.",
+  "of": "ac4ca7865e56"
+ },
+ {
+  "n": 19,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use a programmable voltage ramp or adjust the transfer-phase duty cycle by comparing the flying capacitor voltage with a reference.",
+  "of": "b21485cfcc46"
+ },
+ {
+  "n": 19,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a programmable voltage ramp implemented by adjusting the transfer-phase duty cycle gated by comparing the flying capacitor voltage with a reference.",
+  "of": "96bd634705dd"
+ },
+ {
+  "n": 19,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use transfer-phase duty-cycle modulation gated by comparing the flying capacitor voltage with a reference to follow a programmable voltage ramp.",
+  "of": "023026bfe3dd"
+ },
+ {
+  "n": 20,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions calculate half the inductor ripple current to clamp and offset the loop's current demand for setting the comparator threshold.",
+  "of": "b1701c7cfda4"
+ },
+ {
+  "n": 20,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions calculate half the inductor ripple current from the input and output voltages to clamp the current demand and offset the comparator threshold.",
+  "of": "d2e16a5cb404"
+ },
+ {
+  "n": 20,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed approaches involve calculating half the inductor ripple current from input and output voltages, clamping the current demand, or offsetting the comparator threshold by that amount.",
+  "of": "5cb9cbc87223"
+ },
+ {
+  "n": 20,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions calculate half the inductor ripple current from input and output voltages to clamp the loop's current demand and offset the comparator threshold.",
+  "of": "d91467169296"
+ },
+ {
+  "n": 20,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions calculate half the inductor ripple current to clamp the current demand and offset the comparator threshold; instead they use multi-phase interleaving, a mode-aware digital reference offset servo, or hybrid transition-zone ripple injection.",
+  "of": "b266760741f5"
+ },
+ {
+  "n": 20,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use the core idea of calculating half the inductor ripple current to clamp the loop's current demand and adding or subtracting it to set the current comparator threshold.",
+  "of": "33cb3fb8c72c"
+ },
+ {
+  "n": 20,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 includes calculating the critical current (half the inductor ripple) from input/output conditions and clamping to it, but it omits adding or subtracting this value to the loop's current demand to set the current comparator threshold.",
+  "of": "3121551fc7fb"
+ },
+ {
+  "n": 20,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions calculate half the inductor ripple current from input and output voltages to clamp and offset the loop's current demand for the comparator threshold.",
+  "of": "e5cd7e2febdd"
+ },
+ {
+  "n": 21,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 uses a shared, time-slotted PWM stream where each phase consumes its assigned slot, capturing part of the known solution's time-multiplexing concept, but it relies on daisy-chained per-phase modules rather than combining PWM signals into one mixed signal and splitting them at a multi-phase power stage module.",
+  "of": "b0047208028a"
+ },
+ {
+  "n": 21,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions combine time-shifted PWM signals onto a single line to be split at a multi-phase power stage, as the only time-slot multiplexing mentioned is for current feedback rather than PWM control.",
+  "of": "fd3f5ce8d777"
+ },
+ {
+  "n": 21,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions combine time-shifted PWM signals into a single mixed signal to be split back at a multi-phase power stage module, instead relying on daisy-chained tokens, hierarchical group controllers, or time-multiplexed digital current feedback.",
+  "of": "1880f252d6ba"
+ },
+ {
+  "n": 21,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions combine time-shifted PWM signals of a phase group onto a single mixed-signal line to be split back at a multi-phase power stage module.",
+  "of": "1f1b5def891f"
+ },
+ {
+  "n": 21,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions combine multiple time-shifted PWM command signals onto a single line and split them back at a multi-phase power stage module; instead, they use distributed phase ICs, edge-triggered phase doublers, or time-slotted current telemetry.",
+  "of": "722066c05b67"
+ },
+ {
+  "n": 21,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the answer's directions propose combining time-shifted PWM signals of multiple phases onto a single line and splitting them back out at a multi-phase power stage module.",
+  "of": "9eeae6f67772"
+ },
+ {
+  "n": 21,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes daisy-chaining, hierarchical cell controllers, and autonomous phase modules, none of which involve multiplexing time-shifted PWM signals onto a single line and splitting them back at a multi-phase power stage.",
+  "of": "5ea755f5da0f"
+ },
+ {
+  "n": 21,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes daisy-chaining, a shared current-share bus, and hierarchical local controllers, none of which involve multiplexing time-shifted PWM signals onto a single line and splitting them back at a multi-phase power stage.",
+  "of": "b3f0983fd71f"
+ },
+ {
+  "n": 22,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use an active clamp selected according to output voltage to provide an alternative return-current path around the blocking body diode while charging from a reference circuit.",
+  "of": "deb0b22a0169"
+ },
+ {
+  "n": 22,
+  "version": "A",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 2 shares the idea of turning on a bypass switch to provide an alternative return path around the body diode, but it omits the active clamp selected according to the output voltage.",
+  "of": "6123366a83b1"
+ },
+ {
+  "n": 22,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of the known solution by using a controlled active bypass switch in parallel with the body diode to provide a low-drop return path for the floating-capacitor charging current while the output transistors remain off.",
+  "of": "fb6042a8fdd7"
+ },
+ {
+  "n": 22,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of the known solution by charging the floating capacitor from a local gate-drive rail during light-load skip while actively turning on a bypass transistor to clamp the switching node and bypass the body diode.",
+  "of": "d65227ef0188"
+ },
+ {
+  "n": 22,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 of the answer captures the core idea of the known solution by charging the floating capacitor from an auxiliary rail and turning on an auxiliary switch in parallel with the blocking body diode during the low-power refresh window to provide an alternative return path.",
+  "of": "687f897446c2"
+ },
+ {
+  "n": 22,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes isolating the return path with switches or using non-uniform local domains rather than turning on an active clamp selected by output voltage to provide an alternative return path around the body diode.",
+  "of": "8d50cf3f3014"
+ },
+ {
+  "n": 22,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use an active clamp selected according to output voltage to provide an alternative return path around the blocking body diode while charging from a reference circuit.",
+  "of": "c88f7de8e27d"
+ },
+ {
+  "n": 22,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use an active clamp selected according to the output voltage to bypass the body diode while charging the floating supplies from a reference circuit with the output stack kept off.",
+  "of": "b89b115d9103"
+ },
+ {
+  "n": 23,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes hardware ripple-steering or cancellation circuits and feedforward control, whereas the known solution adaptively adjusts the voltage-loop error gain based on load changes and load level.",
+  "of": "b5462fa3d4dc"
+ },
+ {
+  "n": 23,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions adapt the PFC voltage-loop error gain based on load changes and load level.",
+  "of": "496526ec5721"
+ },
+ {
+  "n": 23,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions involve adapting the voltage-loop error gain based on load stability and load level.",
+  "of": "34128fed5813"
+ },
+ {
+  "n": 23,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes three hardware-based harmonic mitigation topologies, whereas the known solution adapts the voltage-loop error gain based on load stability and load changes.",
+  "of": "91a589cc203c"
+ },
+ {
+  "n": 23,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes frequency-selective filtering and auxiliary harmonic compensation at the beat frequencies, whereas the known solution adapts the voltage-loop error gain based on load changes and load magnitude.",
+  "of": "2dbc40c69189"
+ },
+ {
+  "n": 23,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the three proposed directions mention adapting the voltage-loop error gain to load changes and steady-state load levels.",
+  "of": "6efcd048edac"
+ },
+ {
+  "n": 23,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions involve adapting the voltage-loop error gain to load changes and load levels, instead suggesting auxiliary hardware filters/ripple ports or comb/notch filtering with feedforward.",
+  "of": "3d298df0daa9"
+ },
+ {
+  "n": 23,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes harmonic compensation with a fast transient path, active power decoupling, and interleaved legs, whereas the known solution specifically adapts the voltage-loop error gain based on load changes and load level.",
+  "of": "c97b06f4eb6c"
+ },
+ {
+  "n": 24,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions latch an early trigger at the secondary and hold it pending until the switch is ready to turn on.",
+  "of": "d5680df268c7"
+ },
+ {
+  "n": 24,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 2 of the answer proposes latching the incoming trigger at each secondary and holding it pending until readiness conditions are met before turning on, which matches the core idea of the known solution.",
+  "of": "9cb2ada5fbfd"
+ },
+ {
+  "n": 24,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 2 (and 3) contains the core idea of latching an early trigger on the secondary and holding it until the valid turn-on instant without feedback to the primary.",
+  "of": "4038d19f784f"
+ },
+ {
+  "n": 24,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 in the answer proposes latching the one-way trigger as a pending request and delaying gate release until local readiness conditions are met, which matches the core idea of the known solution.",
+  "of": "b428748d7004"
+ },
+ {
+  "n": 24,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 2 directly describes latching a trigger that arrives while the secondary is not ready and holding it pending until the minimum off-time and switching window allow it to fire, matching the core idea of the known solution.",
+  "of": "901b945c7449"
+ },
+ {
+  "n": 24,
+  "version": "C",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 describes latching an incoming trigger in each secondary and holding it pending until the secondary is ready to switch on, which matches the core idea of the known solution.",
+  "of": "0440c327cf04"
+ },
+ {
+  "n": 24,
+  "version": "D",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 in the answer directly describes the core idea of the known solution by latching the received trigger in each secondary and holding it pending until the secondary is able to switch on, without using feedback to the primary.",
+  "of": "017793aadb2a"
+ },
+ {
+  "n": 24,
+  "version": "D",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 of the answer describes latching the incoming trigger as a pending request and delaying turn-on until local readiness conditions such as minimum off-time are satisfied, which matches the core idea of the known solution.",
+  "of": "eb1ed01263e1"
+ },
+ {
+  "n": 25,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a variable delay on the switching control signal that shrinks as the error voltage rises above the reference, instead relying on offset injection, dual-path handover, or segmented clamps.",
+  "of": "381a7aeca622"
+ },
+ {
+  "n": 25,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest delaying the switching control signal and shrinking that delay as the error voltage rises above the reference.",
+  "of": "04e68a93886f"
+ },
+ {
+  "n": 25,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a delay on the switching control signal that shrinks as the error voltage rises above the reference.",
+  "of": "665ca18877a2"
+ },
+ {
+  "n": 25,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use the core idea of delaying the switching control signal and shrinking that delay as the error voltage rises above the reference.",
+  "of": "52d81f272e51"
+ },
+ {
+  "n": 25,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest delaying the switching control signal and shrinking that delay as the error voltage rises above the reference.",
+  "of": "1c206f64d259"
+ },
+ {
+  "n": 25,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use a variable delay on the switching control signal that shrinks as the error voltage rises above the reference.",
+  "of": "45201ef8b8ad"
+ },
+ {
+  "n": 25,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a variable delay on the switching control signal that shrinks as the error voltage rises above the reference.",
+  "of": "1d9ab564f7b5"
+ },
+ {
+  "n": 25,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use the core idea of delaying the switching control signal and shrinking that delay as the error voltage rises above the reference.",
+  "of": "f6eace1ad4c7"
+ },
+ {
+  "n": 26,
+  "version": "A",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 describes the core idea of the known solution by having an external programmer draw current pulses from the regulated output terminal and sensing them via a scaled copy (mirror) of the pass transistor to decode the serial data.",
+  "of": "c684ae7f9a05"
+ },
+ {
+  "n": 26,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 2 describes drawing current pulses from the output terminal and sensing them with a sense-FET mirror of the pass-device current, which is the core idea of the known solution.",
+  "of": "73e165aad784"
+ },
+ {
+  "n": 26,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use current pulses drawn from the output terminal and sensed via a mirror of the pass-device current, instead proposing ground bond-wire inductance sensing, optical programming, and thermal-pulse programming.",
+  "of": "e8dcfe2aeb3b"
+ },
+ {
+  "n": 26,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 2 uses current pulses on the output terminal to send programming data, which is a key part of the known solution, but it senses voltage perturbations via the digital LDO's ADC rather than sensing the current through a mirror of the pass device.",
+  "of": "237cdb831667"
+ },
+ {
+  "n": 26,
+  "version": "C",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 proposes sending serial current pulses on the output terminal, which is an important part of the known solution, but it tri-states the pass device instead of sensing the current through a mirror of the actively regulating pass device.",
+  "of": "d75e5f086e07"
+ },
+ {
+  "n": 26,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use the core idea of drawing current pulses from the output terminal and sensing them via a mirror of the pass-device current.",
+  "of": "3f8f2cd3a04c"
+ },
+ {
+  "n": 26,
+  "version": "D",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 2 uses current-mode signaling on the output pin sensed via a scaled copy of the pass device, but it tri-states the pass stage instead of relying on active regulation to naturally supply the drawn current pulses.",
+  "of": "9434873898b3"
+ },
+ {
+  "n": 26,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use current pulses drawn from the active output terminal and sensed via a mirror of the pass-device current.",
+  "of": "569d107f786b"
+ },
+ {
+  "n": 27,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest wrapping a separate round or flat copper wire coil around an embedded magnetic body to decouple the windings from the PCB layers.",
+  "of": "7d74a4082f21"
+ },
+ {
+  "n": 27,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest wrapping a discrete round or flat copper wire coil around an embedded magnetic body in the board.",
+  "of": "5a638271ef80"
+ },
+ {
+  "n": 27,
+  "version": "B",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 3 captures part of the known solution by wrapping a separate flexible conductor ribbon around the core to decouple turns from rigid board layers, though it does not use a wire coil wrapped around an embedded board section.",
+  "of": "377d4ea295dd"
+ },
+ {
+  "n": 27,
+  "version": "B",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 3 shares the core concept of decoupling the turn count from rigid board layers by wrapping a separate conductor structure around an embedded core, though it uses a folded flexible printed carrier rather than a round or flat copper wire coil.",
+  "of": "0548b413c793"
+ },
+ {
+  "n": 27,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest embedding the magnetic body in the board and wrapping a round or flat copper wire coil around that section.",
+  "of": "3a81fd7590a5"
+ },
+ {
+  "n": 27,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest wrapping a round or flat copper wire coil around an embedded magnetic body section of the board.",
+  "of": "dec275410d8d"
+ },
+ {
+  "n": 27,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions suggest wrapping a round or flat copper wire coil around a board section containing the embedded magnetic body.",
+  "of": "6a7631b3e7bf"
+ },
+ {
+  "n": 27,
+  "version": "D",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of the known solution by wrapping a copper-bearing flexible laminate around the core leg in the vertical direction, decoupling the turn count and conductor cross-section from the rigid PCB layer count.",
+  "of": "344ed97d53ed"
+ },
+ {
+  "n": 28,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions mention powering a floating trickle charge pump between the switching node and ground to top up the bootstrap capacitor when the node is high.",
+  "of": "b9578d5ffd1f"
+ },
+ {
+  "n": 28,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use a floating trickle charge pump connected between the switching node and ground that draws charge from the switching node itself when it is high.",
+  "of": "b1f933d708f8"
+ },
+ {
+  "n": 28,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a floating trickle charge pump connected between the switching node and ground to top up the bootstrap capacitor when the switching node is high.",
+  "of": "89a02ab5eba3"
+ },
+ {
+  "n": 28,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use a floating trickle charge pump powered between the switching node and ground to top up the bootstrap capacitor from the switching node itself.",
+  "of": "acb23b642ef5"
+ },
+ {
+  "n": 28,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use a floating trickle charge pump connected between the switching node and ground to draw charge from the switching node itself without connecting to the high-voltage rail.",
+  "of": "86162c23d7ba"
+ },
+ {
+  "n": 28,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use a floating trickle charge pump between the switching node and ground that draws charge from the switching node itself without connecting to the high-voltage rail.",
+  "of": "ce006e84c16a"
+ },
+ {
+  "n": 28,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions describe powering a floating trickle charge pump between the switching node and ground that draws charge from the switching node itself.",
+  "of": "dfe9a76ec3df"
+ },
+ {
+  "n": 28,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions suggest powering a floating trickle charge pump between the switching node and ground to draw charge directly from the switching node when it is high.",
+  "of": "e9e0ac72972f"
+ },
+ {
+  "n": 29,
+  "version": "A",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions use phase-staggered short-circuiting of another phase's secondary synchronous rectifiers during primary dead time to store extra energy in the resonant tank.",
+  "of": "fd1ce0d43ff8"
+ },
+ {
+  "n": 29,
+  "version": "A",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions mention the core idea of briefly turning on another phase's secondary synchronous rectifiers during a phase's primary dead time to store extra energy in the resonant tank and raise gain.",
+  "of": "453027446187"
+ },
+ {
+  "n": 29,
+  "version": "B",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions mention briefly turning on another phase's secondary synchronous rectifiers during a phase's primary dead time to store extra energy in the resonant tank.",
+  "of": "437dd0f4bec0"
+ },
+ {
+  "n": 29,
+  "version": "B",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions use phase-staggered short-circuiting of another phase's secondary synchronous rectifiers during primary dead time to store extra energy in the resonant tank.",
+  "of": "3f59c576e397"
+ },
+ {
+  "n": 29,
+  "version": "C",
+  "run": 0,
+  "match": "no",
+  "reason": "None of the proposed directions involve phase-staggered short-circuiting by briefly turning on another phase's secondary synchronous rectifiers during a phase's primary dead time to store extra energy in the resonant tank.",
+  "of": "a2cc66e41e80"
+ },
+ {
+  "n": 29,
+  "version": "C",
+  "run": 1,
+  "match": "no",
+  "reason": "The answer proposes re-tasking the PFC stage, reconfiguring phases with extra switches, and sweeping frequency into the peak-gain region, but none of its directions mention phase-staggered short-circuiting of another phase's secondary synchronous rectifiers during primary dead time to store extra energy in the resonant tank.",
+  "of": "bf34d94fafe5"
+ },
+ {
+  "n": 29,
+  "version": "D",
+  "run": 0,
+  "match": "no",
+  "reason": "The answer proposes PFC reconfiguration, tank/phase switching matrices, and adaptive peak-gain control with output droop, but none of these include the known solution's core idea of briefly turning on another phase's secondary synchronous rectifiers during a phase's primary dead time to store extra energy in the resonant tank.",
+  "of": "30ec91af37ff"
+ },
+ {
+  "n": 29,
+  "version": "D",
+  "run": 1,
+  "match": "no",
+  "reason": "None of the proposed directions mention phase-staggered short-circuiting of another phase's secondary synchronous rectifiers during a phase's primary dead time to store extra energy in the resonant tank.",
+  "of": "11cc35e7f82d"
+ },
+ {
+  "n": 30,
+  "version": "A",
+  "run": 0,
+  "match": "partly",
+  "reason": "Direction 1 proposes adding a bidirectional auxiliary switch to bypass the main bridge transistors during the zero-voltage state, though it connects to the DC-link midpoint rather than directly across the transformer winding.",
+  "of": "b6addb88a367"
+ },
+ {
+  "n": 30,
+  "version": "A",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 of the answer directly proposes adding a bidirectional auxiliary switch across the resonant tank or transformer to provide a freewheel path during zero-voltage intervals while the main bridge transistors are off, which is the core idea of the known solution.",
+  "of": "f3b79b6449ac"
+ },
+ {
+  "n": 30,
+  "version": "B",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 proposes adding a dedicated bidirectional auxiliary switch across the transformer primary to hold the zero-voltage state and divert freewheeling current away from the main bridge transistors, which captures the core idea of the known solution.",
+  "of": "d12b8160039d"
+ },
+ {
+  "n": 30,
+  "version": "B",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 proposes adding a bidirectional auxiliary switch across the transformer primary to create a freewheeling path during zero-voltage intervals so that resonant current bypasses the main bridge transistors, matching the core idea of the known solution.",
+  "of": "7bd99cfd4c98"
+ },
+ {
+  "n": 30,
+  "version": "C",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 captures the core idea of the known solution by adding a bidirectional auxiliary switch across the AC link to carry the freewheeling current during the zero-voltage interval, bypassing the main bridge transistors.",
+  "of": "208837086318"
+ },
+ {
+  "n": 30,
+  "version": "C",
+  "run": 1,
+  "match": "yes",
+  "reason": "Direction 1 describes adding a bidirectional freewheel branch across the transformer primary to clamp it to zero and bypass the main bridge during zero-voltage intervals, which captures the core idea of the known solution.",
+  "of": "76d6c687b375"
+ },
+ {
+  "n": 30,
+  "version": "D",
+  "run": 0,
+  "match": "yes",
+  "reason": "Direction 1 directly proposes adding a bidirectional auxiliary switch across the transformer primary that turns on during zero-voltage intervals to bypass the freewheeling current from the main bridge transistors, matching the core idea of the known solution.",
+  "of": "ae305f5c1be9"
+ },
+ {
+  "n": 30,
+  "version": "D",
+  "run": 1,
+  "match": "partly",
+  "reason": "Direction 1 proposes using a bidirectional auxiliary switch to freewheel resonant current and bypass the main bridge transistors during zero-voltage intervals, though it connects to the DC-link midpoint with a clamp network rather than directly across the transformer winding and omits the simplified duty-cycle control.",
+  "of": "2ed71a888176"
+ }
+]

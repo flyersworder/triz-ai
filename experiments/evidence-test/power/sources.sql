@@ -1,0 +1,28 @@
+-- 90 question sources (role = source) and 2,000 database patents (role = database).
+-- Without an end date, new applications would change which 90 are picked, and the patents behind the
+-- questions would no longer be kept out of the database. The dates and the list were added after the run.
+WITH pool AS (
+  SELECT publication_number AS id, family_id, filing_date, country_code, kind_code, publication_date,
+    (SELECT text FROM UNNEST(title_localized) WHERE language='en' LIMIT 1) AS title,
+    (SELECT text FROM UNNEST(abstract_localized) WHERE language='en' LIMIT 1) AS abstract,
+    (SELECT name FROM UNNEST(assignee_harmonized) LIMIT 1) AS assignee,
+    (SELECT STRING_AGG(DISTINCT SUBSTR(code,1,4)) FROM UNNEST(cpc)) AS cpcs
+  FROM `patents-public-data.patents.publications`
+  WHERE country_code='US' AND (
+      (kind_code IN ('B1','B2') AND filing_date BETWEEN 20050101 AND 20231231)
+      OR (kind_code='A1' AND publication_date BETWEEN 20260301 AND 20261224 AND filing_date >= 20240901))
+    AND EXISTS (SELECT 1 FROM UNNEST(cpc) WHERE REGEXP_CONTAINS(code, r'^(H02M(1|3|5|7)/|H03K17/)'))
+), src AS (
+  SELECT * FROM pool WHERE kind_code='A1' AND LENGTH(abstract) > 300 AND title IS NOT NULL
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY family_id ORDER BY publication_date) = 1
+  ORDER BY FARM_FINGERPRINT(id) LIMIT 90
+), db AS (
+  SELECT * FROM pool WHERE kind_code IN ('B1','B2') AND LENGTH(abstract) > 200 AND title IS NOT NULL
+    AND family_id NOT IN (SELECT family_id FROM src)
+    AND family_id NOT IN (SELECT family_id FROM pool WHERE id IN UNNEST([
+      'US-2026264548-A1', 'US-2026061849-A1', 'US-2026131671-A1', 'US-2026266469-A1', 'US-2026098747-A1', 'US-2026189231-A1', 'US-2026118940-A1', 'US-2026142570-A1', 'US-2026107552-A1', 'US-2026188258-A1', 'US-2026213285-A1', 'US-2026149436-A1', 'US-2026186033-A1', 'US-2026149267-A1', 'US-2026155662-A1', 'US-2026088703-A1', 'US-2026269622-A1', 'US-2026254250-A1', 'US-2026128611-A1', 'US-2026074488-A1', 'US-2026189213-A1', 'US-2026238127-A1', 'US-2026213646-A1', 'US-2026135462-A1', 'US-2026171889-A1', 'US-2026149361-A1', 'US-2026189143-A1', 'US-2026246378-A1', 'US-2026100633-A1', 'US-2026246388-A1', 'US-2026149373-A1', 'US-2026180464-A1', 'US-2026135476-A1', 'US-2026121539-A1', 'US-2026221879-A1', 'US-2026269730-A1', 'US-2026238113-A1', 'US-2026112969-A1', 'US-2026246394-A1', 'US-2026106548-A1', 'US-2026074608-A1', 'US-2026060739-A1', 'US-2026088827-A1', 'US-2026142549-A1', 'US-2026180450-A1', 'US-2026246374-A1', 'US-2026142584-A1', 'US-2026171892-A1', 'US-2026106615-A1', 'US-2026081588-A1', 'US-2026163480-A1', 'US-2026121508-A1', 'US-2026135486-A1', 'US-2026204999-A1', 'US-2026196916-A1', 'US-2026246385-A1', 'US-2026149370-A1', 'US-2026100651-A1', 'US-2026121545-A1', 'US-2026229991-A1', 'US-2026221871-A1', 'US-2026081562-A1', 'US-2026246436-A1', 'US-2026106617-A1', 'US-2026246461-A1', 'US-2026066898-A1', 'US-2026238196-A1', 'US-2026269822-A1', 'US-2026156904-A1', 'US-2026088818-A1', 'US-2026205111-A1', 'US-2026074681-A1', 'US-2026171950-A1', 'US-2026155812-A1', 'US-2026082606-A1', 'US-2026149445-A1', 'US-2026074686-A1', 'US-2026081473-A1', 'US-2026095532-A1', 'US-2026098892-A1', 'US-2026255449-A1', 'US-2026181830-A1', 'US-2026223337-A1', 'US-2026076186-A1', 'US-2026150729-A1', 'US-2026165121-A1', 'US-2026167013-A1', 'US-2026149448-A1', 'US-2026176985-A1', 'US-2026121424-A1']))
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY family_id ORDER BY filing_date) = 1
+), db2 AS (SELECT *, COUNT(*) OVER () AS pool_size FROM db ORDER BY FARM_FINGERPRINT(id) LIMIT 2000)
+SELECT 'source' AS role, id, family_id, filing_date, title, abstract, assignee, cpcs, 0 AS pool_size FROM src
+UNION ALL
+SELECT 'database', id, family_id, filing_date, title, abstract, assignee, cpcs, pool_size FROM db2

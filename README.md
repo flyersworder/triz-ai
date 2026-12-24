@@ -11,7 +11,7 @@ AI-powered TRIZ innovation engine — analyze technical problems, classify paten
 
 `triz-ai` combines [TRIZ](https://en.wikipedia.org/wiki/TRIZ) (Theory of Inventive Problem Solving) with AI, web search and optional patent data. It goes beyond static TRIZ tools by using AI to discover candidate new principles from modern patents, continuing Altshuller's original work.
 
-- **No patent database needed** — in a [blind test](#do-i-need-a-patent-database), web search made suggestions more useful, and a patent database did not
+- **No patent database needed** — in [blind tests](#do-i-need-a-patent-database) on 60 problems, adding 2,000 patents did not make suggestions more useful
 - **Optional patent search** — if you ingest patents, it finds relevant ones using both vector similarity and TRIZ principle/contradiction matching
 - **Solution directions** — generates concrete, actionable solution approaches, not just abstract principles
 - **50 engineering parameters** — extends Altshuller's 39 with modern domains (security, sustainability, scalability, etc.)
@@ -107,16 +107,18 @@ triz-ai matrix stats
 
 ## Do I need a patent database?
 
-**No, not for `analyze`. Connect a web search instead.** We compared both on 30 battery problems, with 2,000 patents in the database. A judge model picked the more useful answer without being told the source:
+**No, not for `analyze`.** We compared answers on 60 problems about batteries and power electronics, with 2,000 patents per field. Three AI judges picked the more useful answer with mentions of the sources removed:
 
 | Comparison | First won | Second won | Tie |
 |---|---|---|---|
-| Patents vs web search | 4 | **18** | 8 |
-| Both vs web search | 9 | 13 | 8 |
-| No evidence vs patents | 10 | 9 | 11 |
-| No evidence vs web search | 3 | **19** | 8 |
+| No evidence vs patents | 24 | 13 | 23 |
+| No evidence vs web search | 12 | 23 | 24 |
+| Patents vs web search | 12 | 23 | 24 |
+| Both vs web search | 25 | 19 | 15 |
 
-The test covers one field and one analysis method, and AI models did the judging. A second judge also leaned towards web search, but less clearly. See the [method, all results and limits](https://github.com/flyersworder/triz-ai/blob/main/docs/patents-vs-web-search.md).
+Patents lost to both no evidence and web search, and added no clear benefit to web search. Web search won more often, but all of these differences could still be chance. See the [method, all results and limits](https://github.com/flyersworder/triz-ai/blob/main/docs/patents-vs-web-search.md).
+
+So you can use `analyze` without either. If you want it to consider current information, start with web search: it needs no database and is not limited to one field.
 
 The command line has no built-in web search. In Python, pass one as a [research tool](#research-tools-programmatic-api). This example uses OpenRouter with your existing key, at about half a cent per search:
 
