@@ -4,6 +4,7 @@ import copy
 import json
 import logging
 import re
+from collections.abc import Callable
 from itertools import zip_longest
 from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
@@ -12,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from triz_ai.config import load_config
 from triz_ai.llm.prompts import (
+    check_ideas_prompt,
     classify_patent_prompt,
     classify_problem_prompt,
     cluster_patents_prompt,
@@ -21,6 +23,7 @@ from triz_ai.llm.prompts import (
     function_analysis_prompt,
     generate_ideas_prompt,
     ideal_final_result_prompt,
+    practical_directions_prompt,
     propose_candidate_parameter_prompt,
     propose_candidate_principle_prompt,
     root_cause_analysis_prompt,
@@ -108,6 +111,15 @@ class SolutionDirection(BaseModel):
 
 class SolutionDirectionBatch(BaseModel):
     directions: list[SolutionDirection]
+
+
+class PracticalDirection(BaseModel):
+    title: str
+    description: str
+
+
+class PracticalDirectionBatch(BaseModel):
+    directions: list[PracticalDirection]
 
 
 class CandidatePrincipleProposal(BaseModel):
@@ -393,6 +405,24 @@ def _with_text[S: (SolutionDirection, SynthesizedSolution)](solutions: list[S]) 
     if len(kept) < len(solutions):
         logger.warning("Dropped %d suggestion(s) without text", len(solutions) - len(kept))
     return kept
+
+
+def _principle_parts(name: str) -> set[str]:
+    """The names in a principle: "7. Nested doll/Nesting (of cells)" -> nested doll, nesting."""
+    name = re.sub(r"^\W*(principle\b)?\W*", "", name.casefold())
+    name = re.sub(r"^\d+\W+(?=\w)", "", name)  # a number alone is a name too
+    name = re.split(r"\s*[(:,;]|\s[-–—]\s", name)[0]
+    return {part.strip() for part in name.split("/") if part.strip()}
+
+
+def _same_principle(name: str, known: list[str]) -> str | None:
+    """The known principle that a model means: the same name if there is one, or a similar one.
+
+    Different principles can have the same short name, such as "Separation in time: ...".
+    """
+    exact = [k for k in known if k.strip().casefold() == name.strip().casefold()]
+    similar = [k for k in known if _principle_parts(k) & _principle_parts(name)]
+    return next(iter(exact + similar), None)
 
 
 def _is_retryable(e: Exception) -> bool:
@@ -842,16 +872,75 @@ class LLMClient:
             f"{evidence_text}\n\n"
             "Generate 2-3 concrete solution directions."
         )
-        for _ in range(2):
-            batch = self._complete(
-                solution_directions_prompt(), user_prompt, SolutionDirectionBatch
+        return self._directions_with_text(
+            lambda: (
+                self._complete(
+                    solution_directions_prompt(), user_prompt, SolutionDirectionBatch
+                ).directions
             )
-            batch.directions = _with_text(batch.directions)
-            if batch.directions:
-                return batch
+        )
+
+    def practical_directions(self, problem_text: str) -> SolutionDirectionBatch:
+        """Generate the solutions an experienced engineer would suggest, without TRIZ."""
+
+        def ask() -> list[SolutionDirection]:
+            batch = self._complete(
+                practical_directions_prompt(), f"Problem: {problem_text}", PracticalDirectionBatch
+            )
+            return [
+                SolutionDirection(title=d.title, description=d.description, principles_applied=[])
+                for d in batch.directions
+            ]
+
+        return self._directions_with_text(ask)
+
+    def _directions_with_text(
+        self, ask: Callable[[], list[SolutionDirection]]
+    ) -> SolutionDirectionBatch:
+        """Drop suggestions without a description. If none is left, ask once more."""
+        for _ in range(2):
+            if directions := _with_text(ask()):
+                return SolutionDirectionBatch(directions=directions)
         raise TrizAIError(
             f"{self.model} returned no usable suggestions twice. Try again, or use another model."
         )
+
+    def check_ideas(
+        self,
+        problem_text: str,
+        ideas: list[SolutionDirection],
+        avoid: list[SolutionDirection] | None = None,
+    ) -> SolutionDirectionBatch:
+        """Check whether ideas can work, and repair or replace those that cannot.
+
+        Ideas that repeat a solution in `avoid` are replaced too.
+        """
+        known = list(dict.fromkeys(name for idea in ideas for name in idea.principles_applied))
+        listed = "\n\n".join(
+            f"{i}. {idea.title}: {idea.description}\n"
+            f"TRIZ principles: {', '.join(idea.principles_applied) or 'none'}"
+            for i, idea in enumerate(ideas, 1)
+        )
+        if avoid:
+            listed += "\n\nAlready suggested:\n" + "\n".join(
+                f"- {other.title}: {other.description}" for other in avoid
+            )
+        for _ in range(2):
+            batch = self._complete(
+                check_ideas_prompt(avoid=bool(avoid)),
+                f"Problem: {problem_text}\n\nIdeas:\n{listed}",
+                SolutionDirectionBatch,
+            )
+            batch.directions = _with_text(batch.directions)
+            if batch.directions and len(batch.directions) >= len(ideas):
+                break
+        else:
+            raise TrizAIError(f"{self.model} lost ideas in the check twice.")
+        for direction in batch.directions:
+            # Models shorten names, number them, explain them, or invent some
+            meant = {_same_principle(name, known) for name in direction.principles_applied}
+            direction.principles_applied = [k for k in known if k in meant]
+        return batch
 
     def generate_ideas(
         self,

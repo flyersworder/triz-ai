@@ -89,10 +89,16 @@ def analyze(
         help="Force a specific TRIZ method: technical-contradiction, physical-contradiction, "
         "su-field, function-analysis, trimming, trends",
     ),
+    ideas: str = typer.Option(
+        None,
+        help="Kind of ideas: practical (what an experienced engineer would suggest, without "
+        "TRIZ), inventive (unusual ideas from TRIZ), or both (default)",
+    ),
     deep: bool = typer.Option(
         False,
         help="Deep ARIZ-85C analysis: 3-pass reformulation, multi-tool research, "
-        "and IFR verification (slower but much richer)",
+        "and IFR verification. Experimental: takes minutes, and gave less useful ideas than the "
+        "normal mode in our test",
     ),
     deep_model: str = typer.Option(
         None,
@@ -121,6 +127,27 @@ def analyze(
             "[red]Cannot use --method with --deep. Deep mode selects tools automatically.[/red]"
         )
         raise typer.Exit(1)
+
+    if deep and ideas:
+        console.print("[red]Cannot use --ideas with --deep. Deep mode uses only TRIZ.[/red]")
+        raise typer.Exit(1)
+
+    if ideas:
+        from triz_ai.engine.router import IDEA_KINDS
+
+        ideas = ideas.strip().lower()
+        if ideas not in IDEA_KINDS:
+            console.print(
+                f"[red]Invalid --ideas '{escape(ideas)}'. "
+                f"Must be one of: {', '.join(IDEA_KINDS)}[/red]"
+            )
+            raise typer.Exit(1)
+        if ideas == "practical" and method:
+            console.print(
+                "[red]Cannot use --method with --ideas practical, because practical ideas "
+                "come without TRIZ.[/red]"
+            )
+            raise typer.Exit(1)
 
     if (deep_model or reasoning_effort) and not deep:
         console.print("[red]--deep-model and --reasoning-effort require --deep mode.[/red]")
@@ -177,17 +204,30 @@ def analyze(
             store=store,
             method=method,
             router_model=effective_router_model,
+            ideas=ideas or "both",
         )
     except Exception as e:
         console.print(f"[red]Analysis failed: {e}[/red]")
         raise typer.Exit(1) from None
 
-    if format != "text":
+    if format == "text":
+        _render_analysis(problem, result)
+    else:
         _output(result.model_dump(), format)
-        return
+    if not result.solution_directions and (result.suggestions_error or result.practical_error):
+        raise typer.Exit(1)
+
+
+def _render_analysis(problem: str, result) -> None:
+    """Render the result of `analyze` as text."""
+    from triz_ai.engine.router import PLAIN_PROMPT
 
     # --- Common header ---
     console.print(Panel(problem, title="[bold]Problem[/bold]", border_style="blue"))
+
+    if result.method == PLAIN_PROMPT:
+        _render_solution_directions(result)
+        return
 
     method_label = result.method.replace("_", " ").title()
     conf_str = f" [dim](confidence: {result.method_confidence:.0%})[/dim]"
@@ -461,19 +501,42 @@ def _concordance_badge(supporting_methods: list[str]) -> str:
     return f" [{style}][{n} methods agree: {labels}][/{style}]"
 
 
+_IDEA_HEADINGS = {
+    "inventive": "Inventive ideas from TRIZ[/bold] [dim](unusual, worth exploring)[/dim]",
+    "practical": "Practical ideas[/bold] [dim](from a plain prompt, without TRIZ)[/dim]",
+    None: "Solution Directions:[/bold]",  # --deep has only one kind
+}
+
+
 def _render_solution_directions(result) -> None:
-    """Render solution directions (common across all methods)."""
-    if result.solution_directions:
-        console.print("\n[bold]Solution Directions:[/bold]")
-        for i, d in enumerate(result.solution_directions, 1):
-            principles_str = ", ".join(d.get("principles_applied", []))
-            console.print(f"\n  [cyan]{i}.[/cyan] [bold]{d['title']}[/bold]")
-            console.print(f"     {d['description']}")
-            if principles_str:
-                console.print(f"     [dim]Applies: {principles_str}[/dim]")
-    elif result.suggestions_error:
-        reason = escape(result.suggestions_error)
-        console.print(f"\n[red]Writing solution directions failed: {reason}[/red]")
+    """Render solution directions (common across all methods), grouped by kind."""
+    shown = None
+    for i, d in enumerate(result.solution_directions, 1):
+        kind = d.get("kind")
+        if i == 1 or kind != shown:
+            shown = kind
+            console.print(f"\n[bold]{_IDEA_HEADINGS.get(kind, _IDEA_HEADINGS[None])}")
+            if kind != "practical" and result.details.get("ideas_checked") is False:
+                console.print(
+                    "[yellow]These ideas were not checked for feasibility, because that step "
+                    "failed.[/yellow]"
+                )
+            elif kind == "inventive" and result.details.get("ideas_compared") is False:
+                console.print(
+                    "[yellow]These ideas were not compared with practical ones, because those "
+                    "could not be written. Some may be obvious.[/yellow]"
+                )
+        console.print(f"\n  [cyan]{i}.[/cyan] [bold]{escape(d['title'])}[/bold]")
+        console.print(f"     {escape(d['description'])}")
+        if principles := ", ".join(d.get("principles_applied", [])):
+            console.print(f"     [dim]Applies: {escape(principles)}[/dim]")
+
+    for what, error in (
+        ("Writing solution directions with TRIZ", result.suggestions_error),
+        ("Writing practical ideas", result.practical_error),
+    ):
+        if error:
+            console.print(f"\n[red]{what} failed: {escape(error)}[/red]")
 
 
 def _render_deep_analysis(problem: str, result) -> None:

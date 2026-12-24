@@ -1,0 +1,422 @@
+[
+ {
+  "id": "technical_contradiction-1",
+  "method": "technical_contradiction",
+  "set": "first",
+  "field": "semiconductor packaging",
+  "problem": "Our epoxy mold compound for a large fan-out package needs more silica filler to bring its CTE down and reduce warpage, but the higher viscosity sweeps bond wires and leaves voids under the die. We need both low warpage and clean filling."
+ },
+ {
+  "id": "technical_contradiction-2",
+  "method": "technical_contradiction",
+  "set": "first",
+  "field": "power electronics",
+  "problem": "In our 800 V SiC inverter, switching faster cuts losses, but the voltage overshoot and EMI then exceed our limits. Slowing the gate drive fixes that and pushes junction temperature too high at peak load."
+ },
+ {
+  "id": "technical_contradiction-3",
+  "method": "technical_contradiction",
+  "set": "first",
+  "field": "medical devices",
+  "problem": "Our neurovascular catheter has to be flexible at the tip to get through tortuous vessels, yet stiff enough that the physician's push and torque reach the distal end. Every softer polymer or lighter braid we try makes it buckle or whip."
+ },
+ {
+  "id": "technical_contradiction-4",
+  "method": "technical_contradiction",
+  "set": "first",
+  "field": "machine tools",
+  "problem": "On our long-reach boring bar, raising the feed rate to meet cycle time brings on chatter and a poor bore finish. Backing off the parameters restores the finish but we miss takt by about 30%."
+ },
+ {
+  "id": "technical_contradiction-5",
+  "method": "technical_contradiction",
+  "set": "first",
+  "field": "consumer products",
+  "problem": "We want our hard-shell suitcase to be lighter, but every reduction in polycarbonate wall thickness gives more cracked corners in the cold drop test. Simply adding the material back puts us over the weight target that sales has committed to."
+ },
+ {
+  "id": "technical_contradiction-6",
+  "method": "technical_contradiction",
+  "set": "second",
+  "field": "civil engineering",
+  "problem": "The concrete for our thick bridge pier footing needs high early strength so we can strip forms and keep the schedule, but the mixes that achieve it run so hot in the core that we get thermal cracking. Low-heat mixes avoid cracks and cost us days on every pour."
+ },
+ {
+  "id": "technical_contradiction-7",
+  "method": "technical_contradiction",
+  "set": "second",
+  "field": "food processing",
+  "problem": "Our retort cycle for pouched vegetable ready meals reliably kills spores at the cold spot, but the outer portions turn mushy and lose color. Shortening or cooling the cycle is not acceptable because we lose the required lethality."
+ },
+ {
+  "id": "technical_contradiction-8",
+  "method": "technical_contradiction",
+  "set": "second",
+  "field": "aerospace",
+  "problem": "Thickening the acoustic liner in our small turbofan nacelle reduces fan noise at the low frequencies we must hit for certification, but the added depth increases nacelle diameter, drag and weight. We cannot give up fuel burn to meet the noise limit."
+ },
+ {
+  "id": "technical_contradiction-9",
+  "method": "technical_contradiction",
+  "set": "second",
+  "field": "sensors",
+  "problem": "We thinned the diaphragm of our MEMS pressure sensor to get better sensitivity at low pressure, and now it fails the overpressure burst test and has become nonlinear. Going back to the thicker diaphragm buries the signal in noise."
+ },
+ {
+  "id": "technical_contradiction-10",
+  "method": "technical_contradiction",
+  "set": "second",
+  "field": "chemical plants",
+  "problem": "Raising the temperature in our fixed-bed oxidation reactor increases conversion, but selectivity drops and hot spots shorten catalyst life. Running cooler leaves us short of the production target."
+ },
+ {
+  "id": "physical_contradiction-1",
+  "method": "physical_contradiction",
+  "set": "first",
+  "field": "semiconductor packaging",
+  "problem": "The underfill for our large flip-chip die has to be thin enough to wick fully through a 30 micron gap in seconds, but stiff and low in thermal expansion once cured. Adding more silica filler gets us the cured properties, but then it stalls partway under the die and leaves voids."
+ },
+ {
+  "id": "physical_contradiction-2",
+  "method": "physical_contradiction",
+  "set": "first",
+  "field": "power electronics",
+  "problem": "The insulating layer between our SiC module and its heatsink must pass heat very well while blocking 6 kV. Making the ceramic thinner lowers thermal resistance but it then fails partial discharge testing and cracks during thermal cycling."
+ },
+ {
+  "id": "physical_contradiction-3",
+  "method": "physical_contradiction",
+  "set": "first",
+  "field": "medical devices",
+  "problem": "Our catheter shaft needs to be stiff so the surgeon can push and torque it from the groin, yet soft enough to follow tortuous cerebral vessels without injuring the wall. Picking a middle durometer gives us a shaft that kinks at the access site and still drags in the distal bends."
+ },
+ {
+  "id": "physical_contradiction-4",
+  "method": "physical_contradiction",
+  "set": "first",
+  "field": "machine tools",
+  "problem": "The boring bar for our 8:1 length-to-diameter operation has to be very stiff to hold bore size but also highly damped so it doesn't chatter. Solid carbide holds size better than steel but still rings at the depths of cut we need, and it chips when it does."
+ },
+ {
+  "id": "physical_contradiction-5",
+  "method": "physical_contradiction",
+  "set": "first",
+  "field": "consumer products",
+  "problem": "Our running shoe midsole should be soft on heel strike for comfort but firm at push-off so the runner doesn't lose energy. A foam of intermediate hardness just tests as mediocre on both."
+ },
+ {
+  "id": "physical_contradiction-6",
+  "method": "physical_contradiction",
+  "set": "second",
+  "field": "civil engineering",
+  "problem": "The concrete for a congested, heavily reinforced transfer slab must flow freely around the bars during placement but not push out the formwork or segregate over a 2 m depth. Adding superplasticizer gets it through the steel, but the aggregate settles and form pressure goes near full hydrostatic."
+ },
+ {
+  "id": "physical_contradiction-7",
+  "method": "physical_contradiction",
+  "set": "second",
+  "field": "food processing",
+  "problem": "The blade on our bakery slicer has to be very sharp to cut warm, sticky bread cleanly, but operators and cleaning staff keep getting cut on it during changeovers. Duller blades tear the loaf and gum up within an hour, and guards trap dough and fail hygiene inspection."
+ },
+ {
+  "id": "physical_contradiction-8",
+  "method": "physical_contradiction",
+  "set": "second",
+  "field": "aerospace",
+  "problem": "The hinge boom on our small satellite must be floppy enough to roll tightly around the bus for launch, then rigid enough after deployment to hold the antenna within 1 mm. Thicker composite gives us the stiffness but cracks fibers when stowed."
+ },
+ {
+  "id": "physical_contradiction-9",
+  "method": "physical_contradiction",
+  "set": "second",
+  "field": "sensors",
+  "problem": "The diaphragm in our pressure transducer needs to be thin and compliant to resolve 10 Pa, yet survive accidental 5 bar overpressure spikes during line purging. Thickening it saves the part but buries our low-end signal in noise."
+ },
+ {
+  "id": "physical_contradiction-10",
+  "method": "physical_contradiction",
+  "set": "second",
+  "field": "chemical plants",
+  "problem": "The wall of our exothermic reactor jacket needs to remove heat quickly during the reaction peak but hold heat in during the slow finishing stage, where heat loss makes product crystallize on the wall. Running a colder coolant controls the peak but worsens fouling later, and our jacket loop is too slow to swing temperature in time."
+ },
+ {
+  "id": "su_field-1",
+  "method": "su_field",
+  "set": "first",
+  "field": "semiconductor packaging",
+  "problem": "We need to find voids in the underfill beneath flip-chip dies on our production line before they cause solder joint failures. Acoustic microscopy finds them but takes minutes per part and requires water immersion, and our line needs every unit checked in under 5 seconds."
+ },
+ {
+  "id": "su_field-2",
+  "method": "su_field",
+  "set": "first",
+  "field": "power electronics",
+  "problem": "We want to know the junction temperature of SiC MOSFETs in a running traction inverter so we can derate before damage occurs. The NTC on the substrate lags by hundreds of milliseconds and misses the hot spikes during motor stall, and we can't open the module or disturb the gate loop much."
+ },
+ {
+  "id": "su_field-3",
+  "method": "su_field",
+  "set": "first",
+  "field": "medical devices",
+  "problem": "Our nasogastric feeding tube sometimes ends up in the airway instead of the stomach, and nurses need to know where the tip is during insertion at the bedside. X-ray confirmation is slow and exposes the patient, and aspirate pH readings are unreliable for patients on acid suppressants."
+ },
+ {
+  "id": "su_field-4",
+  "method": "su_field",
+  "set": "first",
+  "field": "machine tools",
+  "problem": "We need to detect a chipped edge on a 0.3 mm end mill during micro-milling of steel molds before it ruins the cavity. Spindle current and our table dynamometer barely register any change at these cutting forces, and stopping for laser tool checks often enough kills cycle time."
+ },
+ {
+  "id": "su_field-5",
+  "method": "su_field",
+  "set": "first",
+  "field": "civil engineering",
+  "problem": "We have to find out whether the grout fully fills the post-tensioning ducts in an existing concrete bridge, where voids let the strands corrode. Ground penetrating radar can't see inside the metal ducts, and drilling inspection holes only checks a few points and risks nicking the strands."
+ },
+ {
+  "id": "su_field-6",
+  "method": "su_field",
+  "set": "second",
+  "field": "food processing",
+  "problem": "Thin pieces of soft plastic from liners and gloves occasionally end up in our ground meat. Our metal detector and X-ray system miss them because their density is so close to the product, and visual inspection only sees what is on the surface."
+ },
+ {
+  "id": "su_field-7",
+  "method": "su_field",
+  "set": "second",
+  "field": "aerospace",
+  "problem": "Our electroadhesive gripper for capturing defunct satellites holds too weakly on their crinkled multilayer insulation blankets to survive the detumbling loads. Raising the voltage causes arcing risk, and we can't use anything that punctures the surface and creates debris."
+ },
+ {
+  "id": "su_field-8",
+  "method": "su_field",
+  "set": "second",
+  "field": "consumer products",
+  "problem": "Our silicone suction mount for phones holds well on glass but falls off textured car dashboards within an hour, especially when hot. Sticky adhesives leave residue and customers want to reposition it freely."
+ },
+ {
+  "id": "su_field-9",
+  "method": "su_field",
+  "set": "second",
+  "field": "chemical plants",
+  "problem": "We need to measure the interface level between the organic and aqueous phases in a glass-lined settler where a thick emulsion layer forms. Float and differential pressure instruments give readings that drift by tens of centimetres, and we can't add new nozzles to the vessel."
+ },
+ {
+  "id": "su_field-10",
+  "method": "su_field",
+  "set": "second",
+  "field": "agriculture",
+  "problem": "Our pollination drone passes over tomato flowers in greenhouses but transfers very little pollen, so fruit set is far below what bumblebees achieve. Flying closer or with more downwash damages blossoms and blows the pollen away."
+ },
+ {
+  "id": "function_analysis-1",
+  "method": "function_analysis",
+  "set": "first",
+  "field": "Semiconductor packaging",
+  "problem": "In our flip-chip BGA, the copper heat spreader bonded to the die expands much more than the silicon during thermal cycling and cracks the low-k dielectric layers near the die corners. Thinning the spreader or using a soft, thick thermal interface material pushes junction temperature past our limit."
+ },
+ {
+  "id": "function_analysis-2",
+  "method": "function_analysis",
+  "set": "first",
+  "field": "Power electronics",
+  "problem": "The SiC MOSFETs in our 30 kW inverter switch so fast that their dv/dt couples through the module baseplate and causes false desaturation trips in the gate driver. Slowing the edges with larger gate resistors raises switching losses beyond what the cold plate can remove."
+ },
+ {
+  "id": "function_analysis-3",
+  "method": "function_analysis",
+  "set": "first",
+  "field": "Medical devices",
+  "problem": "The peristaltic pump rollers in our extracorporeal blood circuit squeeze the tubing and damage red cells, and hemolysis climbs on runs over six hours. Backing off the occlusion causes backflow and flow readings we can't certify."
+ },
+ {
+  "id": "function_analysis-4",
+  "method": "function_analysis",
+  "set": "first",
+  "field": "Machine tools",
+  "problem": "The built-in spindle motor on our machining center heats the spindle shaft and front bearings, so the tool tip drifts about 30 microns in Z over the first two hours. Long warm-up cycles eat production time, and a bigger chiller has barely helped."
+ },
+ {
+  "id": "function_analysis-5",
+  "method": "function_analysis",
+  "set": "first",
+  "field": "Consumer products",
+  "problem": "The vibration motor in our electric toothbrush shakes the solder joints of the charging coil until some of them crack after a few months. Reducing the amplitude hurts cleaning performance, and the sealed handle leaves no room for bulky damping."
+ },
+ {
+  "id": "function_analysis-6",
+  "method": "function_analysis",
+  "set": "second",
+  "field": "Civil engineering",
+  "problem": "On our steel road bridge, the welded stiffeners under the orthotropic deck are initiating fatigue cracks in the deck plate under truck wheel loads. Adding a much thicker plate or more stiffeners puts too much dead load on the existing girders."
+ },
+ {
+  "id": "function_analysis-7",
+  "method": "function_analysis",
+  "set": "second",
+  "field": "Food processing",
+  "problem": "The scraper blades in our scraped-surface heat exchanger wear the barrel wall and shed fine metal into the fruit puree. Reducing blade pressure leaves a burnt film on the wall that ruins heat transfer and flavor."
+ },
+ {
+  "id": "function_analysis-8",
+  "method": "function_analysis",
+  "set": "second",
+  "field": "Aerospace",
+  "problem": "A hydraulic line clamp on our aircraft wing spar chafes through the tube's surface under flight vibration, and we find wear grooves at C-check. Tightening the clamp restricts thermal movement and has led to cracked fittings."
+ },
+ {
+  "id": "function_analysis-9",
+  "method": "function_analysis",
+  "set": "second",
+  "field": "Sensors",
+  "problem": "The stainless protective housing on our in-pipe temperature probe conducts heat away from the sensing element, giving errors of several degrees at low gas flow. A thinner or shorter housing fails the vibration and pressure requirements."
+ },
+ {
+  "id": "function_analysis-10",
+  "method": "function_analysis",
+  "set": "second",
+  "field": "Chemical plants",
+  "problem": "The agitator impeller in our crystallizer breaks up the growing crystals, producing fines that blind the downstream filter. Running slower lets solids settle and creates local supersaturation that fouls the cooling jacket wall."
+ },
+ {
+  "id": "trimming-1",
+  "method": "trimming",
+  "set": "first",
+  "field": "semiconductor packaging",
+  "problem": "Our power module stacks a die, two solder layers, a ceramic substrate, a copper baseplate and thermal grease before reaching the heatsink, and the assembly cost is more than the customer will pay. Just deleting the baseplate or thinning the stack makes junction temperature spike under load pulses and cracks the ceramic in thermal cycling."
+ },
+ {
+  "id": "trimming-2",
+  "method": "trimming",
+  "set": "first",
+  "field": "power electronics",
+  "problem": "The input EMI filter on our 3 kW onboard supply has two common-mode chokes, a differential choke and eleven capacitors, and it takes up a quarter of the board and much of the BOM cost. Every time we pull a part out, we fail conducted emissions somewhere between 150 kHz and 2 MHz."
+ },
+ {
+  "id": "trimming-3",
+  "method": "trimming",
+  "set": "first",
+  "field": "medical devices",
+  "problem": "Our disposable autoinjector has 23 parts, including three springs, and assembly scrap and cost are too high for the tender we want to win. Merging moulded parts so far has led to creep under the preloaded spring during two years of shelf storage, which changes the injection time."
+ },
+ {
+  "id": "trimming-4",
+  "method": "trimming",
+  "set": "first",
+  "field": "machine tools",
+  "problem": "The pallet clamping unit on our machining center uses four hydraulic cylinders, a pressure accumulator, proximity switches and a rotary union, and it is our most frequent field failure and a costly subassembly. We need it much simpler, but clamping must hold through heavy interrupted cuts and during a power loss."
+ },
+ {
+  "id": "trimming-5",
+  "method": "trimming",
+  "set": "first",
+  "field": "consumer products",
+  "problem": "A handheld milk frother we sell for under 10 dollars has 31 parts, and most of the labor goes into sealing the motor, switch and wiring against dishwater. Cheaper one-piece sealed housings we tried could not be opened for rework and trapped condensation that corroded the motor."
+ },
+ {
+  "id": "trimming-6",
+  "method": "trimming",
+  "set": "second",
+  "field": "civil engineering",
+  "problem": "The steel beam-to-column connection on our modular parking structure needs two end plates, four stiffeners and 24 preloaded bolts, and site erection time is eating our margin. Using fewer bolts or dropping the stiffeners fails the fatigue and rotational stiffness checks."
+ },
+ {
+  "id": "trimming-7",
+  "method": "trimming",
+  "set": "second",
+  "field": "food processing",
+  "problem": "Our rotary filler for yogurt has a separate piston, valve, drip catcher and actuator on each of 16 heads, over 600 wetted and moving parts that take three hours to strip, clean and reassemble. A plain gravity nozzle is far simpler but drips, smears the seal rim and cannot hold the fill weight with fruit pieces in the product."
+ },
+ {
+  "id": "trimming-8",
+  "method": "trimming",
+  "set": "second",
+  "field": "aerospace",
+  "problem": "The deployment mechanism for a CubeSat solar panel uses a hinge, two torsion springs, a damper, a burn-wire release and a latch switch, and each unit needs hand adjustment and costs too much for a 200-satellite order. Removing the damper makes the panel slam open and disturb attitude control, and it has cracked cells in test."
+ },
+ {
+  "id": "trimming-9",
+  "method": "trimming",
+  "set": "second",
+  "field": "sensors",
+  "problem": "Our clamp-on ultrasonic flow meter uses four transducers, two wedges per side, a separate temperature probe and a multi-board electronics stack, which prices it out of the building-automation market. A two-transducer, single-board prototype drifts badly with water temperature and pipe wall variation."
+ },
+ {
+  "id": "trimming-10",
+  "method": "trimming",
+  "set": "second",
+  "field": "chemical plants",
+  "problem": "A solvent recovery section in our plant runs two distillation columns with two reboilers, two condensers, reflux drums and six pumps, and we need a much cheaper version for a new, smaller site. Simply using one column cannot meet both the water and the heavy-ends specifications on the recovered solvent."
+ },
+ {
+  "id": "trends-1",
+  "method": "trends",
+  "set": "first",
+  "field": "semiconductor packaging",
+  "problem": "What could the next generation of thermal interface between our large multi-die AI package and its cold plate look like? Die heights differ and the package warps during power cycling, and simply clamping harder cracks dies while a thicker compliant layer adds too much thermal resistance."
+ },
+ {
+  "id": "trends-2",
+  "method": "trends",
+  "set": "first",
+  "field": "power electronics",
+  "problem": "We want to know what the next generation of our 100 kW SiC traction inverter could look like at twice the power density. Just switching faster raises voltage overshoot and EMI, and the bigger filters and snubbers eat up the volume we hoped to save."
+ },
+ {
+  "id": "trends-3",
+  "method": "trends",
+  "set": "first",
+  "field": "medical devices",
+  "problem": "What should the next generation of insulin infusion sets look like if we want patients to wear one for two weeks instead of three days? Insulin absorption becomes erratic and the site gets inflamed well before then, and a stronger adhesive or a more stable insulin alone does not fix that."
+ },
+ {
+  "id": "trends-4",
+  "method": "trends",
+  "set": "first",
+  "field": "machine tools",
+  "problem": "What could the next generation of our five-axis mill for thin-walled titanium parts look like? Chatter and part deflection force us to cut far below spindle capability, and making the machine heavier and stiffer does nothing for a wall that is itself flexible."
+ },
+ {
+  "id": "trends-5",
+  "method": "trends",
+  "set": "first",
+  "field": "consumer products",
+  "problem": "We make cordless stick vacuums and want to define the next generation that cleans deep carpet as well as a mains upright at the same weight and runtime. Raising motor power drains runtime, adds noise, and makes the head stick to the carpet."
+ },
+ {
+  "id": "trends-6",
+  "method": "trends",
+  "set": "second",
+  "field": "civil engineering",
+  "problem": "What might the next generation of highway bridge expansion joints look like? Ours leak and wear out within about ten years, letting salt water onto the bearings, and tougher seals still fail under traffic impact while each replacement means lane closures."
+ },
+ {
+  "id": "trends-7",
+  "method": "trends",
+  "set": "second",
+  "field": "food processing",
+  "problem": "We want ideas for the next generation of our continuous fryer for potato chips that cuts oil content by a third without losing crunch. Lower frying temperature or thicker slices change the texture and throughput too much."
+ },
+ {
+  "id": "trends-8",
+  "method": "trends",
+  "set": "second",
+  "field": "aerospace",
+  "problem": "What could the next generation of wing ice protection look like for a small electric regional aircraft? There is no engine bleed air, electrothermal mats draw more power than we can spare, and pneumatic boots leave residual ice and disturb the laminar profile we need."
+ },
+ {
+  "id": "trends-9",
+  "method": "trends",
+  "set": "second",
+  "field": "sensors",
+  "problem": "What should the next generation of our inline pH sensor for bioreactors look like? Glass and optical probes drift after repeated steam sterilisation and protein fouling, and recalibrating mid-batch risks contamination."
+ },
+ {
+  "id": "trends-10",
+  "method": "trends",
+  "set": "second",
+  "field": "chemical plants",
+  "problem": "We are planning the next generation of our exothermic nitration unit, which now runs in large stirred tanks with slow dosing for safety. Bigger tanks raise the hazardous inventory, while many small reactors in parallel worry us because of clogging and uneven flow."
+ }
+]

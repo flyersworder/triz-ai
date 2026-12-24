@@ -36,7 +36,9 @@ uv run pre-commit run --all-files  # Run all pre-commit hooks
 
 IFR is always formulated first. If classifier confidence < 0.4, RCA reformulates before re-routing. `--method` flag bypasses classifier. `--router-model` overrides classification model.
 
-### Deep ARIZ-85C Mode (`--deep`)
+### Deep ARIZ-85C Mode (`--deep`, experimental)
+
+In `experiments/quality-test` it lost to the normal mode in usefulness (4 to 14 of 20) and tied in novelty, with the default model for all passes.
 
 `analyze --deep` bypasses the router entirely and runs a 3-pass ARIZ-85C orchestrator (`engine/ariz.py`):
 - **Pass 1**: Single LLM call reformulates the problem deeply — identifies both TCs (intensified), physical contradiction (macro+micro), IFR, resource inventory, and recommends 2-4 tools
@@ -85,9 +87,11 @@ The system learns from web search results encountered during `analyze` calls. Wh
 - **Contradiction matrix is asymmetric** — improving A worsening B ≠ improving B worsening A
 - **Embedding dimension is 768** — after changing the embedding model or dimension, run `triz-ai reembed`. It rebuilds only the vectors; `init --force` would also delete classifications, observations and candidates
 - **LLM responses validated via pydantic** — malformed → 1 retry with stricter prompt, then fail
+- **Two kinds of ideas** — `route(ideas="both")` runs `LLMClient.practical_directions()` (plain prompt, no TRIZ) in a daemon thread next to the TRIZ pipeline and marks each direction with `kind`. Inventive ones come first. If one side fails, the other is kept (`suggestions_error`, `practical_error`). If the TRIZ analysis itself and the practical call fail, the TRIZ error is raised; if only writing ideas failed on both sides, the result has the analysis without ideas, and the CLI exits with 1. `method="plain_prompt"` means no TRIZ analysis, so it is not in `VALID_METHODS`. Pipelines and `--deep` know nothing about kinds. Enrichment tools run in `route()` after both sides, so pipelines get copies of the tools without that stage.
+- **Ideas are checked in a second call** — `route()` runs `LLMClient.check_ideas(problem, ideas, avoid=practical ideas)` for all methods. It repairs or replaces ideas that would not work or that repeat a practical one (`details["ideas_checked"]`: missing = not run, `False` = failed, ideas kept; `details["ideas_compared"]`: whether practical ideas were there to compare with). Practical ideas are therefore also written for `ideas="inventive"`, but not shown. Fake clients in tests need a `check_ideas` that returns a `SolutionDirectionBatch`. Pipelines do not check, so `--deep` does not either: pass 3 verifies. **Test changes of this prompt first** with `experiments/method-test` and `experiments/quality-test`: a variant that sounded better did worse.
 - **Placeholder suggestions are dropped** — the schema accepts a description like "...", so `_with_text()` in `llm/client.py` removes suggestions with fewer than 20 letters or digits. If none is left, the model is asked once more. Use realistic descriptions in tests that go through `LLMClient`.
 - **Auto-init** — `analyze` and other commands work without running `init` first; `init` is only needed with `--force` to reset the database
-- **Hybrid patent search** — `analyze` (technical contradiction) uses `search_patents_hybrid()` which combines vector similarity with principle overlap bonus (0.3/principle, cap 0.6) and contradiction match bonus (0.4 exact, 0.2 partial). Other methods use vector-only search. Both drop patents beyond `embeddings.max_distance`; if unset, `PatentStore.default_max_distance` applies (1.0, measured for the default model with sqlite-vec; none for other models or vector stores). `evaluate()` ignores the cutoff, because it needs the distance of far patents.
+- **Hybrid patent search** — `analyze` (technical contradiction) uses `search_patents_hybrid()` which combines vector similarity with principle overlap bonus (0.3/principle, cap 0.6) and contradiction match bonus (0.4 exact, 0.2 partial). Other methods use vector-only search. Both drop patents beyond `embeddings.max_distance`; if unset, `PatentStore.default_max_distance` applies (0.96, measured for the default model with sqlite-vec; none for other models or vector stores). `evaluate()` ignores the cutoff, because it needs the distance of far patents.
 - **No DB migrations** — schema changes require `triz-ai init --force`
 - **Token budget** — only inject relevant matrix rows/principles into prompts, not full dataset. Parameters include descriptions for disambiguation.
 - **TRIZ knowledge data** — `separation_principles.json` (4 categories), `standard_solutions.json` (76 solutions, 5 classes), `evolution_trends.json` (8 trends with stages)

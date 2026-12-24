@@ -73,7 +73,7 @@ triz-ai analyze "Reduce the BOM cost of this gate driver circuit"
 triz-ai analyze "What is the next generation of SiC packaging technology?"
 # → Routes to: trends analysis
 
-# Deep ARIZ-85C analysis — reformulates, runs multiple tools, verifies against IFR
+# Deep ARIZ-85C analysis (experimental, see below) — reformulates, runs multiple tools, verifies against IFR
 triz-ai analyze "How to increase SiC MOSFET switching speed without increasing EMI" --deep
 
 # Deep with a reasoning model for reformulation/synthesis, cheaper model for pipelines
@@ -104,6 +104,37 @@ triz-ai consolidate
 # View matrix statistics
 triz-ai matrix stats
 ```
+
+## Practical or inventive ideas?
+
+`analyze` gives you both, in two labelled groups. `--ideas` picks one of them:
+
+| `--ideas` | What you get | Time with the default model |
+|---|---|---|
+| `practical` | What an experienced engineer would suggest. It comes from a plain prompt, **without TRIZ**. | about 10 s |
+| `inventive` | Unusual ideas from TRIZ. A second step replaces ideas that would not work or that repeat a practical one. | 20-110 s |
+| `both` (default) | Both groups, made at the same time | 20-110 s |
+
+**Why two groups?** We compared the two kinds on problems about batteries and power electronics. Each one is better at something else:
+
+| Which answer won? (three AI judges) | Inventive | Practical | Tie |
+|---|---|---|---|
+| More novel | 24 | 2 | 4 |
+| More useful | 3 | 17 | 10 |
+
+That test covered technical contradictions. We then checked the ideas of all six methods on 30 new problems from many fields:
+
+| Two AI judges agree that an inventive idea... | Result |
+|---|---|
+| repeats a practical one | 1 of 90 |
+| does not address the problem | 0 of 90 |
+| has a clear technical error | 4 of 90 |
+
+The inventive group was more novel for 28 of the 30 problems. So the ideas are worth exploring, but check them before you build on them.
+
+A stronger model also helps a lot: with `--model openrouter/anthropic/claude-sonnet-5.6`, inventive ideas were better for 59 of 60 problems, at about 1 cent per answer (tested before the check was added). All judges are AI models, and no engineer has reviewed the ideas. The data, scripts and limits are in [method-test](https://github.com/flyersworder/triz-ai/tree/main/experiments/method-test) and [quality-test](https://github.com/flyersworder/triz-ai/tree/main/experiments/quality-test).
+
+In Python, use `route(problem, client, ideas="both")`. Each entry of `solution_directions` has a `kind`: `"inventive"` or `"practical"`, inventive ones first. Results of [search-stage tools](#research-tools-programmatic-api) and patents reach only the inventive ideas. Text from context-stage tools reaches both.
 
 ## Do I need a patent database?
 
@@ -138,7 +169,9 @@ openrouter = OpenAI(
 def search_web(query, context):
     response = openrouter.chat.completions.create(
         model="deepseek/deepseek-v4.1-flash-1214",
-        messages=[{"role": "user", "content": f"Search the web for: {query}\nThen reply with OK."}],
+        messages=[
+            {"role": "user", "content": f"Search the web for: {query}\nThen reply with OK."}
+        ],
         tools=[
             {
                 "type": "openrouter:web_search",
@@ -151,8 +184,11 @@ def search_web(query, context):
 
 
 web = ResearchTool(name="web", description="General web search", fn=search_web)
-result = route("How to increase SiC MOSFET switching speed without increasing EMI",
-               LLMClient(), research_tools=[web])
+result = route(
+    "How to increase SiC MOSFET switching speed without increasing EMI",
+    LLMClient(),
+    research_tools=[web],
+)
 for direction in result.solution_directions:
     print(direction["title"], "-", direction["description"])
 ```
@@ -165,7 +201,7 @@ A patent database is still useful for `discover`, `evolve` and novelty checks (`
 
 | Command | Description |
 |---------|-------------|
-| `analyze` | Auto-routes to the best TRIZ tool (6 methods); `--method` to force one; `--deep` for full ARIZ-85C |
+| `analyze` | Auto-routes to the best TRIZ tool (6 methods); `--method` to force one; `--ideas` for practical or inventive ideas only; `--deep` for full ARIZ-85C |
 | `consolidate` | Consolidate web search observations into matrix data and candidate principles |
 | `discover` | Find underused principles in a domain and generate patent-grounded ideas |
 | `evolve` | Discover candidate new TRIZ principles (`--parameters` for parameters) |
@@ -187,7 +223,9 @@ A patent database is still useful for `discover`, `evolve` and novelty checks (`
 
 All commands support `--format text|json|markdown` and `--model` to override the LLM model.
 
-### Deep ARIZ-85C Analysis
+### Deep ARIZ-85C Analysis (experimental)
+
+> With the default model, `--deep` gave less useful ideas than the normal mode in our test (it won 4 of 20 problems and lost 14) and no more novel ones (9 to 9). It takes about 3 minutes. We did not test it with a stronger `--deep-model`.
 
 Use `--deep` for a full 3-pass analysis that reformulates the problem, runs multiple TRIZ tools in parallel, and verifies solutions against the Ideal Final Result:
 
@@ -236,21 +274,23 @@ web_search = ResearchTool(
     name="web_search",
     description="General web search for domain knowledge and feasibility data.",
     fn=lambda query, ctx: (
-        [{"content": f"Domain context for: {query}"}] if ctx["stage"] == "context"
+        [{"content": f"Domain context for: {query}"}]
+        if ctx["stage"] == "context"
         else [{"title": "Feasibility note", "content": "..."}]
     ),
     stages=["context", "enrichment"],
 )
 
 # Normal mode: all tools run automatically at their declared stages
-result = route("battery energy density", LLMClient(),
-               research_tools=[google_patents, web_search])
+result = route("battery energy density", LLMClient(), research_tools=[google_patents, web_search])
 # result.enrichment contains enrichment-stage results
 
 # Deep mode: LLM selects which tools to use
 from triz_ai.engine.ariz import orchestrate_deep
-result = orchestrate_deep("battery problem", LLMClient(), store=None,
-                          research_tools=[google_patents, web_search])
+
+result = orchestrate_deep(
+    "battery problem", LLMClient(), store=None, research_tools=[google_patents, web_search]
+)
 ```
 
 Each tool's `fn(query, context)` receives a search query and a context dict with `{"stage": str}` plus stage-specific data. Return format depends on stage:
@@ -299,7 +339,7 @@ embeddings:
   model: openrouter/qwen/qwen3-embedding-8b  # run `triz-ai reembed` after changing
   dimensions: 768
   request_timeout: 30            # seconds; kept low, litellm triples it internally
-  max_distance: 1.0              # leave out patents farther than this (0-2, 2 keeps all);
+  max_distance: 0.96             # leave out patents farther than this (0-2, 2 keeps all);
                                  # set it yourself for other models, which have no default
 
 database:

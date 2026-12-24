@@ -1,0 +1,1794 @@
+[
+ {
+  "id": "technical_contradiction-1",
+  "method": "technical_contradiction",
+  "problem": "Our epoxy mold compound for a large fan-out package needs more silica filler to bring its CTE down and reduce warpage, but the higher viscosity sweeps bond wires and leaves voids under the die. We need both low warpage and clean filling.",
+  "ideas": [
+   {
+    "title": "Two-compound graded mold cap: wire-safe inner layer, low-CTE outer shell",
+    "description": "Split the encapsulation into two compounds instead of forcing one to be both low-CTE and low-viscosity: dispense a ~100–150 µm inner layer of low-filler (65–70 wt% spherical silica) resin over the die and wire loops at low pressure and B-stage it, then overmold with a 0.5–0.6 mm shell of 88–90 wt% silica compound that is placed over the top rather than driven across the wire field. The inner layer does the delicate filling (no filler impingement, slow front, self-venting around wires and under the die) while the thick outer low-CTE layer, sitting far from the neutral axis, carries the global CTE and warpage requirement. Both layers use the same epoxy–silane chemistry so the interface co-cures without a weak boundary.",
+    "principles_applied": [
+     "Composite materials"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-integrating porous resin veil as a flow diffuser over the wire field",
+    "description": "Replace the permanent silicone/parylene coating with a 50–100 µm nonwoven veil of the same B-staged, filler-free epoxy matrix (70–80% open porosity, fiber diameter 1–3 µm) laid over the die and wire loops before molding; the veil is heterogeneous and compliant, so the advancing EMC must percolate through it and its filler particles lose normal momentum while air escapes through the pores. Because the veil is the same resin system as the compound, it dissolves into and co-cures with the molding compound, eliminating the weak, moisture-prone foreign interface and the added CTE of a silicone layer. It behaves as a thin flexible shell around the wire zone: resin-rich, low-modulus, and a tortuous-path depth filter that damps the front locally.",
+    "principles_applied": [
+     "Composite materials",
+     "Flexible shells and thin films"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Radiopaque-tracer X-ray flow visualization of the real compound",
+    "description": "Keep the actual 85 wt% silica compound and make it observable by adding 0.3–1 wt% of a 2–5 µm high-Z tracer (tungsten or BaSO4 glass) and imaging through a 2–5 mm beryllium or aluminum window in the mold with a 100–160 kV microfocus X-ray source at 30–100 frames/s; the tracer marks the flow front, the Au/Cu wires are directly visible for sweep measurement, and voids appear as low-attenuation pockets including under the die. Using the real rheology avoids the misleading transparent-surrogate approach, and the measured front-velocity and void-location maps are then used to reposition gates and vents, set the ram velocity profile and vacuum level for the high-filler compound.",
+    "principles_applied": [
+     "Color changes"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Bimodal spherical-silica packing to cut viscosity at same loading",
+    "description": "Replace the single-distribution filler with a multimodal blend (e.g., 20-30 µm D50 spherical fused silica plus 0.5-1 µm and 50-100 nm fractions) so fine particles fill the interstices of coarse ones, raising the packing fraction and letting you hit 82-86 wt% at a lower melt viscosity than the current compound. Pair this with epoxy-functional silane treatment and controlled low-shear mixing to prevent agglomeration, and validate with spiral-flow (cm), Brookfield viscosity at 175 °C, and cross-section voiding on a daisy-chain die.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-viscosity/high-Tg resin matrix so less silica is needed",
+    "description": "Reformulate the matrix with a low-melt-viscosity multifunctional epoxy plus a naphthalene or benzoxazine co-resin and a reactive diluent that is consumed during cure, so cure shrinkage and Tg are preserved while spiral flow increases at a given filler load. Because the neat resin CTE is lowered by the aromatic backbone and cure shrinkage is controlled with a toughener/low-stress additive, the target CTE and warpage can be met at a lower filler content, keeping viscosity in a wire-sweep-safe range.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Vacuum-assisted, ram-profile or compression molding for clean under-die filling",
+    "description": "Program the transfer press with a vacuum (<10 mbar) mold cavity and a two-stage plunger profile — slow (2-5 mm/s) first stage to fill the under-die region and encapsulate wires without sweep, followed by a fast bulk-fill stage — while lowering mold temperature ~10-15 °C to extend flow before gel. Alternatively switch to film-assisted compression molding with a ~50 µm release film, which eliminates the long flow path across the wire field and vents under-die volatiles, and confirm with X-ray/SAM void inspection and wire-sweep measurement on the largest body-size variant.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 47
+ },
+ {
+  "id": "technical_contradiction-2",
+  "method": "technical_contradiction",
+  "problem": "In our 800 V SiC inverter, switching faster cuts losses, but the voltage overshoot and EMI then exceed our limits. Slowing the gate drive fixes that and pushes junction temperature too high at peak load.",
+  "ideas": [
+   {
+    "title": "Auxiliary resonant commutated pole for each phase leg",
+    "description": "Instead of shaping the main gate edge, add a small auxiliary resonant commutated pole (ARCP) to each 800 V phase leg using split DC-link film capacitors, two small SiC auxiliary switches, a 0.5-2 uH air-core or nanocrystalline resonant inductor, and a 10-50 nF 1200 V polypropylene film capacitor. The auxiliary circuit resonates the switching node to near zero volts before the main SiC device turns on, so the main transition stays fast and low-loss while dv/dt, EMI, and overshoot are set by the resonant tank rather than by a slow gate. Per-leg trimming keeps the resonance balanced without adding gate resistance, so peak-load junction temperature does not rise to fix overshoot and EMI.",
+    "principles_applied": [
+     "Dynamics",
+     "Local quality",
+     "Mechanics substitution"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Active magnetic cancellation of commutation-loop ringing",
+    "description": "Couple a series injection transformer around the DC-link busbar/commutation loop and drive its secondary from a precharged 1200 V film capacitor through a fast auxiliary SiC switch, timed from the gate command and regulated by a Rogowski-coil di/dt sensor, so the injected bucking voltage cancels the L_sigma di/dt overshoot during the edge. Add an active common-mode cancellation transformer on the DC bus to inject an equal-and-opposite common-mode current, suppressing residual CM EMI without slowing the main gate. This is magnetic field cancellation rather than a dissipative snubber or gate slowdown, so the main SiC edge stays fast and low-loss.",
+    "principles_applied": [
+     "Dynamics",
+     "Mechanics substitution",
+     "Mechanical vibration"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Segmented phase-current steering with per-segment gate and thermal control",
+    "description": "Split the inverter into parallel 3-phase segments or parallel phase legs, each with its own current regulator, local NTC or on-die temperature sensing, and separate gate resistors. At peak load, steer current away from hot or EMI-sensitive segments into cooler segments, and let only the cool, heavily loaded segments use fast gate edges while hot segments run softer edges at reduced current share. Because a hot segment is never asked to carry full current with a slow edge, the fast segments keep switching loss low and the hot segments keep conduction loss bounded, holding junction temperature below the limit without exceeding Vds overshoot or EMI limits.",
+    "principles_applied": [
+     "Dynamics",
+     "Local quality"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Closed-loop active gate driver with per-edge dv/dt and Vds-peak regulation",
+    "description": "Replace the fixed gate resistor with a split-output driver (main + auxiliary MOSFET stages) plus a current-source staging network that injects high gate current only during the first few hundred nanoseconds of the Miller plateau and then tapers off. Sense Vds peaks via an RC-integrator clamp circuit or an isolated Vds divider feeding a small MCU/FPGA comparator loop, and adapt the two-stage gate current on a cycle-by-cycle basis so Vds stays at ~90-95% of the 1200 V rating instead of being limuted to a 'worst-case' slow profile. This decouples edge speed from overshoot and eliminates the thermal penalty paid by a fixed slow gate drive.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Drive down commutation-loop stray inductance so fast edges are inherently benign",
+    "description": "Overshoot scales as L_sigma * di/dt, so attack L_sigma directly: laminated DC-link busbar with decoupling capacitors mounted directly across the module terminals, a low-inductance SiC module with Kelvin-source connections, and short, symmetric phase-leg routing (targeting <10 nH loop per phase). Add a local RC snubber or active Vds clamp across each switch as a hard ceiling for residual spikes. Once the loop is tight, you can keep a fast gate drive and stay under the overshoot and EMI limits without derating switching speed.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Expand thermal headroom and schedule gate speed by load/temperature",
+    "description": "Lower Rth(j-f) so slower edges only cost you where thermal margin is actually scarce: double-sided cooled SiC modules with silver-sintered die attach, directly-cooled pin-fin baseplates or an integrated cold plate, and calibrated junction-temperature estimation from the internal NTC plus Vgs/Vds online sensing. Then use a load-adaptive gate profile where edge rate is reduced only above a thermal threshold at peak load, and kept fast elsewhere, so the junction-temperature limit is met with minimal overshoot/EMI exposure over the mission profile.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Halve the voltage step with a three-level NPC phase leg",
+    "description": "Move from a two-level bridge to an 800 V DC-link three-level NPC (or active-NPC/T-type) phase leg using 650 V-class devices or series-connected SiC, which halves the switched voltage step and hence both the dv/dt-driven EMI and the peak overshoot for a given switching speed. This lets you keep fast switching and low losses while meeting conducted/radiated EMI limits, and is paired with deadtime commissioning to avoid neutral-point imbalance losses. Optionally add spread-spectrum switching-frequency jitter to spread residual EMI peaks below the limit line.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 84
+ },
+ {
+  "id": "technical_contradiction-3",
+  "method": "technical_contradiction",
+  "problem": "Our neurovascular catheter has to be flexible at the tip to get through tortuous vessels, yet stiff enough that the physician's push and torque reach the distal end. Every softer polymer or lighter braid we try makes it buckle or whip.",
+  "ideas": [
+   {
+    "title": "Vacuum-jammed spiral film stack as an internal torque tube",
+    "description": "Replace the granular fill with a dry, sealed annular stack of 6–8 axially/helically oriented high-modulus films (15 µm PET or polyimide, ~0.10 mm total) between the PTFE liner and Pebax jacket, so the jammed stack itself becomes the load-bearing wall rather than relying on particle contact. Evacuating the pocket to about −80 kPa through a dedicated 150 µm integral lumen (kept separate from the flush/aspiration lumen, with a 20 µm porous ePTFE distribution membrane and a coil/braid-supported liner to prevent collapse) develops ~24 kPa interlayer friction, shear-coupling the films and raising bending and torsional stiffness roughly 25–60×; venting to atmosphere restores a floppy tip in well under a second. Anchor the film stack only at the distal tip and the proximal transition so it acts as a floating torque tube in the soft state.",
+    "principles_applied": [
+     "Dynamics",
+     "Parameter changes"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Braid-locked thermoplastic matrix with a dedicated distal heater trace",
+    "description": "Infiltrate a distal 3–4 cm high-angle micro-braid (24–32 wires of 25–40 µm nitinol or stainless) with a tunable-Tg shape-memory polyurethane (Tg ≈ 50 °C, modulus ~1 GPa solid to ~10 MPa rubbery) or a 45–50 °C PEG-based thermoplastic, so the solid matrix turns the braid into a rigid torque tube while the softened matrix lets the fibers scissor and the segment bend like cloth. Heat it with a separate bifilar 12 µm polyimide/Cr-Au resistive strip wound helically over the braid (3–5 V, ≤1.5 W) and a distal thermistor for closed-loop control — never the braid itself, which is electrically continuous and would heat the whole shaft. A 40–60 µm low-conductivity foam outer layer, 2–5 s pulses and blood-flow cooling hold the tissue-facing surface below 42 °C while the matrix reaches ~60 °C.",
+    "principles_applied": [
+     "Dynamics",
+     "Parameter changes"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Hydraulically pretensioned braided sleeve for a pressure-stiffened tip",
+    "description": "Form the distal 3–4 cm as a sealed ~0.1 mm annular saline chamber between the liner and a thin (~30–50 µm Pebax 25D/40D) sleeve over a balanced ±45° micro-braid with welded end rings, fed by a dedicated 120 µm inflation lumen from a standard 0.5–1 MPa indeflator; pressurization puts the sleeve under ~0.5–0.8 N of axial pretension plus hoop tension, so the braid cannot scissor or buckle and the tip straightens and carries torque, while venting leaves a freely bending braid tube whose torsional stiffness is still carried by fiber tension. Choose a ~45° braid so inflation slightly expands rather than constricts the working lumen (accepting ~1% axial shortening), and keep the chamber volume at a few microlitres so a leak is benign. Ozone/oxygen-plasma activation of the Pebax and TPU bladder surfaces gives covalent bonding with no stiff tie layer, keeping the wall thin enough for a 1.3 mm OD / 0.53 mm ID shaft.",
+    "principles_applied": [
+     "Dynamics",
+     "Parameter changes",
+     "Strong oxidants/Accelerated oxidation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Laser-cut nitinol hypotube spine with graded cut pattern",
+    "description": "Replace the uniform polymer shaft with a laser-cut nitinol hypotube that has progressively spaced spiral/chevron kerfs — tight cuts proximally for 1:1 torque and push, opening into wide flex zones over the last 3–5 cm — then reflow Pebax segments (e.g., 72D → 63D → 40D) over it. The metal spine carries axial and torsional load while the soft jacket and open-cut zone provide tip compliance, decoupling torque from softness instead of trading them off.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Variable-pitch coil/braid hybrid reinforcement schedule",
+    "description": "Stop using one uniform braid: specify a reinforcement schedule where the proximal 60–70% carries a high-picks-per-inch flat-wire braid (e.g., 16–32 wire, 60–80 ppi) for torque coupling, transitioning through a coil-braid overlap zone into a variable-pitch coil distally (pitch increasing toward the tip) sized for kink resistance. Low-ppi coil at the tip gives flexibility while the coil still resists ovalization, so you avoid the buckling that a reduced braid density produces.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Thin-wall geometry plus tapered nitinol core wire bonded at the tip",
+    "description": "Keep the distal segment thin-walled and relatively stiff (thin-wall 72D Pebax or TPU) rather than soft and thick, since bending stiffness scales with r⁴ and wall thickness — put the flexibility into geometry and a small coil, not low durometer. Run a tapered nitinol core wire through the distal segment bonded out at the tip to carry push without adding outer stiffness, and pair it with a guide sheath/support catheter to shorten the unsupported column length that causes buckling and whip.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 160
+ },
+ {
+  "id": "technical_contradiction-4",
+  "method": "technical_contradiction",
+  "problem": "On our long-reach boring bar, raising the feed rate to meet cycle time brings on chatter and a poor bore finish. Backing off the parameters restores the finish but we miss takt by about 30%.",
+  "ideas": [
+   {
+    "title": "Active piezo bending-damping sleeve",
+    "description": "Replace the passive tuned slug with a closed-loop active damper: two opposed PZT-5A stacks (about 10 × 10 × 20 mm) bonded into a steel sleeve just behind the insert generate a bending moment, while a tip accelerometer feeds an analog velocity-feedback loop band-passed around the first bending mode. Direct velocity feedback adds damping electronically so the bar can carry the higher feed without a discrete tuned mass; power and signal pass through a rotary transformer or slip ring when the bar rotates.",
+    "principles_applied": [
+     "Dynamics",
+     "Mechanical vibration"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ultrasonic torsional dither at the insert",
+    "description": "Integrate a bolt-clamped torsional PZT transducer and titanium horn into the bar head so the insert oscillates circumferentially at 20–30 kHz with 5–10 µm peak amplitude; this superimposes a cutting-speed modulation that periodically unloads the flank and interrupts regenerative feedback at the high feed. Feed the transducer through a rotary transformer and delete the 1–3 Hz spindle/feed modulation, since the ultrasonic cycle already supplies the periodic action without fighting constant-surface-speed control.",
+    "principles_applied": [
+     "Mechanical vibration",
+     "Periodic action"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-equilibrating twin-insert boring head",
+    "description": "Replace the segmented/supported bar with a rigid two-cartridge head carrying two diametrically opposed inserts at the same bore diameter, with a 0.5–1 mm axial stagger to avoid chip interference. Equal and opposite radial cutting forces close locally through the head instead of bending the long bar, so the lateral chatter excitation is cancelled and the same feed per revolution can be held or increased; dynamic balance and fine radial adjustment keep the forces matched.",
+    "principles_applied": [
+     "Dynamics",
+     "Segmentation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Raise dynamic stiffness: shorten overhang + damp the bar",
+    "description": "Take an impact-hammer FRF at the insert tip to find the dominant chatter frequency and mode, then shorten the stick-out — static stiffness falls with L³, so trimming the overhang from, say, 300 mm to 220 mm roughly doubles stiffness at the same force. In parallel, move to a damped boring bar (tuned-mass-damper or heavy-metal shank) and a hydraulic-expansion/high-grip sleeve to remove collet clearance, with the damper tuned to the measured chatter frequency. Verify with a repeat FRF: you need the first bending mode moved or damped, not just a different coating.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Feed and speed re-selected from a stability-lobe map, not by feel",
+    "description": "Use the measured FRF plus a cutting-force coefficient model (or a dynamics simulator such as CutPro/Milling Dynamics) to generate the stability lobe diagram for the actual bar-in-spindle assembly, then pick the spindle-speed pocket where depth of cut × feed can hit takt while staying under the stability boundary. Long-reach bars have closely spaced, wide lobes, so the win is usually a speed increase into a stable pocket rather than the feed reduction you are currently defaulting to. Confirm by ramping speed in 2–3 % steps at target feed and reading chatter on an accelerometer rather than by ear.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Cut the force required per unit feed, and isolate the finish pass",
+    "description": "Swap to a high-positive-rake, sharp-edge-prep insert with a smaller nose radius and a larger lead/approach angle (or a wiper edge) to drop radial cutting force 20–30 % at the same feed, and use unequal-pitch features or spindle-speed modulation if regeneration persists. Where the cycle time is dominated by stock removal, split the operation: a chatter-tolerant rough pass at target feed leaving 0.15–0.2 mm, then a single light finishing pass at the low feed with a wiper insert — this buys the finish back in seconds instead of the 30 % takt loss.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 89
+ },
+ {
+  "id": "technical_contradiction-5",
+  "method": "technical_contradiction",
+  "problem": "We want our hard-shell suitcase to be lighter, but every reduction in polycarbonate wall thickness gives more cracked corners in the cold drop test. Simply adding the material back puts us over the weight target that sales has committed to.",
+  "ideas": [
+   {
+    "title": "Two-shot selectively toughened shell",
+    "description": "Mold the thin 2.0 mm shell entirely in the standard PC, then use a second injection shot through valve gates to fill only the four corner cavities with a ductile low-DBTT grade (PC-siloxane block copolymer or elastomer-toughened PC, ~1.15 g/cm³, notched Izod ~500 J/m at −40 °C) at unchanged wall thickness, so weight stays at or below target and the cost premium is confined to ~8% of the part area. Do not use short-glass-filled PC at the impact surface, since glass lowers cold elongation; instead terminate the material interface 60–80 mm out in the flat side panel with a 15–20 mm sequential-injection interdiffusion overlap so no weld line or modulus step lands at the corner crown.",
+    "principles_applied": [
+     "Composite materials"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Replaceable internal crush cartridge",
+    "description": "Keep the thin polycarbonate corner skin continuous and uninterrupted, and place a cheap expendable crush block in a molded pocket between that skin and the internal perimeter frame — a ~25 × 40 × 30 mm molded expanded-PP bead or corrugated-PP honeycomb cartridge tuned to a ~3 MPa collapse plateau, backed by a ~60 mm load-spreading pad. On the cold drop the cartridge collapses cell-by-cell at near-constant force over ~15 mm (4–6 J) and spreads the reaction into the frame, so the −20 °C PC skin never sees a local load above its fracture threshold; the crushed block is then popped out and replaced for cents, decoupling shell durability from shell weight.",
+    "principles_applied": [
+     "Cheap short-living objects"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Integrated hydraulic corner damper",
+    "description": "Build a miniature oil damper into each corner: a ~1 cm² piston with 8 mm stroke in a molded PC cylinder filled with ~1 mL of 20 cSt silicone oil (pour point −55 °C, viscosity only about doubles at −20 °C) that must be forced through a ~1.4 mm orifice or tapered slot, with a light return spring to reset it. Slow handling forces bleed oil through easily, but the 5–10 ms drop stroke produces roughly 500 N at the piston (~4 J dissipated as viscous heat), capping the force the thin shell skin sees and converting a single stress spike into a spread, rate-limited load path.",
+    "principles_applied": [
+     "Mechanics substitution"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Corner-localized wall-thickness grading",
+    "description": "Hold the nominal wall at the light target across the flats and side panels, then add material only in the small corner impact zone via molded-in internal corner gussets/ribs and a raised or domed corner pad sized from explicit cold-drop FEA/impact simulation. Because corner area is a small fraction of total surface area, the added grams stay inside the sales weight budget while restoring crack margin exactly where the impact energy concentrates.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-DBTT polycarbonate substitution or blend",
+    "description": "Swap the current grade for one with a lower ductile-to-brittle transition temperature so the same thin wall survives the cold drop: higher-molecular-weight PC, PC-siloxane copolymer, or an impact-modified PC/PBT or PC/ABS blend. Keep tooling and wall geometry unchanged where shrinkage permits, and validate with instrumented drops at the coldest spec temperature plus checks on molded-in stress, weld lines, and annealing/moisture control so embrittlement isn't reintroduced in processing.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Sacrificial corner bumper and geometry change",
+    "description": "Change the corner failure mode from brittle fracture to recoverable deformation by enlarging corner radii, removing sharp internal radii and gate-induced knit lines at corners, and adding a deformable energy-absorbing feature such as a crush lobe, flexure rib, or co-molded/snap-on TPU corner cap. This adds toughness through architecture and a replaceable bumper rather than through wall thickness, so it is largely weight-neutral against the committed target.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 91
+ },
+ {
+  "id": "physical_contradiction-1",
+  "method": "physical_contradiction",
+  "problem": "The underfill for our large flip-chip die has to be thin enough to wick fully through a 30 micron gap in seconds, but stiff and low in thermal expansion once cured. Adding more silica filler gets us the cured properties, but then it stalls partway under the die and leaves voids.",
+  "ideas": [
+   {
+    "title": "Liquid POSS molecular-silica filler",
+    "description": "Replace part of the particulate silica with a low-viscosity epoxy-functional POSS (1–2 nm silsesquioxane cages) so the underfill wicks the 30 µm gap without particle–particle jamming. After fill, the POSS co-reacts into the epoxy network to form rigid silica-rich domains that raise modulus and lower CTE; use about 20–40 wt% POSS and dispense at 40–60 °C.",
+    "principles_applied": [
+     "Separation in Time",
+     "Post-action (delayed stiffening)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Post-fill destabilized high-solids silica suspension",
+    "description": "Flow a high-solids silica slurry whose particles are sterically stabilized with a thermally responsive or cleavable dispersant so it remains low-viscosity at 40–60 °C. After the gap is filled, heat or a deblocking agent removes the stabilization and triggers controlled flocculation into a space-filling silica network, which is then locked by epoxy cure to deliver high-filler modulus and CTE without bimodal packing.",
+    "principles_applied": [
+     "Separation in Time"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Low-temperature glass-frit coalescence after wick",
+    "description": "Dispense a moderate-loading submicron low-melting phosphate glass frit in epoxy, with the frit softening around 150–180 °C, so the slurry wicks the 30 µm gap before any stiffening occurs. After fill, heat through the glass softening range while curing the epoxy so the frit particles soften and form coalesced low-CTE glass necks; this is physical filler consolidation rather than a second chemical cure trigger.",
+    "principles_applied": [
+     "Separation in Time",
+     "Post-action (delayed stiffening)",
+     "Mechanism substitution"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Bimodal spherical silica with silane sizing",
+    "description": "Replace part of the monomodal silica with a bimodal spherical blend, e.g. 1–3 µm plus 50–200 nm particles at ~20–30% fines, and epoxy-silane treat the surfaces to reduce filler–filler friction. This raises the achievable packing fraction enough to keep CTE and modulus while lowering viscosity and yield stress in the 30 µm gap; validate by measuring slit-flow viscosity and capillary wick time at the target loading.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-viscosity resin plus delayed gelation",
+    "description": "Formulate a lower-viscosity resin system using a reactive diluent or low-viscosity cycloaliphatic epoxy, and pair it with a latent catalyst that keeps gelation slow at dispense temperature but cures rapidly after the gap fills. Preheat the die/substrate to 60–80 °C to cut viscosity during wicking, then ramp to final cure so stiffness and CTE match the high-filler target.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Vacuum- and pressure-assisted capillary flow",
+    "description": "Add a controlled pressure differential across the 30 µm gap: dispense at one edge under vacuum applied at the opposite edge, with 10–50 kPa assist and a plasma-cleaned, preheated substrate. Use a corner/edge dispense pattern and staged passes to prevent partial stalls and let trapped air escape, then verify fill with in-line X-ray or acoustic void inspection.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 48
+ },
+ {
+  "id": "physical_contradiction-2",
+  "method": "physical_contradiction",
+  "problem": "The insulating layer between our SiC module and its heatsink must pass heat very well while blocking 6 kV. Making the ceramic thinner lowers thermal resistance but it then fails partial discharge testing and cracks during thermal cycling.",
+  "ideas": [
+   {
+    "title": "Graded ceramic-pillar/polymer composite substrate",
+    "description": "Build a uniform-thickness (0.6–0.8 mm) insulating substrate from vertically aligned, electrically insulating AlN or Si3N4 micropillars (e.g., 50–100 µm diameter) embedded in a compliant high-dielectric-strength silicone or epoxy matrix, with pillar volume fraction graded from ~40–50% under the SiC die to near zero at the perimeter. The pillars provide a low-resistance vertical heat path where the die sits, while the polymer-rich perimeter carries the 6 kV creepage and absorbs CTE mismatch during thermal cycling; the polymer matrix also eliminates brittle ceramic edge cracks and suppresses PD at metal interfaces if edges are radiused. Fabricate by tape-casting or 3D-printing ceramic pillars, infiltrating with degassed polymer, and curing; verify with PD testing at 9 kV and -40 to +150 °C cycling.",
+    "principles_applied": [
+     "Separation in Space (conflicting zones: thin center vs thick perimeter)",
+     "Separation in Space (property/thickness gradient across the object)",
+     "Separation in Space (nested/layered structures with different properties)",
+     "Separation in Space (thin heat-transfer zone vs thick dielectric frame)",
+     "Separation in Space (thick/robust features localized at edges)",
+     "Separation in Space (layered gradient of dielectric robustness toward the perimeter)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dielectric-fluid-immersed thin ceramic with circulated coolant",
+    "description": "Keep the ceramic thin (0.25–0.35 mm tough Si3N4) under the die and immerse the backside and perimeter in a sealed, circulated high-dielectric-strength fluid (e.g., fluorinated ketone or silicone oil) that provides the 6 kV standoff, suppresses PD at the metal–ceramic–fluid triple point, and cools the ceramic by convection. The fluid gap (e.g., 3–5 mm) is a thick dielectric zone that is outside the main heat path because heat crosses only the thin ceramic and then transfers directly to the fluid; a grounded heat exchanger outside the fluid loop removes heat. This avoids a rigid ceramic-to-heatsink bond, so thermal-cycling cracks are eliminated; validate with 9 kV PD testing and thermal cycling of the sealed module.",
+    "principles_applied": [
+     "Separation in Space (conflicting zones: thin center vs thick perimeter)",
+     "Separation in Space (property/thickness gradient across the object)",
+     "Separation in Space (nested/layered structures with different properties)",
+     "Separation in Space (thin heat-transfer zone vs thick dielectric frame)",
+     "Separation in Space (thick/robust features localized at edges)",
+     "Separation in Space (layered gradient of dielectric robustness toward the perimeter)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Corrugated ceramic perimeter bellows",
+    "description": "Form the thin ceramic (0.25–0.35 mm tough Si3N4 or AlN) with a corrugated/rippled rim (3–5 convolutions, 0.5–1 mm amplitude, rounded radii) while keeping the central die-attach area flat and thin for heat transfer. The corrugated rim acts as a compliant bellows that absorbs CTE mismatch during thermal cycling and lengthens the surface creepage path for the 6 kV holdoff, suppressing PD without adding thickness under the die or applying field-grading layers. Fabricate by molding or tape-casting green ceramic with a corrugated die, then co-sinter and radius all edges; verify by 9 kV PD testing and thermal cycling with crack detection.",
+    "principles_applied": [
+     "Separation in Space (conflicting zones: thin center vs thick perimeter)",
+     "Separation in Space (property/thickness gradient across the object)",
+     "Separation in Space (nested/layered structures with different properties)",
+     "Separation in Space (thin heat-transfer zone vs thick dielectric frame)",
+     "Separation in Space (thick/robust features localized at edges)",
+     "Separation in Space (layered gradient of dielectric robustness toward the perimeter)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Graded-thickness / composite ceramic stack",
+    "description": "Build the insulator as a stack: a thin high-conductivity core (e.g., 0.25 mm AlN or Si3N4) for low thermal resistance bonded to thicker edge-reinforced ceramic rims or a graded-porosity periphery that carries the creepage/clearance and field-grading function. This decouples bulk thermal resistance from surface flashover path length so the ceramic can be thin only where heat actually crosses.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Field-graded recessed electrode geometry",
+    "description": "Relocate the failure mode from the ceramic to the geometry by recessing the metallization edge beneath a conformal high-breakdown-coating (polyimide/silicone or glass frit) and adding a resistive-field-grading layer or guard ring at the triple junction. Reducing local E-field at the electrode edge prevents partial discharge initiation, allowing a thinner ceramic to survive 6 kV; verify with FEM E-field simulation and PDIV testing before cycling.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Tough fracture-resistant ceramic with compliant boundary layer",
+    "description": "Switch to a high-fracture-toughness, transformation-toughened ceramic (Si3N4 or toughened AlN/ZTA) rather than Al2O3, and add a thin compliant interlayer (silicone or sintered metal mesh) between ceramic and heatsink to accommodate CTE mismatch. This raises the thermal-cycling crack resistance enough to permit thickness reduction; validate via -40 to +150 C cycling with acoustic/ultrasonic crack detection.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 103
+ },
+ {
+  "id": "physical_contradiction-3",
+  "method": "physical_contradiction",
+  "problem": "Our catheter shaft needs to be stiff so the surgeon can push and torque it from the groin, yet soft enough to follow tortuous cerebral vessels without injuring the wall. Picking a middle durometer gives us a shaft that kinks at the access site and still drags in the distal bends.",
+  "ideas": [
+   {
+    "title": "Continuous crosslink-gradient shaft",
+    "description": "Extrude one radiation-crosslinkable polyurethane tube (0.75–0.90 mm OD, 0.10–0.14 mm wall) with a triacrylate promoter, then pass it through a moving-slit e-beam/UV zone so the proximal 50–60 cm receives about 50–80 kGy and the distal 20–30 cm receives about 5–10 kGy, creating a continuous crosslink-density gradient from stiff to soft with no scarf or heat-fused joints. Co-extrude a thin inner lubricious liner and outer hydrophilic skin around the graded core so the lumen stays slick and the outer surface remains atraumatic.",
+    "principles_applied": [
+     "Place conflicting properties in different spatial zones (property gradient along length)",
+     "Nested/layered structures with different properties per layer",
+     "Place conflicting properties in different spatial zones (proximal braid vs. distal coil)",
+     "Place conflicting properties in different spatial zones (graded inner layer stiffness)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Vacuum-locked scale sheath for proximal shaft",
+    "description": "Replace the proximal braid/coil with a 50–100 µm annular layer of overlapping 25–50 µm PEEK shingles sealed in a thin elastomer bladder and connected to a vacuum lumen; applying about -60 to -80 kPa compresses the shingles into a high-friction interlocked layer, raising proximal bending and torsional stiffness and preventing access-site kinking, while venting lets them slide for catheter advancement. The distal 20–30 cm remains an unreinforced 25–35D Pebax jacket so it tracks the cerebral vasculature atraumatically.",
+    "principles_applied": [
+     "Place conflicting properties in different spatial zones (property gradient along length)",
+     "Use nested or layered structures with different properties per layer",
+     "Place conflicting properties in different spatial zones (proximal braid vs. distal coil)",
+     "Place conflicting properties in different spatial zones (graded inner layer stiffness)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Body-temperature-softening shape-memory core wire",
+    "description": "Run a 0.05–0.10 mm shape-memory polyurethane core wire with a glass transition near 35–40°C in the wall of the distal 20–30 cm, joined to a stainless proximal core; at room temperature the shape-memory wire is glassy and adds pushability, but after a few seconds in blood it softens to a rubbery state so the distal shaft follows tortuous vessels without a stiff metallic core. Seal the shape-memory wire in a thin polyimide sleeve and terminate the stainless core 5–10 cm proximal to the tip so the distalmost segment is polymer-only.",
+    "principles_applied": [
+     "Place conflicting properties in different spatial zones (property gradient along length)",
+     "Use nested or layered structures with different properties per layer",
+     "Place conflicting properties in different spatial zones (proximal braid vs. distal coil)",
+     "Place conflicting properties in different spatial zones (graded inner layer stiffness)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Graded multi-durometer zones with matched braid architecture",
+    "description": "Build the shaft as 4–5 discrete polymer segments (e.g., Pebax 7233 → 6333 → 5533 → 4033 → 3533) joined by 5–10 mm overlap/heat-fused transition joints rather than a single mid-durometer tube, so the proximal 40–50 cm is genuinely stiff and the distal 20–30 cm genuinely soft. Co-vary the reinforcement with the durometer — e.g., 2×2 wire braid at 0.003\" wire with 1×1 (30 ppi) pitch proximally, stepping to fine 40–60 D coil distally — so flexural modulus drops steadily while hoop strength (kink resistance) is maintained by the coil rather than by bulk material stiffness.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Spiral-cut hypotube inner core under a soft jacket",
+    "description": "Replace the reinforced polymer inner shaft with a thin-wall nitinol or 304V hypotube whose distal 25–35 cm is laser-cut with a spiral slot pattern of progressively increasing pitch and depth, giving a continuous, tunable EI gradient with excellent 1:1 torque transmission and no discrete stiff-to-soft joint. Jacket the cut section in 25–40D Pebax or a thin urethane dip so the soft outer surface contacts the vessel wall, while the unslotted proximal section handles push and the access-site kink load; also add a short densely-slotted/braided strain-relief zone right where the shaft exits the sheath hub to eliminate the kink point.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Dense flat-wire coil distal section plus reinforced access-site zone",
+    "description": "Make the distal bends coil-dominated: a tight-pitch flat-wire platinum/tungsten or DFT coil (pitch <0.5× wire width) in a 25–35D jacket resists ovalization and kinking at small bend radii while keeping wall contact soft and atraumatic, and the coil doubles as radiopacity and torque transfer. Pair it with a locally reinforced proximal zone (braid count or a 72D short sleeve at the sheath-exit point) and validate with bench metrics — kink radius, track force in a 3D tortuous phantom, and torque response up to 180° — as the acceptance criteria driving the zone-length split.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 57
+ },
+ {
+  "id": "physical_contradiction-4",
+  "method": "physical_contradiction",
+  "problem": "The boring bar for our 8:1 length-to-diameter operation has to be very stiff to hold bore size but also highly damped so it doesn't chatter. Solid carbide holds size better than steel but still rings at the depths of cut we need, and it chips when it does.",
+  "ideas": [
+   {
+    "title": "Shrunk-on slip bands that prestress monolithic carbide",
+    "description": "Keep the bar full-section cemented carbide (K20, 25–32 mm OD) so bending stiffness is not sacrificed — a 65% core inside a sleeve throws away roughly half of EI — and instead grind 3–4 shallow circumferential grooves at the highest-strain stations (just ahead of the holder and at mid-span) to seat hardened 4140/4340 steel bands 1.5–2 mm thick and 4–6 mm wide, flush with the OD so bore clearance is unchanged, installed with ~0.04–0.07 mm diametral interference or simply drawn up by a tangential preload screw. Each band puts the carbide surface under roughly 40–80 MPa hoop compression, which suppresses the notch and thermal-shock tensile stress that initiates edge chipping, while the ground interface (DLC or MoS2 solid lubricant, radiused band edges) stays locked at small amplitude so no stiffness is lost. Once chatter grows the interface enters micro-slip (~0.1 µm at 20 µm tip amplitude), dissipating on the order of 1 mJ per cycle per band — a broadband, amplitude-gated Coulomb damper that is unaffected by coolant and can be re-tensioned after thermal cycling.",
+    "principles_applied": [
+     "Separation in Scale (Between Parts and Whole)",
+     "Composite Materials",
+     "Preliminary Action (preload/prestress)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Coolant-fed squeeze-film ring damper in the nose",
+    "description": "Replace the loose beads with an untuned inertial ring in a viscous squeeze film: house a tungsten-heavy-alloy (ρ ≈ 18 g/cm³) ring inside an oversized shouldered cavity in the front 25–30 mm of the bar, recessed so bore clearance is unchanged, with 0.08–0.15 mm radial clearance filled with neat cutting oil tapped from the existing through-coolant at 2–5 bar and sealed by small O-rings. Because the ring's inertia keeps it nearly motionless in space while the nose orbits, the film is squeezed every cycle — a Lanchester-type, velocity-proportional damper with no resonant tuning and virtually no added compliance; the short-bearing estimate C ≈ 12πμRL³/c³ with μ = 0.02 Pa·s, D = 20 mm, L = 10 mm, c = 0.1 mm gives ~10⁴ N·s/m against ~4×10³ N·s/m critical, so damping authority is ample. The clearance caps relative motion, so the damping force rises steeply as amplitude grows, giving self-limiting suppression right where bending moment is lowest and displacement is largest.",
+    "principles_applied": [
+     "Separation in Scale (Between Parts and Whole)",
+     "Dynamics (adaptive/amplitude-dependent behavior)",
+     "Flexible Shells and Thin Films",
+     "Dynamics (tunable/adaptive elements)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Passive piezoelectric resonant shunt on the carbide root",
+    "description": "Dissipate chatter in the electrical domain instead of adding a soft layer: grind 4–6 longitudinal flats (0.6–0.8 mm deep, 8–12 mm long) just ahead of the holder — the highest-strain and also the coolest region — bond PZT-5A or PMN-PT plates flush into them, and route the leads through a sealed groove to a passive resonant shunt in the holder (gapped-iron-core inductor of ~1–5 H in series with a resistor of tens of ohms, or a self-powered synchronized-switch diode bridge with a small capacitor) tuned to the measured chatter mode. The monolithic carbide section is untouched in stiffness and mass, yet bending strain is converted to charge and burned in the resistor, typically adding 0.02–0.05 modal loss factor to a bar whose baseline is only ~0.002. Tuning is done after assembly by swapping inductors or switching capacitor banks, and the holder-side mounting keeps the PZT far below its 100–120 °C depoling limit.",
+    "principles_applied": [
+     "Dynamics (adaptive/amplitude-dependent behavior)",
+     "Mediator / intermediate damping element",
+     "Dynamics (tunable/adaptive elements)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Tuned mass damper (internal absorber) boring bar",
+    "description": "Swap the solid carbide shank for a bar whose free end houses a tungsten-heavy-alloy mass on a resilient sleeve, sized so the absorber's natural frequency lands within ~10% of the bar's first bending mode. This converts the bar's single resonance into two low-amplitude peaks and raises effective damping ratio to roughly 0.05–0.15, killing the ring while the heavier steel/WHA body keeps the stiffness needed to hold bore size. Commercial equivalents exist (Silent Tools, Absorber bars), or the mass/elastomer durometer can be tuned on a shaker using a tap test before committing.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Composite/hybrid damped shank with constrained-layer damping",
+    "description": "Build the bar as a carbide or tungsten-carbide core in a carbon-fiber-epoxy overwrap, or bond a viscoelastic layer between the shank and a thin outer constraining sleeve so shear deformation in the layer dissipates strain energy at the chatter frequency. Carbon fiber gives a higher stiffness-to-density ratio than steel (raising the critical L/D) while the viscoelastic treatment adds damping without the brittle ringing of monolithic carbide. Verify the bondline survives coolant and insert-torque loads, and expect the biggest payoff in the 500–2000 Hz band typical of 8:1 bars.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Impact/particle damper plus edge-prep and process changes",
+    "description": "Drill a closed cavity near the tip and fill it with tungsten carbide spheres (particle impact damper) or add a sliding/friction mass, which is inexpensive, temperature-tolerant, and self-tuning over a wide band. Pair it with a honed, chamfered positive-rake insert edge and a reduced depth of cut plus high-pressure through-coolant, since the chipping is a notch-stress/thermal-shock problem rather than purely a stiffness problem. An optional upgrade is an accelerometer-piezo actuator feedback loop for active damping if the passive fix leaves residual chatter at the deepest passes.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 68
+ },
+ {
+  "id": "physical_contradiction-5",
+  "method": "physical_contradiction",
+  "problem": "Our running shoe midsole should be soft on heel strike for comfort but firm at push-off so the runner doesn't lose energy. A foam of intermediate hardness just tests as mediocre on both.",
+  "ideas": [
+   {
+    "title": "Two-pressure welded TPU bladder midsole",
+    "description": "Use a single sealed TPU-film bladder with a welded internal septum instead of a foam-durometer split: a low-pressure heel chamber (~10–15 psi, ~22 mm thick) gives soft heel-strike compression, while a high-pressure forefoot chamber (~30–40 psi, ~14 mm thick) stays firm for push-off. The nested film layers and pressure ratio set the local stiffness, eliminating a foam density boundary or adhesive bond line; validate with peak heel deceleration and forefoot hysteresis tests.",
+    "principles_applied": [
+     "Separation in Space – Spatial Zones",
+     "Layered/Nested Structures",
+     "Separation in Space – Gradient of Properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Prestressed gradient knit sheath over uniform foam",
+    "description": "Keep one uniform soft foam core (e.g., 45 Asker C EVA/PEBA) and grade its effective stiffness with a bonded TPU-coated knit sheath whose stitch density and pretension increase from loose at the heel to tight at the forefoot. The loose heel knit permits local foam compression, while the tensioned forefoot membrane confines and stiffens the same foam during push-off. Tune the knit courses and pretension against heel, midfoot, and forefoot indentation targets.",
+    "principles_applied": [
+     "Separation in Space – Spatial Zones",
+     "Separation in Space – Gradient of Properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Mechanically keyed progressive-contact heel insert",
+    "description": "Mold a shaped soft heel insert (~45 Asker C EVA/PEBA) into a re-entrant, walled pocket in a firm carrier (~60–65 Asker C), using undercut/dovetail walls to trap it mechanically without adhesive. An hourglass or dome profile with controlled clearance lets initial heel-strike compression stay soft, then the bulging insert contacts the pocket walls at ~15–20% strain so stiffness rises progressively and lateral bulging is limited. Validate compression set and cyclic insert retention.",
+    "principles_applied": [
+     "Separation in Space – Spatial Zones",
+     "Layered/Nested Structures",
+     "Separation in Space – Gradient of Properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dual-density co-molded midsole",
+    "description": "Co-inject or overmold a low-density soft heel foam (e.g., ~0.10–0.12 g/cm³ supercritical CO2 EVA/PEBA, 45–50 Asker C) into a firmer forefoot foam (55–65 Asker C) with an overlapping mechanical interlock and a short transition zone placed under the arch, so heel impacts stay cushioned while push-off load sits on the stiff foam. Validate with drop-impact peak-g deceleration and forefoot energy-return (hysteresis) tests on a segmented press, plus peel/cyclic delamination testing of the bond line.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Strain-rate-dependent foam chemistry",
+    "description": "Replace the hardness compromise with a material whose modulus rises with loading rate: a dual-network/ionomer foam, shear-thickening polymer blend, or supercritical-foamed PEBA block copolymer that stays compliant under slow heel-strike compression (~10–50 s⁻¹) but stiffens at push-off strain rates (~100+ s⁻¹). Screen candidate formulations with DMA master curves and split-Hopkinson or instrumented drop tests, then tune crosslink density and cell size so the rate-induced stiffening happens in the 15–25% strain window where push-off energy is lost.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Graded lattice and zoned geometry midsole",
+    "description": "Keep one base resin but spatially grade the structure: vary cell size/wall thickness and local midsole thickness along the length (density gradient ~0.12 g/cm³ at heel to ~0.35 g/cm³ at forefoot) via variable-expansion molding or 3D-printed TPU/PEBA lattices, and add flex grooves or a forefoot-only plate to independently control bending stiffness. Use FEA of heel impact and toe-off pressure maps to place the gradient, then confirm with regional impact-attenuation and mechanical-efficiency testing.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 30
+ },
+ {
+  "id": "su_field-1",
+  "method": "su_field",
+  "problem": "We need to find voids in the underfill beneath flip-chip dies on our production line before they cause solder joint failures. Acoustic microscopy finds them but takes minutes per part and requires water immersion, and our line needs every unit checked in under 5 seconds.",
+  "ideas": [
+   {
+    "title": "Resonant laser-ultrasonic pump–probe with fixed receive array",
+    "description": "Launch a frequency-chirped or pulse-train UV/Nd:YAG laser at low fluence (10–50 mJ/cm²) onto the die backside, or onto a thin carbon-loaded thermoelastic layer, to drive a tone burst through the die into the die–underfill stack around its through-thickness or flexural resonance (0.1–5 MHz). Bonded underfill rings at resonance while voids detune and damp the local response, so a fixed dry-coupled 2D CMUT/PVDF receive array or line-field laser vibrometer captures the whole footprint in one acquisition and compares arrival time, amplitude, and resonance shift to a golden map. This non-contact generation plus parallel reception yields a full-die void map in under 2–3 s without water immersion or a mechanical scan.",
+    "principles_applied": [
+     "Replace uncontrolled field with controllable one",
+     "Use field changes for measurement",
+     "Enhance measurement via resonance",
+     "Use bi-system or poly-system for measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Pulsed speckle-interferometric mode-shape imaging of the resonator",
+    "description": "Press a single large-area PZT plate or ultrasonic horn against the substrate carrier to excite the die–underfill stack at a flexural resonance (50–500 kHz, tens of nm surface amplitude). A pulsed illumination laser and high-speed CMOS shearography/ESPI camera record the full-field out-of-plane mode shape in one or a few milliseconds; voids locally reduce support stiffness and increase damping, creating phase and amplitude anomalies against a golden mode-shape reference. The whole die is evaluated in about 1–2 s with no water, no beamforming array, and no point scanning.",
+    "principles_applied": [
+     "Replace uncontrolled field with controllable one",
+     "Use field changes for measurement",
+     "Enhance measurement via resonance",
+     "Build a detection Su-Field (field + underfill + measurable response)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resonant ultrasonic vibrothermography with lock-in IR imaging",
+    "description": "Couple a single ultrasonic horn or piezo stack to the substrate carrier and sweep 20–200 kHz to find a die flexural resonance, then drive it continuously at that frequency. Cyclic strain concentrates at void edges in the underfill and dissipates as local heat, which a high-frame-rate IR camera (e.g., 640×512 at 500–1000 fps) records phase-locked over ~0.5–1 s. Lock-in phase and amplitude at the drive frequency isolate the defect-generated heating from ambient drift, producing a full-field void map in under 2 s without water or scanning.",
+    "principles_applied": [
+     "Replace uncontrolled field with controllable one",
+     "Enhance measurement via resonance",
+     "Use bi-system or poly-system for measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Inline X-ray laminography with oblique-view void segmentation",
+    "description": "Replace water-immersion SAM with an inline microfocus X-ray system that captures 2–4 oblique 2D projections plus a fast computed-laminography sweep (single rotation or translation sweep, ~1–2 s) to reconstruct the plane of the underfill. Because the low-Z polymer underfill has much lower attenuation than the solder bumps, automated segmentation of the reconstructed slice can flag voids down to roughly 25–50 µm, with the oblique views used to de-shadow bumps from the voids.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Dry-contact ultrasonic phased array (no water immersion)",
+    "description": "Use a dry-contact ultrasonic array: a 2D matrix transducer bonded to a fused-silica/rubber delay-line standoff with a thin dry elastomer couplant pressed against the die backside, electronically scanning the whole die area and electronically gating the echo at the die/underfill interface. This yields a full-field C-scan in 1–2 s with no water, and the same echo-polarity and amplitude thresholds used in SAM can be adapted to classify voids.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "High-speed IR thermography for thermal-resistance anomalies",
+    "description": "Apply flash-pulse or lock-in thermography with a high-frame-rate IR camera: a brief heat pulse on the die produces a transient temperature field, and air voids in the underfill show up as localized anomalies in the lateral thermal diffusion that can be processed in under a second. The method is full-field, non-contact, and suited to conveyor-based inspection, though it requires calibration against known void specimens to set detection thresholds.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 45
+ },
+ {
+  "id": "su_field-2",
+  "method": "su_field",
+  "problem": "We want to know the junction temperature of SiC MOSFETs in a running traction inverter so we can derate before damage occurs. The NTC on the substrate lags by hundreds of milliseconds and misses the hot spikes during motor stall, and we can't open the module or disturb the gate loop much.",
+  "ideas": [
+   {
+    "title": "Gate-synchronized on-state Rds(on) TSEP probe",
+    "description": "Reuse the existing isolated Vds/DESAT sensing path of the gate driver plus the phase-current sensor to take Vds(on) samples inside the PWM on-time, timed a fixed delay after the turn-on edge (well past the blanking interval) and before the next turn-off, so the reading is free of switching-edge ringing and of the deadtime interval. Divide Vds(on) by the simultaneously sampled quasi-DC stall current to get Rds(on) and invert a per-module calibrated Rds(on)(Tj, Id, Vgs) table, correcting for driver/package voltage drops with a two-point offset calibration at low and high current. Keep the gate resistor, gate-loop topology and DESAT threshold untouched; sampling-and-hold plus a low-pass average over several PWM periods yields a 10-100 microsecond latched die-temperature reading per switch.",
+    "principles_applied": [
+     "Replace uncontrolled field with controllable one",
+     "Measure using a Su-Field model",
+     "Use field changes for measurement",
+     "Self-service"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Die-loss observer anchored to the NTC",
+    "description": "In the inverter controller, compute each switch's instantaneous conduction loss (I^2 * Rds(on)(Tj) from the sensed phase current) and switching loss (Eon/Eoff tables indexed by current, DC-link voltage and gate command, scaled by switching frequency and deadtime) at 1-10 kHz. Drive those losses into a per-die Foster RC ladder whose fast first time constants (tens of microseconds to a few milliseconds, calibrated from controlled pulse tests) resolve stall spikes, while the substrate NTC enters only as a slow boundary condition in a recursive Kalman/Bayesian corrector that trims model offset, cooling-medium drift and aging. The chain gives a continuous die-temperature estimate that leads the NTC by hundreds of milliseconds and needs no new sensors.",
+    "principles_applied": [
+     "Use field changes for measurement",
+     "Self-service",
+     "Transition to a chain Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Residual-based spike trip with automatic derating",
+    "description": "Subtract the NTC-propagated substrate temperature from the fast Tj estimate to form a differential residual, and monitor both the residual magnitude and its slope within a sliding window (e.g. 1-2 ms). When the residual or the absolute fast Tj crosses calibrated thresholds, the controller itself issues a torque/current limit or a maximum stall-duration command, using the slow NTC only as a drift-free baseline rather than as the trip signal. This closes a self-regulating loop that derates before the junction reaches the damage limit yet ignores NTC lag and slow ambient drift.",
+    "principles_applied": [
+     "Replace uncontrolled field with controllable one",
+     "Use differential measurement",
+     "Create a self-regulating system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Stall-window Rds(on) TSEP from existing Vds/current sensing",
+    "description": "During motor stall the phase current is quasi-DC, so sample Vds(on) while the SiC MOSFET is fully on using the gate driver’s existing DESAT/Vds sense path or an existing isolated Vds measurement, then divide by measured phase current to obtain Rds(on). Invert a calibrated Rds(on)(Tj, Vgs, Id) lookup table to estimate junction temperature, with offset and blanking calibration for driver and package parasitics. This captures the hot spike directly during the stall event and does not require opening the module or changing the gate loop.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "NTC-anchored electro-thermal observer with fast Cauer network",
+    "description": "Build a real-time loss and thermal observer driven by inverter telemetry such as phase currents, DC-link voltage, modulation index, switching frequency, and gate voltage; compute SiC conduction and switching losses and feed a low-order Cauer/Foster junction-to-substrate thermal model with a fast die/attach time constant. Use the slow NTC only as a boundary-condition measurement in a Kalman filter or recursive corrector so the model tracks long-term drift while still predicting millisecond-scale stall spikes. Calibrate the loss maps and thermal impedance from controlled inverter pulse tests and use the estimated Tj for derating.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Deadtime body-diode Vf TSEP",
+    "description": "Measure the SiC body-diode forward voltage during existing deadtime intervals using phase-voltage sensing and phase-current sensors, sampling Vf at a known current and inverting a calibrated Vf(Tj, If) curve. Because the channel is off during deadtime and the gate driver already defines the interval, this requires only passive high-bandwidth sensing and no gate-loop modification. Use it as a fast Tj probe during stall and as an independent cross-check against Rds(on) or observer-based estimates.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 28
+ },
+ {
+  "id": "su_field-3",
+  "method": "su_field",
+  "problem": "Our nasogastric feeding tube sometimes ends up in the airway instead of the stomach, and nurses need to know where the tip is during insertion at the bedside. X-ray confirmation is slow and exposes the patient, and aspirate pH readings are unreliable for patients on acid suppressants.",
+  "ideas": [
+   {
+    "title": "Retroreflective NIR transillumination marker with locked-in camera readout",
+    "description": "Bond a 1 mm glass corner-cube/bead retroreflector to the tube tip and illuminate the anterior neck/upper chest with a modulated 850 nm LED ring around a small NIR camera using lock-in frame subtraction to reject ambient light. In the trachea the tip sits only ~1 cm deep in an air-filled lumen, so the retroreflector returns a sharp, bright, co-registered spot; once the tip enters the oesophagus it lies 2.5–3.5 cm deep in direct contact with wet mucosa, which refracts and scatters the beam away and collapses the return. A spot brightness plus apparent-depth threshold gives the nurse a real-time airway alarm and automatic insertion-stop before the carina, with no magnetism, ionising radiation or pH dependence.",
+    "principles_applied": [
+     "Add a field",
+     "Use added detectable substance as marker",
+     "Measure using a Su-Field model",
+     "Create a self-regulating system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Encapsulated gas-microbubble acoustic tag with lateral subharmonic reader",
+    "description": "Seal a ~1 mm air-filled Helmholtz micro-cavity (silicone- or glass-shelled microbubble) into the tip so it acts as a passive acoustic resonator, and interrogate it with a dedicated 2 MHz pulse-echo transducer held on the left lateral neck/upper chest, deliberately off the tracheal midline so the air column does not shadow the path. A gas cavity embedded in mucosa rings strongly and emits a coded subharmonic (f/2) and second-harmonic return that plain tissue and the tube shaft do not produce, whereas an intratracheal tag surrounded by air produces no coded return and sits at a shallower time-of-flight gate. The reader therefore outputs a simple go/no-go 'oesophageal signal present' indicator during advancement rather than requiring a trained sonographer or a B-mode image.",
+    "principles_applied": [
+     "Add a field",
+     "Replace uncontrolled field with controllable one",
+     "Transition to micro-level",
+     "Enhance measurement via resonance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Distal bipolar bioimpedance tip probe with gas-versus-mucosa discrimination",
+    "description": "Fit the tip with two 1 mm² platinum band electrodes 5 mm apart, driven by a 10 µA, 20 kHz AC current through thin wires moulded into the tube wall to a battery-powered handheld meter that reads impedance and phase at two frequencies. A tip lying in the air-filled trachea sees a tens-of-kilohm, weakly frequency-dependent load, while a tip in the collapsed, mucosa-lined oesophagus drops to roughly 0.5–2 kΩ with a clear dispersive phase shift, and gastric fluid gives a low-impedance, resistive signature that confirms stomach residence. The meter alarms and halts insertion the moment the high-impedance airway signature appears, using an applied micro-electric field that the surrounding medium itself modifies, with no pH, CO2 or X-ray dependence.",
+    "principles_applied": [
+     "Measure using a Su-Field model",
+     "Create a self-regulating system",
+     "Use field changes for measurement",
+     "Complete an incomplete Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Electromagnetic tip-tracking navigation",
+    "description": "Embed a magnetic/electromagnetic sensor in the tube tip and track it in real time against an external receiver placed on the patient's chest, displaying a path on a bedside screen (the Cortrak-style approach). The clinician sees the tip descend down the oesophagus and cross the diaphragm into the stomach, with an alert if it deviates toward the bronchial tree. This gives continuous insertion-time guidance without ionising radiation and is independent of gastric pH.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Ultrasound plus capnography confirmation",
+    "description": "Use a bedside ultrasound probe to visualise the tube crossing the gastro-oesophageal junction into the stomach, and pair it with continuous waveform capnography or a colorimetric CO2 detector at the tube hub to immediately flag airway placement. Ultrasound confirms gastric position directly, while CO2 detection gives a fast, specific 'not in the airway' check that is unaffected by acid suppression. This requires trained operators and a suitable ultrasound window but uses equipment already common at the bedside.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Sensor-embedded smart tube with pressure/acoustic signature",
+    "description": "Instrument the tube with a distal pressure or acoustic sensor and analyse the signal pattern: oesophageal vs. tracheal placement produces distinct pressure-waveform and breath-sound signatures, which can be classified by an on-device algorithm in real time. A small bedside display flags airway entry before the tube is advanced far, and the same sensor can later confirm gastric residence. This is pH-independent, low-cost at scale, and integrates into existing insertion workflows.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 40
+ },
+ {
+  "id": "su_field-4",
+  "method": "su_field",
+  "problem": "We need to detect a chipped edge on a 0.3 mm end mill during micro-milling of steel molds before it ruins the cavity. Spindle current and our table dynamometer barely register any change at these cutting forces, and stopping for laser tool checks often enough kills cycle time.",
+  "ideas": [
+   {
+    "title": "Non-contact, spindle-locked near-zone AE on the holder shank",
+    "description": "Replace the rotating piezo with a stationary fiber-optic Fabry–Perot AE/vibration probe held 2–5 mm from a smooth band on the tool-holder shank 15–20 mm from the collet, band-passed at 100–500 kHz and sampled at ≥1 MS/s with an encoder once-per-rev index. Demultiplex the signal into per-flute windows and compare each flute's burst energy against the other flute and a 50-revolution moving baseline, triggering on persistent asymmetry or trend onset rather than absolute magnitude. Tune the probe diaphragm/cavity to a known holder–collet mode around 200–300 kHz so chip bursts are amplified while adding no mass, wiring, or unbalance to the rotating holder.",
+    "principles_applied": [
+     "Transition to micro-level",
+     "Measure using a Su-Field model",
+     "Use a field already present in the system",
+     "Enhance measurement via resonance",
+     "Use differential measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Within-run sign-CUSUM fusion of two high-bandwidth channels",
+    "description": "Drop the spindle-current and table-dynamometer channels, which carry no detectable chip signal, and form a poly-system from a spindle-nose AE sensor and a spindle-housing high-frequency accelerometer sampled synchronously with the encoder. For each tooth pass, take the revolution-to-revolution difference of the normalized 100–500 kHz burst energy in each channel, reduce each difference to its sign, and accumulate a two-channel CUSUM; trigger only when both channels show a persistent step in the same direction over N revolutions. This measures change direction rather than magnitude and self-calibrates within the run, so slow coolant, depth-of-cut, and material drift cancel without a trained tool library.",
+    "principles_applied": [
+     "Measure using a Su-Field model",
+     "Use differential measurement",
+     "Use bi-system or poly-system for measurement",
+     "Measure change direction instead of magnitude"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Gated fiber-optic scatter signature of the flute land",
+    "description": "Replace the whole-tool ultrasonic resonance branch, which is too insensitive to a local edge chip, with a non-contact, non-imaging optical scatter probe: a bifurcated 50/50 fiber bundle with a 50 µm core, 850 nm LED, and photodiode, lens-focused to a ~20 µm spot on the flute land near the tip. During a safe non-cutting window such as a rapid/safe-Z move between passes, sample the scattered intensity at ≥1 MHz with encoder gating and compare each tooth's scatter peak or specular/diffuse ratio with the previous revolution and the other flute; a chip changes the edge-scatter peak by tens of percent without producing an image. Wire the trigger into the CNC to retract or flag the tool before the next cavity pass, and gate the probe off during cutting so it does not disturb the cut.",
+    "principles_applied": [
+     "Use field changes for measurement",
+     "Construct a Su-Field model",
+     "Create a self-regulating system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Spindle-nose micro-force sensing",
+    "description": "Mount a high-sensitivity piezoelectric force/torque ring or strain-gauged tool holder at the spindle nose, close to the 0.3 mm cutter, and sample it at ≥100 kHz with a high-bandwidth charge amplifier. Compute per-tooth peak force, tooth-pass harmonic ratios, and flute-to-flute asymmetry; a chipped edge appears as a repeatable imbalance or missing peak, so trigger a retract/alarm before the next pass. Calibrate by intentionally chipping flutes on test tools and machining steel coupons to set thresholds.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "High-frequency AE/vibration signature monitoring",
+    "description": "Install an acoustic-emission sensor or high-frequency accelerometer on the fixture/workpiece near the cavity, sample at 1–5 MHz, and band-pass above machine-noise frequencies. Extract RMS, kurtosis, envelope at spindle/tooth-pass frequency, and band-power shifts; train a baseline anomaly model on new vs. chipped 0.3 mm tools and use it as an in-process stop/retract trigger. Use two sensors if possible to reject coolant and chip-impact false positives.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Stroboscopic coaxial edge vision during non-cut moves",
+    "description": "Add a coaxial machine-vision head with telecentric lens and pulsed LED synchronized to the spindle encoder, so the tool edge can be imaged while the spindle is still rotating during rapid/safe-Z moves rather than stopping for a laser check. Detect edge notches at ~5–10 µm/pixel and inspect every N passes or only after an AE/force anomaly, keeping cycle-time impact low. Validate with a chipped-tool library and CNC-triggered image capture at a repeatable safe inspection position.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 72
+ },
+ {
+  "id": "su_field-5",
+  "method": "su_field",
+  "problem": "We have to find out whether the grout fully fills the post-tensioning ducts in an existing concrete bridge, where voids let the strands corrode. Ground penetrating radar can't see inside the metal ducts, and drilling inspection holes only checks a few points and risks nicking the strands.",
+  "ideas": [
+   {
+    "title": "Two-sided differential transmission radiography with reference normalization",
+    "description": "Mount a collimated Ir-192 gamma source or 450 kV X-ray tube and a digital detector on opposite faces of the web, aligned through the duct cross-section, and step them together along the duct in 50–100 mm increments. At each station compute the transmission ratio against a known fully grouted reference section and an adjacent duct-free chord so concrete cover and metal duct attenuation cancel; a void removes grout from the beam path and appears as a localized attenuation deficit. Use a fan beam, multi-exposure averaging, and mockup calibration to resolve void signatures down to roughly 5–10% of the duct cross-section on webs with two-sided access.",
+    "principles_applied": [
+     "Add a field",
+     "Use field changes for measurement",
+     "Use differential measurement",
+     "Use the void as a substance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resistive strand heating with lock-in infrared thermography",
+    "description": "Connect a low-voltage, current-limited source across exposed strand tails at the anchorages—or use a clamp-on transformer if the strand is grounded—and apply a modulated current so the steel strands act as distributed Joule heaters with a few degrees Celsius rise. A lock-in infrared camera on the concrete surface maps the resulting thermal wave: grouted zones conduct heat from the strand through grout and duct into the cover, while voided zones insulate the strand and produce a distinct phase and amplitude anomaly. Normalize against a known grouted bay and calibrate on a mock tendon using 0.02–0.2 Hz modulation to reject surface heating and locate voids without drilling or guided waves.",
+    "principles_applied": [
+     "Add a field",
+     "Use field changes for measurement",
+     "Use differential measurement",
+     "Transition to a chain Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sensor-locked micro-window cutter with standoff borescope cage",
+    "description": "Advance a coaxial guide sleeve to the duct and use a blunt eddy-current/force-sensing nosepiece to detect the ferromagnetic duct wall and lock the sleeve there; a rotary micro-burr then protrudes only by the duct wall thickness, about 0.5–1 mm, cutting a side window without entering the lumen or reaching the strands. Insert a 0.5–1 mm side-view borescope whose tip carries a small expandable wire cage/standoff that bears on the duct wall and keeps the lens at least 3–5 mm from the strands, giving direct visual confirmation of grout or void. Seal the port with epoxy or cementitious grout afterward; no separate impact-echo or ultrasonic confirmation is required because the borescope directly verifies the local condition.",
+    "principles_applied": [
+     "Complete an incomplete Su-Field",
+     "Eliminate harmful interaction by introducing S3",
+     "Modify S1 or S2 to eliminate harm",
+     "Replace uncontrolled field with controllable one",
+     "Transition to a bi-system or poly-system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Portable backscatter radiography along duct alignment",
+    "description": "Scan a collimated gamma or pulsed X-ray source and backscatter detector along the known duct path on the concrete surface, using density contrast between grout and air to image voids inside the metal duct. Calibrate on a mockup with known void sizes and duct/strand geometry, then use 100–200 mm station spacing and 2D reconstruction to target suspect zones for confirmation.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Ultrasonic guided-wave inspection from anchorages",
+    "description": "Attach a magnetostrictive or piezoelectric transducer to an accessible strand/duct anchor and sweep guided waves over roughly 20–200 kHz, recording reflections and attenuation along the tendon. Grout-filled and voided sections produce different mode conversion and reflection signatures; use time-frequency analysis and mock-tendon calibration to locate voids without drilling.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-frequency ultrasonic transmission tomography across the web",
+    "description": "Place 40–100 kHz ultrasonic transducers in a grid on opposite concrete faces around the duct region and measure travel-time and amplitude through the duct cross-section. Invert the data as a velocity/attenuation tomogram, where air-filled grout voids appear as strong scattering/attenuation anomalies while the thin metal duct remains acoustically penetrable at these frequencies.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 80
+ },
+ {
+  "id": "function_analysis-1",
+  "method": "function_analysis",
+  "problem": "In our flip-chip BGA, the copper heat spreader bonded to the die expands much more than the silicon during thermal cycling and cracks the low-k dielectric layers near the die corners. Thinning the spreader or using a soft, thick thermal interface material pushes junction temperature past our limit.",
+  "ideas": [
+   {
+    "title": "Kirigami/auxetic copper interlayer as a shear-compliant, solid-metal thermal joint",
+    "description": "Keep the thick (1–2 mm) copper spreader for junction-temperature margin, but stop it from dragging the die corners by inserting a 75–100 µm photo-etched copper kirigami foil between die backside and lid: rotating-squares or re-entrant honeycomb cells of 0.3–0.5 mm joined by 30–50 µm hinge necks, sintered or soldered on both faces so there is no slip surface and no polymer. The solid copper squares pass heat straight through (through-thickness k roughly 100–400 W/mK, ~0.01 K/W on a 1 cm² die) while the hinges rotate to absorb the 10–15 ppm/°C differential, cutting corner shear by roughly an order of magnitude; cell geometry is graded fine at the die corners and coarse at the center.",
+    "principles_applied": [
+     "Thermal expansion compensation",
+     "Local quality",
+     "Intermediary"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Neutral-point pedestal lid with machined clearance over the die corners",
+    "description": "Drop full-area bonding and the corner adhesive entirely: machine the rigid Cu lid with a central boss (3–5 mm square, ~0.1 mm proud, spherically crowned face) that is the only die contact, bonded with 25–50 µm sintered silver or indium, and a 50–100 µm machined standoff clearance over the outer 1.5–2 mm corner keep-out zone so the corners see neither shear nor peel. The lid remains full-thickness with no slots or flexures, anchored only to the substrate/stiffener ring, which puts the mechanical interface at the die's expansion neutral point where relative displacement is near zero; lid flatness and perimeter snubbers must hold the clearance through cycling.",
+    "principles_applied": [
+     "Local quality",
+     "Intermediary",
+     "Segmentation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Die-side CVD diamond spreader film that frees the lid to be thin and compliant",
+    "description": "Relocate lateral heat spreading from the lid to the die itself: bond a 50–100 µm CVD polycrystalline diamond plate (isotropic k ≈ 1500–2000 W/mK, CTE ≈ 1–2 ppm/°C, or a diamond/SiC composite plate) directly to the die backside with a ≤25 µm sintered-silver joint, so the layer that touches the low-k corners is nearly expansion-matched to silicon and its shear compliance (t/G about 100× better than a 1 mm Cu lid) keeps corner strain low. The lid then becomes a thin 0.3–0.5 mm Al or Cu cap on compliant perimeter standoffs, or a low-modulus graphite/AlSiC cap, since it no longer carries lateral heat or fights the die's expansion.",
+    "principles_applied": [
+     "Composite materials",
+     "Thermal expansion compensation",
+     "Local quality"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "CTE-matched composite/laminated heat spreader",
+    "description": "Replace the monolithic Cu spreader with a clad or composite lid whose effective CTE sits near 6–9 ppm/°C while keeping thickness and conductivity: Cu/Mo/Cu or Cu/Invar/Cu laminates, Cu-diamond, or AlSiC with a thin (<100 µm) Cu skin for spreading. For the same thickness this roughly halves the shear/peel drive at the die corners, and the thin Cu skin preserves lateral spreading; validate effective CTE and joint strain by FEM plus thermal impedance measurement before committing to a supplier.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Shear-decoupled, thin sliding interface instead of a bonded TIM",
+    "description": "Keep the bond line thin for Tj but stop it from transferring shear: use a 25–50 µm high-conductivity foil (graphite sheet, oxide-free indium, or a liquid-metal-filled thin layer) as a non-bonded/sliding die-to-lid interface, and anchor the lid structurally only to the substrate or stiffener ring at the perimeter. The lid then expands by sliding over the die backside rather than dragging the BEOL corners; confirm contact pressure is maintained by lid flatness/snubber design and check thermal impedance in a stack-level test.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Compliant lid geometry plus corner stress-relief features",
+    "description": "Etch an annular flexure groove or slot ring in the Cu lid just outside the die footprint (or form a pedestal with a thinned compliant neck) so in-plane lid expansion is absorbed locally while the bulk Cu thickness and conductivity are unchanged. Combine this with die-corner rounding/beveling, BEOL corner keep-out zones, crack-stop structures and dummy metal fill, and verify with thermal cycling plus strain mapping (e.g., moiré/DIC) at the die corners.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 67
+ },
+ {
+  "id": "function_analysis-2",
+  "method": "function_analysis",
+  "problem": "The SiC MOSFETs in our 30 kW inverter switch so fast that their dv/dt couples through the module baseplate and causes false desaturation trips in the gate driver. Slowing the edges with larger gate resistors raises switching losses beyond what the cold plate can remove.",
+  "ideas": [
+   {
+    "title": "Balanced replica desat-sense bridge",
+    "description": "Use a balanced, replica desat-sense bridge: route the real high-voltage VDS sense trace beside a matched dummy trace terminated to the local source through an identical RC network, and feed both into a differential isolated comparator. Baseplate dv/dt couples equally into the two adjacent traces and cancels differentially, while the on-state VDS drop remains as the fault signal. Match C0G capacitors and layout to <1 pF imbalance, with both traces guarded and returned only to the local driver reference.",
+    "principles_applied": [
+     "Harmful coupling elimination/shielding",
+     "Reduce parasitic capacitance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Magnetic short-circuit sensing instead of desat",
+    "description": "Replace the VDS desat comparator with a PCB-embedded Rogowski coil or low-inductance coaxial shunt in each phase leg, feeding a wideband integrator/comparator referenced to the gate driver. A real short circuit is detected by phase current or di/dt, while baseplate dv/dt is an electric-field disturbance that a magnetic current sensor rejects inherently. Confirm the fault with two consecutive samples or a short debounce window and then execute a controlled soft turn-off.",
+    "principles_applied": [
+     "Fault confirmation and debounce",
+     "Soft turn-off"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Active common-mode cancellation into desat pin",
+    "description": "Measure the baseplate displacement current with a small wideband current transformer or Rogowski coil on the baseplate ground strap, then inject an equal-and-opposite current into the desat sense node through a fast transimpedance stage and a few-pF injection capacitor. The feedback loop is tuned to the module dv/dt spectrum and nulls the transient at the comparator input rather than filtering or blanking it. Keep the pickup and injection loop very low inductance and place a local high-frequency damping network at the sense node to stabilize the cancellation.",
+    "principles_applied": [
+     "Local high-frequency damping",
+     "Feedback and dynamicity"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Active Miller clamp with dv/dt-triggered staged gate",
+    "description": "Replace the fixed gate resistor with a two-stage driver that switches to a low-impedance gate path only during the Miller plateau, and enable an active Miller clamp (or negative turn-off bias) to sink displacement current through the gate-drain capacitance instead of letting it perturb the gate node. This decouples dv/dt immunity from turn-on/turn-off speed, so you keep low switching loss while holding the gate below threshold during the fast transient.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Desat blanking filter + baseplate shield/return redesign",
+    "description": "Add an RC blanking time and leading-edge noise blanking (propagation delay > 300–500 ns, or dv/dt-triggered blanking inhibit from a small sense trace or the driver's DESAT blanking cap) so the desat comparator ignores the switching transient, while raising VCE(sat)/VDS desat threshold to the actual on-state drop at peak current. Simultaneously reduce the coupling path by tying the module baseplate to a dedicated chassis/low-impedance return and adding a grounded shield layer or common-mode choke on the DC bus to shunt the displacement current away from the gate loop.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Split-output gate resistor + Cgs/Cgd tuning and Kelvin source",
+    "description": "Use separate turn-on and turn-off gate resistors with a split output so the turn-off path stays low impedance (fast, no Miller-induced turn-on) while the turn-on resistor is set just slow enough to bound dv/dt; add a small external gate-source capacitor to lower the effective dv/dt at the gate node. Ensure a true Kelvin source connection back to the driver (minimizing power-source inductance) so the dv/dt-coupled common-source inductance voltage does not appear as a false Vgs, which is often the actual root cause of desat/gate false triggering.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 77
+ },
+ {
+  "id": "function_analysis-3",
+  "method": "function_analysis",
+  "problem": "The peristaltic pump rollers in our extracorporeal blood circuit squeeze the tubing and damage red cells, and hemolysis climbs on runs over six hours. Backing off the occlusion causes backflow and flow readings we can't certify.",
+  "ideas": [
+   {
+    "title": "Valved diaphragm metering cassette",
+    "description": "Replace the roller pump segment with a disposable injection-molded polycarbonate cassette containing a 10 mL silicone diaphragm chamber and wide-bore 10 mm EPDM flap check valves, driven by a reusable magnetic actuator at 1–2 Hz so blood is moved by smooth diaphragm displacement rather than tube pinch. Sealing and metering are separated: the check valves block backflow at low seat stress, while stroke volume is fixed by chamber geometry and verified at startup by pressure–volume calibration. Flow is certified redundantly by a Hall encoder on the actuator and an optical diaphragm-position sensor, so the reading comes from calibrated positive displacement rather than roller occlusion.",
+    "principles_applied": [
+     "Separate sealing from metering",
+     "Counteract backflow directly with a one-way valve, downstream clamp, or anti-reflux element",
+     "Certify flow through redundant independent measurement and disposable calibration"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sequential soft-pad traveling-wave tube pump",
+    "description": "Use a linear pump with 12 rounded 10 mm pads driven by phase-shifted solenoids or pneumatic bellows along a 6 mm ID PTFE-lined silicone tube, so adjacent pads overlap a 20 mm closure zone and a closed septum travels at about 2 Hz. Each pad compresses against a long compliant anvil to only the strain needed to close the lumen, spreading load over the tube wall and avoiding a single sharp roller pinch. At least two adjacent pads overlap closure at every instant to prevent backflow, and flow is certified from redundant pad-position encoders plus a startup stroke-volume calibration.",
+    "principles_applied": [
+     "Segmentation",
+     "Cushioning and local quality",
+     "Reduce cumulative hemolysis by limiting residence time in high-shear zones, lowering pump speed where clinically acceptable, and smoothing pulsation",
+     "Mechanical substitution where feasible"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Two-valve calibrated-volume tube shuttle",
+    "description": "Use two broad-pad pneumatic pinch valves with 20 mm rounded pads pressure-limited to about 40 kPa, separated by a fixed 8 mL tube segment; cycle downstream-closed/fill then upstream-closed/empty so blood is metered as discrete calibrated slugs. A low-pressure compliant bladder or gravity drain empties each slug without roller occlusion, while one valve is always closed so backflow cannot occur. Flow is certified by counting cycles with redundant optical full/empty sensors and an actuator encoder, multiplied by the startup-calibrated segment volume.",
+    "principles_applied": [
+     "Counteract backflow directly with a one-way valve, downstream clamp, or anti-reflux element",
+     "Certify flow through redundant independent measurement and disposable calibration"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-tuning minimal-occlusion with independent flow certification",
+    "description": "Replace the fixed occlusion setting with a per-run auto-calibration that steps the race clearance down until a pressure-decay test shows zero backflow (e.g., <10 mmHg decay over 30 s), then locks at the lowest just-occluding clearance and re-verifies it every 15 minutes as the tube creeps. Decouple flow measurement from occlusion entirely by adding a clamp-on ultrasonic or Coriolis flow sensor downstream of the pump, so the flow reading is certified by an independent physical measurement rather than inferred from roller geometry.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-shear pump head and tubing redesign",
+    "description": "Redesign the occlusion geometry to reduce the shear and dwell time that lyse cells: larger roller diameter, a wider tangential occlusion track (two or three rollers sharing the load), and a race profile that avoids the sharp pinch-and-release at the tube entry. Pair this with tubing of matched ID, lower durometer, and higher fatigue resistance so the same occlusion is achieved at lower compression strain, cutting peak shear stress while staying fully occlusive.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Inline hemolysis sensing with closed-loop control",
+    "description": "Install a real-time hemolysis monitor (optical free-hemoglobin/plasma-discrimination sensor or acoustic scattering cell in the return line) and use it as a feedback signal rather than waiting for periodic lab draws. The controller then uses the measured hemolysis rate to slightly reduce roller speed, minimize stop-start cycling, and back off occlusion within the allowed margin, with an alarm and automatic occlusion bump if backflow risk rises; this makes long-run hemolysis visible and controllable while keeping occlusion certified.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 58
+ },
+ {
+  "id": "function_analysis-4",
+  "method": "function_analysis",
+  "problem": "The built-in spindle motor on our machining center heats the spindle shaft and front bearings, so the tool tip drifts about 30 microns in Z over the first two hours. Long warm-up cycles eat production time, and a bigger chiller has barely helped.",
+  "ideas": [
+   {
+    "title": "Internal shaft coolant annulus",
+    "description": "Machine an annular coolant channel into the spindle shaft wall (or fit a hollow-shaft insert) and feed it through the existing through-spindle rotary union with clean 20 °C coolant at 2–4 L/min, returning through a coaxial 3 mm annulus. This removes heat directly from the rotating shaft near the front bearing instead of only from the stator or bearing housing, with flow trimmed so the shaft does not shrink enough to offset housing growth. The circuit is isolated from cutting coolant and balanced for the spindle's operating speed.",
+    "principles_applied": [
+     "Spatial separation",
+     "Local quality",
+     "Segmentation",
+     "Redistribute coolant flow"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Piezo axial bearing-position actuator",
+    "description": "Integrate a closed-loop piezoelectric ring actuator with a flexure guide and load cell behind the non-rotating front bearing outer ring, giving about ±50 µm stroke and 3–5 kN force while holding bearing preload constant. An RTD on the bearing housing drives the actuator at roughly 1 Hz to physically shift the shaft and tool tip axially by the measured 30 µm drift, without a thermal model or software work-offset. This is a mechanical positioning correction rather than a CNC compensation table.",
+    "principles_applied": [
+     "Feedback",
+     "Dynamism"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Passive negative-expansion bearing-stack compensator",
+    "description": "Keep the design-level cancellation approach and remove the already-suggested motor-loss, preload and lubricant changes: select a shaft/housing material pair and add a passive negative-thermal-expansion compensator in the rear bearing stack, using a ZrW2O8/aluminum composite flexure or bimetal stack with about 100 mm effective length. Size it so its contraction/expansion over the measured 25–45 °C rise produces the equal-and-opposite 30 µm axial motion, then verify the assembled stack on a bench rig measuring Z drift versus bearing temperature.",
+    "principles_applied": [
+     "Thermal-expansion compensation",
+     "Counteract harmful action"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Model-based real-time Z thermal compensation",
+    "description": "Instrument the spindle with RTDs on the front bearing housing, rear bearing, stator, and ambient, plus a capacitive/eddy-current probe near the spindle nose. Characterize tool-tip Z drift against speed/load during a controlled test, then implement a thermal observer in the PLC/CNC that updates a Z work-offset or thermal compensation table every few seconds. This directly cancels the 30 µm drift without waiting for full thermal equilibrium.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Local cooling retrofit at bearing housing and stator",
+    "description": "Add a dedicated coolant jacket or cooling channels to the front bearing housing and stator, controlled by spindle-temperature sensors rather than the chiller supply setpoint, and target the bearing housing at 25 ± 0.2 °C. Add a thermal break/insulation between the motor stator and spindle shaft and verify coolant flow through the front housing, since a larger chiller will not help if heat is trapped locally. This removes the heat before it reaches the shaft and front bearings.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Reduce bearing and motor heat generation",
+    "description": "Audit and correct bearing preload, lubricant type/quantity, and oil-air or grease delivery; where possible retrofit hybrid ceramic bearings and lower-loss spindle lubrication to cut front-bearing heat. Tune the spindle drive for lower idle/standby current and reduce motor losses at the speeds used during warm-up and cutting. Combine this with a short controlled idle/standby thermal strategy only if needed, and validate residual drift with the compensation system.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 88
+ },
+ {
+  "id": "function_analysis-5",
+  "method": "function_analysis",
+  "problem": "The vibration motor in our electric toothbrush shakes the solder joints of the charging coil until some of them crack after a few months. Reducing the amplitude hurts cleaning performance, and the sealed handle leaves no room for bulky damping.",
+  "ideas": [
+   {
+    "title": "Liquid-metal compliant coil joints",
+    "description": "Form each coil-to-PCB termination as a sealed, short liquid-metal micro-hose: a 1–2 mm fluorosilicone boot filled with gallium-indium-tin eutectic bridges a nickel/tungsten-barrier-coated coil lead and a PCB pad, with a crimped ferrule and silicone seal containing the metal. Vibration is accommodated by fluid flow instead of cyclic shear in a solid solder fillet, so the charging coil remains connected while the motor-to-shaft brush-head path is unchanged.",
+    "principles_applied": [
+     "Eliminate or redesign rigid solder joints as load-bearing elements",
+     "Use segmentation and flexibility"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Motor-isolated drive with thin-wall damping",
+    "description": "Mount the motor in a dual-durometer TPE/silicone cradle tied to the electronics/coil chassis while keeping the metal shaft and brush-head coupling rigid, so isolation is placed only in the motor-to-electronics path. Add constrained-layer viscoelastic film to existing handle ribs/wall and a small tuned elastomer mass on the coil/PCB mount to move the PCB/coil resonance away from the motor frequency without adding a damping block.",
+    "principles_applied": [
+     "Decouple the motor from the electronics and charging coil while keeping a rigid, efficient vibration path to the brush head",
+     "Redistribute damping into existing thin spaces",
+     "Tune frequency and resonance",
+     "Preserve cleaning performance through brush-head and shaft design"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Rigid co-potting of coil and PCB",
+    "description": "Bridge the charging-coil bobbin and the PCB with a thin silica-filled UV-cure epoxy or molded PBT rib in existing clearance so the coil and PCB move as one rigid body and the solder pads are not the flexure; a low-modulus silicone fillet only seals the pads. Add a start-up charging-current or coil-impedance check to flag any residual joint crack.",
+    "principles_applied": [
+     "Eliminate or redesign rigid solder joints as load-bearing elements",
+     "Add condition monitoring or design margin"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Compliant pigtail and strain-relieved coil leads",
+    "description": "Replace the rigid coil-to-PCB solder joint with a short flexible stranded or litz-wire pigtail and a deliberate service loop, so vibration-induced displacement is absorbed by the wire rather than the solder. Pot both ends with a low-modulus silicone RTV or UV-cure strain-relief adhesive and keep the solder joints outside the flex zone. This preserves cleaning amplitude while eliminating the joint as the primary load path.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Weldless or spring-contact coil termination",
+    "description": "Move the electrical connection out of the solder-fatigue regime by terminating the coil leads with ultrasonic welding, crimped terminals, or spring-loaded pogo/leaf contacts onto a compliant flex tab. Use a board-to-flex connector or a hot-bar-soldered flex tail located away from the high-vibration coil mass. The goal is a termination that tolerates micro-motion without crack initiation and needs no bulky damping volume.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Decouple the coil mass with thin silicone isolators",
+    "description": "Mount the charging coil on a separate carrier suspended by thin low-durometer silicone pads or grommets, using existing handle ribs or a compliant plastic feature as the spring element instead of adding bulky foam. Tune the isolator stiffness so the coil mass does not follow the motor vibration, reducing strain at the solder joints. Combine this with a larger-pad, J-hook or through-hole joint and epoxy underfill/glob-top as a final fatigue margin.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 94
+ },
+ {
+  "id": "trimming-1",
+  "method": "trimming",
+  "problem": "Our power module stacks a die, two solder layers, a ceramic substrate, a copper baseplate and thermal grease before reaching the heatsink, and the assembly cost is more than the customer will pay. Just deleting the baseplate or thinning the stack makes junction temperature spike under load pulses and cracks the ceramic in thermal cycling.",
+  "ideas": [
+   {
+    "title": "Sintered AMB on copper-boss heatsink",
+    "description": "Delete the baseplate, substrate-attach solder and grease by sintering the Ni-plated backside of a 0.32–0.63 mm Si3N4 AMB substrate directly to a copper-clad aluminum heatsink through a 50–100 µm porous, pressureless-sintered silver layer stencil-patterned into 2–3 mm islands so each island shears independently. A cast-in or coin-forged copper boss (5–10 mm thick, 15–20 mm diameter) under the die footprint supplies the lateral spreading and thermal capacitance lost with the baseplate, holding pulse junction-temperature rise at the original-stack level. The islanded porous silver is the only compliant element and keeps ceramic shear strain below about 3% over the thermal cycle.",
+    "principles_applied": [
+     "Trimming (Rule B) – eliminate copper baseplate, transfer its spreading role to the heatsink",
+     "Trimming (Rule A) – eliminate thermal grease and substrate-attach solder as no longer needed",
+     "Moving the function to another element (lateral spreading reassigned to pedestal/vapor chamber)",
+     "Composite/parameter change – compliant sintered-silver joint as combined CTE buffer and heat path",
+     "Trimming (Rule C) – solder layer eliminated by self-service of mating surfaces",
+     "Trimming (Rule B) – baseplate roles absorbed into the ceramic metallization",
+     "Parameter change – tune copper/ceramic thickness for CTE buffering and spreading",
+     "Trimming (Rule B) – ceramic substrate roles transferred to insulated/heatsink coating",
+     "Trimming (Rule A) – thermal grease eliminated by dry clamped/direct bond interface",
+     "Trimming (Rule C) – solder layers removed via direct die-to-heatsink attachment"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sealed liquid-metal DBC-to-heatsink joint",
+    "description": "Eliminate the baseplate, substrate-attach solder and grease by placing the Ni-plated bottom copper of the AMB substrate directly on a Ni-plated copper-clad aluminum heatsink across a 50–100 µm sealed layer of Ga-In-Sn eutectic (k ≈ 20 W/mK, liquid above about 11 °C). The liquid metal wets both surfaces and flows to absorb CTE shear, so the ceramic is not mechanically constrained by the heatsink, while the ~0.03–0.05 Kcm²/W joint couples the heatsink's own thermal capacitance directly to the die for pulse loads. A machined pocket with a graphite/PTFE perimeter seal, Ni diffusion barrier and small expansion reservoir prevents pump-out and Cu-Ga alloying, and the heatsink's 1–1.5 mm copper cladding plus thick aluminum base supplies spreading.",
+    "principles_applied": [
+     "Trimming (Rule B) – eliminate copper baseplate, transfer its spreading role to the heatsink",
+     "Trimming (Rule A) – eliminate thermal grease and substrate-attach solder as no longer needed",
+     "Composite/parameter change – compliant sintered-silver joint as combined CTE buffer and heat path",
+     "Trimming (Rule C) – solder layer eliminated by self-service of mating surfaces",
+     "Trimming (Rule B) – baseplate roles absorbed into the ceramic metallization",
+     "Parameter change – tune copper/ceramic thickness for CTE buffering and spreading",
+     "Trimming (Rule B) – ceramic substrate roles transferred to insulated/heatsink coating",
+     "Trimming (Rule A) – thermal grease eliminated by dry clamped/direct bond interface",
+     "Trimming (Rule C) – solder layers removed via direct die-to-heatsink attachment"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Press-pack die on insulated heatsink",
+    "description": "Replace the ceramic substrate, both solder layers, baseplate and grease with a press-pack stack: the die is clamped between a self-aligning Mo/Cu top pole piece and a hard-anodized, sealed aluminum heatsink (60–80 µm anodize screened by partial-discharge test, or a 50 µm ceramic-filled polyimide dielectric for above 1 kV), with 25–50 µm soft silver or graphite foil pads at both interfaces. Belleville-washer stacks maintain 2–5 MPa preload through thermal cycling so the dry interfaces slide to absorb die-to-heatsink CTE mismatch without solder fatigue, while the thin dielectric and heatsink bulk provide isolation and spreading. The top pole piece is also the electrical contact, so no wire bonds obstruct the die-top clamping.",
+    "principles_applied": [
+     "Trimming (Rule B) – eliminate copper baseplate, transfer its spreading role to the heatsink",
+     "Trimming (Rule A) – eliminate thermal grease and substrate-attach solder as no longer needed",
+     "Trimming (Rule C) – solder layer eliminated by self-service of mating surfaces",
+     "Trimming (Rule B) – baseplate roles absorbed into the ceramic metallization",
+     "Trimming (Rule B) – ceramic substrate roles transferred to insulated/heatsink coating",
+     "Trimming (Rule A) – thermal grease eliminated by dry clamped/direct bond interface",
+     "Trimming (Rule C) – solder layers removed via direct die-to-heatsink attachment",
+     "Mechanical clamping/prior action – controlled preload preserves the dry interface over cycling"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Baseplate-free pin-fin AMB substrate with direct manifold cooling",
+    "description": "Replace the copper baseplate, grease layer and baseplate-attach solder with an active-metal-brazed Si3N4 substrate whose bottom copper is etched into pin fins, bolted/sealed straight onto a plastic or aluminium coolant manifold. This deletes two thermal interfaces and the baseplate machining/plating cost, while Si3N4's fracture toughness and 3x higher bend strength versus Al2O3 absorb the CTE mismatch that currently cracks the ceramic. Size fin pitch and ceramic thickness (0.32–0.63 mm) against measured pulse thermal impedance before committing to tooling.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Silver-sinter both attach layers and thin the stack",
+    "description": "Swap the die-attach and substrate-attach solders for pressure-assisted or pressureless silver sintering (with a Ag-finished substrate pad), which cuts interface thermal resistance roughly 3–5x and raises the creep/cycling temperature far above solder's 150–180 °C limit. The gained margin lets you thin the ceramic and drop or shrink the baseplate, so junction-temperature spikes under load pulses stay within spec without the mechanical decoupling the thick stack was providing. Qualify with power-cycling (ΔTj) and thermal-shock tests on the new thin stack.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Keep a low-cost stamped baseplate but add a localized transient buffer and double-sided cooling",
+    "description": "Retain the baseplate concept for manufacturability but replace the machined copper plate with a thin stamped/coin-stamped copper or AlSiC plate and insert a copper coin or graphite/phase-change insert directly under each die to add local thermal capacitance against pulse heating. Add top-side cooling (clip or sintered spacer to a second cold plate) so pulse heat has a parallel path and the baseplate/grease layer is no longer the sole bottleneck; this preserves cycling robustness at lower bill-of-materials and machining cost.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 200
+ },
+ {
+  "id": "trimming-2",
+  "method": "trimming",
+  "problem": "The input EMI filter on our 3 kW onboard supply has two common-mode chokes, a differential choke and eleven capacitors, and it takes up a quarter of the board and much of the BOM cost. Every time we pull a part out, we fail conducted emissions somewhere between 150 kHz and 2 MHz.",
+  "ideas": [
+   {
+    "title": "Dual-role controlled-leakage CMC with hybrid CX2",
+    "description": "Replace the discrete DM choke and split CMC stages with a pair of controlled-leakage CMCs—gapped ferrite E-core or split-bobbin—each giving about 5–10 mH CM and 30–60 µH tunable DM leakage. Allocate roughly half the required DM inductance to leakage and the rest to a compact 275 VAC X2 film bank of about 2.2–4.7 µF total, with a bleed resistor sized for ≤1 s to <60 V; X2 capacitance does not set chassis touch current, so leakage-current limits apply only to Y caps. If the tuned leakage creates a DM notch, damp it with a small series RC across one CMC winding rather than restoring a separate DM stage.",
+    "principles_applied": [
+     "Trimming (Rule B: trim DM choke via function consolidation)",
+     "Merging / Consolidation (one magnetic performs CM + DM)",
+     "Spheroidality / Flexible parameters (tunable leakage inductance as design variable)",
+     "Preliminary anti-action (hybrid leakage + CX2 instead of full substitution)",
+     "Trimming (Rule B: trim CMC2; Rule C: trim the CM source itself)",
+     "Trimming (Rule B: trim CX3; Rule A: trim functionally redundant DC-bus Y pair)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Single damped CM choke with source-side CM cancellation",
+    "description": "Delete CMC2 and its associated split Y pair, and raise CMC1 to a single 15–25 mH nanocrystalline toroid damped by a shorted auxiliary turn or winding on the same core loaded with 10–100 Ω, or by a lossy MnZn sleeve. Reduce CM excitation with a balanced split DC link, symmetric boost inductors and copper, and a transformer cancellation winding phased from the switching node with a small series RC amplitude trim. Keep only the AC-side Y pair, sized below the leakage-current limit, instead of adding another Y pair.",
+    "principles_applied": [
+     "Trimming (Rule B: trim DM choke via function consolidation)",
+     "Trimming (Rule B: trim CMC2; Rule C: trim the CM source itself)",
+     "Symmetry / Asymmetry-transition (balanced topology, symmetric currents)",
+     "Dynamization / Damper (RC damping replacing the removed damping pole)",
+     "Removing the source of harmful action (source-side CM cancellation)",
+     "Trimming (Rule B: trim CX3; Rule A: trim functionally redundant DC-bus Y pair)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Split DC-link film bank as HF X shunt and midpoint CM return",
+    "description": "Bond a low-ESL split DC-link film bank—two equal 10–22 µF, 400–450 V halves with ESL below about 10 nH—directly across the bridge DC terminals using a wide laminated busbar and symmetric return so it becomes the rectifier-side X shunt and allows CX3 deletion. Replace the two DC-bus rail-to-chassis Y caps with one Y cap from the symmetric capacitor midpoint to chassis, which shunts CM without converting DM to CM; retain the AC-side Y pair for line-referenced CM.",
+    "principles_applied": [
+     "Trimming (Rule B: trim DM choke via function consolidation)",
+     "Trimming (Rule B: trim CMC2; Rule C: trim the CM source itself)",
+     "Trimming (Rule B: trim CX3; Rule A: trim functionally redundant DC-bus Y pair)",
+     "Prior action / Preliminary placement (relocating and bonding the DC-link cap for ESL)",
+     "Function duplication removal (identify the same function performed by two parts)",
+     "Consolidation of functions onto an existing component"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Reduce the noise source before touching the filter",
+    "description": "Measure CM/DM noise at the filter input, then attack the dominant term: slow the primary switch dv/dt with gate-resistor/active-slew tuning and RC or RCD snubbers on the secondary rectifiers (rectifier commutation typically sets CM noise above ~1 MHz), and enable controller frequency dithering. Recovering 6–12 dB of raw margin at 150 kHz–2 MHz converts several of the eleven capacitors from load-bearing to optional, rather than trying to delete parts from a filter that is already at zero margin.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Map CM/DM mode and layout parasitics with a separator + impedance sweep",
+    "description": "Insert a CM/DM noise separator at the input connector and measure source and load impedances across 150 kHz–2 MHz, then build a filter model that includes capacitor ESL, choke self-resonance and inter-winding capacitance, and Y-cap ground-return inductance. In practice two or three of the eleven capacitors are only compensating for a CM-to-DM mode-conversion path (asymmetric Y-cap return, choke winding capacitance, or an unshielded hot loop), so fixing that asymmetry or the choke's parasitic resonance removes parts without losing attenuation.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Replace part of the passive CM ladder with a hybrid active EMI filter",
+    "description": "Substitute one CM choke plus its associated Y-capacitors with a small current-sense, voltage-inject active EMI filter, which is most effective exactly in the 150 kHz–2 MHz band and can give 20–40 dB CM attenuation in a fraction of the volume; keep a single higher-impedance nanocrystalline CM choke for the >2 MHz region. Pair this with a dedicated small DM choke so the DM and CM stages are no longer sharing the same oversized magnetics, cutting both board area and BOM cost.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 73
+ },
+ {
+  "id": "trimming-3",
+  "method": "trimming",
+  "problem": "Our disposable autoinjector has 23 parts, including three springs, and assembly scrap and cost are too high for the tender we want to win. Merging moulded parts so far has led to creep under the preloaded spring during two years of shelf storage, which changes the injection time.",
+  "ideas": [
+   {
+    "title": "Printed shrink-sleeve multifunction band",
+    "description": "Replace the separate label, inspection window and anti-roll/lockout features with one printed heat-shrink PET/TPU sleeve heat-shrunk onto the front housing/guard; it carries a clear window area, laser-printed identification, embossed anti-roll ribs and a tear-away lockout tab. The sleeve is non-structural and the housing is left unmerged across the drive-spring load path, so no creep-sensitive moulded section is created while several small parts and assembly joints disappear.",
+    "principles_applied": [
+     "Trim Inspection window",
+     "Trim Label",
+     "Trim Guard lockout ring",
+     "Trim Anti-roll/lockout pin"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sleeve-released latch with ribbed plunger guide",
+    "description": "Use the needle guard/activation sleeve's 2–3 mm axial travel to push a POM latch pawl out of a 0.8 mm engagement step on the plunger rod, with a moulded over-centre detent in the sleeve providing retention/return instead of a button and trigger spring. Form three 0.8 mm high axial ribs at 120° on a POM-GF plunger rod to centre the drive spring and prevent buckling, so the separate spring guide and any merged preloaded housing guide are deleted.",
+    "principles_applied": [
+     "Trim Trigger button",
+     "Trim Trigger spring",
+     "Trim Drive spring guide"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Glass-flange spring reaction seat",
+    "description": "Seat the drive spring directly on the existing borosilicate syringe flange through a ground-flat end coil and a 0.2 mm radiused contact ring, so the sustained shelf preload closes through glass rather than the consolidated housing. Use the existing POM-GF plunger-rod flange as the other seat, sized to keep compressive stress below about 4 MPa, and let the housing only capture the cartridge. This eliminates the separate moulded spring seat/washer without adding a creep-sensitive merged housing section or a metal insert.",
+    "principles_applied": [
+     "Trim Spring seat/washer"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Metal insert in consolidated spring load path",
+    "description": "Merge the housing/boss features but mould a stainless-steel spring seat/cage or sleeve into the consolidated part so sustained preload is carried by metal, not polymer. Add a controlled crush rib or bushing at the spring guide to absorb tolerance and reduce polymer stress. Validate with accelerated creep at 40°C/75% RH for two-year equivalent at 3× preload, measuring injection-time shift.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Zero/low-preload shelf state with arm-on-use lock",
+    "description": "Redesign the firing train so the main spring is stored at zero or low preload and is brought to full preload only when the cap is removed or the device is armed. Use a rigid metal or ceramic detent/cam to carry and release the load rather than a moulded polymer ledge. This removes the sustained creep driver while still allowing cosmetic and structural part consolidation.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Consolidate only non-creep-critical parts and keep a separate spring cartridge",
+    "description": "Build a part-by-part load/creep matrix and merge only parts that see no sustained spring stress, such as shroud, cap, needle shield and outer housing features. Keep the spring seat/plunger/guide as a separate creep-resistant cartridge in POM-GF or PA66-GF, with snap-fit and poka-yoke assembly features. Add an in-line spring-force/injection-time check to catch creep-sensitive assemblies and reduce scrap.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 106
+ },
+ {
+  "id": "trimming-4",
+  "method": "trimming",
+  "problem": "The pallet clamping unit on our machining center uses four hydraulic cylinders, a pressure accumulator, proximity switches and a rotary union, and it is our most frequent field failure and a costly subassembly. We need it much simpler, but clamping must hold through heavy interrupted cuts and during a power loss.",
+  "ideas": [
+   {
+    "title": "Stationary over-center toggle clamp through a thrust bearing",
+    "description": "Replace the four cylinders with one stationary spring-applied actuator that drives a central drawbar through a clutch-release-type axial thrust bearing, so no fluid crosses the rotating table boundary. Lock the drawbar with hardened 4140 over-center toggle links (20 mm pins, set about 1° past dead center against a positive stop) so interrupted-cut shock is carried as compression in the links and power loss leaves the clamp locked; a single 2/2 NC valve pressurizes a small annulus to break the toggle and unclamp. A spherical equalizing crosshead on the drawbar distributes the load to the four existing clamp points.",
+    "principles_applied": [
+     "Trim Pressure accumulator (Rule B – function reassigned to self-locking wedge + Belleville spring stack)",
+     "Trim Rotary union (Rule A – no fluid crosses the rotating boundary)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – force distribution reassigned to central wedge/expander linkage)",
+     "Trim Directional control valve / solenoid manifold (Rule B – sequencing absorbed by single spring-return actuator, one 2/2 valve)",
+     "Trim Hydraulic supply lines, hoses and fittings (Rule A)",
+     "Trim Rotary union (Rule A – clamp actuation relocated to pallet, no fluid transfer across boundary; Rule B – to pallet-mounted self-locking clamp)",
+     "Trim Pressure accumulator (Rule B – self-locking/spring clamp holds force mechanically)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – one release actuator serves all clamp points)",
+     "Trim Pressure accumulator (Rule B – spring stack + self-locking taper holds force with no stored hydraulic energy)",
+     "Trim Directional control valve / solenoid manifold (Rule B – single 2/2 valve, sequencing absorbed by spring-return actuator)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – single central actuator)",
+     "Trim Hydraulic supply lines, hoses and fittings (Rule A – hard-piped, manifold-integrated)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Electro-permanent magnetic pallet clamp",
+    "description": "Replace the pallet-resident hydraulic/spring clamp with an electro-permanent magnetic (EPM) chuck in the table that holds the pallet's steel underside with NdFeB permanent-magnet poles, giving zero-power holding through power loss and no hydraulic connection or rotary union at all. Release is a momentary 24 V pulse through the EPM coil at the load station, and clamp confirmation is a flux/reed sensor in the pole plus one switch, eliminating the four proximity switches and all clamp hoses. Design the pole pattern for at least 30 kN total holding force and interlock the pulse so the pallet cannot be released unless fully seated.",
+    "principles_applied": [
+     "Trim Pressure accumulator (Rule B – function reassigned to self-locking wedge + Belleville spring stack)",
+     "Trim Rotary union (Rule A – no fluid crosses the rotating boundary)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – force distribution reassigned to central wedge/expander linkage)",
+     "Trim Hydraulic supply lines, hoses and fittings (Rule A)",
+     "Trim Rotary union (Rule A – clamp actuation relocated to pallet, no fluid transfer across boundary; Rule B – to pallet-mounted self-locking clamp)",
+     "Trim Pressure accumulator (Rule B – self-locking/spring clamp holds force mechanically)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – one release actuator serves all clamp points)",
+     "Trim Proximity switches (Rule B – single mechanical flag + one pressure switch)",
+     "Trim Pressure accumulator (Rule B – spring stack + self-locking taper holds force with no stored hydraulic energy)",
+     "Trim Proximity switches (Rule B – sensing reassigned to pressure switch / actuator-integrated position sensor)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – single central actuator)",
+     "Trim Hydraulic supply lines, hoses and fittings (Rule A – hard-piped, manifold-integrated)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Positive pin-locked single spring clamp with integrated sensing",
+    "description": "Use one spring-applied central drawbar sized for 25 kN clamp load, with a hardened 16 mm transverse locking pin in double shear that drops into a ground groove in the 4340 drawbar at full clamp, so a power loss or seal leak cannot relax the clamp. A single 2/2 NC valve pressurizes an annular release piston that first unloads the spring and then cams the pin out to unclamp. Integrate the valve, pressure switch and drawbar position flag on one machined manifold block and hard-pipe the two remaining runs, replacing the four proximity switches with one pressure/position confirmation.",
+    "principles_applied": [
+     "Trim Pressure accumulator (Rule B – function reassigned to self-locking wedge + Belleville spring stack)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – force distribution reassigned to central wedge/expander linkage)",
+     "Trim Directional control valve / solenoid manifold (Rule B – sequencing absorbed by single spring-return actuator, one 2/2 valve)",
+     "Trim Hydraulic supply lines, hoses and fittings (Rule A)",
+     "Trim Pressure accumulator (Rule B – self-locking/spring clamp holds force mechanically)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – one release actuator serves all clamp points)",
+     "Trim Proximity switches (Rule B – single mechanical flag + one pressure switch)",
+     "Trim Pressure accumulator (Rule B – spring stack + self-locking taper holds force with no stored hydraulic energy)",
+     "Trim Proximity switches (Rule B – sensing reassigned to pressure switch / actuator-integrated position sensor)",
+     "Trim Directional control valve / solenoid manifold (Rule B – single 2/2 valve, sequencing absorbed by spring-return actuator)",
+     "Trim Hydraulic clamping cylinders ×4 (Rule B – single central actuator)",
+     "Trim Hydraulic supply lines, hoses and fittings (Rule A – hard-piped, manifold-integrated)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Single drawbar with self-locking taper and spring-applied clamp",
+    "description": "Consolidate the four cylinders into a single central drawbar clamp with a shallow-angle self-locking wedge/taper (8-12 deg, below the friction angle) so holding force is maintained mechanically even after pressure drops. Use a stack of disc springs (Belleville) to apply clamp force and one hydraulic release port, so a power loss or hose burst simply leaves the clamp locked with no accumulator. Fewer seals, one moving actuator, and the rotary union only carries release pressure intermittently.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Electromechanical self-locking roller-screw clamp with holding brake",
+    "description": "Replace the hydraulic circuit entirely with a servo motor driving a self-locking roller screw (or ball screw with a disc-brake hold), which gives high clamping force, holds position with power off, and is inherently stiff under interrupted-cut shock loads. Mount the drive on the stationary side and couple it through a simple mechanical rotary coupling instead of a hydraulic rotary union, removing the accumulator and most proximity switches. Add a torque/current signature check and an absolute encoder as the clamp-confirm signal, replacing the proximity switches with one reliable measurement.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Standardized zero-point clamping module as a commodity subassembly",
+    "description": "Adopt a commercial, series-produced zero-point clamping module (spring-loaded ball-lock or wedge-slide type, e.g. Schunk VERO-S or Jergens Ball Lock) with integral spring clamping and a single air/hydraulic release, reducing the assembly to one commodity unit per pallet. These are fatigue-tested for machining shock loads, hold mechanically with no stored energy, and eliminate the custom four-cylinder manifold, accumulator, and most switch wiring. Keep only a single clamp/release sensing element and treat the module as a replaceable line-item spare instead of a field-repaired subassembly.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 67
+ },
+ {
+  "id": "trimming-5",
+  "method": "trimming",
+  "problem": "A handheld milk frother we sell for under 10 dollars has 31 parts, and most of the labor goes into sealing the motor, switch and wiring against dishwater. Cheaper one-piece sealed housings we tried could not be opened for rework and trapped condensation that corroded the motor.",
+  "ideas": [
+   {
+    "title": "Gravity-drained labyrinth shaft pass-through",
+    "description": "Keep the motor in an integrally molded dry upper cup and replace the shaft O-ring with an upward-facing molded labyrinth/drip cup around the vertical shaft, plus a flinger vane on the impeller hub and low-point weep slots so water and condensate drain outward by gravity. Use a conformal-coated motor end-bell/commutator instead of a separate motor can seal, and close the housing and battery door with snap-fit labyrinth joints having external drain grooves rather than gaskets. The snap-fit shell remains openable for rework while the motor stays above the drained wet zone.",
+    "principles_applied": [
+     "Trim Motor shaft seal/O-ring",
+     "Trim Motor cover/can seal",
+     "Trim Housing joint gasket/O-ring",
+     "Trim Battery door seal"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Insert-molded busbar spine with snap-fit shell",
+    "description": "Replace the wire harness and connectors with stamped phosphor-bronze busbars insert-molded or snap-locked into channels in one shell half, terminating in spring contact pads at the switch, motor and battery so only the contact pads are exposed in sealed pockets. Mold the motor locating ribs and a POM journal boss directly into the shell, and use integral PP living-hinge/snap-fit features plus separable spring terminals so the unit opens without screws or a separate motor bracket. The assembly reduces to housing, motor, switch element, busbar/contact set and battery contacts.",
+    "principles_applied": [
+     "Trim Wiring harness/connectors",
+     "Trim Screws/fasteners",
+     "Trim Motor mount/bracket",
+     "Trim Bearing/bushing"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Wall-membrane switch with one-way drain battery bay",
+    "description": "Co-mold a flexing TPE/TPU housing-wall membrane over a sealed tactile dome with a molded annular sealing ridge and molded-in switch graphic, so the switch seals itself without a boot, gasket or separate decorative label. Use overmolded/encapsulated stainless battery contacts on a raised island, and replace the sealed battery door with a snap-fit labyrinth door plus low-point silicone duckbill drains that open to release condensation but close under external dishwater pressure. The snap-fit housing still opens for service without breaking a welded or glued seal.",
+    "principles_applied": [
+     "Trim Battery door seal",
+     "Trim Switch boot/membrane seal",
+     "Trim Decorative trim/label"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Magnetic-drive wet/dry separation",
+    "description": "Replace the shaft pass-through and switch penetration with a magnetic coupling: the motor and electronics live in a completely dry, unsealed inner chassis, and torque crosses a thin molded polymer diaphragm to the impeller. Control is done with a sealed Hall-effect/re reed switch actuated by a magnet in the external slide, so no mechanical switch hole or shaft seal exists. This removes the highest-labor sealing operations (wiring grommets, switch boot, shaft seal) and the dry compartment can't corrode from condensation.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Unitized overmolded seal module + snap-fit shell",
+    "description": "Consolidate the separate motor boot, switch boot and wire grommet into one TPE/TPU overmolded insert that is molded onto the wire harness and drops into the housing as a single sub-assembly with one compression bead, replacing 5-7 discrete seals and ~10 assembly steps. Pair it with a two-piece snap-fit (or quarter-turn bayonet) shell using a single reusable silicone face gasket instead of a one-piece glued/ultrasonic-welded can, so units stay fully openable for rework and the gasket/seal module can be replaced. Add molded ribs and datum bosses so the seal compresses by controlled interference without operator judgment.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Vented, condensation-tolerant dry chamber",
+    "description": "Keep a two-piece reworkable housing but add an ePTFE pressure-equalization vent membrane (~1 mm, pennies at scale) in a protected pocket so the sealed cavity breathes vapor in/out instead of trapping it, plus a small desiccant/adsorbent patch and hydrophobic coating on the motor can. Combine with local potting or conformal coating on the motor end-bell and wire-exit only, so moisture that does enter can't reach bare copper or brushes. This lets you loosen seal tolerance (cheaper, faster assembly) while keeping IPX7 and eliminating the condensation corrosion failure seen in the sealed one-piece housings.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 56
+ },
+ {
+  "id": "trends-1",
+  "method": "trends",
+  "problem": "What could the next generation of thermal interface between our large multi-die AI package and its cold plate look like? Die heights differ and the package warps during power cycling, and simply clamping harder cracks dies while a thicker compliant layer adds too much thermal resistance.",
+  "ideas": [
+   {
+    "title": "Hydraulic pressure-equalized liquid-metal micro-bladder interface",
+    "description": "A thin hermetic metal-foil envelope, e.g. 10 µm Cu/Mo skins with Ni/Au barrier, is divided into shallow per-die cells linked by microchannels and filled with Ga-In-Sn; a common reservoir with a relief valve sets internal pressure to ~0.05–0.15 MPa. Clamping displaces fluid between cells so the skins locally deflect 20–50 µm to follow die-height offsets and power-cycle warpage, while every die sees the same low normal stress. The liquid-metal layer plus metal skins keeps the bond line thin and thermally conductive without springs or a thick polymer pad.",
+    "principles_applied": [
+     "Subsystem segmentation / poly-system",
+     "Kinematic or flexible per-die compliance",
+     "Intentional matching to measured warpage"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Capillary-pinned liquid-metal/fiber-felt composite TIM",
+    "description": "A 25–50 µm sintered Ni or Ni-plated Cu fiber felt (70–85% porosity, 5–15 µm fibers) is filled with a reflowable In/Sn or Ga-In-Sn alloy and edge-sealed; Ni/Au barrier plating prevents alloying and migration. The fiber skeleton carries clamp load and bends elastically at low stress, while capillary-held liquid metal fills the pores for conduction and can reflow to re-level locally if the warpage signature changes. This makes one capillary-stabilized composite layer do both jobs, avoiding a separate compliance layer and squeeze-out.",
+    "principles_applied": [
+     "Phase transition / reflowable TIM",
+     "Self-leveling / self-service",
+     "Diffusion barrier protection"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Bonded nanostructured compliant conductor pad",
+    "description": "Use a 25–50 µm pad of vertically aligned Ag/Cu nanowires or Ag-coated CNT forest, with both faces sintered to thin Ni/Au metallization; the aligned columns provide through-plane conduction while their high aspect ratio gives low bending stiffness. Pattern the pad into per-die or height-zone islands and compress 10–20% during assembly so die-height offsets and warpage are absorbed elastically inside the thin conductor. The sintered end caps suppress contact resistance and keep the total interface thin.",
+    "principles_applied": [
+     "Microstructural compliance",
+     "Composite / nanostructured material",
+     "Local quality at the interface"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Segmented, spring-loaded cold-plate pedestals (kinematic force decoupling)",
+    "description": "Replace the monolithic cold plate with independently suspended pedestals per die site, each on flexures or a spring plunger sized so every die sees a fixed, low clamp load (~0.05–0.15 MPa) regardless of its height. Use a measured die height map to set each pedestal's free height, so coplanarity tolerance and power-cycle warpage are absorbed as pedestal stroke rather than as die stress. This lets you keep a thin, high-conductivity TIM bond line (25–50 µm) because compliance lives in the cold plate, not in the interface material.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Die-height-mapped, zoned TIM preforms with local bond-line control",
+    "description": "Build a per-die bond-line thickness map from the measured die heights plus predicted warped hot shape, then dispense or laminate a zoned TIM whose local thickness compensates each site (e.g., laser-cut or mold-profiled pad preforms, or multi-pass dispense with a spacer frame). Add local standoffs or stop-height features per die so the assembly bottoms out at a defined bond line instead of relying on global clamp force. This converts the height spread into a designed-in interface geometry rather than added global thermal resistance.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Liquid-metal or solder TIM with a thin compliant secondary interlayer and barrier metallization",
+    "description": "Use a high-conductivity metallic TIM — Ga-In-Sn liquid metal or a reflowed solder interface — to reach very low bond-line thickness and low bulk resistance, contained by Ni/Au barrier-plated die and cold-plate surfaces to prevent alloying and migration. Place a thin (20–50 µm), low-modulus silicone or metallic-mesh/sinter compliance layer in series at the cold-plate side to accommodate warpage and differential expansion without pumping or squeeze-out. Pair this with a cold-plate contour machined to the predicted warped hot shape so the compliance layer only has to absorb the residual, high-frequency part of the deformation.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 65
+ },
+ {
+  "id": "trends-2",
+  "method": "trends",
+  "problem": "We want to know what the next generation of our 100 kW SiC traction inverter could look like at twice the power density. Just switching faster raises voltage overshoot and EMI, and the bigger filters and snubbers eat up the volume we hoped to save.",
+  "ideas": [
+   {
+    "title": "Resonant energy-recovery commutating pole",
+    "description": "Replace the dissipative snubber with a small auxiliary resonant pole per half-bridge: a 650 V SiC auxiliary switch, a 1–3 µH resonant inductor and a 0.05–0.2 µF 800 V C0G/film capacitor exchange the commutation-loop energy with the DC link so the main switch sees a controlled sinusoidal ZVS edge instead of a clamped overshoot. The resonant pulse is limited to roughly 20–30% of phase current and the L/C are mounted on the module substrate and cold plate, allowing 2x switching frequency with <10% Vds overshoot and reduced high-frequency CM current.",
+    "principles_applied": [
+     "Local quality / integration of functions",
+     "Sharing / integration of functions"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Active DC-link ripple cancellation with an auxiliary SiC leg",
+    "description": "Sense DC-bus ripple current and drive a 5–15 kVA bidirectional SiC half-bridge that injects anti-phase current from a 10–20 µF film capacitor through a small planar inductor into the bus at the dominant 6x-fundamental and switching-ripple frequencies. This lets the bulk DC-link film bank shrink 2–3x while the auxiliary inductor and capacitor are packaged in the laminated busbar/cold-plate channel, leaving only local C0G/PLZT high-frequency decoupling at the module.",
+    "principles_applied": [
+     "Prediction 3: EMI filter magnetics integrated into busbar/housing/cooling structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Motor-integrated CM filter and shared inverter/OBC/DC-DC hardware",
+    "description": "Integrate the machine-side common-mode choke as planar copper turns on the motor terminal block or stator end turns and use the motor housing plus HV shield as the controlled CM return, eliminating a separate Y-capacitor and choke enclosure. Share one DC-link film bank and one pin-fin cold plate across the inverter, OBC and DC-DC so filtering and thermal hardware are counted and packaged once at the vehicle-system level.",
+    "principles_applied": [
+     "Prediction 6: Supersystem co-design with motor, DC-DC, charger, cooling/shielding"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Multilevel / interleaved legs to decouple speed from noise",
+    "description": "Move from a 2-level 800 V H-bridge to a 3-level ANPC or flying-capacitor leg using 650 V-class SiC dies, or interleave two 50 kW phase legs 180° out of phase: both halve the voltage step per commutation (roughly halving dv/dt-induced CM current) and double the effective ripple frequency, so the DM choke and DC-link cap shrink instead of grow while switching speed goes up. Model the trade explicitly: at 2x f_sw and half the step size, required L·C product drops ~4x for the same ripple, which is the volume budget you need.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Planar 3D power module with <5 nH commutation loop and a closed-loop active gate driver",
+    "description": "Eliminate the external snubber by attacking the source of overshoot: sinter the SiC dies onto a DBC with decoupling capacitors placed directly across the half-bridge on a laminated/PCB-embedded busbar, targeting a power-loop inductance below 5 nH so V_overshoot stays acceptable at 2x dv/dt. Pair it with a two-level turn-off / closed-loop dv/dt gate driver that senses V_DS and adjusts gate current per edge, letting you independently set switching loss and EMI rather than trading one for the other.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Active EMI cancellation plus filter magnetics integrated into the cold plate",
+    "description": "Replace the bulky passive CM choke with a sense-and-inject active EMI filter (current-transformer pickup + push-pull injection stage) that cancels low-frequency CM noise, cutting CM choke volume 50–70%, and wind the remaining DM/CM magnetics as planar structures sharing the DC-link capacitor housing. Recycle the freed volume into double-sided direct cooling (sintered die, pin-fin/jet-impingement cold plate) since doubling power density doubles loss density, and add spread-spectrum or variable-frequency PWM to relax the filter corner requirements.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 59
+ },
+ {
+  "id": "trends-3",
+  "method": "trends",
+  "problem": "What should the next generation of insulin infusion sets look like if we want patients to wear one for two weeks instead of three days? Insulin absorption becomes erratic and the site gets inflamed well before then, and a stronger adhesive or a more stable insulin alone does not fix that.",
+  "ideas": [
+   {
+    "title": "Sequential site-indexing carousel patch",
+    "description": "A low-profile patch stays adhered for 14 days while a rotating carousel above the skin holds five sterile 6 mm 30G stainless cannulae on a 20 mm circle; a cam/ratchet driven by the pump motor inserts one cannula and retracts the previous one every 72 hours through a rotary manifold. Each tissue site therefore sees only about three days of delivery and is then allowed to heal, while the adhesive is never disturbed and no simultaneous multi-port flow or per-branch sensing is needed. The hub, silicone septa, cannula guide, and miniature cam can be molded and assembled from standard medical polymers and cannula stock.",
+    "principles_applied": [
+     "Segmentation",
+     "Local Quality"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ultrasonic anti-fouling cannula with replaceable reservoir",
+    "description": "A 14-day patch holds a short 6 mm 30G stainless cannula as an acoustic waveguide, with a 6 mm PZT disc at the hub driven intermittently at about 1 MHz and 100 mW/cm² for 60 s every 4 hours; the resulting acoustic microstreaming at the tip disrupts protein/fibrin adsorption and biofilm before a fibrous sheath forms and helps disperse insulin locally. The insulin reservoir and fluid path are a replaceable module that snaps onto the permanent patch, so the tissue interface is renewed without replacing the whole set. This avoids drug-eluting chemistry and uses low-intensity pulsed ultrasound within established safe exposure ranges.",
+    "principles_applied": [
+     "Periodic Action",
+     "Nested Doll",
+     "Prior Counteraction"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Feedback-controlled micro-aspiration of the cannula interface",
+    "description": "A dual-lumen 27G cannula has an insulin lumen and a porous-tip suction lumen connected to a 2–4 mL pre-evacuated spring-loaded waste reservoir that draws about 5–10 µL/h of interstitial fluid from around the tip, continuously clearing cytokines and fibrin precursors instead of letting a stagnant fibrous pocket form. An inline pressure/impedance sensor detects early tip fouling and the pump electronics increase suction or trigger a brief flush, while the same signal informs delivery adjustment and patient alerts. The delivery and clearance functions are merged into one cannula, so the approach is single-site and does not rely on distributed ports or drug elution.",
+    "principles_applied": [
+     "Feedback",
+     "Merging"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Drug-eluting interface that blunts the foreign-body response",
+    "description": "Build the cannula/cuff to slowly release a localized anti-fibrotic or anti-inflammatory agent (e.g., a steroid or a NO-releasing/zwitterionic hydrogel layer) over the full 14 days at sub-systemic doses (tens of micrograms total), so the fibrotic capsule and macrophage cuff never form at the tissue-cannula boundary. The release kinetics should be tuned to the FBR timeline (peak in days 1-3, sustained low level thereafter) rather than an initial burst.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Soft, tissue-anchored, micromotion-decoupled cannula",
+    "description": "Replace the stiff Teflon tube with a low-modulus, kink-resistant cannula that is anchored in the subcutis by a porous or threaded cuff allowing tissue apposition, and mechanically decouple the skin exit point (compliant strain relief / floating port) so every skin stretch does not shear the subcutaneous interface. Removing micromotion attacks the dominant driver of both chronic inflammation and erratic absorption without relying on stronger adhesive.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Distributed multi-port micro-infusion with site-health sensing",
+    "description": "Use a small patch with several short, spread-out micro-cannulae (or a membrane-diffusive side-wall rather than a jet at the tip) so each location carries a fraction of the flow and local insulin concentration stays low, and add impedance/temperature sensing in the ports so the pump detects early occlusion and shifts dose to healthier ports. This makes absorption a sum of many benign interfaces rather than one stressed site, and gives a built-in detection signal before failures become clinically visible.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 70
+ },
+ {
+  "id": "trends-4",
+  "method": "trends",
+  "problem": "What could the next generation of our five-axis mill for thin-walled titanium parts look like? Chatter and part deflection force us to cut far below spindle capability, and making the machine heavier and stiffer does nothing for a wall that is itself flexible.",
+  "ideas": [
+   {
+    "title": "Vacuum-jammed conformal support mattress",
+    "description": "Replace the tombstone under the thin wall with a conformal mattress of 10–20 mm pitch cells: each cell is a polyurethane bladder filled with 0.5–1 mm ceramic beads that locks into a rigid support post when its vacuum port is evacuated, and each zone carries a piezo stack at the contact tip for local damping and 20–50 µm trimming. The CNC program locks and damps only the zones under the instantaneous tool contact, giving a stiff local nest where wall compliance peaks while the rest of the bed remains compliant and light.",
+    "principles_applied": [
+     "Prediction 2 — distributed, reconfigurable actuator array instead of one rigid fixture",
+     "Prediction 7 — infinite stiffness only where and when needed",
+     "Segmentation / Local quality",
+     "Flexible instead of rigid (principle 15)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Electronically scanned magnetorheological backing plug",
+    "description": "Behind the thin wall, a 2–5 mm polyurethane bladder filled with carbonyl-iron magnetorheological fluid (1–10 µm particles in silicone oil) is stiffened only where an array of 15–25 mm pitch electromagnets creates a 0.3–0.8 T field spot; the field spot is scanned electronically along the toolpath so a 20–40 mm semi-solid support plug follows the cutter with no moving counter-head. The same field-stiffened plug provides squeeze-film damping, and the coil current is phased with cutter position to keep the support under the cut rather than over the whole wall.",
+    "principles_applied": [
+     "Prediction 1 — actively controlled dynamic stiffness at the tool-workpiece interface",
+     "Feedback (principle 23)",
+     "Prediction 1 — dynamic stiffness concentrated at the tool-workpiece interface"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Laser-softened variable-helix cutting",
+    "description": "Use a compact 1–2 kW fiber laser with a coaxial nozzle to heat a 2–5 mm spot immediately ahead of the cut to roughly 400–600°C, lowering titanium shear strength and cutting force, while a variable-pitch/variable-helix end mill spreads tooth-passing harmonics and disrupts regenerative phase; a cold-gas shroud keeps the thin wall from global heating. The process attacks the excitation at the shear zone, so wall deflection and chatter drop without adding mass or an active toolholder damper.",
+    "principles_applied": [
+     "Prediction 5 — active/tunable damping toolholders, variable-helix geometry, ultrasonic or laser assistance",
+     "Principle 25 — self-service / counteracting the excitation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dual-head counter-supported cutting",
+    "description": "Mount a small, fast secondary stage opposite the main spindle that carries a rolling or low-friction support foot (or low-force finishing head) following the same toolpath mirrored through the wall, closing the force loop across a few millimeters instead of the machine bed. The wall's local stiffness then becomes a function of the support gap and contact compliance rather than wall span, and the two heads share one kinematic model with a live force/deflection loop regulating support preload. This turns the flexible wall into a locally rigid, lightly preloaded beam without adding mass to the machine.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Active tool-side damping and online stability tracking",
+    "description": "Replace passive mass with a smart tool holder: piezo stack for active damping of the tool/arbor modes, embedded accelerometers and a spindle force estimator, driven by a 1–2 kHz controller that runs chatter-lobe identification and schedules spindle speed, feed and harmonic/SSV modulation in real time. A digital twin updated from each cut tracks the changing dynamics as the wall thins and overrides feed where predicted wall deflection exceeds tolerance. The machine is specified for sensing, actuation bandwidth and open controller interfaces, not for static stiffness.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Light, high-bandwidth micro-stage with low-force cutting",
+    "description": "Split the architecture into a slow, simple truss base for global positioning and a compact 5-axis parallel micro-motion stage (Stewart/hexapod, ~50 mm travel, >150 Hz closed-loop bandwidth, transparent remote-center compliance for small tools) that executes all fast corrections at the tool tip. Pair it with 4–8% radial-engagement milling using slender small-diameter, variable-pitch tools, cutting forces drop by roughly an order of magnitude so the required structural loop shrinks and the process is deliberately kept inside stable, low-deflection lobes. The lightweight machine is then a consequence of the process choice, not a compromise on it.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 65
+ },
+ {
+  "id": "trends-5",
+  "method": "trends",
+  "problem": "We make cordless stick vacuums and want to define the next generation that cleans deep carpet as well as a mains upright at the same weight and runtime. Raising motor power drains runtime, adds noise, and makes the head stick to the carpet.",
+  "ideas": [
+   {
+    "title": "Force-balanced diaphragm nozzle",
+    "description": "Replace continuous bypass bleeding with a rolling-diaphragm pressure-balance piston whose effective area matches the nozzle slot area (e.g., 25–35 cm², 8–12 mm stroke, silicone-coated fabric diaphragm). A filtered sense line connects nozzle low pressure to the diaphragm chamber so ambient pressure cancels 80–90% of the suction down-force, while a light spring and compliant elastomer lip hold the seal and a small trim bleed stabilizes airflow. The fan can then run at high static pressure for deep extraction without pulling the head down onto the carpet.",
+    "principles_applied": [
+     "Prediction 1 — pressure-equalized floating head, compliant seal, controlled bypass",
+     "Prediction 1 — controlled bypass to preserve sealing without lock-down"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resonant fibre-fluffer with high-pressure extraction",
+    "description": "Use a resonant flextensional piezo or voice-coil bar driving carbon-fibre/PET tines at 100–150 Hz and 0.5–1.5 mm stroke to flex carpet pile and throw embedded soil into the airstream, avoiding the unrealistic 200–300 Hz/1–2 mm contact beater. Pair it with a two-stage centrifugal blower of about 15–18 kPa shutoff and 6–10 L/s, plus a small exhaust-driven Coanda ejector after the nozzle to maintain transport flow, smooth diffused ducting, and Helmholtz/muffler damping; a calibrated bleed caps seal force.",
+    "principles_applied": [
+     "Prediction 1 — pressure-equalized floating head, compliant seal, controlled bypass",
+     "Prediction 2 — decoupled mechanical dirt release and high-static-pressure extraction",
+     "Prediction 1 — controlled bypass to preserve sealing without lock-down"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Vortex-ring synthetic-jet carpet fluidizer",
+    "description": "Integrate piezo-driven synthetic-jet cavities along the nozzle lip—about 25–35 mm diaphragms, 2–5 mm orifices, 60–150 Hz, 10–20 m/s zero-net-mass-flux vortex rings—to penetrate the pile and fluidize embedded soil with low mean suction, so the main fan runs at low pressure and the head cannot lock down. A lightweight controller tunes frequency and stroke to carpet type, while dock-side floor-map learning preloads the jet waveform and fan setpoint for each room.",
+    "principles_applied": [
+     "Prediction 3 — closed-loop adaptive control (pressure, airflow, current, brush load, floor type)",
+     "Prediction 5 — supersystem dock integration and floor-map learning"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Agitation-first carpet head",
+    "description": "Shift cleaning energy from fan to a direct-drive, torque-controlled brushroll: counter-rotating bristle and soft rollers at 2-4k rpm, with current-limited boost only when carpet load is detected. Pair this with a pressure-limited floating seal and spring bypass so the head cannot lock down; deep-carpet soil removal rises without raising fan power or runtime.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Flow-sensed adaptive power with peak shaving",
+    "description": "Add differential-pressure and flow sensing in the head, then use a closed-loop controller that lowers fan rpm as seal pressure rises while increasing brush torque, keeping average battery draw fixed. Use a small supercapacitor or hybrid pack for transient brush boosts and a noise-limited fan ceiling; weight and runtime stay unchanged because peak power is shaved rather than continuously increased.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-loss airpath and acoustic damping",
+    "description": "Redesign the fan, cyclone, and ducting for lower pressure drop using a backward-curved high-efficiency impeller, larger smooth ducts, low-dp multi-cyclone, and a Helmholtz/muffler path to cut tonal noise. This delivers mains-like airflow at lower rpm, while a calibrated bleed slot in the carpet head limits stick-down and stabilizes flow.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "checked": true,
+  "patents": [],
+  "seconds": 88
+ }
+]

@@ -64,6 +64,7 @@ def _analyze(pair, store=None, research_tools=None):
     llm.extract_contradiction.return_value = ExtractedContradiction(
         improving_param=pair[0], worsening_param=pair[1], reasoning="r", confidence=0.9
     )
+    llm.check_ideas.side_effect = lambda _, ideas: SolutionDirectionBatch(directions=ideas)
     llm.generate_solution_directions.return_value = SolutionDirectionBatch(
         directions=[SolutionDirection(title="T", description="D", principles_applied=[])]
     )

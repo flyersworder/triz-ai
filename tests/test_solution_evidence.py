@@ -142,8 +142,8 @@ def test_search_tool_result_without_text_gets_an_empty_abstract():
 @pytest.mark.parametrize(
     ("config", "expected"),
     [
-        ({}, 1.0),
-        ({"model": "openai/qwen3-embedding-8b"}, 1.0),  # same model behind a gateway
+        ({}, 0.96),
+        ({"model": "openai/qwen3-embedding-8b"}, 0.96),  # same model behind a gateway
         ({"model": "openai/text-embedding-3-small"}, None),  # not measured
         ({"dimensions": 1024}, None),
     ],

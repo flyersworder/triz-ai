@@ -48,8 +48,9 @@ class AnalysisResult(BaseModel):
 
     # Common across all methods
     patent_examples: list[dict] = []
-    solution_directions: list[dict] = []
-    suggestions_error: str | None = None  # Why there are no solution directions
+    solution_directions: list[dict] = []  # route() adds "kind": "inventive" or "practical"
+    suggestions_error: str | None = None  # Why there are no solution directions from TRIZ
+    practical_error: str | None = None  # Why there are no practical ones
     enrichment: list[dict] = []  # Data from enrichment-stage research tools
     details: dict = {}  # Tool-specific data
 
