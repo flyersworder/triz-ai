@@ -1,0 +1,1816 @@
+[
+ {
+  "id": "semi-1",
+  "method": "su_field",
+  "problem": "After copper CMP on our 300 mm wafers we get residual metal films only a few nanometres thick between dense lines, and they cause leakage that shows up weeks later at electrical test. Optical inspection cannot tell them apart from the underlying pattern, and e-beam review is far too slow to cover a whole wafer.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Quench-contrast fluoropolymer overcoat with layout-subtracted whole-wafer scan",
+    "description": "Spin-coat a 3–8 nm rinseable fluoropolymer film doped with a red/NIR dye so the dye sits within roughly 5 nm of the wafer surface, where Cu-induced FRET/electron-transfer quenching is strong; a brief dilute acetic-acid/DI rinse can expose Cu before coating. A fast line-scan fluorescence imager then maps local dark anomalies in dielectric gaps after layout masking or die-to-die subtraction, and only those coordinates go to e-beam/EDS confirmation.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Add an additive that is easy to detect",
+     "Combine several measuring systems",
+     "Make the action strong only in selected zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-quenching Cu-selective turn-on stain for isolated residue",
+    "description": "Apply a self-limiting Cu(I)-selective turn-on chelator monolayer, such as a BODIPY-thioether or rhodamine-hydrazide stain, after brief oxide removal; on continuous Cu lines the bound dye is densely packed and self-quenches, while sparse few-nm Cu residue in dielectric gaps remains brightly fluorescent. Confocal or axially rejecting fluorescence line-scan imaging with die-to-die/layout subtraction flags speckle and bridging in the gaps, which are then confirmed by e-beam/EDS.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Add an additive that is easy to detect",
+     "Combine several measuring systems",
+     "Make the action strong only in selected zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Layout-adaptive Fourier-notch dark-field screening",
+    "description": "Use DUV off-axis coherent illumination, about 266 nm, with a pupil-plane spatial light modulator that places notches at the diffraction orders of each known line pitch, so periodic array scattering is blocked while non-periodic scattering from few-nm Cu residue in the gaps reaches a high-NA dark-field detector. A phase-stepped structured-illumination variant at the line-pitch frequency with lock-in demodulation can provide the same background suppression; the fast scan flags die coordinates for targeted e-beam/EDS review.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Combine several measuring systems",
+     "Make the action strong only in selected zones",
+     "Give the field a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Selective post-CMP buff plus Cu-selective clean",
+    "description": "Add a low-downforce final buff step using a high Cu-to-barrier-selectivity slurry to remove the last 5–10 nm of residual Cu between dense lines, then follow with a dilute citric-acid/H2O2 or similar Cu-selective wet clean and megasonic rinse. Qualify the step on dense-line test wafers using TXRF for total Cu and comb leakage structures for electrical response, and monitor CMP pad/conditioning drift to keep the removal repeatable across 300 mm.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Whole-wafer non-contact leakage mapping on comb structures",
+    "description": "Place dense-line Cu comb/serpentine test structures in scribe lanes or drop-in die locations and measure them with a corona-Kelvin or capacitive-coupling non-contact electrical metrology system. Corona charge deposited over the comb decays faster when residual metal bridges the lines, so a full-wafer surface-potential map can flag leaky dies in minutes without e-beam review. Correlate the map to weeks-later electrical test to set a leakage threshold and use it as an inline release gate.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Laser-scanning OBIC/OBIRCH on dense-line arrays",
+    "description": "Use a high-speed laser scanner to illuminate or locally heat dense-line test arrays while measuring photocurrent/voltage changes; nanometric residual Cu creates local OBIC/OBIRCH leakage signatures that optical reflectivity cannot see. Map the whole 300 mm wafer on dedicated test structures, then send only flagged sites to e-beam or electrical review, avoiding full-wafer e-beam inspection. Calibrate the laser power/wavelength and stage speed against known residual-Cu test wafers.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 48
+ },
+ {
+  "id": "semi-2",
+  "method": "su_field",
+  "problem": "In our hybrid-bonded die stacks, some copper pads touch but never fuse, so they pass electrical test and then open after thermal cycling. Acoustic microscopy cannot resolve pads of a few microns through the silicon, and cross-sectioning destroys the part.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ],
+   [
+    "4.3.2",
+    "Measure with the resonance of the object"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.1.1",
+    "Change the system so that no measurement is needed"
+   ],
+   [
+    "1.1.1",
+    "Complete an incomplete Su-Field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Diffusion-marker witness pads",
+    "description": "Replace the Kelvin/thermal witness with sacrificial fusion indicators in each die’s dicing street: a few-micron Cu pad pair containing a 1–3 nm discontinuous Ni diffusion marker at the seam and a 30–50 nm Au readout strip beside it. If the Cu pads truly fuse during the 250–300 °C anneal, Cu grain growth crosses the seam, dissolves/transports the Ni into the Au, and produces a clear reflectance and resistance shift; if the pads only kiss, the marker and Au remain unchanged. Read the witness through the exposed scribe-line window or section only the witness at dicing, leaving the product stack intact and avoiding through-silicon acoustic or thermal imaging.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure a copy",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Two-tone nonlinear acoustic sidebands",
+    "description": "Drop the thermoreflectance leg and use nonlinear acoustic wave mixing through the silicon backside: drive a dedicated pad-chain resonator with two closely spaced tones near a 100–300 MHz mode and lock-in detect the sum/difference sidebands rather than drive harmonics. A closed, kissing Cu–Cu interface behaves as a nonlinear contact and generates these sidebands, while a metallurgically fused joint is linear. Because instrument harmonics are rejected by the two-tone scheme, micron pads can be screened without linear pulse-echo resolution or a thermal map.",
+    "principles_applied": [
+     "Combine several measuring systems",
+     "Measure with the resonance of the object"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Oxide-free self-fusing Cu–Cu bond",
+    "description": "Make every touching pad complete itself: plasma/forming-gas activate the Cu and SiCN surfaces immediately before bonding (e.g., Ar/H2 plasma or 5% H2/N2 at about 200 °C) to remove native Cu oxide, then bond and anneal at 250–300 °C for 30–60 min so Cu grain growth and interdiffusion cross the seam. Apply a brief low-amplitude ultrasonic assist (20–60 kHz through the bond chuck during the first minutes of anneal) to break residual asperities and lower the fusion temperature while staying within the stack thermal budget. Touching pads are thereby driven to metallurgical fusion, removing the need to locate kissing pads afterward.",
+    "principles_applied": [
+     "Change the system so that no measurement is needed",
+     "Complete an incomplete Su-Field",
+     "Build a double Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Backside GHz ultrasonic time-of-flight imaging",
+    "description": "Silicon is low-loss at 1–3 GHz, and a 5–100 nm air/void gap at the Cu–Cu interface gives near-total acoustic reflection, so a 1–2 GHz lens transducer pressed against the die backside can resolve individual pads at ~1–2 µm lateral resolution with an optimized C-scan. Recover the faint interface echo despite the strong Si–dielectric and metallization echoes by sparse deconvolution using the known layer stack and time-gating at the bond interface. Scan all stacks on the same fixture so unbonded pads appear as bright interface reflections with distinct phase relative to fused pads.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Per-pad Kelvin resistance plus 1/f-noise and self-heating fingerprint",
+    "description": "An unfused pad still conducts through a nm-scale constriction or touch, so its interface resistance is measurably higher; instrument a four-terminal Kelvin measurement on each pad or short daisy chain with µΩ-level resolution, and measure temperature dependence to detect the strong interface-specific resistance. Add low-frequency noise and I-V linearity to detect the tunnel/constriction character of unfused contacts. As a final screen, force 5–10× nominal current momentarily so unfused pads self-heat and open or shift resistance.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Lock-in thermoreflectance / IR thermal-resistance mapping through silicon",
+    "description": "A non-fused interface adds a large localized thermal resistance, so excite the stack with a modulated heater (or the pad itself as a Joule heater) and image the surface temperature phase/amplitude with an InGaAs camera or a scanning 1.3–1.5 µm probe. Unfused pads appear as phase-contrast anomalies even though the acoustic and electrical tests are ambiguous. Use the phase delay to distinguish interface resistance from lateral heat spreading and validate by correlating with the electrical screen.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 81
+ },
+ {
+  "id": "semi-3",
+  "method": "su_field",
+  "problem": "We need the junction temperature of each SiC MOSFET die inside a paralleled half-bridge module while it switches at 100 kHz under load. The case thermistor lags by seconds and sees only an average, and we cannot open the molded module to view the dies.",
+  "standards": [
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Through-case ultrasonic pulse-echo thermometry array",
+    "description": "Bond a 10–20 MHz PZT/PVDF pulse-echo array to the baseplate with one 1–2 mm aperture under each die site and measure round-trip time-of-flight to the die-attach/SiC interface by cross-correlation. Sound speed in Cu/solder/SiC changes about 0.01–0.05 %/K, so picosecond-level ΔToF gives a local millisecond-response temperature for each die heat path; average synchronously over the 100 kHz PWM envelope and map to Tj with a one-time heated-stage calibration.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Lock-in thermoreflectance mapping of the case",
+    "description": "Coat the case exterior above the die array with 50–100 nm Au and scan a 635–660 nm laser spot at 5–10 µm resolution while demodulating reflected power at a load-envelope frequency of 100 Hz–10 kHz. The coating thermoreflectance signal gives local surface temperature with millisecond response, and deconvolving the calibrated mold/copper thermal point-spread function separates each die heat contribution; anchor the low-frequency average to the existing case NTC and calibrate Tj once.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Use fields that are already in the system",
+     "Measure the derivative instead of the value",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Case-bonded distributed FBG strain mapping",
+    "description": "Bond a polyimide fiber carrying weak FBGs, or a single fiber read by OFDR with 1 mm spacing, in a serpentine over each die site and interrogate it at 1–10 kHz. Local die heating produces a constrained thermo-mechanical strain of roughly 10–20 ppm/K in the mold/copper; high-pass or lock-in processing plus a reference grating on an isothermal block removes global bending and common temperature, and strain amplitude/phase is calibrated to per-die Tj.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure the derivative instead of the value",
+     "Combine several measuring systems",
+     "Measure a copy"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dual-current TSEP readout exploiting per-die current splitting",
+    "description": "Use the SiC body-diode forward voltage (or channel RDS(on)) as the temperature-sensitive parameter, read during the switching dead-time with an auxiliary sense-current sink clocked synchronously to the 100 kHz PWM and sampled at >10 MS/s. Because paralleled dies split the injected sense current inversely with their on-resistance, the terminal reading is inherently hot-die weighted; taking two readings (e.g., 20 mA for a uniform weighting and ~load-current level for a strongly hot-die-weighted one) and calibrating each die individually in a chamber with one die excited at a time lets you solve for both mean and spread of per-die Tj without internal access.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Thermally instrumented twin module for ground-truth calibration",
+    "description": "Decapsulate one identical spare module and bond thin fiber-optic (phosphor-tip/GaAs) probes or 25–50 µm micro-thermocouples directly onto each die, optionally adding thermoreflectance imaging, then run the same 100 kHz load profile and heat-sink conditions as the production part. This sacrificial twin yields true per-die Tj waveforms that are used to validate the per-die TSEP calibration and to fit the die-to-die thermal coupling matrix applied to the intact, unmodified modules.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Virtual per-die Tj from measured current sharing plus calibrated RC network",
+    "description": "Build a calibrated per-die Foster/3D-FEM thermal impedance matrix for the molded module and drive it with per-die loss estimates computed from the measured switching waveforms and the per-die conduction sharing inferred from the local magnetic field (shielded PCB H-probe/Rogowski array scanned above the case) or from per-die stray-inductance signatures in the commutation transients. Anchor and continuously correct the model online against the terminal aggregate TSEP and the slow case NTC so heat-sink drift is tracked, giving cycle-averaged per-die junction temperatures on a millisecond timescale.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 64
+ },
+ {
+  "id": "semi-4",
+  "method": "su_field",
+  "problem": "Our GaN HEMTs show current collapse, and we want to know where along the gate-drain region the charge gets trapped during the first microsecond after high-voltage switching. Terminal measurements only give a lumped on-resistance, and the field plates cover the area we care about.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "5.1.2",
+    "Divide the object into interacting parts"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.3.3",
+    "Perform one action in the pauses of the other"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Continuous resistive field-plate charge-division position sensor",
+    "description": "On a calibrated replica, replace the continuous field plate over the gate-drain access region with one continuous high-sheet-resistance strip—e.g., 30–50 nm NiCr or 100–200 nm lightly doped polysilicon, 10–100 kΩ/sq, 5–10 µm long and 2–5 µm wide—contacted at both ends by low-capacitance transimpedance amplifiers. A trapped-charge image charge divides between the two ends in proportion to its distance along the strip, so the ratio of the two 50–100 ns delay-windowed transient currents gives position while their time derivatives give the 0–1 µs onset/emission kinetics under repetitive HV switching. Calibrate the strip RC response and geometry against TCAD or known test charges to deconvolve position and separate replica artifacts.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure the derivative instead of the value",
+     "Perform one action in the pauses of the other"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Stroboscopic magnetic current-density imaging through the field plate",
+    "description": "Scan a diamond NV-center or micro-SQUID magnetometer over the intact field plate and record the magnetic field of the channel current rather than an optical signal; the metal field plate does not screen the DC/low-frequency magnetic field. Apply repetitive HV switching and, at each 50–100 ns delay window, inject a short low-voltage sense pulse and use lock-in detection at the pulse repetition rate to sample the current-density redistribution; Biot–Savart inversion with TCAD calibration locates the high-resistance, charge-trapped segment along the gate-drain direction. Use ~50–100 nm NV stand-off or a ~1–2 µm SQUID loop for spatial resolution.",
+    "principles_applied": [
+     "Perform one action in the pauses of the other",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "RC time-constant multiplexed local trap pickups on one readout channel",
+    "description": "Place 8–12 small local pickups—capacitive electrodes or small sense FETs—along the gate-drain region under locally thinned field-plate windows, and connect each pickup to a common virtual-ground summing amplifier through a unique on-chip RC time constant, e.g., 10 kΩ–1 MΩ paired with 50–500 fF to spread decay constants geometrically over roughly 20–800 ns. A single low-capacitance transimpedance channel records the summed transient after each HV switch; deconvolution of the known RC responses recovers each pickup's local derivative/transient amplitude over 0–1 µs, while repetitive pulsing and averaging provide SNR and avoid 8–12 separate high-speed feedthroughs.",
+    "principles_applied": [
+     "Divide the object into interacting parts",
+     "Measure the derivative instead of the value",
+     "Perform one action in the pauses of the other",
+     "Complete the system with a simple or double Su-Field",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Segmented field-plate diagnostic HEMT",
+    "description": "Fabricate a replica HEMT in which the gate-drain field plate is split into 8–16 electrically isolated segments along the gate-drain direction while preserving the same dielectric thickness and plate geometry. Connect each segment to a low-capacitance transimpedance amplifier and record segment charging currents from 1 ns to 1 µs after the high-voltage switch. Invert the calibrated segment-to-trap capacitance matrix from TCAD or known test charges to recover local trapped charge versus position and time under the field plate.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Backside stroboscopic photocurrent mapping",
+    "description": "Use a transparent substrate or locally thinned backside window to focus a scanned laser (e.g., 405 nm one-photon or 800 nm two-photon) onto the gate-drain region while synchronizing the laser with the HV switching event and stepping delay from 1 ns to 1 µs. Measure local photocurrent or reflectance modulation versus scan position; trapped charge changes the local depletion field and therefore the photoresponse. The top field plate does not block backside optical access, and TCAD calibration converts the photoresponse map into a trapped-charge map.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Cross-sectional stroboscopic EBIC/voltage contrast",
+    "description": "Prepare a FIB- or plasma-polished cross-section through the gate-drain region so the field-plate-covered area and underlying GaN/dielectric are exposed in the plane of the section. Mount the die in an SEM with fast electrical feedthroughs and pulse the device while acquiring electron-beam-induced current or voltage contrast at delays from 1 ns to 1 µs. This gives laterally and depth-resolved potential/trapping maps under the field plate, which can be correlated against the segmented-field-plate electrical data and TCAD.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 133
+ },
+ {
+  "id": "semi-5",
+  "method": "su_field",
+  "problem": "Some wafers arrive at lithography with tiny edge chips or cracks picked up somewhere among dozens of robot transfers, and a few later shatter in furnaces. We only inspect edges at a couple of steps, so by the time we find damage we cannot tell which end effector or cassette caused it, and adding inspection stops costs too much throughput.",
+  "standards": [
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Sacrificial instrumented contact liners",
+    "description": "Replace hard end-effector pads and cassette slot edges with replaceable 0.5–1 mm low-particle fluoroelastomer (FFKM/FKM) contact caps over a rigid backing, so the cap absorbs wear and chip damage instead of the wafer edge and can be swapped at PM. Bond a 0.2 mm PVDF acoustic-emission film and a passive RFID/1-Wire serial ID to each backing; any AE burst above threshold is latched with the liner ID and transfer timestamp, tying damage to a specific effector, slot, or load port and confirming it by sacrificial wear.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Draw the harmful action to another element",
+     "Build a Su-Field for the measurement",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Force-capped compliant grips with transfer-to-transfer AE/vibration change-points",
+    "description": "Use a cleanroom PEEK flexure or spring-loaded cassette-slot insert that limits edge contact to about 0.2–1 N and conforms to wafer-edge variation, with a wrist strain-gauge bridge measuring actual contact force on every move. Mount PVDF AE sensors on the effector and MEMS accelerometers on the cassette, then compute per-transfer AE energy and vibration RMS/slope; a CUSUM or first-difference change-point after a specific move flags the offending effector or cassette without adding an inspection stop.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Make the system more dynamic",
+     "Measure the derivative instead of the value",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Active guided-wave edge interrogation through existing grips",
+    "description": "Instrument a pair of existing end-effector edge-grip contacts with matched PZT transducers behind thin low-particle PEEK coupling shoes, and launch a 200 kHz–1 MHz guided wave along the wafer rim during every normal grip. A chip or crack scatters the wave, so through-transmission falls and pulse-echo reflection rises; comparing each transfer to its baseline and latching the transducer-pair ID and transfer timestamp attributes the first anomaly to the effector or cassette just used, with no added inspection step.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Combine several measuring systems",
+     "Measure the derivative instead of the value",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Zero-step edge sensing piggybacked on existing EFEM optics",
+    "description": "Add a low-cost dark-field edge-scatter sensor (or repurpose the existing pre-aligner/edge-grip camera and laser edge-detect signal) at one FOUP load port or along the robot's transfer path so every wafer edge is scanned passively during normal motion — no added step or throughput loss. Log chip size/location, slot, and effector ID to MES so damage is timestamped and attributed at the moment it first appears rather than at the next scheduled inspection.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Tracer-wafer ride-alongs to localize the culprit hardware",
+    "description": "Build a set of engineered 'tracer' wafers with characterized edge notches/fiducial micro-chips and ride them through specific routes (cassette -> loadlock -> robot -> furnace) during PM or idle windows, then inspect their edge signatures to identify which end effector, slot pitch, or cassette finger adds new damage. Pair this with robot torque/contact-force logging and FOUP slot-pitch metrology so mechanical outliers are flagged even before they produce a visible chip.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Statistical traceback plus targeted furnace canaries",
+    "description": "Use existing wafer-ID and transfer-log history to reconstruct each wafer's route, then apply a simple Bayesian/logistic attribution model to correlate new edge damage with specific carriers, effectors, and steps, so a small number of extra inspection stops can be directed only at suspect transfer points. In parallel, run slow-ramped furnace recipes with sacrificial canary wafers at the tail slots to catch crack propagation before production wafers shatter and to give early warning of defective incoming edges.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 46
+ },
+ {
+  "id": "semi-6",
+  "method": "su_field",
+  "problem": "Our RF front-end dies have to be screened at 110 GHz on wafer, but probe contact resistance and pad wear shift the readings by more than the pass/fail margin. Recalibrating after every few touchdowns would make test time unaffordable.",
+  "standards": [
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "5.1.3",
+    "Let the added substance disappear after use"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Strip-after-test sacrificial Au landing cap with Rh/Ru probe tip",
+    "description": "Deposit a 0.8 µm Au landing cap over a 30 nm Ni barrier/etch stop only inside the passivation-defined 110 GHz pad opening, and land it with a photolithographically defined 10–20 µm Rh/Ru-coated tip plateau; the top 50–100 nm of the cap absorbs scrub and contact-resistance variation so the product pad is never worn. After wafer screening, selectively strip the Au with KI/I2 and the Ni with HCl/H2O2 to expose the original pad, or briefly replate the cap when in-lot DC contact checks drift.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Give the substance a structure",
+     "Let the added substance disappear after use"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Non-contact resonant capacitive 110 GHz probe with air-bearing gap control",
+    "description": "Hold a guarded GSG near-field probe 2–5 µm above the pads on a porous ceramic air bearing regulated by an optical gap sensor, so the 110 GHz signal couples through a 10–20 fF capacitor rather than an ohmic contact. A shunt inductor/stub on the probe resonates that coupling capacitance to 50 Ω at 110 GHz, and the probe is calibrated once on a reference wafer at the same gap; eliminating ohmic contact removes both contact resistance and pad scrub wear from the measurement.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Closed-loop DC contact-resistance servo with structured Rh/Ru tip",
+    "description": "Use a compliant probe holder or servo Z-stage carrying a lithographically structured Rh/Ru-coated tip with a controlled 5–10 µm scrub, and inject a DC pilot through a 110 GHz bias tee to measure loop contact resistance in real time during touchdown. Servo the overtravel/force until the resistance settles in a narrow setpoint window, for example 0.2–0.4 Ω, before applying the 110 GHz measurement, making contact quality repeatable without recalibrating after every few touchdowns.",
+    "principles_applied": [
+     "Give the substance a structure",
+     "Make the system more dynamic",
+     "Counteract the harm with a second field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Per-touchdown contact-resistance monitor with series-R de-embedding",
+    "description": "Place a simple reference cell (e.g., a thru/short or Kelvin-style monitor structure with the same pad stack as the DUT) in the kerf or on each reticle so it can be probed in the same touchdown sequence as the DUT. Extract the actual pad/contact impedance from that cell at 110 GHz in microseconds, then mathematically de-embed the series contact resistance/impedance from the DUT S-parameters on the fly. This converts recalibration from a multi-minute event into a per-touchdown correction and tracks both contact resistance and gradual pad wear.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "On-die self-referencing differential measurement / on-wafer TRL de-embedding",
+    "description": "Embed a known reference structure (and/or TRL thru/reflect/line cells) on each die or reticle so every DUT measurement is taken as a ratio against a structure measured under the identical probe contact in the same touchdown. Because contact resistance and tip wear are common-mode to the reference and DUT, they cancel in the ratio/de-embedding, making the pass/fail metric insensitive to the very mechanism causing drift. Use standard on-wafer TRL/SOLT algorithms plus automated de-embedding to quantify residual error per touchdown.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Wear-tolerant probe/pad hardware plus guard-banded drift compensation",
+    "description": "Attack the root cause and the residual: use hardened pad metallization (e.g., Pd/Rh-plated or thick-Au over-plated pads, or sacrificial/duplicate probe pads) with low-wear, compliant probe tips to slow contact-resistance drift, and pair this with guard-banded pass/fail limits driven by a drift model (periodic, not per-touchdown, reference checks plus SPC trending). This way slow wear is absorbed into the guard band and only genuine outlier drift triggers a recalibration, keeping test time affordable at 110 GHz.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 85
+ },
+ {
+  "id": "semi-7",
+  "method": "su_field",
+  "problem": "In our backside-illuminated image sensors, a handful of pixels develop random telegraph noise that we trace to single traps, but we cannot determine whether a given trap sits at the source follower interface or in the nearby isolation oxide. The pixel circuit only gives us the output voltage, and failure analysis physically removes the thing we want to measure.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "RF transconductance-phase RTN readout",
+    "description": "Hold the floating diffusion at a fixed bias in blind-read mode and superpose a small 1–10 MHz, 10–30 mV sinusoidal probe on the column bias or source-follower supply; lock-in demodulate the source-follower output in-phase and quadrature while tracking the RTS state. An SF-interface trap switches the channel surface potential and therefore produces an in-phase transconductance/gain step, whereas an isolation-oxide trap mainly changes STI/junction capacitance and appears as a quadrature phase step with little transconductance change. The complex step signature gives a non-destructive per-pixel location label from the existing output line.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure the derivative instead of the value",
+     "Use fields that are already in the system"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Thermo-optical double-field RTN fingerprint",
+    "description": "In blind-read mode, record long RTS traces from the same pixel while sweeping stage temperature over 250–350 K and applying controlled monochromatic backside illumination (e.g., 850–940 nm) that varies the SF surface potential without changing the gate bias. Extract capture/emission rates at each condition and fit ln(rate) versus 1/kT and versus illumination level: an SF-interface trap follows SRH Arrhenius behavior with an activation energy set by its level in the Si bandgap and shifts strongly with photogenerated surface potential, while an STI-oxide trap tunnels to a fixed-energy state and shows weak temperature dependence and little response to above-bandgap light. This thermo-optical double-field signature separates the two locations using the sensor’s own backside optical path.",
+    "principles_applied": [
+     "Use fields that are already in the system",
+     "Build a double Su-Field",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Layout-DoE statistical RTN classifier",
+    "description": "Use a same-die DoE array of source-follower test pixels with deliberately varied SF gate area and STI proximity/width, and measure RTS amplitude and rates for many traps in each geometry variant through the existing blind-read output. Traps at the SF interface show occurrence and amplitude statistics that scale with SF gate area and gate overdrive, whereas isolation-oxide traps scale with STI sidewall length/proximity and correlate with neighboring STI geometry. A suspect pixel is then classified from its measured RTS kinetics plus its known layout coordinates.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Use fields that are already in the system",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "SF-overdrive and body-bias RTS fingerprinting",
+    "description": "For each noisy pixel, acquire long dark-frame RTS traces while stepping the source-follower gate bias via the FD reset level and stepping substrate/backside bias, then fit a two-state Markov model to extract ΔV, τc and τe at each bias. An SF-interface trap's occupancy is set by surface potential under the SF gate and should show strong, reproducible modulation with SF overdrive and body bias; an isolation-oxide trap is screened from the SF gate and should be nearly invariant to that sweep, giving a per-pixel location label from output data alone.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Isolation-bias phase-locked neighbor correlation",
+    "description": "Run dark-frame stacks with a small square-wave modulation on the isolation/well or backside bias and detect RTS events in every pixel; compute event cross-correlations between the suspect pixel and its 8-neighbors or shared column well. A trap in the isolation oxide will couple through the STI/well and produce phase-locked or correlated RTS in neighbors/common-mode, whereas an SF-interface trap is confined to one channel and shows no neighbor correlation, so the spatial signature separates the two.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Reset/signal phase amplitude ratio and coupling-node fit",
+    "description": "Extract the RTS step amplitude separately in the reset-sample and signal-sample phases while varying FD reset voltage and conversion gain (transfer-gate off/reset timing), then fit the amplitude ratio to capacitive coupling models for the SF gate versus FD/STI node. An SF-interface trap shifts SF threshold and therefore appears as a nearly common additive offset in both phases with fixed SF gain, while an isolation-oxide trap couples capacitively to the FD or STI and gives a reset-level-dependent/differential amplitude, identifying its node from the output waveform.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 71
+ },
+ {
+  "id": "semi-8",
+  "method": "su_field",
+  "problem": "We need to know the etch depth at the bottom of 100:1 memory channel holes while the plasma etch is running, so we can stop before punching through. The optical emission signal is swamped because the exposed area at the hole bottoms is tiny and the byproducts take a long time to get out.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "2.3.3",
+    "Perform one action in the pauses of the other"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "5.1.3",
+    "Let the added substance disappear after use"
+   ],
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Sealed He microcavity depth trigger",
+    "description": "Replace the thin reactive marker with a sealed 0.1–1 pL buried microcavity (e.g., 100×100 µm × 0.1 µm) at the stop depth, filled with 0.1–1 atm He and closed by a 20–50 nm SiN membrane that is breached only when the 100:1 hole bottoms out. The burst releases ~2×10^10–2×10^11 He atoms—orders of magnitude more than a 1 nm marker layer—and He has zero plasma background and high Knudsen diffusivity, so a capillary QMS on the pump line sees a fast, background-free signal. The He is pumped away after the event, leaving no residue.",
+    "principles_applied": [
+     "Add an additive that is easy to detect",
+     "Let the added substance disappear after use",
+     "Add an internal additive",
+     "Build a Su-Field for the measurement"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Pulsed-etch afterglow derivative with stop-flow sampling",
+    "description": "Run the etch as 0.2–1 ms RF-on pulses separated by 2–10 ms RF-off pauses, and during each pause sample gas just above the wafer through a fast capillary into a small stop-flow accumulator or secondary-plasma cell so slow-diffusing byproducts are not washed out. Detect accumulated SiF4/COF2/CO by QMS (m/z 85/47/28) or TDLAS (CO 4.7 µm, SiF4 9.6 µm) with lock-in at the pulse repetition frequency, and track the cycle-to-cycle derivative and pause rise slope rather than the absolute weak OES level. The derivative changes with the hole's ARDE/transport delay and flags approach to punch-through before the steady signal moves.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Perform one action in the pauses of the other",
+     "Measure the derivative instead of the value",
+     "Give the field a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Buried LC resonant fuse readout",
+    "description": "Replace the multi-sensor observer with a buried planar LC resonator (1–2 mm spiral, 1–10 pF, Q≈50–100 at 10–100 MHz) whose capacitor or turn is shorted by a 2–5 nm doped-Si link located at the stop depth and connected to a wafer-edge probe pad. When a hole bottoms onto the link, the plasma etches it away, changing the resonator from shorted to open and shifting its resonance by a large, easily measured step; the link is consumed in overetch. A lock-in LCR measurement of the probe pad reads the depth arrival as a large-area electrical signature with no dependence on byproduct transport.",
+    "principles_applied": [
+     "Give the field a structure",
+     "Measure with a physical effect"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Tracer-pulse time-of-flight (make the transport delay the signal)",
+    "description": "Instead of fighting the slow byproduct transport, use it as the ruler: periodically pulse a small tracer spike into the plasma (e.g., a few-ms Ar/Xe or a fluorocarbon with an isolated emission line) and detect the modulation of the etch-byproduct/tracer response at the plasma with lock-in OES or a fast capillary-sampled QMS on the pump line. The phase lag / arrival time scales as h²/D for a 100:1 hole, so the measured delay maps directly to bottom depth, and lock-in averaging rejects the tiny-area optical noise. Sweep the pulse frequency to stay within the hole's diffusion bandwidth.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Buried chemical marker layer for background-free endpointing",
+    "description": "Insert a thin sacrificial marker layer (e.g., a few-nm Ge-, W-, Ti- or metal-doped oxide) at the intended stop depth; when the hole bottoms reach it, the evolved GeF4/WF6/TiF4 gives a species that has zero background before breakthrough, so long integration, lock-in detection, or ICP-MS/fast-QMS on the exhaust can pull it out of the noise even from a tiny exposed area. Use two markers (a 'warning' and a 'hard stop') so the stop decision has a margin, and calibrate the delay between marker evolution and its arrival at the detector with the known transport model.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Multi-sensor physics-based observer (model-based virtual depth)",
+    "description": "Fuse the weak OES signal with observables that scale with aspect ratio rather than bottom area — RF impedance/self-bias harmonics and sheath capacitance change, chamber pressure/conductance transient, and gas-composition drift — inside a calibrated ARDE + Knudsen-transport model running as a Kalman/observer estimator to output continuous depth and a stop trigger. The model supplies the dynamics that the OES lacks the SNR to resolve, and its predicted depth can be re-anchored at the marker layer or at transitions observed on a sacrificial depth-tagged monitor wafer.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 239
+ },
+ {
+  "id": "semi-9",
+  "method": "su_field",
+  "problem": "Moisture gets into the underfill and mold compound of our large flip-chip packages during storage, and some then delaminate at reflow. Weighing sample parts gives only a bulk average and says nothing about how much water sits at the die interface of the actual part going into the oven.",
+  "standards": [
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.2.2",
+    "Add an additive that is easy to detect"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.3.3",
+    "Measure with the resonance of a connected object"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Swelling-fuse threshold array at die interface",
+    "description": "Pattern a small array of 10–20 µm crosslinked polyacrylamide/LiCl hydrogel pads in passivation cavities at selected die/underfill interface sites, each capped by a 0.3 µm Al bridge connected to existing top-metal test pads and isolated from liquid underfill by a hydrophobic nanoporous PTFE membrane that passes water vapor. When local interface moisture crosses the calibrated limit, the hydrogel swells and ruptures the bridge, so continuity probing gives a per-site yes/no threshold map on the actual part before reflow.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Use fields that are already in the system",
+     "Replace a measurement with successive detections"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resonator-coupled microwave moisture map",
+    "description": "Embed several 100–300 µm planar split-ring or spiral-LC resonators at different 2–6 GHz frequencies in the substrate top-metal layer around the die perimeter, with openings into the underfill/mold so local water shifts each resonator's frequency and Q. Read them wirelessly with a single near-field loop at the package surface or existing pads, compare frequency/Q shifts to calibrated dry baselines, and flag any interface site above the safe limit on the actual part.",
+    "principles_applied": [
+     "Change to a field that is easier to control",
+     "Measure with a physical effect",
+     "Combine several measuring systems",
+     "Replace a measurement with successive detections",
+     "Measure with the resonance of a connected object"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Fluorescence threshold micro-cavity indicator",
+    "description": "Etch 20–50 µm micro-cavities at selected die-corner interface sites, connect each to the underfill through a 1–2 µm capillary slot, and fill with a hygroscopic polymer film carrying a solvatochromic fluorophore whose emission switches sharply at the moisture threshold. Couple each cavity to a 50 µm optical fiber or planar waveguide routed to a package-edge window; a fluorescence reader then reports which local sites have crossed the limit without a bulk tracer or mass average.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Replace a measurement with successive detections",
+     "Add an additive that is easy to detect",
+     "Introduce a substance in an indirect way"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Embedded interface humidity test die",
+    "description": "Fabricate a companion flip-chip test die with thin-film interdigitated capacitive RH sensors on the die surface and at the underfill fillet, routed to package pads for impedance spectroscopy during storage and reflow. Calibrate sensor impedance against known water-content coupons and correlate interface RH with CSAM delamination after reflow. This gives a direct, part-geometry-specific measurement of water at the die interface rather than a bulk weight average.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Calibrated neutron tomography of actual packages",
+    "description": "Use cold-neutron radiography/tomography to map hydrogen density spatially in production packages, targeting the die/underfill and mold-compound interfaces before reflow. Calibrate attenuation against packaged coupons with known moisture content, then quantify local water concentration at the die corner and interface. Pair each scan with post-reflow CSAM to establish interface-moisture thresholds for storage and bake decisions.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Interface barrier plus localized getter underfill",
+    "description": "Deposit a thin ALD Al2O3/SiN moisture barrier on the die passivation and package sidewalls, plasma-activate surfaces before underfill dispense, and use a zeolite/molecular-sieve-filled underfill or fillet getter to trap moisture near the die edge. Validate the stack with the embedded interface sensor and CSAM after 85°C/85% RH storage followed by reflow. The goal is to keep the die/underfill interface below the measured delamination threshold during storage.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 47
+ },
+ {
+  "id": "semi-10",
+  "method": "su_field",
+  "problem": "Our 3D-stacked processor has an intermittent short that appears only under certain test vectors and sits somewhere among eight thinned dies. Lock-in thermography gives a smeared hotspot with poor depth resolution, and grinding down layer by layer often makes the fault disappear.",
+  "standards": [
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ],
+   [
+    "2.3.2",
+    "Match the frequencies of the fields to each other"
+   ],
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "5.2.1",
+    "Use fields that are already in the system"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Vector-gated differential high-speed lock-in thermography",
+    "description": "Alternate failing and passing test-vector bursts at 100 Hz–5 kHz while recording synchronized high-speed mid-wave IR frames (InSb/MCT camera, 5–50 µs exposure) and subtract passing-burst images to cancel uniform self-heating. Demodulate at the vector repetition and gate on the first 10–100 µs current/temperature derivative after vector onset, so the short is captured before lateral heat spread; step the burst frequency to vary the thermal diffusion length through 20–100 µm thinned dies and reconstruct phase/depth slices. No external coded heating is needed—the failing vector itself is the modulated heat source.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Give the field a structure",
+     "Match the frequency of the field to the object or the tool",
+     "Match the frequencies of the fields to each other",
+     "Measure the derivative instead of the value"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Vector-gated thermoelastic emission tomography",
+    "description": "Replay failing and passing vectors alternately and lock-in average the tiny thermoelastic stress pulses launched by the short’s Joule heating at each failing-vector edge, using four to eight PZT transducers (0.5–2 mm) bonded around the package or a scanning laser interferometer. Subtract the passing-vector baseline and use first-arrival time/phase differences in the 0.1–5 MHz band to triangulate the source depth and assign it to one die or TSV level without grinding.",
+    "principles_applied": [
+     "Measure the derivative instead of the value",
+     "Use fields that are already in the system",
+     "Measure with a physical effect",
+     "Build a Su-Field for the measurement",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Prior-guided thermal phase tomography with focused thermoreflectance",
+    "description": "First build a non-destructive depth model from micro-focus X-ray CT and confocal scanning acoustic microscopy, mapping die thickness, TSV geometry and delaminations; use it to calculate the expected thermal phase/diffusion delay for each die and choose vector-gated IR lock-in frequencies and phase windows. Then run differential vector-gated IR thermography plus a focused 1.3–1.55 µm backside laser thermoreflectance probe at candidate spots, using first-100-µs derivative/phase data and the electrical delta-IDDQ signature to invert depth and identify the die or TSV. This uses structural priors and a local physical probe rather than destructive layer removal.",
+    "principles_applied": [
+     "Give the field a structure",
+     "Match the frequency of the field to the object or the tool",
+     "Measure the derivative instead of the value",
+     "Measure with a physical effect",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Vector-locked magnetic current imaging",
+    "description": "Replay only the failing test vectors at a low repetition rate and use a SQUID/GMR magnetic microscope in lock-in mode to image the short’s current path through the package. Acquire maps at multiple sensor standoffs from both sides and invert the magnetic dipole depth to assign the short to a specific die, TSV, or interconnect layer without grinding.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Per-die supply/TSV current fingerprinting",
+    "description": "Use accessible TSV power pads or temporarily exposed probe points to bias one die or power domain at a time while running the failing vector, measuring the vector-dependent delta-IDDQ with a high-sensitivity ammeter or on-chip current monitor. Compare the current fingerprint against passing vectors and correlate the active die/domain with the netlist and floorplan to narrow the short to a specific die and candidate net.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "In-situ low-stress delayering with continuous test",
+    "description": "Replace mechanical grinding with selective plasma/XeF2 etching while continuously running the failing vector and monitoring IDDQ plus lock-in thermal/OBIRCH phase. Stop at each die boundary when the electrical or thermal signature changes, and if the intermittent fault vanishes, reapply controlled thermal/voltage bias to recover it before continuing; this preserves the fault and records the depth at which it appears.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 70
+ },
+ {
+  "id": "semi-11",
+  "method": "su_field",
+  "problem": "After copper CMP, the brush scrub in our post-clean leaves ceria and organic residue particles stuck on the low-k dielectric between lines. Raising brush pressure or using a stronger chemistry removes more of them but scratches the copper and pushes up the k value.",
+  "standards": [
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.2.2",
+    "Separate the substances with a modification of themselves"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.2",
+    "Divide the tool into smaller parts"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "5.3.4",
+    "Use a substance with two phases"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Thermoresponsive sacrificial overcoat for brush scrub",
+    "description": "Spin-coat a 50–200 nm high-MW poly(N-isopropylacrylamide) or PNIPAM-acrylic release film at ~20 °C so it wets and fills trenches and encapsulates ceria/organic residue. Warm the wafer to 38–40 °C above the polymer LCST so the film becomes insoluble during the neutral brush scrub; the brush shear is borne by the sacrificial film, and a cool DIW rinse below ~30 °C dissolves the film and carries trapped particles away without exposing Cu or low-k to aggressive chemistry.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Draw the harmful action to another element"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Scanning AC electrokinetic trench-cleaning head",
+    "description": "Use a scanning head with interdigitated microelectrodes at 10–50 µm pitch held 20–100 µm above a thin dilute-surfactant DIW film, driven by a charge-balanced bipolar AC waveform of 1–5 V at 10–100 kHz. The resulting AC electroosmotic vortices and oscillatory electrophoretic forces lift ceria out of the trenches without brush pressure or megasonic energy; the zero-net-DC, localized field is switched only over dirty zones and kept below Cu/low-k damage thresholds.",
+    "principles_applied": [
+     "Counteract the harm with a second field",
+     "Make the action strong only in selected zones",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Low-momentum droplet/CO2-snow aerosol clean",
+    "description": "Replace the PVA brush with a scanning two-fluid nozzle that delivers 2–10 µm DIW droplets entrained in N2 at ≤5–10 m/s, or a low-flow CO2 snow jet, across the wafer. Distributed droplet impacts or CO2 sublimation provide particle lift-off and fresh chemistry without solid-to-solid brush contact; follow immediately with a DIW rinse containing a Cu passivator such as ~50 ppm BTA to prevent redeposition.",
+    "principles_applied": [
+     "Divide the tool into smaller parts",
+     "Use a substance with two phases"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Neutral-pH surfactant/ceria-dispersant clean with Cu inhibitor",
+    "description": "Replace the aggressive chemistry with a buffered pH 7–9 DIW clean containing ~0.1–0.5 wt% nonionic surfactant (e.g., Pluronic/Triton), 0.05–0.1 wt% polyacrylate or phosphonate ceria dispersant, and 50–100 ppm BTA for Cu protection, run through the existing brush at reduced downforce (≤1 psi). The surfactant/dispersant creates steric/electrostatic repulsion so ceria and organic residues lift without low-k etch or Cu corrosion, while BTA suppresses Cu attack during particle removal.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Decoupled low-pressure brush plus low-power megasonic/DIW jet",
+    "description": "Split the scrub into a low-downforce PVA brush step (0.5–1 psi, high oscillation) to loosen residue and a subsequent low-power megasonic or pulsed DIW jet step (e.g., ~1 MHz, power kept below the low-k damage threshold) with dilute surfactant to flush ceria from between lines. This adds fluid/mechanical energy without increasing brush contact pressure, reducing Cu scratch risk while still removing trench residue; qualify scratch count and k-value versus megasonic power.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Ceria-capture additive in final buff/rinse to prevent adhesion",
+    "description": "Add a ceria-capture/dispersing agent (e.g., 0.05–0.2 wt% polycarboxylate or phosphonate) to the final CMP buff/rinse and follow immediately with a dilute nonionic-surfactant DIW rinse before the brush, keeping ceria dispersed and solubilizing organic residue before it adsorbs onto hydrophobic low-k. Then use only a low-pressure brush for final lift-off, targeting the adhesion step instead of increasing chemistry aggressiveness.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 69
+ },
+ {
+  "id": "semi-12",
+  "method": "su_field",
+  "problem": "Our vacuum end effector cannot hold 50 µm thinned wafers with 3 mm of bow, because air leaks in around the edge and the wafer slips during fast moves. Increasing the vacuum flow dimples the die over the suction ports and has cracked several wafers.",
+  "standards": [
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.1.7",
+    "Apply the maximum action to a linked substance"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "2.2.3",
+    "Use porous or capillary substances"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "5.1.4",
+    "Use inflatable structures or foam"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Conformal dry-adhesive pad for bowed wafers",
+    "description": "Replace the ported vacuum face with a compliant dry-adhesive skin: a 50–100 µm PDMS film carrying 10–20 µm mushroom-tipped micropillars on a 2–3 mm closed-cell silicone foam backing. The foam compresses locally to follow the 3 mm bow, and van der Waals contact gives uniform normal and high-shear hold without any air path, eliminating edge leakage and port dimpling. Release by a controlled rolling peel from one edge rather than normal pull, keeping peel stress below the fracture threshold of the 50 µm wafer.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Apply the maximum action to a linked substance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Contact-gated microvalve vacuum skin",
+    "description": "Use a compliant face of passive normally closed microvalves: molded silicone microcups on a 0.5 mm pitch, each with a 100 µm flap held shut by elastomeric preload and opened only when the wafer locally presses a 0.3 mm boss. A 2–4 mm closed-cell silicone foam backing lets the face follow the 3 mm bow, so valves over edge gaps stay shut while contacted valves supply 5–10 kPa distributed suction through 50–100 µm orifices; the small orifice size caps local differential and prevents dimpling without active zone sensing.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Give the field a structure",
+     "Make the system more dynamic"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Conformable electroadhesive pad on foam bladder",
+    "description": "Replace vacuum with a flexible electroadhesive face: a 25–50 µm polyimide film with interdigitated gold electrodes on 50–100 µm lines, laminated to a 2–5 mm silicone foam or low-pressure pneumatic bladder. The backing presses the film into full contact with the 3 mm bowed wafer, and 1–2 kV on the electrodes produces 1–5 kPa of uniform electrostatic normal pressure plus high shear hold, so there is no edge leak and no port-localized vacuum. Release by grounding and venting the bladder, with a compliant particle-resistant dielectric cover.",
+    "principles_applied": [
+     "Make the system more dynamic",
+     "Use inflatable structures or foam",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Porous-face distributed vacuum with per-port orifice restrictors",
+    "description": "Replace the drilled suction ports with a 3–8 mm sintered porous ceramic/graphite or microporous UHMW plate covering the full wafer footprint, and put a small orifice or flow restrictor in each plenum feed so a single edge leak cannot collapse the manifold. Because the pressure drop now happens across the plate's permability and the restrictor rather than across the 50 µm silicon at a 3–5 mm port, the worst-case differential under the wafer is capped at a few kPa and spread over the whole area, eliminating the dimple/crack driver. Size the plate so total leak flow stays within the existing pump budget, and increase its open area so the friction area (and therefore slip resistance) goes up as a side benefit.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Flexure-mounted segmented pads plus inflatable elastomeric lip seal",
+    "description": "Split the end-effector face into 6–12 concentric or pie-slice pads carried on flexures and fed by independently regulated vacuum zones, so each pad follows the local 3 mm bow and contacts the wafer instead of fighting it. Surround the wafer with a soft silicone or closed-cell inflatable lip (energized to follow the bowed edge) that closes the edge gap before vacuum is applied, cutting the required leak flow by roughly an order of magnitude. Then a low vacuum level holds the wafer flat with uniform pressure — no port-localized load, no slip — and a per-zone flow sensor catches any pad that is not sealing.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Reduce inertial demand and detect slip before it happens",
+    "description": "Slip occurs when wafer acceleration exceeds µ × (normal force), and edge leakage is quietly lowering that normal force, so cap the demand side: convert the robot to jerk-limited S-curve profiles and derate transfer acceleration to roughly 0.3–0.5 g while also raising µ with a high-friction urethane/porous-pad face and compliant edge registration stops that take lateral load in shear. Add an in-line flow/vacuum transducer with a threshold alarm in the tool control so a sealing loss aborts the move instead of propagating into a mispick or a cracked die. This buys margin for the hardware fixes above and defines the acceleration limit that the new chuck must be qualified against.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 85
+ },
+ {
+  "id": "semi-13",
+  "method": "su_field",
+  "problem": "Epoxy mold compound delaminates from the nickel-palladium-gold finish on our QFN leadframes after moisture soak and reflow. Roughening the surface enough to hold the compound causes resin bleed and poor wire bonding on the same leadframe.",
+  "standards": [
+   [
+    "1.1.3",
+    "Add an external additive"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "3.1.5",
+    "Give the whole and its parts opposite properties"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ],
+   [
+    "5.1.3",
+    "Let the added substance disappear after use"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "EMC-borne migratory Ni-affinity adhesion promoter",
+    "description": "Instead of coating the leadframe, blend 0.5–1 wt% of a low-molecular-weight epoxy-functional thiol/triazole silane into the molding compound so it diffuses to the NiPdAu interface during cure and chemisorbs there, forming a covalent epoxy bridge. Because the additive is introduced only when the EMC is molded after wire bonding, bond fingers see no wet chemistry or roughening, and no stencil mask is needed; its Ni/Au affinity makes the action self-selective at the metal interface.",
+    "principles_applied": [
+     "Add an external additive",
+     "Make the action strong only in selected zones",
+     "Introduce a substance in an indirect way"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Leached porous epoxy anchor pads",
+    "description": "Stencil-print a thin B-stage epoxy paste loaded with 1–5 µm NaCl template particles only onto the mold-contact zones, cure it, and water-leach the salt to leave a 5–20 µm porous epoxy anchor layer. The EMC infiltrates those pores and mechanically interlocks with the polymer layer, while the wire-bond fingers remain smooth and unetched and the salt template disappears after use.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Give the substance a structure",
+     "Give the whole and its parts opposite properties",
+     "Let the added substance disappear after use"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Getter-loaded compliant tie interlayer",
+    "description": "Selectively dispense a 10–20 µm silane-coupled epoxy layer loaded with 10–20 wt% zeolite moisture getter onto the mold-contact zones, leaving bond pads untouched. The zeolite absorbs moisture during soak and the compliant interphase reduces CTE stress and vapor-pressure loading at reflow, while the silane couples the layer to both NiPdAu and the EMC; this is an absorbing/stress-relieving interphase rather than a barrier coating.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Counteract the harm with a second field",
+     "Separate the substances with a foreign substance",
+     "Build a double Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Zone-selective texturing with masked plasma or laser ablation",
+    "description": "Apply a temporary mask (photoimageable resist, parylene, or a dry-film/laser-cut stencil) over bond fingers and wire-bond areas, then roughen only the mold-lock regions of the NiPdAu leadframe using O2/Ar plasma, laser ablation, or a light micro-etch. Strip the mask and verify with profilometry that bonding zones stay at low Ra while mold-contact zones reach the Ra that gives mechanical interlock. This decouples adhesion from wire bondability on the same leadframe and eliminates resin bleed along the smooth bond fingers.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Nanoscale adhesion-promoting coating instead of macro-roughening",
+    "description": "Replace coarse roughening with a thin adhesion promoter on the NiPdAu, such as a vapor-deposited organofunctional silane/self-assembled monolayer or a plasma-activated organosilane layer that bonds to both the finish and the epoxy. Because it adds nanometers of chemistry rather than microns of texture, it improves EMC adhesion after MSL soak and reflow without the capillary wicking that causes resin bleed or the surface damage that degrades wire bonding. Validate with die-shear and lead-pull after preconditioning and with wire-pull on the untouched bond fingers.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Decouple finishes and add mold locks in the leadframe design",
+    "description": "Spot-plate NiPdAu only on the wire-bond fingers and leave the mold-encapsulated areas as a deliberately rough finish (e.g., textured Cu, roughened Ni, or a matte Sn-free zone), so the adhesion-critical surface can be aggressive without touching the bondable finish. Combine this with mechanical interlocks around the die pad and lead shoulders (dimples, locking holes, stepped edges) that capture the EMC mechanically and further reduce dependence on surface roughness. This is a leadframe/tooling change that resolves the tradeoff structurally rather than through process window tuning.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 45
+ },
+ {
+  "id": "semi-14",
+  "method": "su_field",
+  "problem": "In our SiC traction inverter module, the thermal grease between the baseplate and the cold plate pumps out over power cycling, and junction temperature climbs steadily. Stiffer grease stays put longer but gives a thicker bond line that runs too hot from the start.",
+  "standards": [
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "5.3.2",
+    "Use a substance that changes its phase with the conditions"
+   ],
+   [
+    "2.2.3",
+    "Use porous or capillary substances"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Thermo-active perimeter clamp with integral stops",
+    "description": "Place a trained NiTi Belleville washer/ring (A_f ≈60–80°C) around the TIM footprint under the clamp bolts, with integral 50–75 µm electroformed Ni or stainless stops at the corners. On heating, the NiTi transforms and raises perimeter force as the baseplate tries to bow, keeping the edge gap closed and the bond line at the stops; this is a dynamic mechanical counter-clamp rather than a static gasket dam.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Field-locked magnetorheological TIM",
+    "description": "Dispense a silicone grease loaded with 20–40 vol% silica-encapsulated carbonyl-iron or ferrite-coated AlN/BN particles (1–10 µm) with the magnetic field off so it shear-thins into a 50–75 µm bond line. A permanent-magnet ring or magnetized cold plate applies about 0.1–0.5 T in service, chaining the particles across the gap and raising yield stress above the CTE pumping shear while adding through-thickness thermal paths.",
+    "principles_applied": [
+     "Add an internal additive",
+     "Make the system more dynamic"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Cellular honeycomb PCM pockets",
+    "description": "Use a 50–75 µm thick electroformed Ni or anodized-Al honeycomb shim (0.5–1 mm cells) filled with a ceramic-filled paraffin or low-melt-alloy PCM that softens at 50–70°C; the shim height sets the bond line and each cell becomes a sealed pocket when clamped. The cell walls block lateral PCM migration and add lateral heat spreading, so the softened PCM wets the surfaces but cannot pump out across the footprint.",
+    "principles_applied": [
+     "Make the system more dynamic",
+     "Use a substance that changes its phase with the conditions"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Convert to a solid metallic TIM joint",
+    "description": "Replace the grease with a pre-applied metallic TIM such as 25–50 µm pressure-assisted sintered silver or a SnSb solder preform on Ni/Au-metallized baseplate and cold-plate surfaces. A solid joint eliminates grease pump-out and fixes the bond line, while porous sintered silver provides CTE compliance; validate with -40 to 150°C power cycling, shear testing, and thermal-resistance measurements.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Use a spacer-controlled phase-change pad with perimeter dam",
+    "description": "Apply a high-thixotropy phase-change material or crosslinked thermal gel with an integrated 50–75 µm fiberglass/mesh spacer and a dispensed perimeter dam/seal around the interface. Spring-loaded fasteners maintain uniform clamp pressure so the spacer sets the bond line while the dam and thixotropic filler resist lateral extrusion; qualify by measuring bond-line thickness and Rth before/after cycling.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Anchor the grease with micro-textured cold-plate reservoirs",
+    "description": "Laser or EDM shallow micro-grooves/pockets into the cold plate (e.g., 100–200 µm deep, 1–2 mm pitch) to create local grease reservoirs and increase the lateral flow path, paired with a high-tack, high-viscosity grease and standoffs that hold a 50–75 µm bond line. This mechanically entraps the grease and limits pumping while preventing the thick initial bond line that occurs with stiff grease alone; verify with flatness/roughness controls and power-cycling Rth monitoring.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 94
+ },
+ {
+  "id": "semi-15",
+  "method": "su_field",
+  "problem": "The gate on our p-GaN HEMT loses control of the channel as we shorten it for higher frequency, and off-state leakage rises sharply. Thinning the AlGaN barrier to bring the gate closer costs too much 2DEG density and raises on-resistance.",
+  "standards": [
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.1.1",
+    "Build a chain Su-Field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "3.1.5",
+    "Give the whole and its parts opposite properties"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Buried source-tied p-GaN field shield",
+    "description": "Insert a localized Mg-doped p-GaN plate only under the drain-side gate edge, about 0.2–0.4 µm wide and 0.2–0.5 µm below the 2DEG, and tie it to source through a deep p-GaN via; form it by selective-area p-GaN regrowth before regrowing the GaN channel and the 20–25 nm AlGaN access barrier. The reverse-biased p-GaN/n-GaN junction terminates drain field lines in the buffer and pins the local back potential, suppressing DIBL and punch-through while the source/drain access keeps its full 2DEG density and low Ron.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Give the whole and its parts opposite properties"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Backside vertical counter-field bias",
+    "description": "Add a backside electrode to a conductive GaN-on-Si wafer, or a backside metal plate over a thin resistive buffer, and bias it negatively, for example -10 to -30 V relative to source, so a vertical field depletes the buffer and raises the back potential barrier under the gate-drain region. This second field opposes drain-field penetration and buffer punch-through as Lg shrinks, reducing off-state leakage and DIBL without thinning the 20–25 nm AlGaN access barrier or sacrificing 2DEG density.",
+    "principles_applied": [
+     "Draw the harmful action to another element",
+     "Counteract the harm with a second field",
+     "Build a double Su-Field"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Local wrap-around tri-gate nanoridge",
+    "description": "Only in the gate footprint, etch two Cl2-based trenches through the AlGaN into the GaN to leave a 50–80 nm-wide, 30–50 nm-high ridge, then regrow conformal p-GaN directly on the ridge top and sidewalls so the gate wraps three sides of the channel. The three-sided gate controls the short ridge channel electrostatically at short Lg, while the untouched source/drain access remains a planar 20–25 nm AlGaN/2DEG region for high 2DEG density and low Ron.",
+    "principles_applied": [
+     "Give the whole and its parts opposite properties",
+     "Give the substance a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Local recessed p-GaN gate with AlN etch stop",
+    "description": "Selectively thin the AlGaN barrier only in the gate window using an AlN etch-stop layer, then regrow or transfer the p-GaN gate into that recess while keeping a thick 20–25 nm AlGaN access region. This reduces the gate-to-channel distance and improves short-channel control only where needed, preserving 2DEG density and low RON in the source/drain access regions.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Polarization-boosted thin barrier with AlN spacer and back barrier",
+    "description": "Replace the globally thinned AlGaN with a composite barrier using a 1–2 nm AlN spacer and a higher-Al-fraction thin AlGaN layer, plus an AlGaN back barrier under the channel. The AlN spacer and increased polarization maintain 2DEG density and improve electron confinement despite the thinner barrier, suppressing buffer punchthrough and off-state leakage while keeping gate proximity.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Self-aligned spacers plus source-connected field plate",
+    "description": "Add SiN sidewall spacers to the short p-GaN gate and integrate a source-connected field plate over the gate-drain access region, with a 50–100 nm SiN dielectric and 0.5–1.5 µm field-plate extension. This lowers the drain-side peak electric field and gate-drain coupling, reducing off-state leakage and DIBL without further thinning the AlGaN barrier or sacrificing RON.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 80
+ },
+ {
+  "id": "semi-16",
+  "method": "su_field",
+  "problem": "During wafer sort, our probe tips pick up aluminum oxide from the pads and contact resistance drifts until good dies fail. More overdrive or more frequent abrasive cleaning helps for a while, but it damages the circuitry under the pads or wears out the probe card early.",
+  "standards": [
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.1.3",
+    "Add an external additive"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.3.3",
+    "Perform one action in the pauses of the other"
+   ],
+   [
+    "2.2.2",
+    "Divide the tool into smaller parts"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "5.1.3",
+    "Let the added substance disappear after use"
+   ],
+   [
+    "1.1.1",
+    "Complete an incomplete Su-Field"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Cryogenic CO2-snow tip regeneration at an off-pad station",
+    "description": "After each touchdown, or every N touchdowns, the chuck lowers and a slotted nozzle directs a 0.5–1 mm CO2 snow/dry-N2 jet across the probe tips for 0.5–2 s. The −78 °C thermal shock from the Al2O3-to-W/Rh CTE mismatch, plus aerodynamic shear, cracks and lifts the oxide, and the CO2 sublimates without residue. Because the jet acts only off-pad, live pads see no abrasive scrub and the card can run at minimum overdrive without a noble barrier coating.",
+    "principles_applied": [
+     "Add an external additive"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Resonant piezo burst on the probe head",
+    "description": "Bond a PZT-5H stack or ring actuator to the probe-head stiffener and drive it at the collective bending resonance of the probe needles, typically 20–80 kHz, producing 0.2–1 µm tip amplitude. A 10–50 ms burst at lift-off, with the chuck lowered, shears oxide away, while only a low-amplitude 0.1–0.3 µm burst is used during contact. Tuning the head mode with laser vibrometry keeps the tips in phase, so a second field breaks the oxide bond without added static overdrive or a separate cleaning pad.",
+    "principles_applied": [
+     "Build a double Su-Field",
+     "Counteract the harm with a second field",
+     "Perform one action in the pauses of the other"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Hollow-tip vacuum/N2 debris extraction",
+    "description": "Make each probe a MEMS hollow needle with a 10–20 µm solid Rh contact apex surrounded by an annular 20–50 µm port connected to a common vacuum/N2 manifold. At lift-off, a 1–5 ms dry-N2 burst shears loose oxide from the apex, and the following vacuum pulse pulls it into a filter trap. The aspiration acts only at the tip perimeter and only while off-pad, so no abrasive pad or high overdrive is needed and debris never redeposits on the live pad.",
+    "principles_applied": [
+     "Draw the harmful action to another element",
+     "Divide the tool into smaller parts",
+     "Give the substance a structure",
+     "Make the action strong only in selected zones"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Closed-loop CRES control with event-driven cleaning",
+    "description": "Instrument each touchdown with per-site contact-resistance (CRES) measurement (Kelvin or force/current sensing through the tester) and run an EWMA/SPC rule on the probe card rather than a fixed touch-count cleaning interval. Trigger an abrasive/non-abrasive clean and a per-site Z-offset trim only when CRES or its slope crosses a threshold, and log drift to distinguish oxide buildup from tip wear. This keeps overdrive at the minimum needed and cuts both abrasive cycles and pad damage.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Change tip metallurgy and geometry to resist Al-oxide pickup",
+    "description": "Replace plain tungsten/Rh tips with a hard, low-adhesion coating (e.g., Rh-Co or Pd-alloy plating, TiN/DLC) and a tip geometry that shears oxide on touchdown instead of scrubbing it — flat or crown/multi-point tips with controlled scrub length. Combine that with a staged overdrive recipe (low-force touchdown then short scrub) so contact area does more of the work than raw force. Validate with a tip-wear vs. CRES-failure DOE before committing card builds.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Remove the oxide source on the wafer and probe off a noble-metal cap",
+    "description": "Add a fab-side or pre-sort step that eliminates the native/thermal Al2O3: a short de-oxidation (dilute HF or in-situ plasma) immediately before sort, or change the pad stack to a thin electroless Pd/Au or NiPdAu flash over AlCu (or shift to Cu-pillar pads). Alternatively, route cleaning onto a dedicated dummy/scribe-lane scrub pad so abrasive action happens on silicon, not on live pads. This removes the oxide the tips would otherwise accumulate and lets the card run at low overdrive.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 120
+ },
+ {
+  "id": "semi-17",
+  "method": "su_field",
+  "problem": "Our EUV resist absorbs so few photons at the target dose that 16 nm lines come out with rough edges and random bridging. Raising the dose fixes much of it but drops scanner throughput below what the fab can accept.",
+  "standards": [
+   [
+    "1.1.2",
+    "Add an internal additive"
+   ],
+   [
+    "1.1.7",
+    "Apply the maximum action to a linked substance"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.6",
+    "Give the substance a structure"
+   ],
+   [
+    "2.3.1",
+    "Match the frequency of the field to the object or the tool"
+   ],
+   [
+    "3.2.1",
+    "Move to the micro-level"
+   ],
+   [
+    "5.1.1",
+    "Introduce a substance in an indirect way"
+   ],
+   [
+    "5.4.2",
+    "Strengthen the output near a critical state"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Spacer-defined 16 nm lines from a relaxed low-dose mandrel",
+    "description": "Use the EUV resist only to print a wider, relaxed-pitch mandrel (e.g., 32 nm lines/spaces) at a fraction of the target dose, where photon shot noise and bridging are not critical; then deposit a conformal 16 nm ALD SiO2 or Al2O3 spacer on the mandrel sidewalls and remove the mandrel to leave the final 16 nm lines. The critical dimension and sidewall smoothness are set by ALD thickness conformality and spacer etch, not by the EUV latent-image edge, so scanner dose and throughput are preserved.",
+    "principles_applied": [
+     "Move to the micro-level"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Graded high-Z secondary-electron underlayer beneath thin resist",
+    "description": "Place a 4–5 nm SnO2 or HfO2 EUV-absorbing underlayer directly beneath a 12–15 nm imaging resist, with a 1–2 nm graded low-density Sn-oxo/organosilicate interface to lower the electron escape barrier and prevent delamination. The top 2–4 nm of the underlayer—matched to the 92 eV secondary-electron escape depth—absorbs transmitted 13.5 nm photons and injects secondary electrons upward into the resist, adding latent-image events at the same scanner dose without putting high-Z material in the imaging film.",
+    "principles_applied": [
+     "Apply the maximum action to a linked substance",
+     "Introduce a substance in an indirect way",
+     "Give the substance a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Block-copolymer DSA rectification of a sparse EUV guide",
+    "description": "Expose only a sparse, relaxed-pitch chemical guide (e.g., 32 nm pitch stripes) at low EUV dose in a thin brush or resist, then anneal a high-χ block copolymer such as PS-b-PDMS or PS-b-P2VP that self-assembles at 16 nm half-pitch and registers to the guide. The final 16 nm lines are set by the copolymer natural pitch and thermodynamic smoothing, so line-edge roughness and bridging defects anneal out while the EUV step remains at a throughput-friendly dose.",
+    "principles_applied": [
+     "Build a double Su-Field",
+     "Strengthen the output near a critical state"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Swap to a high-absorption metal-oxide (organotin/Sn-oxo) resist at 20–25 nm film thickness",
+    "description": "Replace the methacrylate CAR (absorption coefficient ~3–5 µm⁻¹ at 13.5 nm) with an organotin oxo-cluster or Sn/Sb/Te-containing metal-oxide resist that absorbs 2–4× more per unit thickness, so a 20–25 nm coat captures as many photons as a 40–50 nm CAR while still having etch resistance for pattern transfer. Because photon shot-noise limited roughness scales as 1/√(absorbed photons), this delivers the roughness/bridging fix of a dose raise without spending scanner time. Verify by measuring κ at 13.5 nm and the dose-to-size/line-edge-roughness curve against the CAR baseline.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Engineer more chemical switching events per absorbed photon (sensitizer + PAG/quencher ratio)",
+    "description": "Add high-Z sensitizers (iodonium/iodinated or Te/Sb additives) that yield more secondary electrons per 92 eV photon, raise PAG loading, and reduce base quencher loading so each absorbed photon produces more acid/ligand-cleavage events — effectively increasing quantum yield rather than absorbed dose. Compensate for the associated blur increase with a controlled post-exposure bake and developer optimization so CD and roughness stay within spec. Screen formulations on a dose-to-size matrix plus bridging-defect inspection at a fixed throughput-limited dose.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Allocate dose where bridging occurs and raise local aerial-image slope instead of global dose",
+    "description": "Improve the local image log-slope via low-σ dipole illumination with SRAFs and an attenuated PSM (or move the critical layer to high-NA), which reduces stochastic sensitivity at constant dose, then use stochastic-aware OPC/mask bias and localized dose-map modulation to add a few percent extra dose only at bridging hot-spot locations. Pair this with CD/defect metrology feedback so the fix is applied per hotspot rather than as a scanner-wide dose increase that erodes throughput.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 82
+ },
+ {
+  "id": "semi-18",
+  "method": "su_field",
+  "problem": "In high aspect ratio oxide etch for 3D NAND channel holes, charge building up on the hole walls deflects incoming ions, so holes twist and stop short near the bottom. Higher bias power straightens them somewhat but consumes the carbon mask before the etch is finished.",
+  "standards": [
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "1.2.3",
+    "Draw the harmful action to another element"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "2.3.3",
+    "Perform one action in the pauses of the other"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.4",
+    "Make the system more dynamic"
+   ],
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.1.3",
+    "Add an external additive"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Collimated charge-exchange neutral-beam etch",
+    "description": "Use a collimated neutral beam instead of synchronized bias/electron injection: a low-energy Ar/O2/C4F8 ion beam at 50–200 eV is passed through a 2–5 mm resonant charge-exchange capillary array to produce fast neutral radicals that travel straight down the hole because wall charge cannot deflect them. A grounded carbon aperture and a low neutral-beam energy preserve directionality while keeping ion bombardment of the carbon mask low.",
+    "principles_applied": [
+     "Give the field a structure"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Hard-mask cap with graded leaky sidewall shunt",
+    "description": "Cap the carbon mask with 20–40 nm ALD Al2O3 or SiN to raise its erosion budget, and grow a sacrificial 1–2 nm Ti- or Al-doped amorphous-carbon sidewall film with sheet resistance about 10^6–10^8 Ω/sq during the etch, connected to a grounded annular guard at the mask top. The controlled leak drains wall charge to ground before it deflects ions, while the cap permits the higher bias needed for straight deep holes.",
+    "principles_applied": [
+     "Add an external additive",
+     "Separate the substances with a foreign substance",
+     "Draw the harmful action to another element"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Pair-ion beam with alternating extraction polarity",
+    "description": "Replace magnetic electron guiding with a remote pair-ion source: a C4F8/O2/Ar plasma is extracted through a top grid with alternating ±100–300 V at 10–100 kHz, so positive ions provide directional bottom etching while negative ions such as F− and CF3− are attracted to positively charged hole walls and neutralize them locally. The wafer chuck remains at low bias, avoiding the high substrate bias that consumes the carbon mask.",
+    "principles_applied": [
+     "Perform one action in the pauses of the other",
+     "Make the system more dynamic",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Tailored pulsed/bipolar bias with electron-injection window",
+    "description": "Replace the continuous RF bias with a pulsed bias (~1–10 kHz, 10–30% duty) combined with a low-frequency (≤2 MHz) component and a negative-going phase, so that during the off/afterglow window low-energy electrons from the plasma flood the hole and neutralize the positive wall charge before the next ion burst. Synchronize source pulsing with bias pulsing (e.g., plasma on / bias delayed) and tune the pulse duty to match the measured ion-to-electron flux ratio at the hole bottom, verified with a Q-V/voltage-monitor wafer and interrupted-etch cross-sections. This keeps peak ion energy directional enough to straighten the hole while cutting the time-averaged ion energy dose that erodes the carbon mask.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Depth-stepped bias ramp with in-etch carbon mask replenishment",
+    "description": "Program the bias power as a depth-dependent recipe (high bias only during the shallow, low-AR portion where mask selectivity is not limiting, decaying as the hole deepens) and insert short bias-off, C4F8/CH4-rich deposition pulses between bias windows to regrow the carbon mask in the same chamber. Track mask erosion optically via C2/CN emission lines and CD/depth from in-situ scatterometry or periodic short-loop SEM so the replenishment interval is closed-loop. The net effect is that the mask is effectively refreshed several times rather than consumed before the deep segment completes.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Cyclic radical-dominant etch with dedicated charge-neutralization step",
+    "description": "Split the process into short cycles: a zero- or very-low-bias, high-radical-flux step (Ar/C4F8/O2 or NF3/O2) that extends the hole chemically at the bottom, a brief bias step only to remove bottom polymer, and an electron-flood neutralization step in the afterglow. Because neutral radicals are not deflected by wall charge and the bias duty is a small fraction of the cycle, twisting and bottom taper are reduced without needing the high average bias that destroys the carbon mask. Use tapered-CD metrology per cycle to tune the bias-step fraction against the mask-loss budget.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 97
+ },
+ {
+  "id": "semi-19",
+  "method": "su_field",
+  "problem": "Our pick-and-place tool often fails to lift 40 µm memory dies off the dicing tape because the tape holds them more strongly than the die can bend without breaking. A lower-tack tape solves pickup but lets dies fly off during blade dicing.",
+  "standards": [
+   [
+    "1.1.8",
+    "Make the action strong only in selected zones"
+   ],
+   [
+    "1.2.1",
+    "Separate the substances with a foreign substance"
+   ],
+   [
+    "1.2.2",
+    "Separate the substances with a modification of themselves"
+   ],
+   [
+    "1.2.4",
+    "Counteract the harm with a second field"
+   ],
+   [
+    "2.1.2",
+    "Build a double Su-Field"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "5.3.2",
+    "Use a substance that changes its phase with the conditions"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Zone-patterned tack: UV-cured die centre, permanent-tack rim ring",
+    "description": "Print the adhesive in per-die zones in register with the street grid: a 2–5 µm UV-curable acrylic PSA (≈1% photoinitiator) over the die interior and a 50–80 µm-wide ring of non-photocurable high-tack acrylic (10–20 µm thick, loaded with a UV absorber so the cure front cannot creep under it) around each die edge, applied by stepped gravure or screen printing; a buildable fallback is one uniform UV tape exposed through a chrome-on-quartz contact mask matched to the die footprints. A 365 nm flood of 300–500 mJ/cm² through the transparent backing then cures only the centre, so the rim stays fully bonded as a hinge that carries blade-dicing loads, and a centre needle lifts the die so the bond peels outward from the middle at low angle instead of in uniform tension. Peak bending stress in the 40 µm die is set by the peeling rim rather than the full die area, and no dies are loose during dicing because the ring is never de-tacked.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Counteract the harm with a second field",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sacrificial micro-voided skin as a controlled failure plane inside the tape",
+    "description": "Build the tape as a sandwich — 20–30 µm high-tack acrylic base on the backing, capped by a 3–5 µm closed-microvoid acrylic skin (35–45% void fraction, 1–2 µm cells, cohesive strength ≈0.1 MPa) — so that the crack runs inside the tape skin and the die backside stays clean for die attach, avoiding a fluoropolymer/silicone wafer-backside coat that would poison die-attach wetting. The voids act as a pre-existing crack path along the skin, dropping peel energy to the low value of the weak skin while the continuous matrix plus the thick high-tack base still carries dicing shear; the 30–50% contact-area emboss is dropped because it would cut dicing shear hold by the same factor it cuts peel. Residue location is verified by die-backside contact angle/XPS and die-shear after dicing rather than by peel force alone.",
+    "principles_applied": [
+     "Separate the substances with a foreign substance",
+     "Separate the substances with a modification of themselves"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Local heat-shrink blister release under a heated ejector head with a cooled collet",
+    "description": "Replace the melt/phase-change adhesive (whose wax exudate contaminates the die backside) with a tape whose backing is a 50–75 µm oriented heat-shrink film (OPS or biaxially oriented PP, 3–5% shrink onset at 100–110 °C, no shrink below 70 °C) carrying a dicing-grade acrylic and a thin hard skin; at pickup a heated ejector head with a thin-film heater and footprint equal to the die (110–120 °C, ≤1 s) contracts and wrinkles the backing locally, opening a gap that breaks adhesive contact so the collet lifts in near-zero peel. Heat is confined by the die-area footprint, short pulses and a top-side vacuum collet held at 15–20 °C, keeping the tape 0.5–1 mm away below 70 °C so neighbouring dies keep full dicing hold. Dicing at ambient never reaches shrink onset, so retention and pick-off force are decoupled by a mechanical blister rather than by adhesive chemistry.",
+    "principles_applied": [
+     "Make the action strong only in selected zones",
+     "Counteract the harm with a second field",
+     "Use a substance that changes its phase with the conditions"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Switch to UV-release (two-stage tack) dicing tape",
+    "description": "Use a UV-curable PSA tape that stays high-tack through blade dicing and then drops to ~0.05–0.1 N/25 mm 180° peel after a 365 nm dose of ~300–500 mJ/cm² applied through a quartz/glass exposure window on the dicing frame just before pick-up. This decouples the two conflicting requirements: die retention during dicing comes from the un-cured tack, while lift-off force drops well below the 40 µm die's fracture limit. Qualify by peel-testing irradiated vs. un-irradiated samples and checking that blade kerf debris hasn't burnished a low-response skin on the tape surface.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Replace PSA tape with a laser-release rigid carrier",
+    "description": "Mount the wafer on a glass or rigid carrier with a light-to-heat-conversion (LTHC) or laser-absorbing release layer so dies are fully bonded and supported during dicing, eliminating fly-off without needing high PSA tack. Before pick-up, a 355 nm or 308 nm laser scan locally ablates/debonds the release layer under each die, giving near-zero release force and a flat, supported die for the collet. This removes elastic PSA peel entirely, so the only force the die sees is its own weight and collet vacuum.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Peel-mode ejection plus backside stress-relief to add strength margin",
+    "description": "Replace uniform needle push with sequenced ejector pins that lift from one die edge while a compliant, large-area vacuum collet is preloaded upward, converting a 90° normal pull into a low-angle edge peel and cutting peak bending moment substantially. In parallel, remove backside grind damage (DRIE or wet etch stress relief of ~2–5 µm) and characterize die flexural strength with 3-point bend Weibull statistics so ejector stroke is capped at roughly half the median fracture strain. This raises the die's tolerable bend while lowering the force required to separate it from the existing tape.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 71
+ },
+ {
+  "id": "semi-20",
+  "method": "su_field",
+  "problem": "We need to find voids a few hundred nanometers across at the buried copper-to-copper interface of hybrid-bonded wafers before further processing. Acoustic microscopy cannot resolve them, and X-ray at the needed resolution takes hours per small area.",
+  "standards": [
+   [
+    "4.2.1",
+    "Build a Su-Field for the measurement"
+   ],
+   [
+    "4.3.1",
+    "Measure with a physical effect"
+   ],
+   [
+    "2.2.1",
+    "Change to a field that is easier to control"
+   ],
+   [
+    "2.2.5",
+    "Give the field a structure"
+   ],
+   [
+    "4.5.2",
+    "Measure the derivative instead of the value"
+   ],
+   [
+    "4.5.1",
+    "Combine several measuring systems"
+   ],
+   [
+    "4.1.3",
+    "Replace a measurement with successive detections"
+   ],
+   [
+    "4.1.2",
+    "Measure a copy"
+   ]
+  ],
+  "ideas": [
+   {
+    "title": "Coded pad-array lock-in thermoreflectance screen",
+    "description": "Use a 1310–1550 nm modulated pump through a thinned top Si layer or locally thinned window to heat Cu bond pads; modulate at 10–100 kHz so the thermal diffusion length is ~10–40 µm, and project a pad-scale Hadamard/binary pump code across many pads rather than a sub-micron grating. An InGaAs lock-in camera images the front-Si thermoreflectance phase/amplitude, and decoding gives a per-pad thermal-boundary-conductance signature; a few-hundred-nm void under a small Cu pad raises interfacial thermal resistance and shifts that pad's phase/derivative. Flagged pad clusters are then confirmed with high-resolution X-ray.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Measure with a physical effect",
+     "Give the field a structure",
+     "Measure the derivative instead of the value",
+     "Replace a measurement with successive detections",
+     "Combine several measuring systems"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Scribe-lane differential electrothermal witness strip",
+    "description": "Co-bond a scribe-lane or edge test strip from the same wafer pair, containing individually addressable 2–5 µm Cu Kelvin pads and thermal-decay cells matched to product pad geometry. Drive each cell with a small AC current so Joule heating appears at 2ω; measure the local 2ω thermoreflectance/electrothermal phase and the AC resistance derivative with lock-in detection. A nanovoid occupying a significant fraction of a small pad raises both interfacial electrical and thermal resistance, shifting the 2ω phase and dR/dT; flagged test sites are confirmed by high-resolution X-ray.",
+    "principles_applied": [
+     "Measure with a physical effect",
+     "Measure the derivative instead of the value",
+     "Replace a measurement with successive detections",
+     "Combine several measuring systems",
+     "Measure a copy"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Transient-grating acoustic scattering screen",
+    "description": "Split a 1550 nm femtosecond pump into two beams crossing on a Cu pad to write a GHz transient thermal-acoustic grating with a chosen wavelength of ~1–5 µm; a delayed 1550 nm probe reads the diffraction efficiency. A few-hundred-nm void at the Cu–Cu interface scatters the coherent acoustic grating and changes the diffracted phase/amplitude, which is lock-in extracted as a derivative signal; grating codes are stepped across pad arrays to flag sites. Confirmed by high-resolution X-ray on flagged pads.",
+    "principles_applied": [
+     "Build a Su-Field for the measurement",
+     "Give the field a structure",
+     "Measure the derivative instead of the value",
+     "Combine several measuring systems",
+     "Change to a field that is easier to control"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "GHz-range acoustic / picosecond laser ultrasonics on the buried interface",
+    "description": "Move above the current acoustic band: use a 1–2 GHz PVDF or thin-film transducer in a point-focus C-scan with a thin liquid couplant (or a solid-immersion lens for through-Si coupling), gating on the Cu–Cu echo; this gives ~0.5–1 µm lateral resolution and full-field scans in minutes rather than hours. If a bonded wafer pair is too attenuating at that frequency, switch to picosecond laser ultrasonics, where a ~400 nm femtosecond pump spot launches a GHz acoustic pulse that reflects off the buried interface and is read out by a delayed probe, yielding amplitude/phase maps of voided areas without contact.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Infer sub-resolution voids from wafer-surface deformation",
+    "description": "Trapped gas in a sub-micron interfacial void elastically bulges the top surface by a few nanometers over a several-micron footprint, which is detectable with white-light coherence-scanning or phase-shifting interferometry over full 300 mm wafers in minutes. Feed the measured topography into an inverse elasticity/FEM model (void as a pressurized penny-shaped crack under the Cu bond stack) to back out void diameter, depth, and internal pressure; validated against a few destructive cross-sections, this turns a fast, fully non-destructive nm-displacement measurement into a quantitative void map.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Sub-micron photothermal / thermoreflectance imaging of interfacial thermal resistance",
+    "description": "A voided Cu–Cu patch has a sharply different interfacial thermal conductance than a bonded patch, so raster a 1.3–1.55 µm pump/probe beam (which transmits through Si) using thermoreflectance or a modulated laser-spot photothermal technique to detect the buried void through the change in phase/lag of the reflected thermal wave, at ~200–400 nm spot resolution. Applying a low-frequency electrical bias to available bond pads or a daisy-chain heater multiplies the contrast (the void acts as a thermal bottleneck) and lets you image only the small region of interest, reducing per-area scan time by orders of magnitude versus X-ray.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 84
+ }
+]

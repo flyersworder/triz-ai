@@ -10,3 +10,21 @@ The 76 standard solutions are general. This test adds one short semiconductor ex
 - **Decision:** the examples are added to triz-ai, as an option, only if they clearly win in usefulness or novelty (p < 0.05) and do not clearly lose in the other. Otherwise they are not added.
 - **No tuning:** one run, and the examples are not changed after it.
 - **Limit:** $1. 20 pairs show only large differences: about 15 wins to 5 are needed.
+
+## Result
+
+| Examples against plain, 20 pairs | Examples won | Plain won | Ties | p |
+|---|---|---|---|---|
+| Usefulness | 11 | 5 | 4 | 0.21 |
+| Novelty | 6 | 6 | 8 | 1.00 |
+
+**No clear win, so the examples are not added to triz-ai.** All three judges lean towards the examples in usefulness, but this can be chance. A small benefit is possible: 20 pairs show only large differences.
+
+- The ideas did not copy the examples: by word overlap, 2 of 161 chosen standards had an example that an idea repeated, about as many as without examples (2 of 174).
+- The time did not change (median 81 against 82 seconds).
+- Claude wrote the examples, and no engineer has checked them. All judges are AI models.
+- The rules were written before the run, but the commit with them was made a few seconds after it had started, because a commit hook failed first. Only a missing line ending was changed.
+
+**Cost:** $0.40.
+
+`semiconductor.py compare` recomputes the table from the saved files.
