@@ -36,6 +36,8 @@ from triz_ai.llm.prompts import (
 if TYPE_CHECKING:
     from litellm import EmbeddingResponse, ModelResponse
 
+    from triz_ai.engine.ariz import SynthesizedSolution
+
 try:
     import litellm
 
@@ -374,6 +376,23 @@ def _strictify_schema(schema: dict[str, Any]) -> dict[str, Any]:
     for d in out.get("$defs", {}).values():
         _walk(d)
     return out
+
+
+# Real descriptions have hundreds of characters; "..." or "TBD" has almost none.
+_MIN_DESCRIPTION_CHARS = 20
+
+
+def _with_text[S: (SolutionDirection, SynthesizedSolution)](solutions: list[S]) -> list[S]:
+    """Drop solutions whose description is only a placeholder, such as "...".
+
+    The JSON schema cannot catch these, because "..." is a valid string.
+    """
+    kept = [
+        s for s in solutions if sum(c.isalnum() for c in s.description) >= _MIN_DESCRIPTION_CHARS
+    ]
+    if len(kept) < len(solutions):
+        logger.warning("Dropped %d suggestion(s) without text", len(solutions) - len(kept))
+    return kept
 
 
 def _is_retryable(e: Exception) -> bool:
@@ -823,7 +842,16 @@ class LLMClient:
             f"{evidence_text}\n\n"
             "Generate 2-3 concrete solution directions."
         )
-        return self._complete(solution_directions_prompt(), user_prompt, SolutionDirectionBatch)
+        for _ in range(2):
+            batch = self._complete(
+                solution_directions_prompt(), user_prompt, SolutionDirectionBatch
+            )
+            batch.directions = _with_text(batch.directions)
+            if batch.directions:
+                return batch
+        raise TrizAIError(
+            f"{self.model} returned no usable suggestions twice. Try again, or use another model."
+        )
 
     def generate_ideas(
         self,
@@ -1043,22 +1071,33 @@ class LLMClient:
             f"Candidates:\n\n" + "\n---\n".join(candidate_summaries)
         )
 
-        result = self._complete(
-            solution_verification_prompt(),
-            user_prompt,
-            SolutionVerification,
-            model=model,
-            # Pass 3 emits supported_by_methods + source_direction_titles per
-            # synthesized solution while judging every candidate from every
-            # method, making it the largest generation in the system. Measured at
-            # 8.5k-10.5k completion tokens on a simple problem, so the previous
-            # hard-coded 6144 truncated it.
-            max_tokens=self.deep_max_output_tokens,
-            reasoning_effort=reasoning_effort,
-            # Pass 3 verifies every candidate from every method in a single call;
-            # measured at 52s and 115s on a simple problem with the free model.
-            timeout=self.deep_request_timeout,
-        )
+        def verify() -> SolutionVerification:
+            return self._complete(
+                solution_verification_prompt(),
+                user_prompt,
+                SolutionVerification,
+                model=model,
+                # Pass 3 emits supported_by_methods + source_direction_titles per
+                # synthesized solution while judging every candidate from every
+                # method, making it the largest generation in the system. Measured at
+                # 8.5k-10.5k completion tokens on a simple problem, so the previous
+                # hard-coded 6144 truncated it.
+                max_tokens=self.deep_max_output_tokens,
+                reasoning_effort=reasoning_effort,
+                # Pass 3 verifies every candidate from every method in a single call;
+                # measured at 52s and 115s on a simple problem with the free model.
+                timeout=self.deep_request_timeout,
+            )
+
+        result = verify()
+        # No solutions at all is a valid answer: every candidate may have failed.
+        if result.synthesized_solutions:
+            result.synthesized_solutions = _with_text(result.synthesized_solutions)
+            if not result.synthesized_solutions:
+                result = verify()
+                result.synthesized_solutions = _with_text(result.synthesized_solutions)
+                if not result.synthesized_solutions:
+                    logger.warning("The model returned no usable combined solutions")
 
         # Clamp LLM-returned concordance fields to the known input set. The
         # prompt instructs exact, character-for-character matches, but LLM

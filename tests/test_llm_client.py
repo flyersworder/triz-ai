@@ -333,7 +333,7 @@ class TestVerifyAndSynthesizePayload:
             synthesized_solutions=[
                 SynthesizedSolution(
                     title="Adaptive gate-slew",
-                    description="merged",
+                    description="Slow the edge only while the switch node rings.",
                     principles_applied=["Principle 15: Dynamics"],
                     supersystem_changes=[],
                     ideality_score=0.8,

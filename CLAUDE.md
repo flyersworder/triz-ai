@@ -85,6 +85,7 @@ The system learns from web search results encountered during `analyze` calls. Wh
 - **Contradiction matrix is asymmetric** — improving A worsening B ≠ improving B worsening A
 - **Embedding dimension is 768** — after changing the embedding model or dimension, run `triz-ai reembed`. It rebuilds only the vectors; `init --force` would also delete classifications, observations and candidates
 - **LLM responses validated via pydantic** — malformed → 1 retry with stricter prompt, then fail
+- **Placeholder suggestions are dropped** — the schema accepts a description like "...", so `_with_text()` in `llm/client.py` removes suggestions with fewer than 20 letters or digits. If none is left, the model is asked once more. Use realistic descriptions in tests that go through `LLMClient`.
 - **Auto-init** — `analyze` and other commands work without running `init` first; `init` is only needed with `--force` to reset the database
 - **Hybrid patent search** — `analyze` (technical contradiction) uses `search_patents_hybrid()` which combines vector similarity with principle overlap bonus (0.3/principle, cap 0.6) and contradiction match bonus (0.4 exact, 0.2 partial). Other methods use vector-only search. Both drop patents beyond `embeddings.max_distance`; if unset, `PatentStore.default_max_distance` applies (1.0, measured for the default model with sqlite-vec; none for other models or vector stores). `evaluate()` ignores the cutoff, because it needs the distance of far patents.
 - **No DB migrations** — schema changes require `triz-ai init --force`
