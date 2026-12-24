@@ -58,9 +58,14 @@ def lookup(improving: int, worsening: int) -> list[int]:
     return matrix.get((improving, worsening), [])
 
 
+def is_classic(improving: int, worsening: int) -> bool:
+    """Whether the contradiction is part of the classic matrix."""
+    return max(improving, worsening) <= CLASSIC_PARAMS
+
+
 def is_ai_written(improving: int, worsening: int) -> bool:
     """Whether the matrix entry comes from an LLM and not from the classic matrix."""
-    return max(improving, worsening) > CLASSIC_PARAMS and bool(lookup(improving, worsening))
+    return not is_classic(improving, worsening) and bool(lookup(improving, worsening))
 
 
 def common_principles(improving: int, worsening: int) -> list[int]:
@@ -68,14 +73,17 @@ def common_principles(improving: int, worsening: int) -> list[int]:
 
     Counts how often each principle is recommended for improving the one parameter
     (its row) and for protecting the other (its column). Use of the principle in the
-    whole matrix settles ties.
+    whole matrix settles ties. For two classic parameters, only the classic matrix counts.
 
     Returns:
         List of principle IDs (up to 4).
     """
     either: Counter[int] = Counter()
     overall: Counter[int] = Counter()
+    classic = is_classic(improving, worsening)
     for (row, column), principles in load_matrix().items():
+        if classic and not is_classic(row, column):
+            continue
         overall.update(principles)
         if row == improving or column == worsening:
             either.update(principles)

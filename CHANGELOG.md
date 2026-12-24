@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Most of the contradiction matrix was wrong.** For parameters 1-39 it was meant to be the classic TRIZ matrix, but only 249 of the 1,248 filled cells had the right principles, in all versions up to 0.22.2. 234 cells that are blank in the original were filled. The matrix is now the published one, checked against two independent copies. For blank cells, `analyze` uses general principles and says so.
+- Web evidence that was learned for the classic parameters up to 0.22.2 is ignored, because pages were only checked against the wrong principles. It builds up again with use. Saved pages that are still waiting are checked against the right ones. Evidence from patents is not affected.
 - `matrix seed` no longer fills blank cells of the classic matrix.
 - `analyze` could return a suggestion that was only a title and "...". Suggestions without a real description are now left out. If none is left, the model is asked once more. If that fails too, the analysis has no suggestions and says why.
 - `analyze` now shows an error when writing the suggestions fails. Before, the suggestions were missing and only a log message told why. The reason is also in the new field `suggestions_error` of the result.

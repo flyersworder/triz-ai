@@ -16,14 +16,24 @@ from typer.testing import CliRunner
 from triz_ai import cli
 from triz_ai.engine.analyzer import AnalysisResult, analyze_contradiction
 from triz_ai.engine.physical import analyze_physical
-from triz_ai.knowledge import matrix_builder
-from triz_ai.knowledge.contradictions import common_principles, load_matrix, lookup
+from triz_ai.evolution.self_evolve import SearchObservation, consolidate
+from triz_ai.knowledge import contradictions, matrix_builder
+from triz_ai.knowledge.contradictions import (
+    common_principles,
+    load_matrix,
+    lookup,
+    lookup_with_observations,
+)
 from triz_ai.llm.client import (
     ExtractedContradiction,
+    ObservationValidation,
+    ObservationValidationBatch,
     SolutionDirection,
     SolutionDirectionBatch,
     TrizAIError,
+    ValidatedPrinciple,
 )
+from triz_ai.patents.store import PatentStore
 
 CLASSIC, BLANK, MODERN = (27, 36), (1, 2), (45, 2)
 
@@ -133,3 +143,62 @@ def test_no_error_is_shown_without_a_failure():
     assert result.suggestions_error is None
     empty = AnalysisResult(problem="p")
     assert "failed" not in _shown(empty, cli._render_solution_directions)
+
+
+# --- Traces of the wrong matrix ---
+
+
+@pytest.fixture
+def store(tmp_path):
+    store = PatentStore(db_path=tmp_path / "p.db", dimensions=2)
+    store.init_db()
+    yield store
+    store.close()
+
+
+def test_general_principles_of_blank_classic_cells_ignore_ai_written_cells(monkeypatch):
+    before = {(a, b): common_principles(a, b) for a, b in ((1, 2), (2, 9), (39, 27), (17, 5))}
+    classic = {pair: ids for pair, ids in load_matrix().items() if max(pair) <= 39}
+    monkeypatch.setattr(contradictions, "load_matrix", lambda: classic)
+    assert {pair: common_principles(*pair) for pair in before} == before
+
+
+@pytest.mark.parametrize(("pair", "counts"), [((1, 14), False), ((45, 14), True)])
+def test_web_evidence_from_the_wrong_matrix_is_ignored(store, pair, counts):
+    """Up to 0.22.2, web pages could only support principles of the wrong matrix."""
+    for page in ("web:1", "web:2", "web:3"):
+        store.insert_matrix_observation(*pair, 7, page, 0.5)
+    assert (pair in store.get_matrix_observations()) is counts
+    if not counts:
+        assert lookup_with_observations(*pair, store=store) == lookup(*pair) == [28, 27, 18, 40]
+
+
+def test_saved_pages_are_checked_against_the_published_principles(store):
+    """Pages saved before the correction carry the principles of the wrong matrix."""
+    for name in "abc":
+        store.insert_search_observation(
+            SearchObservation(
+                id=f"ws:{name}",
+                title=name,
+                url=f"https://example.com/{name}",
+                improving_param=1,
+                worsening_param=14,
+                principle_ids=[1, 8, 10, 29],
+            )
+        )
+    llm = MagicMock()
+    llm.cluster_patents.return_value = []
+    llm.validate_observations.return_value = ObservationValidationBatch(
+        validations=[
+            ObservationValidation(
+                observation_id=f"ws:{name}",
+                validated_principles=[
+                    ValidatedPrinciple(principle_id=p, confidence=0.9) for p in (8, 27)
+                ],
+            )
+            for name in "abc"
+        ]
+    )
+    consolidate(llm, store)
+    assert llm.validate_observations.call_args.kwargs["principle_ids"] == [18, 27, 28, 40]
+    assert [p for p, *_ in store.get_matrix_observations()[1, 14]] == [27]

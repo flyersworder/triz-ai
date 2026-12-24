@@ -46,12 +46,12 @@ def test_search_observation_full():
         source_tool="web_search",
         problem_text="reduce heat in power module",
         analysis_method="technical_contradiction",
-        improving_param=17,
-        worsening_param=14,
+        improving_param=5,
+        worsening_param=10,
         principle_ids=[35, 2],
         analysis_confidence=0.85,
     )
-    assert obs.improving_param == 17
+    assert obs.improving_param == 5
     assert obs.principle_ids == [35, 2]
 
 
@@ -86,8 +86,8 @@ def test_collect_search_observations_filters_web_results(store):
     result = AnalysisResult(
         problem="reduce thermal resistance in power module",
         method="technical_contradiction",
-        improving_param={"id": 17, "name": "Temperature"},
-        worsening_param={"id": 14, "name": "Strength"},
+        improving_param={"id": 5, "name": "Area of moving object"},
+        worsening_param={"id": 10, "name": "Force (intensity)"},
         recommended_principles=[
             {"id": 35, "name": "Parameter changes", "description": "..."},
             {"id": 2, "name": "Taking out", "description": "..."},
@@ -115,8 +115,8 @@ def test_collect_search_observations_filters_web_results(store):
     assert count == 2
     observations = store.get_unconsolidated_observations()
     assert len(observations) == 2
-    assert observations[0].improving_param == 17
-    assert observations[0].worsening_param == 14
+    assert observations[0].improving_param == 5
+    assert observations[0].worsening_param == 10
     assert observations[0].principle_ids == [35, 2]
     assert observations[0].analysis_method == "technical_contradiction"
 
@@ -196,7 +196,7 @@ def mock_llm():
     return client
 
 
-def _insert_observations(store, count, improving=17, worsening=14, principles=None):
+def _insert_observations(store, count, improving=5, worsening=10, principles=None):
     """Helper to insert N observations with the same contradiction pair."""
     if principles is None:
         principles = [35, 2]
@@ -223,7 +223,7 @@ def test_consolidate_records_matrix_observations(mock_llm, store):
     assert result.observations_processed == 3
     assert result.matrix_observations_added >= 1
     obs = store.get_matrix_observations(min_count=1)
-    assert (17, 14) in obs
+    assert (5, 10) in obs
 
 
 def test_consolidate_marks_observations_as_consolidated(mock_llm, store):
@@ -259,9 +259,7 @@ def test_consolidate_applies_source_confidence_weight(mock_llm, store):
     _insert_observations(store, 3)
     consolidate(mock_llm, store, source_confidence_weight=0.5)
     obs = store.get_matrix_observations(min_count=1)
-    if (17, 14) in obs:
-        for _pid, _count, avg_conf in obs[(17, 14)]:
-            assert avg_conf <= 0.5
+    assert [avg_conf <= 0.5 for _pid, _count, avg_conf in obs[(5, 10)]] == [True]
 
 
 def test_consolidate_omitted_observations_not_promoted(mock_llm, store):
@@ -291,10 +289,8 @@ def test_consolidate_omitted_observations_not_promoted(mock_llm, store):
 
     # ws:ddd should NOT appear in matrix observations
     obs = store.get_matrix_observations(min_count=1)
-    if (17, 14) in obs:
-        for _pid, count, _avg_conf in obs[(17, 14)]:
-            # Only 3 observations validated, not 4
-            assert count <= 3
+    # Only 3 observations validated, not 4
+    assert [(pid, count) for pid, count, _avg_conf in obs[(5, 10)]] == [(35, 3)]
 
 
 def test_end_to_end_collect_then_consolidate(store):
@@ -307,8 +303,8 @@ def test_end_to_end_collect_then_consolidate(store):
         result = AnalysisResult(
             problem=f"Problem {i}",
             method="technical_contradiction",
-            improving_param={"id": 17, "name": "Temperature"},
-            worsening_param={"id": 14, "name": "Strength"},
+            improving_param={"id": 5, "name": "Area of moving object"},
+            worsening_param={"id": 10, "name": "Force (intensity)"},
             recommended_principles=[{"id": 35, "name": "Parameter changes", "description": "..."}],
             contradiction_confidence=0.8,
             patent_examples=[
