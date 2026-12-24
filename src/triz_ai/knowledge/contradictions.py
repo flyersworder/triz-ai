@@ -1,8 +1,10 @@
 """TRIZ contradiction matrix — asymmetric matrix loaded from triz_ai/data/matrix.json.
 
-The original 39x39 Altshuller matrix covers parameters 1-39. Parameters 40-50
-(modern extensions) have no historical matrix data. Their cells were seeded by an
-LLM, and 105 of them are empty; `common_principles` covers those.
+Parameters 1-39 have the published classic (Altshuller) matrix: 1,248 filled cells and
+234 blank ones, where no principle stood out. It was checked against two independent
+copies, and `tests/test_classic_matrix.py` fails if a cell changes. Parameters 40-50
+(modern extensions) have no published data. Their cells were written by an LLM, and 105
+of them are empty. `common_principles` covers all cells without an entry.
 """
 
 from __future__ import annotations
@@ -17,6 +19,9 @@ if TYPE_CHECKING:
     from triz_ai.patents.repository import PatentRepository
 
 _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+# The last parameter of the classic matrix
+CLASSIC_PARAMS = 39
 
 
 @lru_cache(maxsize=1)
@@ -51,6 +56,11 @@ def lookup(improving: int, worsening: int) -> list[int]:
     """
     matrix = load_matrix()
     return matrix.get((improving, worsening), [])
+
+
+def is_ai_written(improving: int, worsening: int) -> bool:
+    """Whether the matrix entry comes from an LLM and not from the classic matrix."""
+    return max(improving, worsening) > CLASSIC_PARAMS and bool(lookup(improving, worsening))
 
 
 def common_principles(improving: int, worsening: int) -> list[int]:

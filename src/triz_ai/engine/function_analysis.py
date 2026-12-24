@@ -33,6 +33,7 @@ def analyze_functions(
 
     # Build solution directions from recommendations
     solution_directions = []
+    suggestions_error = None
     try:
         if result.recommendations:
             principles = [
@@ -47,7 +48,8 @@ def analyze_functions(
                 patent_examples=patent_examples,
             )
             solution_directions = [d.model_dump() for d in directions.directions]
-    except Exception:
+    except Exception as error:
+        suggestions_error = str(error)
         logger.warning("Solution direction generation failed, continuing without", exc_info=True)
 
     problem_summary = (
@@ -69,6 +71,7 @@ def analyze_functions(
         f"problematic function(s): {problem_summary}",
         patent_examples=patent_examples,
         solution_directions=solution_directions,
+        suggestions_error=suggestions_error,
         enrichment=enrichment,
         details={
             "components": [c.model_dump() for c in result.components],

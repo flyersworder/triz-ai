@@ -33,6 +33,7 @@ def analyze_physical(
 
     # Generate solution directions
     solution_directions = []
+    suggestions_error = None
     try:
         directions = llm_client.generate_solution_directions(
             problem_text,
@@ -45,7 +46,8 @@ def analyze_physical(
             patent_examples=patent_examples,
         )
         solution_directions = [d.model_dump() for d in directions.directions]
-    except Exception:
+    except Exception as error:
+        suggestions_error = str(error)
         logger.warning("Solution direction generation failed, continuing without", exc_info=True)
 
     enrichment = run_enrichment_tools(problem_text, solution_directions, research_tools)
@@ -58,6 +60,7 @@ def analyze_physical(
         f"'{result.requirement_a}' AND '{result.requirement_b}'",
         patent_examples=patent_examples,
         solution_directions=solution_directions,
+        suggestions_error=suggestions_error,
         enrichment=enrichment,
         details={
             "property": result.property,

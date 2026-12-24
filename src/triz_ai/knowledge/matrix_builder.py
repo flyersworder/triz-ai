@@ -1,4 +1,4 @@
-"""Hybrid matrix builder — LLM-seeds missing contradiction matrix cells."""
+"""Hybrid matrix builder — LLM-seeds missing cells of the modern parameters (40-50)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from rich.progress import Progress
 
-from triz_ai.knowledge.contradictions import load_matrix
+from triz_ai.knowledge.contradictions import CLASSIC_PARAMS, load_matrix
 
 if TYPE_CHECKING:
     from triz_ai.llm.client import LLMClient
@@ -17,7 +17,9 @@ _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
 def seed_matrix(llm_client: LLMClient, force: bool = False) -> int:
-    """Seed missing contradiction matrix cells via LLM.
+    """Seed missing contradiction matrix cells of the modern parameters via LLM.
+
+    Blank cells of the classic matrix are not missing: no principle stood out there.
 
     Args:
         llm_client: LLM client instance for generating matrix entries.
@@ -38,14 +40,10 @@ def seed_matrix(llm_client: LLMClient, force: bool = False) -> int:
 
     for i in all_params:
         for j in all_params:
-            if i == j:
+            if i == j or max(i, j) <= CLASSIC_PARAMS:
                 continue
 
-            is_missing = (i, j) not in current_matrix
-            if force and (i >= 40 or j >= 40):
-                is_missing = True
-
-            if is_missing:
+            if force or (i, j) not in current_matrix:
                 missing.setdefault(i, []).append(j)
 
     if not missing:

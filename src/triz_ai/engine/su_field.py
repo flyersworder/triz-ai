@@ -33,6 +33,7 @@ def analyze_su_field(
 
     # Generate solution directions from standard solutions
     solution_directions = []
+    suggestions_error = None
     try:
         principles = [
             {"name": ss.name, "description": ss.applicability} for ss in result.standard_solutions
@@ -46,7 +47,8 @@ def analyze_su_field(
                 patent_examples=patent_examples,
             )
             solution_directions = [d.model_dump() for d in directions.directions]
-    except Exception:
+    except Exception as error:
+        suggestions_error = str(error)
         logger.warning("Solution direction generation failed, continuing without", exc_info=True)
 
     enrichment = run_enrichment_tools(problem_text, solution_directions, research_tools)
@@ -59,6 +61,7 @@ def analyze_su_field(
         f"{result.field} — problem type: {result.problem_type}",
         patent_examples=patent_examples,
         solution_directions=solution_directions,
+        suggestions_error=suggestions_error,
         enrichment=enrichment,
         details={
             "substances": result.substances,

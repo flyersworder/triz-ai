@@ -66,6 +66,7 @@ The first version of this page used Gemini 4 Hydrogen on the battery problems, w
 
 ## Limits
 
+- **The answers used a wrong contradiction matrix.** Up to 0.22.2, most of its cells differed from the published one. All four versions got the same principles, so the comparison was still fair, but the answers might differ with the right matrix.
 - A small effect would not show up with 60 problems.
 - 2,000 patents are a small part of those that match (about 115,000 and 54,000), and only abstracts were used.
 - The problems come from patents and contain a clear conflict. Everyday problems may differ.

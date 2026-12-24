@@ -33,6 +33,7 @@ def analyze_trends(
 
     # Generate solution directions from predictions
     solution_directions = []
+    suggestions_error = None
     try:
         if result.predictions:
             principles = [
@@ -47,7 +48,8 @@ def analyze_trends(
                 patent_examples=patent_examples,
             )
             solution_directions = [d.model_dump() for d in directions.directions]
-    except Exception:
+    except Exception as error:
+        suggestions_error = str(error)
         logger.warning("Solution direction generation failed, continuing without", exc_info=True)
 
     enrichment = run_enrichment_tools(problem_text, solution_directions, research_tools)
@@ -62,6 +64,7 @@ def analyze_trends(
         f"'{result.trend_name}'",
         patent_examples=patent_examples,
         solution_directions=solution_directions,
+        suggestions_error=suggestions_error,
         enrichment=enrichment,
         details={
             "current_stage": result.current_stage.model_dump(),

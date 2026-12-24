@@ -122,10 +122,10 @@ Parameters 1-39 are Altshuller's original set. Parameters 40-50 are modern exten
 ### Contradiction Matrix
 
 - Asymmetric matrix: improving param A while worsening B != improving B while worsening A
-- Core matrix covers parameters 1-39 (stored as JSON, ~1455 cells at 98% fill rate)
+- Core matrix covers parameters 1-39 (stored as JSON): the published classic matrix, with 1,248 filled cells and 234 that are blank in the original
 - Each cell contains up to 4 recommended principle IDs
 - Loaded as `dict[tuple[int, int], list[int]]` mapping `(improving, worsening) -> [principle_ids]`
-- **Hybrid extension for params 40-50**: Missing cells (~968) can be LLM-seeded via `triz-ai matrix seed`, then refined over time by patent-observed data
+- **Hybrid extension for params 40-50**: These 968 cells have no published data. They can be LLM-seeded via `triz-ai matrix seed`, then refined over time by patent-observed data
 - `lookup_with_observations()` merges static matrix entries with patent observations (≥3 supporting patents required), scoring by observation count with a bonus for static-matrix agreement
 
 ### Candidate Principles (evolution output)
@@ -255,9 +255,9 @@ The evolution pipeline (semi-automated):
 
 ### `triz-ai matrix seed` / `triz-ai matrix stats` (power-user)
 
-Matrix management commands (the matrix ships pre-seeded at 95.7% fill rate, so `seed` is only needed for re-seeding):
+Matrix management commands (the cells for params 40-50 ship pre-seeded, 863 of 968, so `seed` is only needed for re-seeding):
 
-- `triz-ai matrix seed` — LLM-seeds missing contradiction matrix cells (params 40-50 × all params). Batches by improving parameter with a progress bar. Validates principle IDs (1-40, max 4 per cell).
+- `triz-ai matrix seed` — LLM-seeds missing contradiction matrix cells (params 40-50 × all params). Blank classic cells are left alone. Batches by improving parameter with a progress bar. Validates principle IDs (1-40, max 4 per cell).
 - `triz-ai matrix seed --force` — Re-seeds all cells involving params 40-50, overwriting existing entries.
 - `triz-ai matrix stats` — Shows fill rate, patent observation counts, and top observed parameter pairs.
 
