@@ -146,6 +146,21 @@ def solution_directions_prompt() -> str:
     )
 
 
+def practical_directions_prompt() -> str:
+    """System prompt for practical solutions, without TRIZ.
+
+    In experiments/method-test, its answers were more useful than those of any TRIZ version.
+    """
+    return (
+        "You are an expert engineer. Given a technical problem, generate 3 concrete solution "
+        "directions that resolve it and are actionable and specific (not generic advice). For "
+        "each, give a short title and 2-3 sentences explaining the approach.\n\n"
+        "Respond with JSON:\n"
+        '{"directions": [{"title": "<short title>", '
+        '"description": "<2-3 sentences explaining the approach>"}]}'
+    )
+
+
 def check_ideas_prompt() -> str:
     """System prompt for making unusual ideas workable.
 

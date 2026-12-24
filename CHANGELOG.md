@@ -9,8 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`analyze` now gives practical and inventive ideas**, in two labelled groups. The inventive ones come from TRIZ. The practical ones come from a plain prompt without TRIZ, which was better at useful answers in our test. Both run at the same time. `--ideas practical` or `--ideas inventive` gives only one kind. If one of them fails, you still get the other.
+  - **For Python users:** `route()` has the new option `ideas`, and its default `"both"` makes `solution_directions` longer, usually 6 entries instead of 3. Each entry has a `kind`, and the inventive ones come first. Use `ideas="inventive"` for the old list. Results without a TRIZ analysis have the method `"plain_prompt"`. `practical_error` says why practical ideas are missing.
 - **`analyze` now checks its ideas.** For technical contradictions, a second step tests whether each idea can work, keeps its inventive core, and repairs or replaces what would not work. In a test, the suggestions were more useful than without this step for 30 of 30 problems. It takes one more model call, about 15 seconds with the default model. If the check fails, you get the unchecked ideas and a note. `details["ideas_checked"]` has the outcome. `--deep` verifies its candidates itself and skips this step.
-- The README says what to expect from `analyze`: more novel ideas than a plain prompt, but less useful ones. The test is in `experiments/method-test`.
+- The test behind these changes is in `experiments/method-test`, with all data and scripts.
 
 ### Fixed
 
@@ -22,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Text in square brackets, such as `[0/90]`, is no longer lost in the printed ideas.
 - The output says when a matrix entry was written by an AI model. This is the case for the modern parameters (40-50), which have no published data.
 - `matrix stats` shows the classic matrix and the modern parameters separately.
 

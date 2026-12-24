@@ -4,6 +4,7 @@ import copy
 import json
 import logging
 import re
+from collections.abc import Callable
 from itertools import zip_longest
 from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
@@ -22,6 +23,7 @@ from triz_ai.llm.prompts import (
     function_analysis_prompt,
     generate_ideas_prompt,
     ideal_final_result_prompt,
+    practical_directions_prompt,
     propose_candidate_parameter_prompt,
     propose_candidate_principle_prompt,
     root_cause_analysis_prompt,
@@ -109,6 +111,15 @@ class SolutionDirection(BaseModel):
 
 class SolutionDirectionBatch(BaseModel):
     directions: list[SolutionDirection]
+
+
+class PracticalDirection(BaseModel):
+    title: str
+    description: str
+
+
+class PracticalDirectionBatch(BaseModel):
+    directions: list[PracticalDirection]
 
 
 class CandidatePrincipleProposal(BaseModel):
@@ -843,13 +854,35 @@ class LLMClient:
             f"{evidence_text}\n\n"
             "Generate 2-3 concrete solution directions."
         )
-        for _ in range(2):
-            batch = self._complete(
-                solution_directions_prompt(), user_prompt, SolutionDirectionBatch
+        return self._directions_with_text(
+            lambda: (
+                self._complete(
+                    solution_directions_prompt(), user_prompt, SolutionDirectionBatch
+                ).directions
             )
-            batch.directions = _with_text(batch.directions)
-            if batch.directions:
-                return batch
+        )
+
+    def practical_directions(self, problem_text: str) -> SolutionDirectionBatch:
+        """Generate the solutions an experienced engineer would suggest, without TRIZ."""
+
+        def ask() -> list[SolutionDirection]:
+            batch = self._complete(
+                practical_directions_prompt(), f"Problem: {problem_text}", PracticalDirectionBatch
+            )
+            return [
+                SolutionDirection(title=d.title, description=d.description, principles_applied=[])
+                for d in batch.directions
+            ]
+
+        return self._directions_with_text(ask)
+
+    def _directions_with_text(
+        self, ask: Callable[[], list[SolutionDirection]]
+    ) -> SolutionDirectionBatch:
+        """Drop suggestions without a description. If none is left, ask once more."""
+        for _ in range(2):
+            if directions := _with_text(ask()):
+                return SolutionDirectionBatch(directions=directions)
         raise TrizAIError(
             f"{self.model} returned no usable suggestions twice. Try again, or use another model."
         )

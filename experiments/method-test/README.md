@@ -16,7 +16,7 @@ The rules and results of each round are in [`plan.md`](plan.md), in the order in
 | `--deep` vs normal | usefulness | 23 | 26 | 11 |
 | Claude Sonnet 5.6 vs default model, both with TRIZ | usefulness | 59 | 0 | 1 |
 
-The rows with the check use the 30 problems that were not used to choose it. **The check missed our goal:** it had to win 40% of the decided problems against the plain prompt in usefulness, and won 15%. `analyze` has it because it clearly improves the TRIZ ideas.
+The rows with the check use the 30 problems that were not used to choose it. **The check missed our goal:** it had to win 40% of the decided problems against the plain prompt in usefulness, and won 15%. `analyze` has it because it clearly improves the TRIZ ideas. It also gives practical ideas from the plain prompt, in a separate group.
 
 The last two rows were made with the wrong contradiction matrix of 0.22.2 and earlier. With the right matrix, usefulness did not clearly change (27 to 19, 14 ties).
 
