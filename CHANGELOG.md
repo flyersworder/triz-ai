@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Principle 27 (cheap short-living objects) said the opposite of what it means:** to replace an *inexpensive* object with several inexpensive ones. It now says *expensive*. The matrix recommends this principle in 122 of its 1,248 classic cells.
 - The transition to the micro-level (trend 4) now ends with fields, after the atomic level.
 
+### Added
+
+- The `LICENSE` file with the MIT license. The package was already declared as MIT, but the file was missing.
+
 ### Changed
 
 - The descriptions of the 40 principles and of parameters 1-39 are now in our own words. Many followed two articles of The TRIZ Journal closely. Numbers and names have not changed.
