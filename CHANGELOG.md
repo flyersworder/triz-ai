@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **The stages of the evolution trends now follow published sequences** where we found one, mostly Mann's:
+  - Micro-level: from a solid block through particles, liquid and gas to a field. "Molecular" and "atomic" had no source.
+  - Dynamism: hydraulic and pneumatic parts were wrongly in the field stage. Control is now described separately, up to intelligent feedback.
+  - Human involvement: from a person alone to no person needed. "Improves itself" had no source.
+  - Coordination: now includes using the pauses of one action for another one.
+  - The number of stages has changed, so stage numbers in saved results are not comparable.
+
 ## [0.24.1] - 2026-12-24
 
 ### Fixed

@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "name": "Increasing ideality",
+    "description": "Systems evolve toward increasing ideality — maximizing useful functions while minimizing harmful functions and costs. The ideal system performs its function without existing.",
+    "stages": [
+      {"stage": 1, "name": "Initial system", "description": "The system exists as a separate, tangible device with significant costs and harmful side effects."},
+      {"stage": 2, "name": "Improved system", "description": "The system is optimized to reduce costs and harmful effects while maintaining useful functions."},
+      {"stage": 3, "name": "Function transferred to supersystem", "description": "The system's function is absorbed by a neighboring system, eliminating the original system."},
+      {"stage": 4, "name": "Ideal system", "description": "The function is performed without any system — by using available resources or by eliminating the need for the function."}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Stages of evolution (S-curve)",
+    "description": "Every technical system passes through four stages of evolution: infancy, growth, maturity, and decline, following an S-shaped curve of performance vs. time.",
+    "stages": [
+      {"stage": 1, "name": "Infancy", "description": "The system is invented. Performance is low, many problems, few adopters. High inventive effort to overcome fundamental contradictions."},
+      {"stage": 2, "name": "Rapid growth", "description": "Key contradictions resolved. Performance improves rapidly. Many patents, growing market. System differentiation begins."},
+      {"stage": 3, "name": "Maturity", "description": "Performance approaches physical limits. Improvements become incremental. Focus shifts to cost reduction and feature additions."},
+      {"stage": 4, "name": "Decline / Transition", "description": "The system cannot improve further within its current operating principle. A new system based on a different principle begins to replace it."}
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Transition to supersystem",
+    "description": "Individual systems combine with other systems to form supersystems with enhanced capabilities and emergent properties.",
+    "stages": [
+      {"stage": 1, "name": "Mono-system", "description": "A single, standalone system performing one primary function."},
+      {"stage": 2, "name": "Bi-system", "description": "Two similar or complementary systems combined to gain new properties (stereo sound from two speakers, binoculars from two telescopes)."},
+      {"stage": 3, "name": "Poly-system", "description": "Multiple systems combined (Swiss Army knife, smartphone combining phone + camera + computer + GPS)."},
+      {"stage": 4, "name": "Integrated supersystem", "description": "Elements merge and boundaries dissolve. The supersystem becomes a new mono-system at a higher level."}
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Transition to micro-level",
+    "description": "Working parts evolve from solid blocks through ever finer and more mobile matter to fields, for finer control and higher efficiency.",
+    "stages": [
+      {"stage": 1, "name": "Solid block", "description": "The working part is one solid piece."},
+      {"stage": 2, "name": "Divided solid", "description": "The working part consists of several solid segments."},
+      {"stage": 3, "name": "Powder or particles", "description": "Many small particles do the work together."},
+      {"stage": 4, "name": "Liquid", "description": "A liquid does the work, also with particles or bubbles in it."},
+      {"stage": 5, "name": "Gas or plasma", "description": "A gas, an aerosol or a plasma does the work."},
+      {"stage": 6, "name": "Field", "description": "A field does the work, such as an electromagnetic, acoustic or thermal one."}
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Increasing dynamism and controllability",
+    "description": "Systems evolve from rigid and fixed to flexible and adjustable. Their control evolves alongside: from direct action, through an intermediary, to feedback and then intelligent feedback, with which a system adapts itself.",
+    "stages": [
+      {"stage": 1, "name": "Rigid", "description": "The structure is fixed and cannot adapt to changing conditions."},
+      {"stage": 2, "name": "Jointed", "description": "One or more joints allow limited movement and adjustment."},
+      {"stage": 3, "name": "Flexible", "description": "Flexible or elastic parts adapt their shape continuously."},
+      {"stage": 4, "name": "Liquid or gas", "description": "A liquid or gas takes over, for example in hydraulic or pneumatic parts."},
+      {"stage": 5, "name": "Field", "description": "A field takes over, such as an electric or magnetic one, and can be adjusted quickly and precisely."}
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Uneven development of parts",
+    "description": "Different components of a system evolve at different rates, creating internal contradictions that drive further evolution.",
+    "stages": [
+      {"stage": 1, "name": "All components at similar level", "description": "System components are balanced in their level of development."},
+      {"stage": 2, "name": "Key component advances", "description": "One component evolves faster than others, creating bottlenecks in the lagging parts."},
+      {"stage": 3, "name": "Bottleneck creates contradiction", "description": "The mismatch between advanced and lagging components creates a system-level contradiction that limits performance."},
+      {"stage": 4, "name": "Lagging component upgraded or replaced", "description": "The bottleneck is resolved by upgrading the lagging component, often using a fundamentally different approach."}
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Increasing coordination (matching/mismatching)",
+    "description": "Systems evolve toward better coordination between their elements and with the environment — matching rhythms, frequencies, and interfaces.",
+    "stages": [
+      {"stage": 1, "name": "Uncoordinated elements", "description": "System elements operate independently without harmonization."},
+      {"stage": 2, "name": "Partially matched elements", "description": "Some coordination introduced — resonant frequencies matched, interfaces aligned, rhythms synchronized."},
+      {"stage": 3, "name": "Fully coordinated system", "description": "All elements work in harmony. Frequencies, geometries, and timing are optimized as a whole."},
+      {"stage": 4, "name": "Intentional mismatching", "description": "Elements differ on purpose where that helps (e.g., anti-resonance damping), or the pauses of one action are used for another one."}
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Increasing automation (human involvement reduction)",
+    "description": "Systems evolve to need less and less human involvement: first tools and energy replace human effort, then control and finally decisions are taken over.",
+    "stages": [
+      {"stage": 1, "name": "Person alone", "description": "People do the work without a tool."},
+      {"stage": 2, "name": "Hand tool", "description": "People do the work with a tool, using their own strength."},
+      {"stage": 3, "name": "Powered tool", "description": "A machine supplies the energy, and people guide it."},
+      {"stage": 4, "name": "Semi-automated", "description": "The system carries out some steps by itself, and people do or start the others."},
+      {"stage": 5, "name": "Automated, a person decides", "description": "The system works and controls itself, and people only supervise and decide."},
+      {"stage": 6, "name": "No person needed", "description": "The system does the work without people, including the decisions."}
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Better flows of energy, material and information",
+    "description": "Flows through a system evolve. Useful flows meet less resistance and are used more fully: they are converted less often, take a shorter path, lose their bottlenecks or are used twice. Harmful flows are blocked, get their own way out or are cancelled by an opposite flow. The stages count the conversions of a flow on its way, for example from fuel to heat to motion.",
+    "stages": [
+      {"stage": 1, "name": "Several conversions", "description": "The flow is converted three times or more, with a loss each time."},
+      {"stage": 2, "name": "Two conversions", "description": "The flow is converted twice."},
+      {"stage": 3, "name": "One conversion", "description": "The flow is converted once, directly into the form that is needed."},
+      {"stage": 4, "name": "No conversion", "description": "The flow already arrives in the form that is needed."}
+    ]
+  }
+]

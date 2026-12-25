@@ -1,0 +1,102 @@
+[
+ {
+  "id": "trends-1",
+  "field": "semiconductor packaging",
+  "problem": "What could the next generation of thermal interface between our large multi-die AI package and its cold plate look like? Die heights differ and the package warps during power cycling, and simply clamping harder cracks dies while a thicker compliant layer adds too much thermal resistance."
+ },
+ {
+  "id": "trends-2",
+  "field": "power electronics",
+  "problem": "We want to know what the next generation of our 100 kW SiC traction inverter could look like at twice the power density. Just switching faster raises voltage overshoot and EMI, and the bigger filters and snubbers eat up the volume we hoped to save."
+ },
+ {
+  "id": "trends-3",
+  "field": "medical devices",
+  "problem": "What should the next generation of insulin infusion sets look like if we want patients to wear one for two weeks instead of three days? Insulin absorption becomes erratic and the site gets inflamed well before then, and a stronger adhesive or a more stable insulin alone does not fix that."
+ },
+ {
+  "id": "trends-4",
+  "field": "machine tools",
+  "problem": "What could the next generation of our five-axis mill for thin-walled titanium parts look like? Chatter and part deflection force us to cut far below spindle capability, and making the machine heavier and stiffer does nothing for a wall that is itself flexible."
+ },
+ {
+  "id": "trends-5",
+  "field": "consumer products",
+  "problem": "We make cordless stick vacuums and want to define the next generation that cleans deep carpet as well as a mains upright at the same weight and runtime. Raising motor power drains runtime, adds noise, and makes the head stick to the carpet."
+ },
+ {
+  "id": "trends-6",
+  "field": "civil engineering",
+  "problem": "What might the next generation of highway bridge expansion joints look like? Ours leak and wear out within about ten years, letting salt water onto the bearings, and tougher seals still fail under traffic impact while each replacement means lane closures."
+ },
+ {
+  "id": "trends-7",
+  "field": "food processing",
+  "problem": "We want ideas for the next generation of our continuous fryer for potato chips that cuts oil content by a third without losing crunch. Lower frying temperature or thicker slices change the texture and throughput too much."
+ },
+ {
+  "id": "trends-8",
+  "field": "aerospace",
+  "problem": "What could the next generation of wing ice protection look like for a small electric regional aircraft? There is no engine bleed air, electrothermal mats draw more power than we can spare, and pneumatic boots leave residual ice and disturb the laminar profile we need."
+ },
+ {
+  "id": "trends-9",
+  "field": "sensors",
+  "problem": "What should the next generation of our inline pH sensor for bioreactors look like? Glass and optical probes drift after repeated steam sterilisation and protein fouling, and recalibrating mid-batch risks contamination."
+ },
+ {
+  "id": "trends-10",
+  "field": "chemical plants",
+  "problem": "We are planning the next generation of our exothermic nitration unit, which now runs in large stirred tanks with slow dosing for safety. Bigger tanks raise the hazardous inventory, while many small reactors in parallel worry us because of clogging and uneven flow."
+ },
+ {
+  "id": "trends-11",
+  "field": "rail vehicles",
+  "problem": "We build pneumatic friction brakes for freight trains, and the brake signal travels down the pipe so slowly on long consists that wagons bunch up and couplers get hammered. We want to know what the next generation of freight braking could look like, given that wagons have no power supply and get shuffled between operators who won't all upgrade at once."
+ },
+ {
+  "id": "trends-12",
+  "field": "printing",
+  "problem": "Our corrugated-board inkjet line loses speed because water-based ink needs long drying and warps thin liners, while UV inks are a problem for food packaging. What could the next generation of high-speed printing on board look like, since adding more dryer length is no longer possible in our customers' plants?"
+ },
+ {
+  "id": "trends-13",
+  "field": "agriculture",
+  "problem": "Our boom sprayers already use cameras to spray individual weeds, but dense canopy hides seedlings, wind causes drift, and ground speed has to drop so far that farmers miss their weather window. What could the generation after camera-guided spot spraying look like?"
+ },
+ {
+  "id": "trends-14",
+  "field": "textiles",
+  "problem": "We run reactive dyeing of cotton, which uses huge amounts of water and salt and leaves us with coloured effluent that is expensive to treat. Tweaking liquor ratios has hit its limit, so what could the next generation of cotton colouration look like for a mill that must match shades as tightly as today?"
+ },
+ {
+  "id": "trends-15",
+  "field": "telecommunications",
+  "problem": "We operate rural fixed wireless links where every new mast means years of permitting and an expensive power hookup, yet demand per household keeps doubling. What could the next generation of rural access look like if simply moving to higher frequencies loses us range through trees and rain?"
+ },
+ {
+  "id": "trends-16",
+  "field": "heating and cooling",
+  "problem": "We make residential air-source heat pumps, and in cold damp weather they ice up, lose capacity just when demand peaks, and get complaints about noise during defrost. What could the next generation of this product look like, given that a bigger coil and fan won't fit the space people have?"
+ },
+ {
+  "id": "trends-17",
+  "field": "shipbuilding",
+  "problem": "Our yard paints hulls with biocidal antifouling that is facing tighter regulation, and silicone foul-release coatings don't work well on ships that sit idle for weeks. What could the next generation of hull fouling protection look like for vessels that dock for repainting only every five years?"
+ },
+ {
+  "id": "trends-18",
+  "field": "optics",
+  "problem": "We design augmented reality waveguide displays that waste most of the projector's light, show rainbow artefacts in sunlight and have a narrow field of view. What could the next generation of near-eye combiner look like if it has to pass as ordinary prescription glasses in weight and appearance?"
+ },
+ {
+  "id": "trends-19",
+  "field": "packaging",
+  "problem": "Our snack pouches use a multilayer plastic and aluminium film that keeps crisps fresh for nine months but cannot be recycled. Single-material films we tried let in too much oxygen or seal badly on our fast filling lines, so what could the next generation of barrier packaging look like?"
+ },
+ {
+  "id": "trends-20",
+  "field": "mining",
+  "problem": "Our copper concentrator spends most of its electricity grinding rock in ball mills, and ore grades keep falling so we grind ever more waste. What could the next generation of comminution and separation look like, given that bigger mills only scale up the same inefficiency?"
+ }
+]

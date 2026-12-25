@@ -1,0 +1,1389 @@
+[
+ {
+  "id": "trends-1",
+  "problem": "What could the next generation of thermal interface between our large multi-die AI package and its cold plate look like? Die heights differ and the package warps during power cycling, and simply clamping harder cracks dies while a thicker compliant layer adds too much thermal resistance.",
+  "current_stage": {
+   "trend_id": 5,
+   "trend_name": "Increasing dynamism and controllability",
+   "stage": 3,
+   "stage_name": "Flexible"
+  },
+  "predictions": [
+   "A thin encapsulated liquid-metal or phase-change TIM with a compliant microstructured containment skeleton will replace thick pads/gels, locally varying thickness to match die-height mismatch and warpage while keeping thermal resistance low.",
+   "The cold plate will gain local compliance through micro-springs, kinematic mounts, or shape-memory actuators that apply controlled per-die pressure, removing the tradeoff between die cracking and excessive bond-line thickness.",
+   "Closed-loop thermal-mechanical control will use strain/temperature sensors and per-zone pressure or coolant-flow modulation to tune interface thickness and contact in real time during power cycling.",
+   "Field-responsive TIMs will emerge: magnetically or electrostatically actuated liquid metal or conductive-particle slurries redistribute to hot spots and gaps, then stabilize or lock in place.",
+   "Package and cold-plate co-design will move toward supersystem integration, with vapor chambers, microfluidic channels, or direct silicon-to-coolant paths embedded in the lid/interposer to reduce or eliminate the TIM layer.",
+   "Materials will shift from polymer-filled greases toward high-conductivity metallic liquids, compliant graphite/graphene networks, or low-modulus sintered metallic foams that combine high k with low stress.",
+   "Assembly and qualification will become self-calibrating, using warpage-cycle-aware metrics that jointly optimize thermal resistance, strain, and clamp pressure rather than treating them as separate constraints."
+  ],
+  "ideas": [
+   {
+    "title": "Hydraulically equalized micro-piston thermal bed",
+    "description": "Replace the pad with a cold-plate face carrying an array of 100–300 µm Cu or Cu-coated graphite micro-pistons on 200–500 µm pitch, each sliding ±50–100 µm in a Ni/Au-wettable socket and tipped with a 10–25 µm In or Ga-In-Sn wetting layer. Behind all pistons is one sealed Galinstan reservoir that acts as both the pressure-equalizing hydraulic fluid and the heat path to the cold plate, so height mismatch and warpage are absorbed as independent piston travel and equal contact pressure rather than a thick compliant layer. Alumina or Si3N4 hard-stop shoulders on each piston define a 10–25 µm minimum bond line and cap load before silicon fracture; a perimeter seal and wettable walls prevent liquid-metal migration.",
+    "principles_applied": [
+     "Local quality (per-cell, per-die thickness)",
+     "Intermediary / separation of functions (skeleton carries load, fill carries heat)",
+     "Segmentation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Coolant-pressurized conformal membrane cold plate",
+    "description": "Use a continuous 75–150 µm Cu or Cu-clad SiC face sheet sealed over the cold-plate manifold and pressed against all die sites by the coolant itself at 0.3–1 bar, so the sheet deflects locally ±50–100 µm to follow die-height steps and power-cycle warpage instead of using per-die springs. Internal electroformed Ni/Cu hard-stop pillars, 30–60 µm tall, bond the face sheet to the manifold and set a 10–25 µm minimum bond line with a thin In or Ga-In-Sn wetting film. Because the hydraulic pressure is uniform and capped by the stops, the clamp/crack tradeoff becomes a pressure setpoint; heat flows through the thin face sheet directly into the coolant channels behind it.",
+    "principles_applied": [
+     "Local quality",
+     "Flexibility / dynamization",
+     "Separation of load path from thermal path"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Field-redistributed liquid-metal slurry TIM with re-meltable lock and closed-loop zoning",
+    "description": "Use a 20–50 µm Ga-In-Sn layer loaded with Ni-coated ferromagnetic particles and Ni-coated graphite flakes—not bare Fe/Ni, which gallium dissolves—as a magnetorheological TIM; micro-coils in each cold-plate pedestal create a field gradient that pulls the slurry into taller, hotter gaps at power-up. After leveling, the paste yield stress and a small Bi-In-Sn fraction with a ~60°C solidus hold or freeze the geometry; integrated heater pulses can re-melt that fraction for re-leveling when warpage changes. Thin-film temperature/strain sensors in the lid or interposer feed a controller that modulates per-zone clamp pressure and coolant flow within a safe strain/Rth band and logs cycle data for self-calibrating assembly and qualification.",
+    "principles_applied": [
+     "Local quality",
+     "Prediction 4 (magnetically/electrostatically actuated liquid-metal TIM that redistributes then locks)",
+     "Prediction 3 (closed-loop per-zone control during power cycling)",
+     "Prediction 7 (self-calibrating, warpage-cycle-aware qualification)",
+     "Dynamization",
+     "Feedback"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Segmented cold plate with per-die flexure pedestals",
+    "description": "Machine the cold plate as independently z-compliant pedestals aligned to each die footprint, each carried on integral leaf-spring flexures or a calibrated spring-steel/elastomer shim stack sized to that die's measured height offset. This moves the compliance into the cold-plate structure instead of the TIM, so bond-line thickness can drop to 25–50 µm of indium or liquid metal while clamping load stays under the die-cracking threshold. Power-cycling warpage is absorbed as ±50–100 µm of pedestal travel rather than as TIM squeeze-out or die stress.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "TIM-free direct-bonded Si/SiC microfluidic cold plate",
+    "description": "Metallize the die backsides (Ti/Ni/Au or Cu) and directly attach a silicon or SiC microfluidic cold plate or vapor chamber via oxide bonding or thin sinter/solder, reducing the interface to a sub-10 µm bond with no compliant layer at all. Die-to-die height mismatch and warpage are then handled at the frame: a compliant gimbal or elastomer ring plus per-die machined shim offsets. Choosing a Si-matched cold plate keeps CTE mismatch low enough that cyclic shear at the bond stays within fatigue limits.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Self-leveling LMPA or graded-porosity sintered pad with printed containment skeleton",
+    "description": "Contain a thin 30–75 µm low-melt-point alloy (Ga-In-Sn) or liquid-metal layer inside a printed or etched elastomer/foil skeleton that defines a separate bond line and compressive load path per die site, letting the metal reflow at operating temperature to take up height steps and warpage. A parallel option is a functionally graded sintered-silver pad — dense near the die for high conductivity, open-porosity on the cold-plate side for compliance — giving one layer that breaks the stiffness-versus-conductivity tradeoff. Validate both against power-cycling shear and pump-out, since containment geometry is what prevents migration and dry-out.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 89
+ },
+ {
+  "id": "trends-2",
+  "problem": "We want to know what the next generation of our 100 kW SiC traction inverter could look like at twice the power density. Just switching faster raises voltage overshoot and EMI, and the bigger filters and snubbers eat up the volume we hoped to save.",
+  "current_stage": {
+   "trend_id": 6,
+   "trend_name": "Uneven development of parts",
+   "stage": 3,
+   "stage_name": "Bottleneck creates contradiction"
+  },
+  "predictions": [
+   "The next 2x-power-density 100 kW SiC inverter will be package- and layout-limited, not die-limited: low-inductance half-bridge modules with Kelvin source, symmetric power loops, and close-coupled DC-link capacitors will minimize voltage overshoot and ringing.",
+   "Active gate drivers will become standard, using controlled dv/dt and di/dt, Vds/Vgs sensing, and overvoltage clamping to enable fast switching without oversized snubbers.",
+   "EMI filtering will be integrated into the module, busbar, and DC-link co-design rather than added as a separate bulky filter; common-mode cancellation and balanced/shielded layouts will shrink filter volume.",
+   "Where hard switching still creates excessive stress, the topology will move toward soft-switching, multilevel, or multi-phase operation to reduce per-device voltage stress and magnetic/filter size.",
+   "Electrical and thermal design will converge: sintered/double-sided packaging, embedded cooling, and high-temperature materials will raise power density while keeping parasitic inductance low.",
+   "Control will become adaptive and automated: online monitoring and digital-twin-based tuning will adjust switching trajectories over operating points and life, reducing design margins and enabling further volume reduction.",
+   "Supersystem-level coordination with the vehicle DC bus, motor, and charger will reduce duplicated DC-link and EMI components by matching switching frequencies, impedances, and filter functions across subsystems."
+  ],
+  "ideas": [
+   {
+    "title": "Busbar-laminated clamp cells",
+    "description": "Replace the separate RC/TVS snubber with 6–8 symmetric clamp cells laminated between the P and N busbar foils within a few centimetres of each half-bridge; each cell is a 0.2–0.5 mm ZnO-varistor film or a bare-die SiC avalanche/TVS diode string with a 950–980 V clamp level and 0.2–0.5 J total energy rating. The clamp absorbs only the millijoule commutation spike locally, so the busbar keeps a short symmetric loop and no separate snubber volume is added at 2× power density.",
+    "principles_applied": [
+     "Prediction 1: low-inductance module and DC-link co-design (segmentation, local quality, prior counteraction)",
+     "Symmetry and matching of parasitic impedance"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Traveling-wave segmented gate runner",
+    "description": "Split each 100–200 A SiC switch into 8–12 parallel 20 A dies with separate gate pads and link their gate taps with an on-substrate RC delay ladder using thick-film RuO2 resistors and printed high-k capacitors (20–50 Ω and 10–30 pF per section, about 1–2 ns delay per section). A single gate pulse launches a 10–20 ns turn-off wave, so the ensemble di/dt and high-frequency EMI peak are spread out while each die still switches fast; this removes the need for active Vds/di/dt sensing, digital tuning, or a clamp network.",
+    "principles_applied": [
+     "Prediction 2: active gate driving with controlled dv/dt and di/dt, Vds/Vgs sensing, overvoltage clamping"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Fourth-leg common-mode neutral cancellation",
+    "description": "Replace the lumped CM choke with a small fourth 1200 V SiC leg rated only for 5–10 A that drives a 5–10-turn cancellation winding over the three motor phase leads, forcing the motor common-mode terminal voltage toward the DC-link midpoint; the motor phase windings plus a 1–2 µF film Y-cap form the CM filter. Because the fourth leg supplies only common-mode current, it adds little volume and lets the main half-bridges switch faster without a 150 kHz–30 MHz CM choke.",
+    "principles_applied": [
+     "Prediction 3: EMI filtering integrated into module, busbar, and DC-link co-design with common-mode cancellation",
+     "Prediction 7: supersystem coordination with vehicle DC bus, motor, and charger",
+     "Elimination of a separate auxiliary component (merging functions)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Closed-loop active gate driver with on-module di/dt–dv/dt sensing",
+    "description": "Replace fixed gate resistors with a multi-stage/current-source gate driver that measures Vds overshoot and switch current slew (integrated Rogowski pickup in the module and gate-node feedback) and adjusts gate current within nanoseconds. That lets you run ~10–20 ns edges for low switching loss at nominal load while clamping overshoot to ~1.2× Vdc during overcurrent/short-circuit, eliminating the RC snubbers that were eating volume.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Embedded half-bridge packaging to drop loop inductance below ~4 nH",
+    "description": "Move to a PCB-embedded or 3D-planar half-bridge with the DC-link ceramic capacitors mounted on the substrate directly adjacent to the dies, plus a laminated return busbar sitting immediately over the commutation path; Si3N4 AMB can carry the thermal load while surviving the faster edges. Because overshoot scales as L·di/dt, cutting loop inductance from ~20 nH to ~4 nH buys you 2–4× higher slew with the same 800 V headroom, and the shielded low-profile busbar simultaneously shrinks the radiating loop area.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Active EMI cancellation and soft-switching to shrink the filter volume",
+    "description": "Replace the bulky passive CM choke with an active EMI filter (sense capacitor plus transconductance stage injecting anti-phase current into the Y-caps) covering 150 kHz–30 MHz, add coupled-inductor ripple steering for differential-mode ripple, and layer in spread-spectrum/randomized PWM for 6–10 dB of peak reduction; this can shrink DC-link capacitance to ~10–20 µF. Pair it with ZVS/triangular-current modulation in the light-load region so turn-on losses vanish without snubbers, leaving only a small localized RC+TVS clamp for transient capping.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 75
+ },
+ {
+  "id": "trends-3",
+  "problem": "What should the next generation of insulin infusion sets look like if we want patients to wear one for two weeks instead of three days? Insulin absorption becomes erratic and the site gets inflamed well before then, and a stronger adhesive or a more stable insulin alone does not fix that.",
+  "current_stage": {
+   "trend_id": 6,
+   "trend_name": "Uneven development of parts",
+   "stage": 3,
+   "stage_name": "Bottleneck creates contradiction"
+  },
+  "predictions": [
+   "Site-lifetime becomes a designed subsystem: an elastic, kink-resistant soft cannula with an intradermal-avoiding insertion geometry, plus a breathable, moisture-managed adhesive that maintains seal without occluding tissue, extending comfortable wear toward 7-14 days.",
+   "The set gains an active local micro-environment: slow-release anti-inflammatory (e.g., low-dose corticosteroid or NSAID) and antimicrobial agents in the cannula coating or a perilesional ring, suppressing the foreign-body and infection response that currently forces 3-day rotation.",
+   "The cannula or tissue interface becomes more micro-scale and field-like: porous or hydrogel-based diffusion paths, micro-machined multi-port tips, or microneedle arrays that spread insulin delivery over a larger, lower-trauma tissue volume instead of one concentrated depot.",
+   "Coordination with physiology increases: the set matches the body's local tissue dynamics by measuring insertion depth/tissue firmness (ultrasound or bioimpedance sensing) and confirming correct subcutaneous placement, then adapting flow profiles to reduce local pressure and insulin pooling.",
+   "The system evolves from a passive component to a feedback-controlled one: an integrated flow/pressure sensor detects early occlusion or tissue resistance rise and prompts site rotation or adjusts pump delivery before absorption becomes erratic.",
+   "Insulin itself is matched to the longer site: faster, more stable monomeric or co-formulated insulin with absorption enhancers or local vasomodulators compensates for the declining absorption capacity of a 14-day site.",
+   "Adhesive and tissue interface become more dynamic: swelling hydrogels or phase-change adhesives that relax skin strain and re-seal around the cannula, plus anti-inflammatory drug-eluting layers — moving the set toward an integrated 'smart dressing' supersystem that combines infusion, sensing, and tissue protection."
+  ],
+  "ideas": [
+   {
+    "title": "Depth-controlled cannula with moisture-managed compliant collar",
+    "description": "Design the 14-day set as a site-lifetime subsystem: a soft, kink-resistant 27G cannula inserted at 30–45° with a 4–6 mm depth stop to keep the tip out of the intradermal plane, paired with a high-MVTR silicone-acrylate adhesive. A low-modulus, moisture-wicking hydrogel or silicone-foam collar absorbs exudate and accommodates micromotion while re-sealing around the cannula, with wear validated by insertion depth, seal integrity, moisture buildup, and inflammatory markers over 14 days.",
+    "principles_applied": [
+     "Prediction 1: Site-lifetime as a designed subsystem",
+     "Prediction 7: Dynamic adhesive and tissue interface"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Piezo-acoustic anti-fouling and mixing cannula",
+    "description": "Integrate a small piezoceramic ring (e.g., PZT-5H, 5–8 mm OD) around the fluid path in the hub, driven intermittently at 20–40 kHz with <1 µm tip amplitude for 30 s every 4–6 h to create acoustic microstreaming at the cannula tip. The streaming limits protein adsorption, fibroblast adhesion, and biofilm formation and mixes local interstitial fluid so insulin does not remain as a concentrated depot, without releasing any drug. Use a 27G stainless-steel or titanium cannula with a silicone isolation boot and low duty cycle to limit heating and insulin aggregation, validating capsule thickness, biofilm, and insulin PK variability over 14 days.",
+    "principles_applied": [
+     "Prediction 2: Active local micro-environment"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "In-patch rotating cannula magazine",
+    "description": "Carry 3–4 preloaded soft 27G cannulae on a rotating carousel under one 14-day adhesive patch; a spring/cam mechanism withdraws the used cannula and inserts a fresh one 8–10 mm away every 3–4 days. The adhesive and external line stay for 14 days, but each tissue site sees only the standard 3–4 day indwell, so local insulin concentration, foreign-body capsule, and inflammation do not accumulate for two weeks. This renews the tissue interface itself rather than only swapping the external line or spreading flow across one fenestrated tip.",
+    "principles_applied": [
+     "Prediction 3: Micro-scale field-like delivery interface",
+     "Prediction 4: Physiology-matched insertion and flow"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Drug-eluting, non-fouling cannula tip",
+    "description": "Add a biodegradable drug depot (e.g., PLGA or PDMS collar) at the cannula–tissue interface that releases an anti-inflammatory/anti-fibrotic agent such as dexamethasone or rapamycin over 14 days at low local dose, blunting the foreign-body capsule and preserving peri-cannula microvasculature for consistent absorption. Pair it with a zwitterionic or nitric-oxide-releasing surface coating to limit protein adsorption and biofilm, and validate in a porcine model with endpoints of capsule thickness, vessel density, and insulin PK variability across the 14-day wear period.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Tissue-compliant, distributed-delivery cannula with strain isolation",
+    "description": "Replace the single-orifice cannula with a soft (low-durometer silicone or hydrogel) fenestrated cannula whose 10–15 mm multi-orifice segment disperses insulin over a larger tissue volume instead of a concentrating bolus pocket, reducing local irritation and occlusion. Mechanically decouple the external tubing from the tissue-resident cannula using a compliant hub and floating anchor so tug, torsion, and skin micromotion do not transmit shear to the implantation site — addressing micromotion-driven inflammation and kinking rather than relying on stronger adhesive.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Split-architecture 14-day port with swappable external line and site sensing",
+    "description": "Separate the tissue-resident element (a soft indwelling cannula/subcutaneous port rated for 14 days) from the consumable external adhesive patch, tubing, and connector that patients replace every 3–4 days, so adhesive fatigue and contamination no longer set the wear limit. Embed a tip-adjacent impedance/flow/pH sensor that detects occlusion or early inflammation and triggers a pulsatile flush or an alert, giving the system a way to actively manage site health over two weeks rather than assuming the site stays stable.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 66
+ },
+ {
+  "id": "trends-4",
+  "problem": "What could the next generation of our five-axis mill for thin-walled titanium parts look like? Chatter and part deflection force us to cut far below spindle capability, and making the machine heavier and stiffer does nothing for a wall that is itself flexible.",
+  "current_stage": {
+   "trend_id": 5,
+   "trend_name": "Increasing dynamism and controllability",
+   "stage": 1,
+   "stage_name": "Rigid"
+  },
+  "predictions": [
+   "Next-generation five-axis mills will be designed as dynamically co-adaptive systems: the machine, fixture, tool, and workpiece are modeled together, and local stiffness/damping is tuned to the part rather than maximized globally.",
+   "Active distributed support fixtures with embedded force/displacement sensing will become standard for thin-walled titanium, replacing monolithic strongbacks and heavy clamps.",
+   "Real-time deflection and chatter compensation will close the loop from on-machine metrology and digital twin to CNC trajectory, spindle speed, feed, and actuator commands at control-loop rates.",
+   "Hybrid machine architectures will combine five-axis machining with variable-impedance parallel kinematics, active damping, or robotic support to adapt to changing wall dynamics.",
+   "Process planning will shift from static conservative cuts to dynamics-aware optimization, using stable-lobe and local workpiece-modal models so the spindle can run closer to its capability.",
+   "Field-assisted and non-contact support/damping concepts—magnetic, acoustic, ultrasonic, or pressure-field—will emerge first in niche thin-wall titanium operations and later as integrated modules.",
+   "The fixture, CAM system, CNC, metrology, and damping subsystem will merge into an integrated machining supersystem with emergent capability to machine flexible walls without over-constraining or over-building the machine."
+  ],
+  "ideas": [
+   {
+    "title": "In-plane tensioned-wall machining with active edge tensioning",
+    "description": "Apply controlled in-plane tensile preload to the thin wall through hydraulic edge grips on the blank or part edges, using a split fixture with load cells and displacement probes. A 1–2 mm Ti-6Al-4V wall tensioned to about 100–300 MPa gains several N/µm of transverse stiffness and higher natural frequencies, so normal cutting forces and chatter are resisted by the wall itself rather than by machine mass; tension is adjusted as the wall thins and released after finishing.",
+    "principles_applied": [
+     "Prediction 1 — dynamically co-adaptive machine/fixture/tool/workpiece system",
+     "Prediction 3 — real-time deflection and chatter compensation closing metrology-to-CNC loop"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Distributed force-controlled variable-impedance support array",
+    "description": "Replace strongbacks with an array of independently force-controlled support struts spaced 20–50 mm along the wall, each combining a coarse screw or wedge pre-positioner, a piezo or voice-coil fine actuator, a load cell and a low-friction polymer tip. Each strut regulates normal preload (e.g., 50–500 N) and local stiffness/damping (e.g., 1–20 N/µm) rather than imposing a fixed displacement, so supports ahead of the cut stiffen, supports behind relax, and over-constraint warp is avoided; omit the optional robotic/parallel-kinematic follower because it duplicates an opposed support head.",
+    "principles_applied": [
+     "Prediction 2 — active distributed support fixtures with embedded force/displacement sensing",
+     "Prediction 1 — local stiffness/damping tuned to the part rather than maximized globally"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Non-contact squeeze-film back-face cushion",
+    "description": "Use a non-contact squeeze-film back-face cushion: porous bronze or graphite pads fed with oil or air at 0.2–1 MPa hold a 20–50 µm gap to the wall, providing distributed normal stiffness and velocity-dependent squeeze-film damping without touching the part. Capacitive gap sensors and fast proportional pressure valves modulate each zone from the measured modal state; magnetic attraction is dropped because Ti-6Al-4V is only weakly paramagnetic, and acoustic counter-phase excitation is removed as less reliable than the fluid film.",
+    "principles_applied": [
+     "Prediction 6 — field-assisted and non-contact support/damping concepts emerging in niche thin-wall titanium operations",
+     "Prediction 3 — real-time chatter compensation from measured modal state to actuator commands"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Opposed back-support / counter-force machining head",
+    "description": "Add a second, lighter five-axis support head (or a force-controlled strut) that works the far side of the wall simultaneously, synchronized to the cutting path, applying a controlled normal counter-force and local damping right behind the tool. This turns the compliant wall into a locally reacted, preloaded panel and can also mirror-machine both faces, eliminating the need for a bigger frame.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Actively damped, force-reduced cutting interface",
+    "description": "Build the spindle/toolholder around piezo or magnetorheological actuators with in-process accelerometers closing a damping loop at the tooth-pass frequency, using tuned-mass-damped or variable-pitch/helix cutters to break regenerative feedback. Pair it with force-reducing process assistance — ultrasonic vibration-assisted cutting or localized laser/induction softening of Ti-6Al-4V — so the low-force window is achieved at high spindle speed rather than by raising machine stiffness.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "In-machine temporary stiffening plus model-based adaptive control",
+    "description": "Integrate a deposition head that prints or extrudes sacrificial ribs, wax, or low-melt/soluble filler onto the thin wall before finishing, then removes it after, so stiffness comes from the part rather than the machine. Drive it from a digital twin that fuses in-process probing and force/vibration sensing to predict deflection and stability lobes and adapt feed, spindle speed, and toolpath in real time.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 61
+ },
+ {
+  "id": "trends-5",
+  "problem": "We make cordless stick vacuums and want to define the next generation that cleans deep carpet as well as a mains upright at the same weight and runtime. Raising motor power drains runtime, adds noise, and makes the head stick to the carpet.",
+  "current_stage": {
+   "trend_id": 6,
+   "trend_name": "Uneven development of parts",
+   "stage": 3,
+   "stage_name": "Bottleneck creates contradiction"
+  },
+  "predictions": [
+   "Move from 'more motor power' to coordinated airflow/seal/brush optimization: adaptive nozzle height, compliant carpet seals, counter-rotating or torque-controlled brush rolls, and lower-loss cyclonic/duct design.",
+   "Introduce closed-loop head and motor control using pressure, airflow, motor-current, and brush-torque sensing to detect carpet engagement, prevent head sticking, and modulate suction only where needed.",
+   "Use hybrid energy storage or power buffering: high-energy cells plus supercapacitor/ultracapacitor or a small buffer to deliver short high-power deep-clean bursts without reducing total runtime.",
+   "Reduce noise at source with optimized fan/duct geometry, motor mounting, acoustic treatment, and possibly active noise control, rather than limiting suction power.",
+   "Keep weight neutral through structural integration: battery-as-frame, integrated motor/cyclone/head modules, lightweight composites, and reduced part count.",
+   "Shift the cordless stick vacuum into a supersystem: smart dock with auto-empty, battery management, carpet-type detection, and coordination with other home-cleaning devices.",
+   "Evolve toward adaptive, semi-autonomous cleaning modes where the vacuum self-selects carpet strategy and power profile, reducing human decisions while preserving runtime."
+  ],
+  "ideas": [
+   {
+    "title": "Self-venting pile-following skirt with torque-signature burst gating",
+    "description": "Replace the height actuator and pressure loop with a segmented 0.6–0.8 mm TPE skirt whose lips deflect open when plush pile bears on them, giving passive anti-stall leakage without sticking. A brushroll BLDC torque/Hall sensor reads pile depth from the high-frequency torque-ripple signature, and the controller admits a 20–40 ms motor/brush torque boost only when deep-pile engagement is confirmed, so suction energy is spent only where needed.",
+    "principles_applied": [
+     "Closed-loop head and motor control",
+     "Adaptive semi-autonomous cleaning"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Energy-budgeted ultracapacitor burst buffer",
+    "description": "Use a 5–10 F, 24 V ultracapacitor module behind a bidirectional buck-boost to supply 1–2 s high-power bursts while 21700 cells stay at a low-loss average discharge current and the buffer recharges on low-load passes. An energy counter deducts every burst from the runtime budget and caps average power at the baseline pack level, so peak cleaning power rises through lower I²R loss and temporary buffering rather than extra net energy.",
+    "principles_applied": [
+     "Closed-loop head and motor control",
+     "Hybrid energy storage / power buffering"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Load-bearing battery spine as integrated airflow and acoustic mass",
+    "description": "Make a potted 21700-cell pack in an aluminum or CF/PA12 frame the structural spine of the vacuum, with the cyclone/duct sharing its walls so the separate housing and brackets are eliminated and the same mass carries a stiffer integrated airflow module. The pack mass plus the rigid volute act as an inertial damper and lower panel radiation, cutting noise at source without adding a resonator or extra acoustic treatment.",
+    "principles_applied": [
+     "Weight-neutral structural integration",
+     "Noise reduction at source"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Split mechanical agitation from suction",
+    "description": "Move dirt release out of the airstream: use a counter-rotating dual brushroll (elastomer flutes plus stiff tuft rows) on its own high-torque BLDC with torque feedback, fed by a chevron pile-lifter/comb and a narrow sealed suction slot. Because the beat-and-lift work is done mechanically, the fan can hold lower airflow while still matching upright deep-carpet pick-up.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Closed-loop nozzle pressure control to stop stick-down",
+    "description": "Instrument the nozzle plenum with a differential-pressure sensor and regulate fan speed against it, backed by a motorized bleed/bypass port and load-sensing height adjustment so the head holds a target ΔP and seal gap on plush pile instead of locking down. This preserves carpet penetration for dirt extraction while eliminating the pressure spikes and fan-speed peaks that cause stiction and noise.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Efficiency-matched drivetrain plus targeted acoustics",
+    "description": "Hit the working point with a backward-curved/mixed-flow impeller and low-loss multi-cyclone driven by field-oriented BLDC control, and move to a higher-voltage pack (36–40 V) at the same Wh so runtime is protected by lower I²R losses. Reclaim the acoustic budget with a Helmholtz resonator tuned to blade-pass frequency, labyrinth ducts and isolated brushroll mounts, so air power can rise without a noise penalty.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 33
+ },
+ {
+  "id": "trends-6",
+  "problem": "What might the next generation of highway bridge expansion joints look like? Ours leak and wear out within about ten years, letting salt water onto the bearings, and tougher seals still fail under traffic impact while each replacement means lane closures.",
+  "current_stage": {
+   "trend_id": 1,
+   "trend_name": "Increasing ideality",
+   "stage": 2,
+   "stage_name": "Improved system"
+  },
+  "predictions": [
+   "Next-generation joints will use modular replaceable seal cartridges that can be swapped quickly from the deck or from below, minimizing lane closures and avoiding full joint reconstruction.",
+   "A drainage trough or collector will be integrated with the joint and routed away from bearings, turning the joint into part of a deck-water-management supersystem.",
+   "Hidden or recessed joint details and jointless-deck concepts will move expansion accommodation to approach slabs, bearings, or compliant deck zones, reducing exposed gaps and impact damage.",
+   "Seals will become adaptive: fluid- or air-filled bladders, compliant mechanisms, or self-healing elastomers that conform under traffic impact and thermal movement instead of resisting it rigidly.",
+   "The joint will include embedded leakage, movement, and wear sensors with feedback to maintenance systems, enabling replacement before salt water reaches bearings.",
+   "Sacrificial wear surfaces and self-cleaning gap geometries will reduce abrasion and debris trapping while protecting the primary seal.",
+   "Standardized rapid-replacement modules and under-deck access will make joint renewal a short maintenance operation rather than a major lane-closing rebuild.",
+   "Supersystem integration will combine joint, drainage, bearing shield, and bridge-health monitoring into one protected assembly, with the long-term ideal being a continuous deck that needs no conventional expansion joint."
+  ],
+  "ideas": [
+   {
+    "title": "Continuous pull-through seal cord in permanent gland",
+    "description": "Replace the discrete cartridge with a continuous pull-through seal cord: the permanent armored nosing carries an extruded stainless/aluminum T-slot gland, and a 40 mm EPDM or silicone bulb cord with a T-foot is winched through from a single parapet access pit, so renewal is a pull-out/pull-in operation with no deck-surface cartridge and no lane closure. A separate 15 mm UHMWPE cap cord in a V-groove slot above the primary seal takes grit and tire impact and is renewed in the same pull-through. The primary seal sits 25 mm below the wearing course, so the cap cord sheds debris and protects it.",
+    "principles_applied": [
+     "Prediction 6: Sacrificial wear surfaces and self-cleaning gap geometries"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Protected air-bladder seal under sliding armored cover strips",
+    "description": "Make the bladder a protected seal rather than a traffic surface: two interlocking stainless cover strips slide over each other on the nosings to carry tire impact and grit, while a 50 mm EPDM air tube at 0.3 bar sits in a recessed channel below them and deflects with thermal movement; a pressure switch flags loss of air. A continuous UHMWPE-lined drainage channel formed under the cover strips routes any weep to a scupper, and a flexible bearing skirt below it catches residual drips. The bladder is thus never punctured by traffic, and the cover strips are the only wearing parts.",
+    "principles_applied": [
+     "Prediction 4: Adaptive fluid-/air-filled bladders and self-healing elastomers",
+     "Prediction 2: Integrated drainage trough routed away from bearings",
+     "Prediction 8: Supersystem integration of joint, drainage, and bearing shield"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Hidden rate-sensitive elastomer strip as a jointless deck zone",
+    "description": "Replace the exposed gap and the concrete link slab with a continuous hidden strip of rate-sensitive polyurethane elastomer: a 50 mm wide, 25 mm thick cast-in-place strip bonded across the deck ends and covered by a 30 mm recessed wearing course, so it is stiff under fast tire loading but shears slowly for thermal movement, eliminating the exposed gap without a concrete link slab. Embedded conductive moisture strips and strain gauges in the strip and its edge bond feed the bridge monitoring system, triggering replacement when leakage or strain exceeds thresholds. The strip is installed in a shallow chased recess and can be renewed by milling out and re-casting a short length during a scheduled closure.",
+    "principles_applied": [
+     "Prediction 5: Embedded leakage, movement, and wear sensors with maintenance feedback",
+     "Prediction 3: Hidden/recessed joint details and jointless-deck concepts",
+     "Prediction 8: Long-term ideal of a continuous deck with no conventional expansion joint"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Top-accessible modular joint with replaceable seal cartridge",
+    "description": "Split the joint into a permanent armored frame grouted into the deck ends plus a compression-molded EPDM or silicone seal cartridge held by bolted retainer clamps that can be pulled and swapped from the deck surface. The seal becomes a wear item with a 3–5 year service life and a few-hour night-time lane closure, while the load-bearing nosings, anchor studs, and nosing armor stay in place for the bridge's life. Design the cartridge to snap into a continuous extruded gland with a sacrificial wear insert so traffic impact is absorbed by the gland geometry rather than tearing the seal.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Eliminate the joint: link slab or semi-integral detail with continuous waterproofing",
+    "description": "Replace the expansion joint with a jointless deck system — an engineered cementitious composite (ECC) link slab over a flexible bearing strip, or a semi-integral abutment — so there is no gap to leak and no seal to fail. Run a continuous spray-applied or sheet waterproofing membrane across the whole jointless zone and turn it up over the bearing shelf, so even if the deck cracks, salt water never reaches the bearings. Set the link-slab length and reinforcement ratio from the actual thermal movement range so the cracks stay hairline and self-seal.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Secondary-containment gutter plus condition-monitored joint",
+    "description": "Install a continuous flexible catchment trough bolted beneath the joint gap and tied into the deck drainage, so any bypass water is captured and routed off the bearings instead of pooling on them; the trough is bolted for replacement independent of the joint. Embed fiber-optic strain gauges or a simple conductive/moisture sensor strip in the trough and nosing armor, logging movement cycles and leakage, so replacement is triggered by measured wear and salt ingress rather than fixed ten-year intervals. This turns the joint into a monitored, maintainable assembly with an early-warning signal before seal failure.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 69
+ },
+ {
+  "id": "trends-7",
+  "problem": "We want ideas for the next generation of our continuous fryer for potato chips that cuts oil content by a third without losing crunch. Lower frying temperature or thicker slices change the texture and throughput too much.",
+  "current_stage": {
+   "trend_id": 4,
+   "trend_name": "Transition to micro-level",
+   "stage": 4,
+   "stage_name": "Liquid"
+  },
+  "predictions": [
+   "Subsystem: Replace the single oil bath with two or three coordinated zones: steam/hot-air crust-setting, metered oil-mist finish, and immediate de-oiling by air knife, ultrasound, or vacuum.",
+   "Subsystem: Add a post-fry de-oiler synchronized with conveyor speed so surface oil is removed before it migrates into the crust, cutting oil content without lowering frying temperature or increasing slice thickness.",
+   "Subsystem: Engineer the potato surface with micro-texture, starch or protein barrier coatings, and food-grade emulsifiers to promote a crisp crust at lower oil pickup.",
+   "System: Evolve the continuous fryer into a hybrid field-assisted system using infrared/microwave preheating and ultrasound/electrostatic oil control to shorten oil-contact time while preserving crunch.",
+   "System: Use closed-loop vision, moisture, color, and oil-content sensors to adapt oil mist rate, gas flow, conveyor speed, and de-oiling intensity to potato variability.",
+   "Supersystem: Integrate the fryer with upstream blanching/slicing and downstream seasoning/packaging into a modular frying line with heat recovery, oil-mist capture, and closed-loop oil management.",
+   "Supersystem: Shift from selling a fryer to selling an integrated low-oil frying module that combines gas/steam/field units and de-oiling as a poly-system with emergent low-oil crunch performance."
+  ],
+  "ideas": [
+   {
+    "title": "Vapor-piston pressure-drop de-oiling",
+    "description": "At fryer discharge, pass slices through a 0.5–1.5 s sealed vacuum-flash hood at 150–250 mbar, then restore with hot dry nitrogen at 130–150°C. Residual moisture in the hot crust flashes outward through the pores and pushes free surface oil onto a cooled catch plate before cooling can draw oil inward; no air knife, ultrasound, IR re-crisp, or pre-fry steam conditioning is used. A rotary vacuum lock and oil condenser make the module continuous, while the short hot-N2 hold keeps the crust crisp.",
+    "principles_applied": [
+     "Prediction 1: Subsystem",
+     "Prediction 2: Subsystem"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Pulsed-electric-field steam-channel pretreatment",
+    "description": "Before the existing fryer, pass blanched slices through a belt PEF chamber at 1–3 kV/cm with 20–100 μs pulses delivering 0.5–2 kJ/kg. Reversible electroporation opens many small cell-membrane steam paths, so during the unchanged 170–180°C fry moisture vents uniformly and the crust sets with less internal pressure and less capillary oil ingress; no barrier coating or added surface texture is required. Crunch is retained because fry temperature, dwell time, and slice thickness are unchanged, and the electrode/insulator belt is a bolt-on module.",
+    "principles_applied": [
+     "Prediction 2: Subsystem",
+     "Prediction 3: Subsystem"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Induction-heated thin-film contact fryer with adaptive oil metering",
+    "description": "Replace the immersion bath with a 0.5–0.8 mm ferritic stainless conveyor belt heated by a 25–40 kHz induction coil to 175–180°C; a gravure roller meters a 0.10–0.25 mm oil film onto the belt and hot-air impingement finishes the upper surface. The chip cooks by contact plus convection at the same temperature and dwell, so only the metered film can be picked up; inline NIR moisture and vision sensors trim roller speed and induction power to hold film thickness and crunch. Oil drains to a filtered sump for recirculation, and the belt uses a food-approved release surface.",
+    "principles_applied": [
+     "Prediction 4: System",
+     "Prediction 5: System"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Ultrasonic + air-knife post-fry de-oiling with IR re-crisp",
+    "description": "Install a 2–4 s de-oiling station immediately at fryer discharge: a 25–40 kHz ultrasonic vibrating mesh conveyor plus counter-current dry-air knives strips free surface oil into a catch pan before it migrates into pores. Follow with a 2–3 s medium-wave IR surface re-crisp under nitrogen blanket to restore crust and remove residual surface moisture, while fry temperature, dwell time, and slice thickness remain unchanged.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Electrostatic edible barrier coating on blanched slices",
+    "description": "Add an electrostatic powder-deposition hood before the fryer that applies 0.5–1.5 g/m² of a methylcellulose/pea-protein barrier to the moist blanched slice surface. The thin film limits oil ingress during the existing fry cycle while allowing steam to escape through controlled microcracks, preserving crunch and throughput; deposition rate should be tuned to slice moisture and line speed.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Pre-fry superheated-steam/IR surface conditioning",
+    "description": "Insert a 10–15 s pre-fry conditioning module that treats blanched slices with superheated steam followed by short-wave IR to reduce surface moisture by 3–5% and form a denser, partially gelatinized surface layer. This oil-resistant crust limits oil penetration during the same fry temperature and residence time, so slice thickness and line throughput are not changed; validate crunch via pilot texture and moisture-loss curves.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 80
+ },
+ {
+  "id": "trends-8",
+  "problem": "What could the next generation of wing ice protection look like for a small electric regional aircraft? There is no engine bleed air, electrothermal mats draw more power than we can spare, and pneumatic boots leave residual ice and disturb the laminar profile we need.",
+  "current_stage": {
+   "trend_id": 1,
+   "trend_name": "Increasing ideality",
+   "stage": 2,
+   "stage_name": "Improved system"
+  },
+  "predictions": [
+   "Next-generation systems will be hybrid passive-active: icephobic or superhydrophobic coatings plus embedded ice detection plus highly localized low-power de-icing rather than full-wing heating.",
+   "Electrothermal mats will be replaced by co-cured thin-film or printed micro-heaters, such as carbon-nanotube or graphene elements, with zoned and pulsed operation limited to the leading-edge stagnation region.",
+   "Low-energy mechanical de-icing will emerge through piezoelectric, ultrasonic, or electro-expulsive actuators that break the ice bond with impulses instead of pneumatic boot inflation, avoiding residual ice and laminar-flow disturbance.",
+   "Field-based ice protection will be explored: acoustic/guided-wave, plasma/dielectric-barrier-discharge, microwave, or electromagnetic actuators embedded in the composite skin with no moving parts and minimal aerodynamic impact.",
+   "The aircraft thermal-management system will become the ice-protection energy source, using battery cooling loops, waste heat, phase-change materials, or heat-pump integration to reduce dedicated electrical draw.",
+   "Control will become predictive and autonomous: distributed ice sensors, weather/route data, and flight-phase models will activate only the needed zones at the needed time, reducing average power and pilot workload.",
+   "Ice protection will be designed as part of the wing structure and certification architecture: co-cured actuators, lightning/EMI protection, redundancy, and health monitoring will be integrated rather than added as separate mats or boots."
+  ],
+  "ideas": [
+   {
+    "title": "Microfluidic lubricant-replenished icephobic skin",
+    "description": "Replace the heater with a flush, laser-perforated fluoropolymer leading-edge skin (pores <50 µm) over a printed microfluidic channel network that replenishes a fluorinated lubricant such as Krytox only in zones where ice is detected. Piezoelectric micropumps deliver microliter slugs to keep ice adhesion below ~10 kPa so aerodynamic shear sheds accreted ice without Joule heating. The lubricant film and sub-50 µm pores preserve the laminar profile and require power only for intermittent pumping.",
+    "principles_applied": [
+     "Local quality",
+     "Segmentation",
+     "Feedback",
+     "Preliminary anti-action",
+     "Composite materials"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Printed electrostatic interfacial debonding array",
+    "description": "Replace ultrasonic transducers with a printed interdigitated electrode array buried under a 20–50 µm dielectric/icephobic topcoat on the stagnation strip. Brief 2–4 kV, 10–50 µs pulses create a Maxwell-stress and fringing-field shock at the ice–skin interface that cracks the bond; the same electrodes measure capacitance to detect ice and trigger only iced zones. No moving parts, no surface step, and average power is set by low-duty-cycle capacitor discharges.",
+    "principles_applied": [
+     "Segmentation",
+     "Dynamics",
+     "Feedback",
+     "Composite materials",
+     "Universality"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Waste-heat-preconditioned nanosecond DBD plasma de-icer",
+    "description": "Use the battery/power-electronics cooling loop through a glycol channel in the leading edge to hold the stagnation zone just above freezing, then fire a printed coplanar dielectric-barrier-discharge array under a 0.2–0.3 mm alumina-filled polyimide skin. Nanosecond 5–10 kV pulses (1–10 mJ/cm², 1–10 kHz bursts) produce a thermoelastic surface shock and local heating that debonds residual ice in only the sensed zones, with no coils or bladders. A predictive controller schedules prewarm and bursts from route weather, flight phase, and distributed ice sensors, keeping dedicated electrical draw low while keeping the outer mold line flush.",
+    "principles_applied": [
+     "Dynamics",
+     "Feedback",
+     "Merging (thermal management with ice protection)",
+     "Prior action"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Zoned pulsed-film heaters with thermal storage",
+    "description": "Embed printed carbon-nanotube or graphene film heaters in the leading-edge laminate as independently controlled zones, backed by a thin phase-change thermal buffer and fiber-optic ice sensors. Use model-predictive control to fire short, high-intensity pulses only in iced zones and shed ice cyclically rather than continuous anti-icing, cutting average power and keeping the outer mold line flush and laminar.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Resonant piezoelectric ultrasonic de-icing",
+    "description": "Bond macro-fiber-composite or PZT actuator patches inside the leading edge and drive them with a swept-frequency ultrasonic pulse at the ice–skin resonance to fracture the ice bond for shedding. Pair with an icephobic erosion-resistant coating and acoustic/optical ice detection so the system runs only during accretion, using low average power and no external shape change that would disturb laminar flow.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Flush electro-impulse de-icing coils",
+    "description": "Install capacitor-driven electromagnetic coils immediately behind a non-metallic or thin metallic leading-edge skin to generate rapid mechanical impulses that debond ice without pneumatic inflation or bleed air. Size the capacitor bank for low-duty-cycle bursts coordinated with ice sensors, and certify the flush installation for lightning protection and erosion so the laminar profile remains unchanged.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 76
+ },
+ {
+  "id": "trends-9",
+  "problem": "What should the next generation of our inline pH sensor for bioreactors look like? Glass and optical probes drift after repeated steam sterilisation and protein fouling, and recalibrating mid-batch risks contamination.",
+  "current_stage": {
+   "trend_id": 8,
+   "trend_name": "Increasing automation (human involvement reduction)",
+   "stage": 4,
+   "stage_name": "Semi-automated"
+  },
+  "predictions": [
+   "Subsystem: replace the glass bulb and liquid electrolyte reference with a steam-stable solid-state ISFET/microelectrode or robust optical sensing element, integrated reference, and protein-repellent/anti-fouling coating.",
+   "Subsystem: embed self-calibration and self-diagnosis inside the sterile boundary using internal calibration standards, dual/redundant sensor elements, drift models, and health indicators for fouling and steam-cycle exposure.",
+   "System: evolve toward a compact, steam-sterilizable, self-cleaning inline probe that never needs mid-batch removal; calibration and predictive maintenance are automatic.",
+   "System: add embedded electronics and model-based soft-sensor/digital-twin validation so pH drift is estimated from process data and sensor history, with OPC UA/Industry 4.0 connectivity.",
+   "Supersystem: integrate the sensor into single-use bioreactors as a disposable or bag-integrated multi-parameter patch with sterile connectors, feeding PAT and closed-loop pH/feed control.",
+   "Supersystem: move from a single probe to a sensor array or micro-level/field-based measurement with data fusion, providing redundancy and tolerance to fouling, sterilization cycles, and protein adsorption."
+  ],
+  "ideas": [
+   {
+    "title": "Coulometrically self-standardising ISFET with a sealed on-chip standard cavity",
+    "description": "Keep the glass-free sensing element – a planar Ta2O5-gate ISFET die with an on-chip temperature sensor – and a solid-contact reference (Ag/AgCl on PEDOT:PSS with a KCl-loaded UV-cured polymer layer) so there is no liquid junction to dilute during SIP. Replace the pumped buffer chamber behind the sterile barrier with a permanently sealed 1–5 µL micro-cavity: a crosslinked PEG/KCl gel containing ~5 mM phosphate at a fill-defined pH (e.g. 7.40), sitting over a second gate with an integrated Pt micro-electrode and a Pd H2/O2 recombination catalyst. Between batches a known charge of 10–100 µC is passed, generating a calculable ΔpH of ~2 units from the gel's known buffer capacity, so slope and offset are re-measured at two points with no fluid crossing the vessel wall; a grafted sulfobetaine brush handles in-batch protein fouling, and the freshly derived calibration is applied automatically, removing the manual mid-batch recalibration step.",
+    "principles_applied": [
+     "Replacement of glass bulb with solid-state ISFET/microelectrode",
+     "Thermal/chemical stability of solid-contact reference",
+     "Preliminary action: on-board calibration standards",
+     "Self-service / feedback diagnostics"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Bag-welded single-use patch read contactlessly by lifetime fluorometry",
+    "description": "Move pH, DO, conductivity and a disposable gel-filled Ag/AgCl reference onto a gamma-stable patch welded into the single-use bag wall, so the sensing surface only has to survive one campaign and repeated steam cycles cease to be a drift mechanism. The reusable, expensive part stays outside the bag: an optical reader clamps onto the bag film and measures luminescence lifetime (dual-lifetime referencing against an inert reference luminophore), which is independent of intensity attenuation and therefore insensitive to protein film on the inner window and to film clouding. Patch-specific calibration constants are stored in a printed RFID/NFC tag read by the transmitter, and a one-shot pH 4/7 burst-pouch in the fill line verifies the patch during bag filling, before inoculation.",
+    "principles_applied": [
+     "System evolution to supersystem (single-use integration)",
+     "Segmentation / taking out: sensor on disposable, electronics reusable",
+     "Universality: multi-parameter combined patch",
+     "Cheap disposability instead of durability in harsh steam environment"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Sterile ultrafiltration slipstream cell that keeps the sensor in clean filtrate",
+    "description": "Instead of hardening the probe against broth, interpose a 10–50 kDa ceramic or 0.2 µm hollow-fibre PES ultrafiltration membrane as the sterile barrier: a low-shear pump circulates 5–20 mL/min of cell-free, protein-free filtrate across a small external flow cell and returns it to the vessel through a 0.2 µm sterile filter, so ions and pH pass the membrane unchanged while foulants and organisms never reach the sensor. Because the sensing element (ISFET plus solid-contact reference) now sits in a clean, accessible side-cell, it can be auto-calibrated from pouch standards or swapped at will mid-batch without ever breaching containment, and a rise in membrane/film impedance triggers a reverse-flow backflush as an early fouling alarm. A digital-twin/soft-sensor cross-check (pCO2, DO, base addition) arbitrates the side-cell reading and flags membrane or sensor integrity faults to the control layer over OPC UA.",
+    "principles_applied": [
+     "Data fusion and feedback (model-based drift estimation)",
+     "Self-diagnosis via impedance health indicators",
+     "Dynamization: continuous health-aware correction instead of fixed recalibration"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Differential ISFET array with on-chip REFET for common-mode drift cancellation",
+    "description": "Replace the glass bulb with a solid-state pMISFET array: two Ta2O5 or Al2O3 gate ISFETs plus a matched REFET on a single die, read differentially so steam-induced threshold-voltage drift, temperature shifts and ionic-strength effects cancel as common-mode. A sealed micro-reference cavity (gelled KCl behind a porous ceramic or Nafion junction) supplies the reference without a pressurised electrolyte reservoir, and a brief anodic potential pulse applied during the CIP window re-conditions the gate surface between batches. Target spec: <0.005 pH drift per 100 autoclave cycles, verified against two-point buffer checks at 121 °C/60 min exposures.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Sterilisation-hardened membrane stack with grafted zwitterionic antifouling and electro-cleaning",
+    "description": "Keep the metal-oxide pH-sensing gate but protect it with an atomic-layer-deposited HfO2/Al2O3 barrier (10–20 nm, pin-hole-free) to stop hydrothermal leaching of the oxide during repeated steam sterilisation, topped with a covalently silane-grafted poly(sulfobetaine) zwitterionic brush that resists BSA/lysozyme fouling. Add an in-built electrochemical cleaning cycle — a short anodic potential sweep (±1 V vs. on-chip reference) triggered by a rise in membrane impedance, which measures the fouling state directly and desorbs the adsorbed protein film. Validate with 100 SIP cycles plus 10 g/L protein challenge, tracking sensitivity slope rather than just single-point pH offset.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Multi-electrode Bayesian drift tracking plus hygienic in-situ calibration outside the batch",
+    "description": "Build the probe as a 4-spot redundant array whose outputs are fused by a Kalman/Bayesian drift model that estimates each electrode's drift rate, flags divergence as a validity alarm, and reports a confidence-weighted pH — eliminating single-point failure without operator intervention. To remove mid-batch recalibration entirely, mount a small CIP-cleanable calibration antechamber (double pinch-valve, gamma-irradiated pH 4/7 buffer pouches) at the sensor face so standards are injected and flushed during the SIP/CIP window while the vessel is offline. This preserves the sterile boundary, uses the sensor's existing steam-in-place port, and makes calibration a scheduled automated step rather than a manual contamination risk.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 52
+ },
+ {
+  "id": "trends-10",
+  "problem": "We are planning the next generation of our exothermic nitration unit, which now runs in large stirred tanks with slow dosing for safety. Bigger tanks raise the hazardous inventory, while many small reactors in parallel worry us because of clogging and uneven flow.",
+  "current_stage": {
+   "trend_id": 7,
+   "trend_name": "Increasing coordination (matching/mismatching)",
+   "stage": 2,
+   "stage_name": "Partially matched elements"
+  },
+  "predictions": [
+   "Replace the single large stirred tank with continuous-flow micro/modular reactors to reduce hazardous inventory while maintaining throughput.",
+   "Use distributed dosing and segmented/droplet flow to improve mixing, limit local exotherm, and reduce clogging risk.",
+   "Implement active flow equalization and pressure-drop matching across parallel reactor modules, supported by real-time flow, temperature, pressure, and conversion feedback.",
+   "Integrate heat exchange and quench zones close to the reaction zone, with automated safety interlocks and self-adjusting dosing control.",
+   "Evolve the unit from a stand-alone batch vessel into a coordinated modular skid connected to plant-level monitoring, cleaning, and safety systems."
+  ],
+  "ideas": [
+   {
+    "title": "Single-train staged-injection Taylor-slug capillary reactor with end quench",
+    "description": "Keep all reagents on one channel: a 2–4 mm ID silicon-carbide or PTFE-lined capillary/plate module in a 5–10 °C glycol bath, with dry N₂ injected at the first T to form 5–20 mm Taylor slugs and a 3–5 bar back-pressure regulator holding slug size and residence time steady, so there is no parallel flow split to maldistribute. Dose the mixed acid through 4–8 T-mixers (each ~10–15 % of total acid), each followed by a 0.5–2 s cooled coil segment, so local stoichiometry and hot-spot volume stay minimal while the slug shear keeps solids swept. At the last T, inject 5 °C chilled water or methanol at ≥3× volume through a short static mixer to arrest the reaction before the regulator, confining the exothermic zone to a few millilitres.",
+    "principles_applied": [
+     "Segmentation",
+     "Transition to micro level",
+     "Local quality",
+     "Dynamics",
+     "Preliminary action"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Indexed rotary carousel of sealed capillary reactors (time-multiplexed feeding)",
+    "description": "Replace the split manifold with a revolver-style rotor carrying 24–48 sealed 2–4 mm ID capillaries that indexes past stationary fill, chilled hold, quench and drain/rinse stations, so only one capillary is fed at a time and equal volume is guaranteed by a positive-displacement metering piston in the fill station instead of by pressure-drop matching. One pressure transducer on the fill station diagnoses a plugged capillary from the pressure spike in its time slot, and the rotor simply indexes that slot on to rinse/back-flush while the rest keep running, with PTFE/graphite pressure-balanced face seals, per-capillary check valves and a small upstream pulse damper keeping feed continuous. Each capillary holds only 1–2 mL, sits in the chilled bath during hold stations, and is quenched and drained at the discharge station before it re-enters the fill position.",
+    "principles_applied": [
+     "Dynamics",
+     "Feedback",
+     "Prior countermeasure (preliminary anti-action)",
+     "Rejecting and regenerating parts"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Hot-swap tube-in-block skid with passive PCM thermal buffer and fusible-plug quench",
+    "description": "Cast each reactor tube into a machined 316L/Hastelloy-bronze block fitted with a 40–50 °C eutectic phase-change jacket sized to absorb the whole adiabatic heat release of the 100–200 mL hold-up, so loss of coolant circulation is inherently capped by latent heat rather than by instrument response, with the plate exchanger and quench nozzle welded within 50–100 mm of the reaction zone. Safety uses two independent layers: a DCS interlock that ramps back or trips dosing on high temperature, high pressure or low flow, backed by a power-free fusible alloy plug (melting 70–80 °C) that opens a nitrogen-pressurized 5 °C quench accumulator straight into the channel. Modules sit in a pressure-equalized double-block-and-bleed swap bay with a dedicated drain-to-quench/neutralization sump that empties the module before it is unlatched.",
+    "principles_applied": [
+     "Preliminary action",
+     "Feedback",
+     "Transition to super/system level",
+     "Consolidation (merging)",
+     "Equipotentiality (matched pressure levels)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Recirculating jet-loop reactor with external exchanger",
+    "description": "Replace the stirred-tank batch with a continuous, single-train circulating loop: a venturi or jet-nozzle injector mixes the organic and mixed acid at the pump discharge, and the reacting stream is cooled in an external shell-and-tube/plate heat exchanger before returning to a small (litre-scale) holdup vessel, quenching as it exits. Because it is one pump feeding one channel at high linear velocity, there is no parallel-channel maldistribution to worry about and no dead zones where solids can settle, while the hazardous inventory drops from tonnes to kilograms and dosing rate is set by loop flow rather than by slow batch addition.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Numbered-up flow skid with a symmetric distribution manifold",
+    "description": "Use a parallel bundle of wide-bore static-mixer/reactor tubes fed by an equal-pressure header engineered with CFD, a trim orifice and an individual rotameter or ΔP sensor on each channel so maldistribution and partial blockage are detected immediately instead of silently. Address fouling by removing the cause (control water/salt content and jacket temperature to stay above the precipitation threshold), sizing passages with a fouling allowance, and adding automatic solvent flush and reverse-flow back-pulse cycles on a timer. This keeps reactor volume per channel small while total throughput scales, provided each channel is independently monitored and can be valved out without stopping the train.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "PAT-driven intensification plus a milder nitrating chemistry",
+    "description": "Instrument the existing semi-batch tanks with in-situ ATR-FTIR/Raman plus reaction calorimetry to measure unreacted nitrating species and nitro-organic accumulation in real time, so the dosing rate can be pushed up to the actual accumulation limit instead of a conservative assumption and the heel/working volume can be cut. In parallel, evaluate a lower-water mixed-acid formulation or an organic-solvent/N2O5 nitration, which lowers the adiabatic temperature rise and byproduct load per mole and shrinks the runaway consequence of any accumulated inventory. The measurements also give a direct safety case for automated feed cut-off on accumulation or ΔT.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 62
+ },
+ {
+  "id": "trends-11",
+  "problem": "We build pneumatic friction brakes for freight trains, and the brake signal travels down the pipe so slowly on long consists that wagons bunch up and couplers get hammered. We want to know what the next generation of freight braking could look like, given that wagons have no power supply and get shuffled between operators who won't all upgrade at once.",
+  "current_stage": {
+   "trend_id": 3,
+   "trend_name": "Transition to supersystem",
+   "stage": 1,
+   "stage_name": "Mono-system"
+  },
+  "predictions": [
+   "First deployment will be a retrofit electro-pneumatic overlay that preserves the pneumatic pipe as a safety fallback and works with non-upgraded wagons.",
+   "Local brake valves, reservoirs, or block-level control will apply braking more simultaneously along the consist, reducing longitudinal coupler forces and wagon bunching.",
+   "Wagon power will be solved locally through energy harvesting, small storage, or low-power charging from a trainline rather than assuming each wagon has a power supply.",
+   "Communication will use redundant paths, such as wired trainline plus wireless mesh, with fail-safe degraded modes and interoperability standards for shuffled mixed-operator fleets.",
+   "Migration will be staged: blocks of upgraded wagons, leader-follower brake coordination, and coupler-force monitoring will allow benefits before full fleet conversion.",
+   "Long-term freight braking will become a train-wide integrated supersystem with automated slack control, condition monitoring, and operator-independent safety layers."
+  ],
+  "ideas": [
+   {
+    "title": "Hydraulic pilot-line overlay with spring-return relay valves",
+    "description": "Replace the electrical/wireless ECP overlay with a hydraulic pilot trainline: 6-8 mm ID nylon or steel-braid hose carrying 10-20 bar water-glycol, joined wagon-to-wagon by self-sealing quick couplers. A head-end master cylinder sends a pressure wave at roughly 1 km/s, and each upgraded wagon's 25-30 cm3 spring-return slave cylinder trips a local pilot valve on the distributor so its brakes apply almost simultaneously. Non-upgraded wagons stay on the brake pipe, and a hose break or pressure loss lets the springs return the pilot valve to normal pneumatic control, so the system fails passive, needs no wagon power or radio mesh, and can be installed by individual operators.",
+    "principles_applied": [
+     "Prediction 1: Retrofit electro-pneumatic overlay with pneumatic pipe as safety fallback and mixed-fleet compatibility",
+     "Prediction 4: Redundant wired trainline plus wireless mesh with fail-safe degraded modes and interoperability standards"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Block-local mechanical synchronization cable with passive coupler-force tell-tales",
+    "description": "Split the consist into 10-15-wagon blocks, each with a purely mechanical block bus: a pneumatic piston at the block leader senses the brake-pipe drop and tensions a 4-5 mm galvanized wire rope in PTFE-lined sheaths with spring-loaded quick couplings at wagon ends and 20-30 mm travel, tripping spring-return pilot valves on upgraded wagons in that block so they apply together. A small dashpot orifice at each trip valve sets a controlled application ramp, non-upgraded wagons remain on standard pneumatic control, and a broken cable or lost air lets the springs revert to normal braking. Block-boundary couplers carry passive piezoelectric load washers or RFID strain tags with peak-hold readout to quantify drawgear force reduction and re-form blocks as wagons are shuffled, giving staged migration without wagon power or a head-end upgrade.",
+    "principles_applied": [
+     "Prediction 2: Local brake valves, reservoirs or block-level control for simultaneous application and reduced longitudinal coupler forces",
+     "Prediction 5: Staged migration via blocks of upgraded wagons, leader-follower coordination and coupler-force monitoring"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Air-logic wagon supervisor with passive health tell-tales",
+    "description": "Use a small regulated bleed of brake-pipe/auxiliary air to power a fluidic logic circuit of bistable spool valves, restrictors and a 0.5-1 L accumulator that senses brake-pipe pressure events and sequences local pneumatic functions such as slack-adjuster lock/release, with no electricity, battery, generator or supercapacitor. Operator-independent health data is carried by passive devices: bimetallic or fusible brake-temperature plugs, peak-hold pressure tell-tales, and passive SAW/RFID strain and temperature tags read by any handheld or trackside reader. Because nothing is wired to the locomotive and all logic is pneumatic or passive, mixed-operator wagons behave normally and the node can be added incrementally as a condition-monitoring and safety layer.",
+    "principles_applied": [
+     "Prediction 6: Long-term train-wide integrated supersystem with automated slack control, condition monitoring and operator-independent safety layers"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Passive brake-pipe accelerator valves",
+    "description": "Retrofit purely pneumatic accelerator/relay valves with small local reservoirs at selected wagons or intervals along the consist. Each valve senses the initial brake-pipe pressure drop and locally vents a downstream pilot volume, causing downstream wagons to see the brake command sooner without electronics or train power. Because it uses standard brake-pipe air and fails back to normal pneumatic behavior, it can be mixed with legacy wagons and installed incrementally by individual operators.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Self-powered wireless ECP overlay with dual-mode valves",
+    "description": "Fit upgraded wagons with a small air-turbine or axle-driven generator, supercapacitor, wireless mesh node, and dual-mode ECP valve that accepts simultaneous brake commands from a portable head-end/lead module. If mesh or stored power is lost, the valve automatically reverts to conventional pneumatic control, so mixed consists remain operable without all operators upgrading at once. Upgraded wagons then apply and release together, directly reducing run-in and coupler hammering while legacy wagons continue on the brake pipe.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Local load/rate-limiting smart relay valve",
+    "description": "Add a passive pneumatic relay valve per wagon or bogie that uses local auxiliary-reservoir pressure and a mechanical load/empty sensing linkage to limit brake-cylinder application rate and match brake effort to load. It requires no electrical power and can be retrofitted beside existing valves, smoothing brake-cylinder pressure rise and reducing coupler jerk even when the brake signal still propagates slowly down the pipe. Pairing it with accelerator valves gives faster signal response plus local force limiting for mixed, shuffled fleets.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 95
+ },
+ {
+  "id": "trends-12",
+  "problem": "Our corrugated-board inkjet line loses speed because water-based ink needs long drying and warps thin liners, while UV inks are a problem for food packaging. What could the next generation of high-speed printing on board look like, since adding more dryer length is no longer possible in our customers' plants?",
+  "current_stage": {
+   "trend_id": 4,
+   "trend_name": "Transition to micro-level",
+   "stage": 5,
+   "stage_name": "Gas or plasma"
+  },
+  "predictions": [
+   "Compact field-assisted drying/curing modules replace long hot-air tunnels: RF/microwave for bulk water removal plus NIR/LED/air-knife pinning at the printhead and vacuum/air extraction at the board interface.",
+   "Water-based inkjet becomes a two-stage process: immediate droplet pinning near the heads, then selective field extraction of water from the ink/liner interface, with per-zone moisture and temperature feedback.",
+   "Food-safe low-migration UV/EB/LED systems become practical for board: polymeric or bound photoinitiators, electron-beam cure without photoinitiators, and barrier/overcoat designs validated for migration limits.",
+   "Ink and substrate co-evolve: moisture-conditioned liners, ink-receptive/barrier primers, and curl-control coatings reduce warping and allow thinner boards at high speed.",
+   "Phase-change or hot-melt immobilizing inks appear for suitable applications, eliminating water evaporation; food-contact versions rely on barrier layers and low-migration chemistry.",
+   "Hybrid lines combine water-based color with low-migration UV/EB protective overcoat or selectively cured functional layers, matching each ink to the required food-safety and drying constraint.",
+   "Closed-loop automation adjusts field power, airflow, web tension, and registration from inline sensors, making drying a controlled surface/interface process rather than a fixed-length thermal process.",
+   "The dryer function migrates into the printhead, ink, board, and plant supersystem: self-pinning inks, engineered liners, heat recovery, and compact energy-delivery modules eliminate the need for added dryer length."
+  ],
+  "ideas": [
+   {
+    "title": "Breathable EB lock coat, microwave extraction, then sealing topcoat",
+    "description": "After water-based CMYK, apply a 3–5 µm EB-cured, low-migration acrylate lock coat with hydrophilic soft segments (MVTR >1000 g/m²/day) that immobilises the wet colour without sealing it; extract water through it with a compact 2.45 GHz microwave/air-suction module. Once moisture is below 6%, apply a 1–2 µm EB-cured acrylate/clay-platelet topcoat as the true functional barrier. Validate the complete stack against EU 10/2011 and FDA migration limits.",
+    "principles_applied": [
+     "Hybrid lines: match each ink to its drying and food-safety constraint",
+     "Food-safe low-migration UV/EB/LED (EB cure without photoinitiators)",
+     "Compact field-assisted drying/curing modules"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Printhead pinning plus zoned microwave extraction with suction shoe",
+    "description": "Integrate per-colour NIR pinning lamps and a laminar air curtain at each printhead so droplets are fixed in under 50 ms before water can enter the liner. Replace the oven with a 2.45 GHz slotted-waveguide microwave applicator (10–30 kW per metre width) and a surface suction shoe that removes vapour at the board interface, keeping the board below 60°C by evaporative cooling and zoned power. NIR moisture sensors at 1.45/1.94 µm, thermal cameras and curl/registration cameras drive per-zone microwave power, airflow and web tension.",
+    "principles_applied": [
+     "Two-stage inkjet: immediate droplet pinning, then selective field extraction",
+     "Compact field-assisted drying/curing modules (RF/microwave + NIR/LED + air-knife)",
+     "Closed-loop automation from inline sensors",
+     "Function migration: dryer integrated into the printhead"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Curl-balanced preconditioned board with phase-change inks",
+    "description": "Pre-condition 90–110 gsm liners to 8% ±0.5% moisture and apply a 2–3 g/m² starch-clay or PVOH curl-balance barrier to the reverse liner at the wet end, so the sheet starts flat and resists top-side hygroscopic stress. Use phase-change hot-melt ink jetted at 120–140°C that freezes in under 10 ms, eliminating water evaporation and dryer length entirely. Restrict food use to food-contact-approved wax/rosin formulations with an inner-liner functional barrier, and use the same route for non-food boards.",
+    "principles_applied": [
+     "Ink and substrate co-evolve (moisture-conditioned liners, primers, curl-control coatings)",
+     "Phase-change/hot-melt immobilising inks with barrier layers",
+     "Function migration: dryer function absorbed into the board and ink"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Electron-beam-cured inkjet instead of UV or thermal drying",
+    "description": "Switch to EB-curable inkjet inks that need no photoinitiators, so they can meet low-migration/food-contact requirements (Swiss ordinance, Nestlé guidance) without a UV chemistry compromise. EB curing is instantaneous and generates essentially no heat, so thin liners do not warp and the long hot-air/IR dryer is replaced by a compact EB lamp with nitrogen inerting in the same footprint. First step: trial EB inks plus a pilot EB unit on your worst-warpping 90-110 gsm liner and verify migration via extractables testing.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Move the print to the liner before board formation",
+    "description": "Print the water-based inkjet image onto the liner reel on the corrugator wet end, upstream of the single-facer/double-backer, so the existing preheater plates and double-facer thermal load complete the drying for free with zero added dryer length. The liner's moisture re-equilibrates during bonding and conditioning, which also removes the top-down wet/dry gradient that drives warp, and printing on a flat web eliminates flute-topography print quality loss. Validate by running a trial with the print unit feeding the liner reel and measuring residual moisture and warp versus your current line.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Low-water hybrid inks with LED pinning and a sealing primer",
+    "description": "Use high-pigment, low-water (high-solids/co-solvent) water-based inks that are immobilized instantly by an LED-UV pinning station, so wetting and coalescence no longer dictate dryer length; only the residual vehicle has to be flashed off. Pair this with a thin inkjet-applied primer/penetration-control coat on the liner to cut fiber absorption, ink demand and localized fiber swelling, and add a high-velocity air-knife or IR booster in the existing dryer footprint to roughly double evaporation rate. Trial combination on production board to establish a target ink water content and primer loading that gives full set speed without measurable warp.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 44
+ },
+ {
+  "id": "trends-13",
+  "problem": "Our boom sprayers already use cameras to spray individual weeds, but dense canopy hides seedlings, wind causes drift, and ground speed has to drop so far that farmers miss their weather window. What could the generation after camera-guided spot spraying look like?",
+  "current_stage": {
+   "trend_id": 6,
+   "trend_name": "Uneven development of parts",
+   "stage": 3,
+   "stage_name": "Bottleneck creates contradiction"
+  },
+  "predictions": [
+   "Detection moves out of the canopy instead of trying to see through it: shift the treatment moment to pre-emergence / early rosette / post-harvest, when there is no canopy; add soil seed-bank mapping, below-canopy sensors on drop legs, multispectral + LiDAR geometry fusion, and residue-tolerant AI that infers hidden seedlings from context rather than direct sight.",
+   "Speed is decoupled from accuracy by abandoning sequential scan-then-act: a full-width line-scan imaging bar plus a 'printhead' of micro-ejectors firing in parallel, with predictive aiming that uses forward wind measurement and droplet-flight time to place the deposit where the target will be, not where it was.",
+   "Drift stops being a droplet-size compromise and becomes a controlled-delivery problem: air-assisted/shrouded booms, electrostatic charging, and ultra-low-volume micro-dosing (litres drop to millilitres) so the weather window stops dictating whether the work gets done.",
+   "The medium shifts down the micro-level trend: from free liquid droplets toward charged aerosols, micro-encapsulated actives, slow-release granules and root-zone dosing — decoupling 'the moment of application' from 'the moment of activity', which removes the urgency of the narrow calm-wind window.",
+   "The sprayer becomes part of a supersystem: an upstream mapping pass (drone/satellite/prior pass) produces a weed probability map that the boom consumes; the boom becomes one node in a plan-map-act-verify loop, with drift and deposit verified by the next pass, not guessed at during the pass.",
+   "Automation advances from 'person drives, machine decides where to fire' to 'no person needed': autonomous lightweight gantries or swarms of small carriers replace the heavy high-speed boom, eliminating the need to trade ground speed against timing accuracy with a large machine.",
+   "Every treated plant gets a record: the boom leaves a per-plant treatment log (species, dose, timestamp, weather) that feeds resistance-management rotation algorithms, regulatory traceability and on-farm trial learning — turning an actuator into a data-generating system.",
+   "Coordination trend catches up next: droplet lifetime, canopies' microclimate and spray chemistry get matched automatically (mode switching between liquid, granular and mechanical/cultivation, and deliberate mismatching such as evening applications of low-drift formulations) so the spray is chosen by conditions rather than by convention."
+  ],
+  "ideas": [
+   {
+    "title": "Sentinel-triggered exception spraying with per-plant ledger",
+    "description": "Use a pre-season weed-risk map only to set a default of no spray, and verify emergence timing with a few untreated sentinel strips plus a lightweight scout drone rather than sensors under the canopy. The boom then treats only exception zones with a shielded, close-coupled micro-doser before canopy closure, and writes species, dose, timestamp and wind into a per-plant/zone ledger that updates the next season's map and resistance rotation.",
+    "principles_applied": [
+     "Prediction 1: Detection moves out of the canopy instead of trying to see through it",
+     "Prediction 5: The sprayer becomes part of a supersystem (mapping pass + plan-map-act-verify loop)",
+     "Prediction 7: Every treated plant gets a record"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Full-width line-scan bar with parallel micro-valve printhead and upwind offset",
+    "description": "Replace sequential scan-then-fire with a full-width line-scan camera bar (about 1 mm along-track pixels at 1–2 kHz line rate at 20 km/h) and a matching bar of latchable micro-solenoid valves firing in parallel from a row buffer at 100–300 Hz, so speed is not limited by scan-to-act latency. Forward wind sensors 2–5 m ahead plus a droplet-flight model shift each 20–50 µL shot upwind by the predicted drift distance, and short shrouded drop legs cut flight time so the dose lands on target.",
+    "principles_applied": [
+     "Prediction 2: Speed is decoupled from accuracy by abandoning sequential scan-then-act",
+     "Prediction 3: Drift stops being a droplet-size compromise and becomes a controlled-delivery problem"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Slow-release formulation and condition-selected lightweight swarm",
+    "description": "Shift the active ingredient into 20–100 µm microcapsules or root-zone granules applied at planting, pre-emergence or post-harvest, so efficacy no longer depends on a calm-wind foliar window. Carry the material on a 3–6 m autonomous gantry or a swarm of 50–100 kg robots that uses measured droplet lifetime, canopy microclimate and chemistry to select liquid micro-dose, granular or mechanical cultivation mode, including night passes with low-drift formulations.",
+    "principles_applied": [
+     "Prediction 4: The medium shifts down the micro-level trend (aerosols, micro-encapsulation, slow-release, root-zone dosing)",
+     "Prediction 6: Automation advances from 'no person needed' — lightweight gantries or swarms replace the heavy high-speed boom",
+     "Prediction 8: Coordination trend catches up next — automatic matching of droplet lifetime, microclimate and chemistry with deliberate mismatching"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Seedbank-predictive pre-emergence banding",
+    "description": "Build RTK prescription maps from prior camera/combine weed maps, soil seedbank sampling, and thermal-time emergence models, then apply residual herbicide in narrow bands or subsurface before canopy closure using variable-rate section/PWM nozzles. This controls hidden seedlings before they emerge or become occluded and reduces reliance on wind-sensitive post-emergence foliar sprays.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Drift-aware closed-loop high-speed boom",
+    "description": "Mount boom-local ultrasonic/LiDAR wind sensors and use 10–20 Hz PWM nozzle control with air-assisted or shielded boom geometry; a model-predictive controller adjusts droplet spectrum, pressure, fan speed, boom height, and ground speed to keep deposition on target during gusts. This allows higher spraying speeds and use of marginal weather windows instead of slowing down for drift.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Sub-canopy micro-application pods",
+    "description": "Use spring-loaded drop legs or low-profile between-row robots with RTK row-following and close-range under-canopy cameras to detect seedlings beneath the canopy, then fire micro-solenoid nozzles with small metered doses only at detected plants. This decouples weed sensing/application from boom height and speed and physically shields the spray from wind.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 83
+ },
+ {
+  "id": "trends-14",
+  "problem": "We run reactive dyeing of cotton, which uses huge amounts of water and salt and leaves us with coloured effluent that is expensive to treat. Tweaking liquor ratios has hit its limit, so what could the next generation of cotton colouration look like for a mill that must match shades as tightly as today?",
+  "current_stage": {
+   "trend_id": 1,
+   "trend_name": "Increasing ideality",
+   "stage": 2,
+   "stage_name": "Improved system"
+  },
+  "predictions": [
+   "Reactive exhaust dyeing is in maturity: liquor-ratio reduction is near its asymptotic limit because dye solubility, levelness, fixation, and shade reproducibility now constrain further water reduction.",
+   "Near-term mill route: salt-free or low-salt reactive systems using cationized cotton, optimized alkali dosing, and closed-loop liquor monitoring can reduce salt and effluent, but they are transitional improvements rather than the next-generation platform.",
+   "Foam dyeing and nebulized/spray application will reduce water and salt substantially, but tight shade matching will depend on uniform application, precise fixation, and robust recipe/color-management models.",
+   "Digital inkjet or spray coloration with reactive or pigment inks plus inline fixation will shift coloration from a batch bath to digital deposition; closed-loop spectrophotometry and AI shade prediction will be required to maintain today's ΔE tolerances.",
+   "The coloration function will increasingly be embedded in a continuous preparation-dyeing-finishing supersystem: inline color measurement, feed-forward recipe correction, dye/salt recovery, and effluent reuse make the waste stream a recoverable by-product stream.",
+   "Longer-term, fiber-level coloration—engineered/cationized cotton, encapsulated pigments, enzymatic or biotech color generation, or structural color—could eliminate salt and approach zero-water coloration while preserving shade reproducibility through intelligent feedback."
+  ],
+  "ideas": [
+   {
+    "title": "Electromigration reactive dyeing from a thin alkali gel",
+    "description": "Replace salt-driven exhaustion with a pulsed electric field that drives anionic reactive dye from a 0.5–1 mm dye/alkali hydrogel layer (30–40% water, sodium carbonate alkali) through the cotton toward a carbon-loaded silicone anode belt. The field, 0.5–2 V/cm for 30–90 s, supplies the migration driving force without NaCl or Na2SO4; charge dose in C/kg fabric sets shade strength and is trimmed from an inline spectrophotometer after steam fixation. The gel is squeegeed or peeled off and reused, keeping liquor volume low and making shade control a charge-dosing rather than salt-dosing problem.",
+    "principles_applied": [
+     "Prediction 5 – continuous preparation-dyeing-finishing supersystem with inline feedback",
+     "Closed-loop liquor monitoring and feed-forward correction"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Reusable hydrogel transfer-film reactive dyeing",
+    "description": "Cast the reactive dye and sodium carbonate into a 150–300 µm agarose/PVA hydrogel donor film at 30–40% water, laminate it to cotton at 0.1–0.3 MPa and 60–80°C for 1–3 min, then peel the film and steam-fix at 100–105°C. The film thickness (±2 µm) and dye loading in g/m² meter the add-on without foam, spray or a salt bath; an inline spectrophotometer after fixation trims film thickness or dye concentration feed-forward. The mechanism is solid-gel contact transfer rather than low-pick-up foam or droplet application.",
+    "principles_applied": [
+     "Prediction 5 – inline color measurement and feed-forward recipe correction"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Dry reactive-powder scatter deposition with steam fixation",
+    "description": "Apply a dry blend of reactive dye powder, 2–5% sodium carbonate and 1–3% urea as 10–50 µm particles onto cotton at 10–40 g/m² using an enclosed gravure scatter roller or electrostatic powder coater, then fix in 100–105°C steam at 85–95% RH so condensed moisture dissolves the dye and alkali in a thin film. A loss-in-weight feeder sets powder mass per area and an inline spectrophotometer after fixation corrects the scatter rate feed-forward; no electrolyte salt or liquid ink is used. Dust containment and particle-size control are the key build requirements.",
+    "principles_applied": [
+     "Prediction 5 – continuous preparation-dyeing-finishing supersystem with recovery and effluent reuse",
+     "Closed-loop spectrophotometric color management"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Foam-applied reactive dyeing (low add-on)",
+    "description": "Apply the reactive dye/fixer system as a stabilised foam at 20–35% wet pick-up instead of 60–100% bath pick-up, cutting water, salt and hydrolysis losses while keeping shade control via foam density/blow-ratio and metered pick-up. Automate add-on with an in-line mass-flow/pick-up controller and calibrate a foam-specific recipe model (dye concentration vs. shade) so ΔE targets are held on the first batch rather than by over-dyeing.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Cationised cotton for salt-free, high-fixation dyeing",
+    "description": "Pre-treat the greige/bleached cotton with a cationic agent (e.g. CHPTAC or a cationic polymer) so reactive dyes exhaust to the fibre without electrolyte, raising fixation from ~60–70% to >85% and removing salt from the bath and wash liquor. Rebuild the shade-matching library around the cationisation level (charge density/owf) and control it as a critical process parameter, since shade strength scales with cationic site density.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Digital inkjet / spray reactive coloration with closed-loop colour control",
+    "description": "Replace or supplement conventional dyeing with drop-on-demand inkjet or spray application of reactive inks, which delivers the colorant only where needed and reduces wash-off demand and effluent volume by an order of magnitude. Pair it with an in-line spectrophotometer and a predictive ICC/recipe engine that trims ink laydown per batch, so solid and panel shades are matched within today's ΔE tolerances and re-runs are corrected automatically within the run.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 66
+ },
+ {
+  "id": "trends-15",
+  "problem": "We operate rural fixed wireless links where every new mast means years of permitting and an expensive power hookup, yet demand per household keeps doubling. What could the next generation of rural access look like if simply moving to higher frequencies loses us range through trees and rain?",
+  "current_stage": {
+   "trend_id": 3,
+   "trend_name": "Transition to supersystem",
+   "stage": 1,
+   "stage_name": "Mono-system"
+  },
+  "predictions": [
+   "Use satellite or non-terrestrial backhaul to serve remote masts and premises without new permitting-heavy towers.",
+   "Turn customer premises equipment and low-power relays into a mesh that fills tree-shadowed and rain-faded links.",
+   "Coordinate low-band coverage with mid-band and high-band capacity through multi-band beamforming and dynamic spectrum sharing instead of relying only on higher frequencies.",
+   "Share existing poles, buildings, and power infrastructure, and add energy harvesting or edge power management to reduce costly power hookups.",
+   "Evolve from coordinated poly-systems to an integrated supersystem in which terrestrial fixed wireless, satellite, mesh, fiber backhaul, and edge compute self-optimize as one rural network.",
+   "Automate relay placement, beam steering, spectrum adaptation, and demand routing using feedback from weather, foliage, and per-household load."
+  ],
+  "ideas": [
+   {
+    "title": "Tethered Solar Aerostat Low-Band Relay",
+    "description": "Anchor a 10–12 m helium aerostat at 250–400 m over an existing farm cooperative barn, carrying a 700 MHz 8T8R phased-array panel plus a 2.5 GHz capacity panel and a LEO backhaul terminal or fiber-in-tether where available. A 3 kW solar array and 20 kWh battery at the barn feed power up the tether, so no utility interconnect or new mast is needed; elevated line-of-sight over the canopy and low-band penetration give 15–25 km coverage through foliage and rain.",
+    "principles_applied": [
+     "Prediction 1: Non-terrestrial backhaul for remote masts/premises",
+     "Prediction 4: Share existing poles/buildings/power; energy harvesting and edge power management"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Power-Pole Leaky-Coax Distributed Low-Band Antenna",
+    "description": "Clamp a 7/8-inch 600–900 MHz leaky coaxial cable to existing distribution poles at 8–10 m height and feed it from bidirectional amplifiers every 1.5–2 km, each powered by a small solar-plus-battery pack. The cable acts as a continuous radiating line along the road, giving tree-penetrating coverage without CPE mesh relays or new masts; amplifier and coupler telemetry adjusts gain and phase as foliage and rain attenuation change.",
+    "principles_applied": [
+     "Prediction 6: Automate relay placement, beam steering, and demand routing from weather/foliage/load feedback"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Low-Band Edge-Cache Multicast Over Existing Masts",
+    "description": "At each existing mast, add a 600–900 MHz single-frequency multicast layer fed by a 10–20 TB edge cache and network-coding server; popular video and software are sent once per sector as a synchronized multicast stream, while only interactive or long-tail traffic uses unicast. Live demand telemetry shifts time and frequency resources between multicast and unicast, so per-household capacity scales without higher frequencies or new towers and low-band range through trees and rain is retained.",
+    "principles_applied": [
+     "Prediction 6: Automated spectrum adaptation and demand routing from live feedback"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Pole-top relay nodes on existing service drops",
+    "description": "Instead of new masts, mount low-power small cells or repeaters on existing electricity/telephone poles and farm buildings, drawing power from the pole's existing service drop or a small solar+battery pack so no utility hookup is needed. Self-backhaul these nodes over the existing wireless network (or LEO as a fallback) so each one only needs coverage of a handful of households and can be dropped into the footprint in days rather than years of permitting.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Multiply capacity at existing sites with massive MIMO and shared spectrum",
+    "description": "Get more bits per hertz rather than more range: deploy 32T32R/64T64R massive MIMO with 8–16-layer MU-MIMO at 2.5–3.5 GHz on the masts you already have, and use CBRS SAS / 6 GHz AFC shared spectrum plus coordinated multipoint between existing sites to aggressively reuse it. This scales per-household throughput well past doubling without touching new towers, and keeps a lower-band (600/700 MHz) layer for coverage and control.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "NLOS propagation engineering with intelligent surfaces and mesh relays",
+    "description": "Attack the tree/rain problem directly by mounting passive or active reconfigurable intelligent surfaces (metasurface reflectors) and carrier-grade mesh relays on existing poles and structures to steer around foliage and create diffraction paths where line-of-sight does not exist. Pair this with flexible-duplex/sub-band full-duplex radios to double usable spectrum at the same site, and with a mesh topology so any node with a decent view becomes an aggregation point for its neighbours.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 62
+ },
+ {
+  "id": "trends-16",
+  "problem": "We make residential air-source heat pumps, and in cold damp weather they ice up, lose capacity just when demand peaks, and get complaints about noise during defrost. What could the next generation of this product look like, given that a bigger coil and fan won't fit the space people have?",
+  "current_stage": {
+   "trend_id": 5,
+   "trend_name": "Increasing dynamism and controllability",
+   "stage": 2,
+   "stage_name": "Jointed"
+  },
+  "predictions": [
+   "Micro/nano-structured icephobic coil coatings (superhydrophobic or low-ice-adhesion surfaces) so frost sheds passively and defrost frequency drops — solving the icing problem at the micro-level rather than by enlarging the coil.",
+   "Self-learning predictive defrost controller (weather API + coil/humidity sensors + home load forecast) that starts defrost just before ice builds and shifts events to low-demand windows — directly targeting the peak-demand capacity dip.",
+   "Supersystem decoupling: a compact phase-change-material or hydronic buffer supplies defrost energy so the cycle does not have to reverse mid-heating; comfort stays flat and reversing-valve wear and noise fall.",
+   "Low-noise non-reversing defrost: hot-gas bypass, soft-start reversing valve with muffler, and ramped fan speed eliminate the clunk/whistle complaint while keeping the coil clear.",
+   "Poly-system split/dual-circuit outdoor coil where one circuit defrosts while the other keeps heating (or where one bank is regenerating while the other extracts heat), giving continuous capacity at design conditions.",
+   "Vapor-injection/economized compressor cycle to raise capacity at low ambient without a bigger coil or fan — the direct answer to the 'bigger coil won't fit' constraint.",
+   "Microchannel heat exchangers with enhanced tubes/fins and better refrigerant distribution to raise heat exchange per unit volume inside the existing footprint.",
+   "Ultrasonic or electro-thermal de-icing elements bonded to the coil (field-level actuation) that fracture the ice bond locally with minimal energy and no reverse-cycle event.",
+   "Upstream moisture management (membrane or desiccant dehumidification of incoming air) to cut frost load at the source — transferring the defrost function to the supersystem air path.",
+   "Grid-interactive automation: defrost and pre-heat scheduled against TOU pricing, PV surplus and demand-response signals, reaching a Stage 5–6 automation level with no user involvement.",
+   "Acoustic and vibration engineering — low-frequency-optimized fan, soft mounts, night-mode speed scheduling — to meet noise ordinances and eliminate defrost complaints without sacrificing capacity."
+  ],
+  "ideas": [
+   {
+    "title": "Forecast-timed, grid-aware defrost planning",
+    "description": "Keep the existing coil and fan, but replace timer defrost with a feed-forward controller that builds a per-installation frost-growth model from coil/suction sensors, outdoor temperature and humidity, and prior termination feedback, then overlays weather forecast and expected indoor load to start defrost just before frost becomes capacity-limiting. The planner also shifts defrosts into low-demand or low-price windows and can pre-heat ahead of a TOU or demand-response event, reducing the peak-demand capacity dip and defrost energy without adding face area.",
+    "principles_applied": [
+     "Prediction 2: Self-learning predictive defrost controller",
+     "Prediction 10: Grid-interactive automation"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Zonal interfacial de-bonding actuator array",
+    "description": "Avoid a full anti-frost coating or larger coil by bonding a sparse array of 25–50 µm polyimide-supported printed CNT/AgNW resistive heaters at fin/tube roots and 0.2 mm PZT-5A ultrasonic patches on the most exposed leading edges. A capacitance or airflow-rise sensor fires only the frosted zone for 30–60 s, melting or fracturing just the ice-metal bond so the fan sheds the bulk frost without a full reverse-cycle defrost.",
+    "principles_applied": [
+     "Prediction 8: Ultrasonic or electro-thermal de-icing elements"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Zonal eddy-current defrost with susceptor sleeves",
+    "description": "Defrost without reversing the cycle by using flat high-frequency induction work coils, at roughly 100–300 kHz and 1–2 kW, around selected copper return bends and headers fitted with thin ferritic-stainless susceptor sleeves to concentrate heat. The controller energizes one coil zone at a time while the rest of the outdoor coil keeps evaporating at reduced compressor speed, giving short quiet local defrost pulses that avoid the reversing-valve clunk and preserve most peak capacity within the existing footprint.",
+    "principles_applied": [
+     "Prediction 4: Low-noise non-reversing defrost"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Split-coil alternating defrost (dual-circuit outdoor coil)",
+    "description": "Split the outdoor coil into two independent refrigerant circuits with separate metering and a pair of diverter valves, and defrost one half at a time using compressor hot gas while the other half keeps evaporating. This holds capacity through the defrost cycle instead of dumping it, cuts the defrost pressure transient that drives the loud 4-way-valve clunk, and lets you shrink the coil footprint because each half only has to carry half the load during defrost.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Non-reversing hot-gas defrost with vapor injection and a small thermal buffer",
+    "description": "Defrost by routing compressor discharge gas through a bypass to the outdoor coil without reversing the cycle, so the indoor coil stays warm (no cold blow) and there is no valve-reversal transient noise. Pair it with a vapor-injected compressor to keep heating capacity up at low ambient, and a small phase-change or water buffer that supplies defrost energy so the compressor can keep running near steady-state. Frost detection runs on coil surface temperature plus air-side pressure drop/fan power rather than a fixed timer, so defrosts happen only when actually needed.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Frost-tolerant microchannel coil with anti-frost surfaces and a low-noise modulated fan",
+    "description": "Use a compact microchannel/all-aluminum coil with hydrophobic or anti-frost coating, optimized fin pitch and sloped drainage path so condensate sheds before it bridges — buying cold-weather capacity per unit volume rather than adding coil size. Pair it with a wide-modulation ECM fan (swept/serrated blades, low tip speed, tuned shroud) and an adaptive controller that drops fan speed and ramps compressor during defrost. A demand-defrost algorithm using coil temperature, ambient humidity and fan power replaces timer defrost, cutting the number of noisy defrost events and the capacity dip during the ones that do occur.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 94
+ },
+ {
+  "id": "trends-17",
+  "problem": "Our yard paints hulls with biocidal antifouling that is facing tighter regulation, and silicone foul-release coatings don't work well on ships that sit idle for weeks. What could the next generation of hull fouling protection look like for vessels that dock for repainting only every five years?",
+  "current_stage": {
+   "trend_id": 5,
+   "trend_name": "Increasing dynamism and controllability",
+   "stage": 3,
+   "stage_name": "Flexible"
+  },
+  "predictions": [
+   "Next-generation systems will be hybrid architectures: a durable foul-release base, a self-replenishing liquid-infused or hydrogel top layer, and periodic in-water robotic grooming, designed for five-year docking cycles with localized repair rather than full repainting.",
+   "Sensor-driven active antifouling will localize cleaning energy only where and when needed, using ultrasonic, UV, electrical, or micro-vibration fields during idle periods while remaining dormant under way to save power and avoid harming non-target organisms.",
+   "Switchable and stimuli-responsive surfaces will adapt to vessel state: an idle mode that resists settlement and a transit mode that minimizes drag, using responsive polymer brushes, charge switching, topography changes, or controlled lubricant release.",
+   "Non-biocidal bio-inspired mechanisms will dominate: shark-skin/pecten microtopography, zwitterionic or slippery layers, and triggered enzymatic/quorum-quenching activity, reducing regulatory burden and avoiding continuous toxic leaching.",
+   "Maintenance will migrate into the supersystem: coatings co-designed with port-side grooming robots, hull fouling sensors, digital twins, and classification rules, so the five-year dock is used for inspection and top-layer renewal rather than blast-and-repaint."
+  ],
+  "ideas": [
+   {
+    "title": "Renewable lubricant-reservoir foul-release stack",
+    "description": "Keep the two-part stack but make the slippery top a lubricant-infused porous silicone rather than a hydrogel: a 150–250 µm tough epoxy–silicone base carries a 300–500 µm porous PDMS/silica sponge (1–20 µm pores, ~50% porosity, graded denser at the surface as the rate-controlling skin) holding 10–50 cSt silicone oil held by capillary pressure under a 5–10 nm grafted PDMS brush, so oil loss stays at grams per m² per year instead of the shear-driven wipe-out seen on monolithic SLIPS. Renewal is a 12–24 month service step rather than the 5-year dock: divers, or a short-haul dock roller, apply 50–100 µm of moisture-cure silicone prepolymer or simply re-infuse oil through the porous skin, with local patch kits for damaged panels. The five-year docking is then used for inspection, spot repair and base-coat touch-up, with the reservoir doing the self-healing between visits.",
+    "principles_applied": [
+     "Nesting",
+     "Flexible shells / thin films",
+     "Preliminary action (prior cushioning)",
+     "Local quality",
+     "Transition to supersystem (co-design with grooming/dock maintenance)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Idle-only self-sensing ultrasonic skin",
+    "description": "Keep the idle-only acoustic concept but drop submerged UV-LEDs and separate fouling sensors: bond 20–60 kHz transducers to the inside of the hull plate (no penetrations, ~10–40 W each, spaced 3–8 m) and multiplex discrete channels below the cavitation threshold (~1–5 W/cm² at the inner plate) so they create acoustic streaming and micro-vibration rather than erosive cavitation that would delaminate the coating. The same transducers double as sensors in pitch-catch mode, since biofilm mass measurably changes plate transmission and reflection, so the array is both actuator and detector and no hull-mounted fouling sensor is needed. A motion-log controller (AIS speed below ~1 kn, or immersion-time timer) pulses the transducers for a few minutes per day at berth and goes silent under way, drawing a few hundred watts average from the existing ICCP anodes or berth supply.",
+    "principles_applied": [
+     "Local quality",
+     "Feedback",
+     "Merging / Mediator",
+     "Dynamization",
+     "Energy conversion (field-based cleaning)",
+     "Phase transition / segmentation (idle vs transit modes)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Electrolytic plastron skin for idle berths",
+    "description": "Replace the hydrated-brush skin with a switchable gas-phase skin: a re-entrant fluorosilane microtexture (20–100 µm cavities) sits on a porous carbon-nanotube/MMO electrode grid over a dielectric base, and during idle periods a pulsed cathodic current of ~0.2–1 mA/cm² for 1–2 min per day (about 10 A/m², a few watts per hull on average) electrolyses seawater inside the cavities, refilling a trapped plastron of roughly 50 mL/m² and lifting interfacial pH, so settling larvae and biofilm meet a gas cushion plus an alkaline, charge-repelling boundary layer instead of a solid surface. Under way the current is off and shear strips the gas layer within seconds, leaving a smooth low-energy surface with no drag penalty; an immersion timer or flow sensor switches the mode autonomously. Current is capped below the level that would blister the base coat or drive hydrogen into the steel, and the anode duty is absorbed by the existing ICCP system.",
+    "principles_applied": [
+     "Local quality",
+     "Dynamization",
+     "Phase transition / stimuli-responsive properties",
+     "Self-service",
+     "Non-biocidal bio-inspired mechanism"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Amphiphilic dual-mode coating with a hydrated, biocide-free surface",
+    "description": "Formulate a phase-separated siloxane matrix with hydrophilic blocks (PEG, zwitterionic sulfobetaine, or hydroxyl-terminated acrylate domains) that migrate to the water interface and lock in a bound hydration layer. Because the resistance mechanism is protein/barnacle-adhesion deterrence by hydration rather than by shear-driven release, it remains effective during weeks of zero flow at berth, while the low-energy siloxane bulk gives silicone-like release once underway. Qualify it with static-raft panels (ASTM D3623) that include multi-week idle periods plus a 5-year accelerated abrasion/UV/hydrolysis screen, and specify a tie-coat + tough mid-coat stack to reach the dock-interval target.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Enzyme-triggered, biofilm-responsive biocide release capsules",
+    "description": "Encapsulate a reduced dose of an approved antifoulant (e.g., copper pyrithione or a zinc-pyrithione/organic booster) in shells that are only degraded by esterases and proteases secreted by an establishing biofilm, so the coating stays dormant in clean water and releases only when fouling pressure actually starts. This cuts total active biocide loading well below current self-polishing paints and re-orients release toward long static idle periods, when conventional polishing coatings lose exposure. Pair the capsules with a slow hydrolysable/erodible binder calibrated to ~5 years, and validate with a biofilm-enzyme dosage response curve and leaching-rate data (for EU Biocidal Products Regulation and US EPA registration dossiers).",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Grooming-service model on a mechanically durable foul-release coat",
+    "description": "Replace the 5-year paint durability problem with a coating designed to be maintained: a tough silicone-epoxy or hybrid polyurethane–siloxane foul-release base (thicker, higher elongation, defect-repair friendly) plus berth-side robotic groomers using soft compliant brushes on a weekly cycle to clear biofilm and early settlement before it hardens into a permanent layer. Add a filtration/capture head on the groomer to meet biosecurity and regulatory in-water cleaning rules, and spec a mid-cycle inspection/spot-repair kit so the 5-year dock interval is met without full repaint. Qualify the system with mechanical grooming-abrasion cycling and confirmation that the biocide-free release surface still performs after repeated grooming passes.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 72
+ },
+ {
+  "id": "trends-18",
+  "problem": "We design augmented reality waveguide displays that waste most of the projector's light, show rainbow artefacts in sunlight and have a narrow field of view. What could the next generation of near-eye combiner look like if it has to pass as ordinary prescription glasses in weight and appearance?",
+  "current_stage": {
+   "trend_id": 7,
+   "trend_name": "Increasing coordination (matching/mismatching)",
+   "stage": 2,
+   "stage_name": "Partially matched elements"
+  },
+  "predictions": [
+   "Next-generation combiner will use achromatic or dispersion-engineered metasurface/grating outcouplers co-designed with narrowband laser or LED projectors, raising useful optical efficiency from a few percent toward 30-40%+ while suppressing rainbow artefacts in sunlight.",
+   "The combiner will integrate with the prescription lens as a thin, curved, lightweight stack using nanoimprint or wafer-level metasurface manufacturing, targeting ordinary-glasses weight and appearance rather than a bulky headset module.",
+   "Ambient-light rejection will be built into the optics via angle-selective, polarization-selective, or notch filtering, so the display remains visible outdoors without strong tinting or rainbow glare.",
+   "Eye tracking and dynamic pupil/exit-pupil steering will relax alignment tolerances and allow a smaller, lighter projector while maintaining a larger effective eye box and field of view.",
+   "Future combiners may become adaptive: switchable metasurfaces or tunable gratings that adjust coupling efficiency, color balance, and transparency based on gaze, lighting, and display content."
+  ],
+  "ideas": [
+   {
+    "title": "Laser-locked q-BIC grating outcoupler",
+    "description": "Replace the broadband outcoupler with a leaky high-contrast subwavelength grating supporting quasi-bound states in the continuum: a ~200 nm Si3N4 or TiO2 grating on 0.5 mm high-index glass (n≈1.8), with 1–3 nm resonance linewidth and <1° angular acceptance. Co-design the RGB projector with <0.5 nm linewidth laser lines locked to those resonances, so only projector light is outcoupled into the eye while off-resonance sunlight is rejected and rainbow diffraction is suppressed. Apodize the grating fill factor along the pupil-expansion direction and replicate it by wafer-level nanoimprint.",
+    "principles_applied": [
+     "Co-design of source and combiner",
+     "Nanoimprint / wafer-level manufacturing"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Curved meniscus waveguide laminated into prescription lens",
+    "description": "Make the combiner a uniform-thickness high-index glass meniscus shell (0.35–0.5 mm, n≈1.8) laminated between the prescription front and back surfaces; the shell’s two guide surfaces are parallel to each other so TIR follows the lens curvature, and a curvature-compensated chirped TiO2 metagrating is nanoimprinted on it to keep the outcoupling phase correct across the curved aperture. In the same stack, add a guided-mode-resonance notch filter tuned to the projector’s RGB exit cone plus a quarter-wave/reflective-polarizer layer, so ambient light outside those narrow bands and angles is rejected without visible tinting. The prescription power remains on the outer surfaces while the buried shell handles pupil expansion and ambient rejection.",
+    "principles_applied": [
+     "Merging / integration into prescription lens",
+     "Angle-selective and polarization-selective filtering",
+     "Local quality / space separation of optical functions"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Gaze-addressed liquid-crystal zone pupil steering",
+    "description": "Divide a passive nanoimprinted TiO2 metagrating into 100–200 µm zones, each preceded by a ~5 µm switchable liquid-crystal polymer half-wave cell with transparent ITO stripe electrodes, so each zone can be turned from passing to diffracting. An IR eye tracker addresses only the zone group covering the current gaze/eye position, cutting illuminated eyebox area and projector power; time-sequencing zone groups with different grating vectors can also stitch sub-fields into a wider effective FOV. The active layers add under ~20 µm and keep visible transparency above ~90%.",
+    "principles_applied": [
+     "Dynamization",
+     "Feedback / eye-tracking control",
+     "Segmentation and adaptive switchable metasurfaces"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Slanted volume Bragg grating on high-index glass with polarization recycling",
+    "description": "Record slanted, wavelength-multiplexed volume Bragg gratings in photopolymer laminated onto ~0.5 mm high-index glass (n ≈ 1.8–1.9), so TIR supports a wide angular range while Bragg selectivity in-couples RGB into one guided angle and rejects off-Bragg sunlight—eliminating the dispersion that causes rainbow fringes. Insert a thin quarter/half-wave plate plus a reflective recycling layer so the ~50% wrongly polarized projector light is rotated and re-injected, targeting 70–80% in-coupling efficiency and lower projector power/heat. The whole stack stays ~1.0–1.2 mm thick and ~10 g, inside prescription-lens form factor.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Achromatic dispersion-engineered metasurface in-coupler",
+    "description": "Replace the dispersive surface-relief in-coupler with a TiO2 nanopillar metagrating on high-index glass, inverse-designed with controlled group-delay dispersion so red, green and blue all diffract into the same TIR angle and k-vector conditions are matched achromatically, removing rainbow separation by construction. Flat metasurface phase profiles keep the plate at 0.6–0.8 mm while widening angular acceptance to support a 30–40° diagonal FOV, and paired rotated pillar unit cells make the coupler polarization-insensitive so no projector light is discarded. Combine with a metasurface exit-pupil expander using graded extraction amplitude for a uniformly filled eyebox.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Two-layer spectral/polarization-multiplexed stack with blazed slanted gratings",
+    "description": "Split the color band across two laminated 0.4 mm waveguides (red+green in one, blue in the other) isolated by a buried low-index layer, so each blazed slanted grating only handles a narrow spectral and angular budget—cutting chromatic rainbow artifacts and letting the combined RGB FOV reach ~35–40° without a thick high-index substrate. Blazed/slanted relief gratings target 80–90% first-order efficiency, and a graded-fill-factor exit-pupil expander ramps diffraction strength to fill the eyebox evenly instead of dumping light past the eye. Index-matched adhesive and absorber-coated edges suppress stray light, keeping the finished combiner ~1.2 mm thick and under ~10 g.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 35
+ },
+ {
+  "id": "trends-19",
+  "problem": "Our snack pouches use a multilayer plastic and aluminium film that keeps crisps fresh for nine months but cannot be recycled. Single-material films we tried let in too much oxygen or seal badly on our fast filling lines, so what could the next generation of barrier packaging look like?",
+  "current_stage": {
+   "trend_id": 6,
+   "trend_name": "Uneven development of parts",
+   "stage": 3,
+   "stage_name": "Bottleneck creates contradiction"
+  },
+  "predictions": [
+   "Subsystem: next-generation pouches will use a mono-PE or mono-PP structure with an ultra-thin AlOx/SiOx, nanoclay, nanocellulose, or EVOH-compatible barrier layer, plus an oxygen scavenger where needed, keeping the sealant layer thick enough for fast sealing.",
+   "System: the likely near-term winner is not a perfect single material but a mono-material high-barrier coated film or compatible coextrusion that preserves nine-month freshness while meeting existing filling-line seal windows and stiffness requirements.",
+   "Supersystem: packaging will be co-designed with recycling streams, regulations, and retail logistics; mono-PE/PP recyclability and digital material passports may matter as much as barrier performance.",
+   "Evolution path: barrier performance shifts from a separate aluminium foil layer toward micro/nano-level coatings and surface fields, increasing material efficiency and recyclability without sacrificing shelf life.",
+   "Control/automation: inline inspection and feedback for coating pinholes, seal temperature, and oxygen transmission will become part of the packaging system to keep fast lines reliable.",
+   "Coordination: future structures will better match barrier, seal, stiffness, printability, and recycling requirements instead of optimizing each layer independently."
+  ],
+  "ideas": [
+   {
+    "title": "Printed 2D-nanosheet laminate barrier with statistical defect redundancy",
+    "description": "Replace the vacuum oxide with a wet-printed barrier: 6–8 overlapping passes of an aqueous exfoliated synthetic-mica/vermiculite dispersion (1 nm platelets, 5–20 µm wide, ~1 µm total dry) on the inner face of the 25 µm MDO-PE print web at ~300 m/min, then adhesive-laminated (2 g/m²) to an unchanged 60–80 µm low-SIT mono-PE sealant web so jaw temperature, pressure and dwell stay exactly as today. Pinholes in any one pass are capped by the next, so defect escape falls geometrically instead of sitting in one brittle 50 nm ceramic layer, while the sliding platelets give a tortuous path (~1 cc/m²/day) and survive flexing; a 100% transmitted-light pinhole camera plus coulometric OTR sampling per roll trims pass count/coat weight before the web reaches the filler.",
+    "principles_applied": [
+     "Prediction 4 (evolution toward micro/nano coatings and surface fields)",
+     "Prediction 6 (coordinate barrier, seal and stiffness requirements instead of optimizing one layer)",
+     "Prediction 5 (inline inspection and feedback for coating pinholes)",
+     "Segmentation / local quality"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Wash-removable PVOH/nanocellulose barrier core coextruded in mono-PP",
+    "description": "Coextrude a 2–3 µm glyoxal-crosslinked thermoplastic PVOH with 20–30% nanofibrillated cellulose (only 2–3 wt% of the web) between PP-g-MAH ties and the unchanged low-SIT PP sealant skin, then laminate to a printed BOPP web: the EVOH and the scavenger are dropped because the brick-and-mortar PVOH/CNC core alone carries the nine-month duty (~1–2 cc/m²/day) and is ductile rather than brittle. Because PVOH is water-soluble, the core dissolves in the recycler's 70–80 °C caustic wash, so the recovered stream is single-polymer PP with no EVOH residue left to trip the 5% limit. Keep the sealant skin grade and thickness identical to the incumbent film, and run temperature-matched coextrusion below ~200 °C with the seal curve verified on the existing line.",
+    "principles_applied": [
+     "Prediction 2 (mono-material high-barrier coextrusion as near-term winner)",
+     "Coordination of barrier and recyclability requirements"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Self-verifying pouch: in-seal O₂ indicator plus digital material passport",
+    "description": "Swap the barrier-plus-scavenger combination for a per-pack verification function: print a 5 mm oxygen-indicator patch (UV-cured Pd-porphyrin/fluorophore or leuco-dye ink under the seal land) that is excited by LEDs and read by a line camera at 60–120 packs/min, giving 100% non-destructive leak and residual-headspace-O₂ checks and then reporting cumulative ingress through shelf life. The same SKU record (layer composition, coat weight, barrier class, indicator decay) is written to a QR/NFC digital passport for retailers and recyclers, with an NIR-readable printed marker routing the pack to the mono-PE stream. Aggregated indicator drift and seal-temperature data feed back to the coating line and jaw setpoints, so stream compatibility is validated once per structure and then monitored per pack.",
+    "principles_applied": [
+     "Prediction 3 (co-design with recycling streams, regulations and retail logistics)",
+     "Prediction 4 (micro/nano-level coatings replacing foil)",
+     "Prediction 5 (control/automation with inline OTR and seal-temperature feedback)",
+     "Prediction 6 (whole-structure coordination across barrier, print and recycling)"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Vacuum-deposited AlOx/SiOx barrier on a mono-material polyolefin film",
+    "description": "Replace the aluminium foil layer with a nanometre-thin vacuum-deposited aluminium oxide or silicon oxide coating applied to a mono-oriented BOPP or MDO-PE base film, which delivers OTR in the ~0.5–1.5 cc/m²/day range while keeping the whole structure in a single polymer family (PP 5 or PE 4 recycling streams). Because the barrier is a thin ceramic coating rather than a separate foil ply, the laminate drops from 4–5 plies to 2 (coated base film + sealant), and the sealant side can be a low-SIT polyolefin that runs at existing horizontal form-fill-seal jaw temperatures and line speeds. Ask converters for coating-adhesion and flex-crack (Gelbo) data, since brittle oxide layers are the main failure mode on high-speed pouch lines.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Nanolayer coextruded barrier: sub-micron EVOH dispersed in a PE/BOPE structure",
+    "description": "Coextrude a barrier core of hundreds of alternating EVOH and PE nanolayers (<100 nm each) so that EVOH makes up only ~5–10% of the structure, giving high oxygen barrier through the tortuous path while staying below the 5% threshold that most PE recyclers tolerate. The resulting mono-PE (with a BOPE/MDO-PE outer print web and a low-seal-initiation PE sealant) is heat-sealable on standard fast lines and survives flexing far better than a metallised or oxide coating. Validate with real-world shelf-life trials at 38°C/90% RH and check the recycler's EVOH tolerance limit in your specific region before committing.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Active oxygen-scavenging mono-material film to close the OTR gap",
+    "description": "Use a mono-PE or mono-PP film with a thin EVOH or AlOx barrier plus an iron-based or polymer-bound oxygen scavenger masterbatch (and optionally a moisture-triggered scavenger activated by the crisp's ambient humidity) so that residual oxygen ingress is absorbed rather than blocked. This lets you specify a cheaper, thinner, more seal-friendly barrier film that meets your nine-month freshness target while remaining a single-polymer, recyclable pouch. Run accelerated headspace-oxygen (O₂ residual) measurements and confirm the scavenger survives the extrusion temperature and filling-line handling without triggering early.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 230
+ },
+ {
+  "id": "trends-20",
+  "problem": "Our copper concentrator spends most of its electricity grinding rock in ball mills, and ore grades keep falling so we grind ever more waste. What could the next generation of comminution and separation look like, given that bigger mills only scale up the same inefficiency?",
+  "current_stage": {
+   "trend_id": 2,
+   "trend_name": "Stages of evolution (S-curve)",
+   "stage": 3,
+   "stage_name": "Maturity"
+  },
+  "predictions": [
+   "Near term (0–5 yr): grade engineering beats grinding. Coarse ore sorting plus bulk sorting ahead of the SAG mill rejects 10–30% of mass carrying only a few percent of the copper; specific energy and tailings per tonne of copper fall 15–30%, and the highest-value capital project in most concentrators becomes a rejection circuit, not a bigger mill.",
+   "Flowsheets flip from 'grind everything fine, float everything' to 'reject early, grind little, grind selectively'. HPGR + stirred-mill hybrids replace SAG/ball for new plants and are retrofitted ahead of existing ball mills as microcrack pre-conditioning, cutting 20–40% of specific energy at P80 50–75 µm and halving iron contamination of the pulp (better flotation chemistry).",
+   "Coarse-particle flotation becomes standard in the rougher/scavenger, recovering values at 0.3–1 mm; combined with rejection this breaks the Rittinger penalty of chasing 100 µm grinds and lets the regrind stream shrink to a small, high-grade fraction ground in inert ceramic-media stirred mills.",
+   "The lagging subsystem — measurement — is upgraded to break the bottleneck: on-line automated mineralogy (MLA/QEMSCAN, XRD), LIBS and PGNAA grade sensors on belts, X-ray tomography of coarse rock, and machine-learning soft sensors from mill acoustics, vibration and power draw. Control closes on liberation and recovery instead of tonnage, and the grind setpoint becomes a dynamic variable per geometallurgical ore domain ('grind-to-liberation' feed-forward + feedback, moving from Trend 5 Stage 3 toward Stage 5 and Trend 8 Stage 6).",
+   "Field-level comminution arrives for the refractory and finely disseminated fraction: microwave or pulsed-power pre-weakening at coarse size, with impedance/optical feedback that terminates the pulse when the grain boundary opens — a direct jump from steel-media impact to field energy delivery (Trend 4, Stage 6).",
+   "The concentrator becomes self-optimizing: a digital twin tied to a geometallurgical block model re-plans the circuit against head grade, metal price, energy tariff and carbon intensity, and adapts flotation chemistry (Eh, collector dosing, water salinity) automatically. Operators set objectives; the plant sets its own operating point.",
+   "Water, tailings and reagents co-evolve rather than being an afterthought: finer-grind tailings make conventional dams untenable, so dry stacking, paste backfill, desalinated or saline process water, and recovery of critical minerals and by-products (moly, gold, REE, acid neutralization) become integral to the flowsheet — a poly-system replacing the mono-system concentrator (Trend 3, Stage 3).",
+   "Energy architecture changes: comminution becomes a flexible, interruptible load bidding into demand response on a renewable microgrid, and the 90% of input energy that becomes heat is co-located with thermal sinks (ore drying, desalination, district heat) to raise overall ideality.",
+   "Long term, the function is transferred out of the plant: for low-grade, disseminated or deeply buried deposits, in-situ recovery / in-place leaching with SX-EW, or heap bioleaching of coarse crushed ore, replaces comminution for a growing share of copper production. The ideal concentrator is the one that does not exist — liberation and separation happen in the orebody, and grinding is reserved for the small high-grade, refractory or by-product-rich fraction (Trend 1, Stage 4).",
+   "The plant KPI changes accordingly: from kWh/t of ore to kWh and kg CO2 per kg of copper recovered (payable, including penalties), and from mill diameter to the ratio of rejected-to-ground mass. Every design decision in the next generation is judged on how much rock it never has to crush."
+  ],
+  "ideas": [
+   {
+    "title": "Microwave thermal-signature rejection and pre-weakening",
+    "description": "Primary-crushed ore at 10–50 mm passes through a 2.45 GHz microwave cavity (10–30 kW, 0.5–2 s residence) where chalcopyrite and bornite heat selectively while quartz and feldspar stay cold. An infrared line camera and fast air-jet diverters reject cold gangue and send hot sulfide-bearing particles to the SAG mill; the same thermal gradient opens grain-boundary microcracks in borderline particles and lowers Bond work before grinding. The mechanism is dielectric-heating thermal-signature diversion, not X-ray/LIBS surface sensing or dense-media preconcentration.",
+    "principles_applied": [
+     "Taking out",
+     "Preliminary action",
+     "Mechanics substitution",
+     "Dynamics"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Selective attrition grinding of soft sulfide veins",
+    "description": "Feed primary-crushed ore to a slow-speed attrition scrubber with 10–25 mm alumina ceramic media at 20–30% solids, tuned so soft chalcopyrite-bearing veins abrade while hard quartz remains coarse; a 0.5–1 mm screen sends the sulfide-rich fines to flotation and rejects the coarse quartz. This uses differential grindability to grind the valuable phase rather than the gangue and cuts ball-mill feed without HPGR or fine stirred-media grinding. Build with an attrition scrubber, ceramic media, and a wet screen.",
+    "principles_applied": [
+     "Parameter change",
+     "Another dimension",
+     "Universality"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "SAG-pebble selective impact breakage and media recycle",
+    "description": "Screen SAG pebbles at 25–75 mm and feed them to a vertical-shaft impactor whose rotor speed is adjusted by power-draw feedback so soft chalcopyrite-bearing veins fracture while hard quartz pebbles survive; a 10–15 mm screen sends sulfide-rich fines to flotation and recycles hard quartz pebbles to the SAG mill as autogenous grinding media. This uses the ore's own pebbles as media and avoids recrushing hard barren pebbles, cutting grinding energy and steel media consumption. The mechanism is selective impact breakage and pebble recycle, not density or sensor sorting.",
+    "principles_applied": [
+     "Dynamics",
+     "Parameter change",
+     "Feedback",
+     "Self-service"
+    ],
+    "kind": "inventive"
+   },
+   {
+    "title": "Gangue rejection before grinding (coarse preconcentration)",
+    "description": "Install sensor-based sorting (XRT/LIBS/color) and coarse dense-media or gravity separation on primary-crushed ore (e.g., -100/+10 mm) to reject 15–40% barren or low-grade gangue before it ever reaches the ball mill, directly cutting mill feed and energy per tonne of copper. Pair this with mine-to-mill blast design and geometallurgical domaining so fragmentation and ore routing are optimized for preconcentration rather than maximum tonnage.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "HPGR plus stirred-media and pulse-liberation comminution",
+    "description": "Replace SAG/ball grinding with a HPGR-based tertiary/regrind circuit (closed with edge recycle and air or wet classification) feeding vertical stirred mills (IsaMill/Vertimill) only for the fine fraction, which typically cuts specific grinding energy 20–40% versus tumbling mills. For ores where liberation is grain-boundary controlled, add high-voltage pulse fragmentation (e.g., Selfrag) to fracture along mineral interfaces, producing cleaner liberation at coarser sizes and reducing the Bond work required downstream.",
+    "principles_applied": [],
+    "kind": "practical"
+   },
+   {
+    "title": "Coarse-particle and staged flotation to shift separation coarser",
+    "description": "Deploy coarse-particle flotation (e.g., Eriez HydroFloat, fluidized-bed or Reflux-type separators) plus staged flotation reactors to recover copper at 0.5–2 mm, allowing the primary grind to coarsen from roughly P80 100–150 µm toward 250–400 µm and rejecting coarse tailings early. Integrate this with particle-level characterization and model-based (mine-to-mill/geometallurgy) control so the coarser grind is validated against recovery and concentrate grade targets.",
+    "principles_applied": [],
+    "kind": "practical"
+   }
+  ],
+  "seconds": 148
+ }
+]

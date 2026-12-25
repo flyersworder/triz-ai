@@ -165,7 +165,7 @@ For Su-Field analysis. The published standards with their numbers, described in 
 
 ### Evolution Trends (8)
 
-For technology evolution analysis: the modern set by Zlotin and Zusman (S-curve, ideality, supersystem, micro-level, dynamism, uneven development, matching, less human involvement), not Altshuller's original eight laws. The numbered stages of each trend are our own summary. Stored in `evolution_trends.json`.
+For technology evolution analysis: the modern set by Zlotin and Zusman (S-curve, ideality, supersystem, micro-level, dynamism, uneven development, matching, less human involvement), not Altshuller's original eight laws. The numbered stages follow published sequences where we found one (mostly Mann's, as listed by Nakagawa). Those of ideality and uneven development are our own summary. Stored in `evolution_trends.json`.
 
 ## CLI Commands
 
