@@ -71,7 +71,7 @@
   {
     "id": 7,
     "name": "Increasing coordination (matching/mismatching)",
-    "description": "Systems evolve toward better coordination between their elements and with the environment — matching rhythms, frequencies, and interfaces.",
+    "description": "Systems evolve toward better coordination between their elements and with the environment — matching rhythms, frequencies, and interfaces, later also differing on purpose or using the pauses of one action for another one.",
     "stages": [
       {"stage": 1, "name": "Uncoordinated elements", "description": "System elements operate independently without harmonization."},
       {"stage": 2, "name": "Partially matched elements", "description": "Some coordination introduced — resonant frequencies matched, interfaces aligned, rhythms synchronized."},

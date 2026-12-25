@@ -93,10 +93,12 @@ def test_air_and_hydraulic_pressure_are_not_fields():
     assert all(w in trend.description for w in ("feedback", "intermediary"))
 
 
-def test_mismatching_includes_the_use_of_pauses():
-    trend = get_trend(7)
-    assert trend is not None
-    assert "pause" in trend.stages[-1].description
+def test_the_model_is_told_about_pauses_and_control():
+    """The prompt has the descriptions of the trends, but only the names of their stages."""
+    prompt = prompts.trends_analysis_prompt()
+    assert "pauses of one action" in prompt
+    assert "intelligent feedback" in prompt
+    assert "Stage 4: Liquid or gas" in prompt
 
 
 def test_descriptions_contain_the_sub_principles():

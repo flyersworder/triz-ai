@@ -50,3 +50,5 @@ The versions are in `trends-*.json`. The texts are our own.
 - The time did not clearly change (median 68, 72 and 80 seconds). All judges are AI models.
 
 **Cost:** $0.62, with the new problems.
+
+**Changed after the test:** the prompt contains the names of the stages, but not their descriptions. So the new description of the last coordination stage never reached the model, and the test says nothing about it. The use of pauses is now in the description of the trend, which does reach the model. The test was not repeated for this half sentence. `trends-stages.json` is the tested version.
